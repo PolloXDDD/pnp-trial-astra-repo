@@ -1,0 +1,106 @@
+For integers $n,k\ge1$ let $G(n,k)$ be the maximum of
+$\lcm(m_1,\ldots,m_\ell)$ over lists of positive integers satisfying
+\begin{equation}\label{eq:progressions}
+ \sum_{i=1}^{\ell}m_i\le n,\qquad
+ \exists f_1,\ldots,f_\ell\in\Z\quad
+ \sup_{z\in\Z}\#\{i:z\equiv f_i\pmod {m_i}\}\le k.
+\end{equation}
+The empty list has least common multiple one. We write $h(n)$ for the maximum number of distinct primes whose sum is
+at most $n$, and $K=\min\{k,h(n)\}$. By the prime number theorem,
+$h(n)\sim 2\sqrt{n/\log n}$.
+
+
+In what follows $n\ge3$. Let
+\[
+ Z=(nK\log^2 n)^{1/3}.
+\]
+A symbol $H$ stands for either $\log D(n,k)$ or $\log G(n,k)$. We use
+the same estimates for both, without assuming an exact equality.
+
+\begin{definition}[Two relaxations]\label{def:lp}
+For each prime $p\le n$ one may choose at most one pair $(q,d)$, where
+$q=p^a\le n$, $a\in\N$, and $d$ is an integer in $[1,n]$. The pair has
+value $\log q$, state cost $qd$ and density cost $1/d$. Allow a probability
+distribution at each prime over these pairs and an option of zero value
+and zero costs. Subject to the two sums of expected costs being at most
+$n$ and $K$, write $V^+$ for the maximum expected total value. Let $V$
+denote the analogous maximum with only $a=1$ allowed.
+\end{definition}
+
+\begin{theorem}[State comparison]\label{thm:comp}
+Uniformly in $k\ge1$, as $n\to\infty$,
+\begin{align}
+ V\le V^+&= V+O(\sqrt Z),\qquad V\asymp Z,\label{eq:vv}\\
+ V^+-O(Z^{1/3}\log^2 Z)&\le H\le V^++O(\sqrt Z).
+ \label{eq:near}
+\end{align}
+If $k/(n^{1/5}(\log n)^{-4/5})\to\infty$, then
+$H=V^++o(\sqrt Z)$.
+\end{theorem}
+
+The reciprocal cost is the density after certain prime powers have been
+removed. This is a relaxation. Classes modulo $2$ and $3$ always meet,
+although $1/2+1/3<1$. A realization of a near optimum will require
+changing the denominators.
+
+\section{Cycles and density}\label{sec:cycles}
+\begin{lemma}\label{lem:cycle}
+For every $n,k$ one has $D(n,k)\le n+G(n,k)$.
+\end{lemma}
+\begin{proof}
+Discard states lying on no accepting path. The empty language is immediate.
+Every strongly connected component containing a cycle is a simple directed
+cycle. Indeed, two internal outgoing edges at a vertex would give closed
+walks starting with different edges. Repeating each to a common length
+produces two choices for each of arbitrarily many blocks. Fixed entrance
+and exit paths turn these choices into arbitrarily large ambiguity.
+A strongly connected component with internal outdegree one at every vertex
+is a cycle.
+
+An accepting path cannot visit two cyclic components. If it did, one could
+allocate an arbitrary number of blocks of length the least common multiple
+of the two cycle lengths between them, obtaining different exit times from
+the first component at a fixed total length. Removing full turns from an
+accepting path now leaves a simple path of length less than $n$. Conversely
+one can insert any number of full turns at a visited cycle. Consequently
+acceptance from length $n$ on is periodic with period dividing the least
+common multiple of the cycle lengths.
+
+Choose one such reduced accepting path through each cyclic component,
+of length $f_i$, and let $m_i$ be the corresponding cycle length.
+The sum of the $m_i$ is at most $n$. If $k+1$ of the corresponding classes
+intersect, adding multiples of their common period yields arbitrarily large
+lengths accepted along $k+1$ distinct paths. This proves
+\eqref{eq:progressions}. A deterministic chain of length $n$ followed by
+a cycle gives the claim.
+\end{proof}
+
+\begin{lemma}[Removing the ambiguity cap]\label{lem:cap}
+For $n\ge 3$, $G(n,k)=G(n,K)$.
+\end{lemma}
+\begin{proof}
+Split each
+$m_i>1$ into the maximal powers of its distinct prime divisors. The sum
+does not increase, since $ab\ge a+b$ for integers $a,b\ge2$. Keep just
+the largest power of each prime in the list. The least common multiple
+is unchanged, and there are at most $h(n)$ entries. This suffices when
+$k\ge h(n)$. For $k<h(n)$ no change is needed.
+\end{proof}
+
+The next observation is a bounded-overlap version of the density argument
+used for disjoint progressions by Petrov~\cite{Petrov}.
+\begin{lemma}[Projection]\label{lem:proj}
+Suppose a sublist in \eqref{eq:progressions} has factorizations
+$m_i=q_i d_i$ such that $\gcd(m_i,m_j)=\gcd(d_i,d_j)$ for $i\ne j$.
+Then $\sum_i1/d_i\le k$ on this sublist.
+\end{lemma}
+\begin{proof}
+The generalized Chinese remainder theorem says that a system of
+congruences is consistent precisely when each pair of residues agrees
+modulo the greatest common divisor of the corresponding moduli. For
+sufficiency, choose a congruence with maximal exponent for each prime
+and combine the resulting prime powers. Thus every subfamily that
+intersects after projection also intersected before it. Average the
+overlap of the classes modulo $d_i$ over a common period.
+\end{proof}
+

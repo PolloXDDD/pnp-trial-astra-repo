@@ -1,0 +1,8 @@
+m = 0 all = 4 preserving = 4 failing = 0
+m = 1 all = 8 preserving = 8 failing = 0
+m = 2 all = 32 preserving = 24 failing = 8
+  ten explicit terminal obstructions verified by direct testing of affine hyperplanes
+m = 3 all = 512 preserving = 104 failing = 408
+  ten explicit terminal obstructions verified by direct testing of affine hyperplanes
+m = 4 all = 131072 preserving = 616 failing = 130456
+  ten explicit terminal obstructions verified by direct testing of affine hyperplanes

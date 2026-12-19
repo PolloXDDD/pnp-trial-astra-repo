@@ -1,0 +1,108 @@
+\section{Realizing the prime powers}\label{sec:pack}
+For an accurate converse one must simultaneously control the rounding
+of the denominators, the overlap, and the least period of the union.
+The last issue is significant since a union of progressions can have a
+period smaller than the least common multiple of their moduli.
+
+\begin{lemma}[Grouping]\label{lem:group}
+Let $b$ be a positive integer and let $m$ positive integers $r_i\le n$
+satisfy $\sum_i1/r_i\le bK$. After deleting at most
+$m(1+\log n)/(bK)$ indices, there are $r_i'\le r_i$ among the original
+values and congruence classes modulo $br_i'$ of overlap at most $K$.
+\end{lemma}
+\begin{proof}
+Sort the $r_i$ in nondecreasing order. Form a group of $r$ consecutive
+indices where $r$ is the first $r_i$ still available. Repeat, permitting
+a shorter final group. In each group set $r_i'=r$. A full group with
+first and last values $r$ and $r'$ contributes at least $r/r'$ to
+$\sum_i1/r_i$, losing at most $1-r/r'\le\log(r'/r)$ from one.
+The losses sum to at most $\log n$ by the ordering. Including a last
+partial group, the number $J$ of groups is at most $bK+\log n+1$.
+If $J>bK$, discard the $J-bK$ smallest groups by cardinality. This
+removes at most $(J-bK)m/J\le m(1+\log n)/(bK)$ indices.
+
+Take $K$ copies of the $b$ classes modulo $b$. Assign each surviving group
+to a different copy of a class, and give its members distinct refinements
+modulo $br$. For a fixed integer at most one member in each of the $K$
+copies can match.
+\end{proof}
+
+\begin{lemma}[Preservation of powers]\label{lem:preserve}
+Let $q_i>1$ be pairwise coprime. Suppose given classes modulo $e_i$
+of overlap at most $K$, where every $q_i$ is coprime to every $e_j$.
+If $\sum_i q_i e_i\le n-1$, then both $D(n,k)$ and $G(n,k)$ are at
+least $\prod_i q_i$.
+\end{lemma}
+\begin{proof}
+Intersect the $i$th class with $z\equiv0\pmod{q_i}$.
+These classes modulo $q_i e_i$ have overlap at most $K$. Their moduli
+have least common multiple divisible by $\prod_i q_i$. Realize each by
+a separate cycle entered on the first letter from the initial state.
+Place the sole final state on each cycle to recognize its prescribed
+class at positive lengths.
+
+Suppose $R$ is an eventual period and $q_i\nmid R$. Choose an arbitrarily
+large $z$ in class $i$, imposing $z\not\equiv -R\pmod {q_j}$ for each
+$j\ne i$. The Chinese remainder theorem allows these choices. Then $z$
+is accepted and $z+R$ fails every class. Thus $\prod_i q_i$ divides every
+eventual period, including the cycle length of a minimal unary deterministic
+automaton.
+\end{proof}
+
+\begin{proposition}[Rounding the multipliers]\label{prop:pack}
+For either choice of $H$, $H\ge V^+-O(x^{1/3}\log^2 x)$ with $x$ from
+Lemma~\ref{lem:cut} for $V^+$.
+\end{proposition}
+\begin{proof}
+Set $R=\lceil x^{1/3}\rceil$ and $b=\max\{1,\lfloor A/R\rfloor\}$.
+Use only denominators $br$ where
+\[
+ r\in\mathcal R=\{2^j u:j\ge0,\ j\in\Z,\ 1\le u\le2R,\ u\in\N\}.
+\]
+Discard the primes $p\le2R$ and primes dividing $b$ from an optimum.
+The losses are $O(R)$ and $O(\log^2 x)$ respectively, by
+$\pi(2R)=O(R/\log R)$, $\log b=O(\log x)$ and the cutoff. Every
+remaining prime is coprime to every allowed denominator.
+
+For each used $d$, choose the neighboring allowed values $a\le d\le c$.
+If $b>1$, then $d/b\gg R$ by \eqref{eq:bounds}. For $b=1$ every
+$d\le2R$ is already allowed. At arguments $v\ge2R$ the set $\mathcal R$
+has gaps of size at most $2v/R$, by scaling the integer grid in $[R,2R]$
+by powers of two. Thus $c-a=O(d/R)$, taking $a=c=d$ whenever possible.
+Randomly replace $d$ by $e\in\{a,c\}$ with $\mathbb E(1/e)=1/d$. Then
+\begin{equation}\label{eq:harmonic}
+ \mathbb E(e)-d=\frac{(d-a)(c-d)}{d}=O(d/R^2).
+\end{equation}
+Indeed, for $a<c$ the mass on $a$ is $a(c-d)/(d(c-a))$.
+The density cost is unchanged, and the state cost increases by a relative
+$O(R^{-2})$. Transfer a fraction $C/R^2$ of all nonzero mass to the zero
+option for a sufficiently large constant $C$. The resulting costs are
+at most $n-1$ and $K$, since $n/R^2\to\infty$. The value loss is
+$O(x/R^2)$.
+
+Maximize over just the rounded options and the zero option with these
+new budgets. Apply Lemma~\ref{lem:round} and discard the at most two
+fractional groups, at cost $O(\log x)$. There are $m\le\pi(x)$
+remaining indices with integer denominators $br_i$, so by
+\eqref{eq:scale},
+\[
+  \frac{m}{bK}=O(A/b)=O(R).
+\]
+Apply Lemma~\ref{lem:group}, losing $O(R\log^2 x)$ in value. The new
+denominators still have the required coprimality, and the state cost
+can only decrease. Lemma~\ref{lem:preserve} finishes the proof.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:comp}]
+Combine Lemmas~\ref{lem:cycle} and~\ref{lem:cut} with
+Propositions~\ref{prop:upper} and~\ref{prop:pack}. Passing from $G$
+to $n+G$ increases its logarithm by at most $\log(n+1)$.
+Finally, \eqref{eq:scale} and $x\asymp Z$ give
+\[
+ \frac{A}{\sqrt x}\asymp
+ \frac{\sqrt x}{K\log x}\asymp
+ \left(\frac{n}{K^5\log^4 n}\right)^{1/6}.
+\]
+As $h(n)\sim2\sqrt{n/\log n}$, the stated growth condition is equivalent
+to $A=o(\sqrt x)$.
+\end{proof}

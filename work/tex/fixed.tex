@@ -1,0 +1,152 @@
+\subsection{The correction with a fixed return budget}\label{sec:fixed}
+
+We can keep the divisibility condition to the next order. For any
+fixed $Q$ put $a_*=\max Q$, $R=\lcm_{a\in Q} a$ and
+$K_Q=\min(k,h(n)/a_*)$. Define $V_Q,V_Q^+$ by Definition~\ref{def:lp},
+using $\beta_Q(d)$ and $K_Q$ for the density cost and budget.
+Write $w_{Q,t}(v)=\min_{d\ge1}(vd+t\beta_Q(d))$ over integers.
+Let $a_Q(s),b_Q(s),c_Q(s),\rho_Q(s)$ denote the four quantities of
+\eqref{eq:ab} with these new costs, and set
+\[
+ \Phi_Q(s)=\int_0^1
+   \left(1-2\frac{w_{Q,s}(z^2)}{w_{Q,s}(1)}\right)_+\dd z ,
+ \qquad \Phi_Q(\infty)=\tfrac14 .
+\]
+Write $s_{Q,\lambda}=\rho_Q^{-1}(\lambda)$ in the interior, with value
+infinity at $\lambda=0$ and zero for $\lambda\ge1/a_*$.
+
+\begin{theorem}\label{thm:dense-return}
+Fix $r$. If $k/\kappa_n\to\infty$, then
+\begin{equation}\label{eq:return-expansion}
+ \log D_2(n,r,k)=\max_Q V_Q^+ + o\big(\sqrt{\max_Q V_Q}\big),
+\end{equation}
+where maxima are over nonempty $Q$ of sum at most $r$. If in addition
+$k/M_n\to\lambda\in[0,\infty]$, each term in this maximum satisfies
+\[
+ V_Q^+=V_Q+\big(\Phi_Q(s_{Q,\lambda})+o(1)\big)\sqrt{V_Q}.
+\]
+For $\lambda>0$, $V_Q\sim C_Q(\lambda) X$. This includes part 3 of
+Theorem~\ref{thm:return}.
+\end{theorem}
+
+\begin{proof}
+We record the changes to both the relaxation and its realization, since
+rounding onto the wrong residue classes can change even the leading
+constant.
+
+\paragraph{Prices.}
+We have
+\[
+ \frac1{a_*d}\le\beta_Q(d)\le\frac1d,\qquad
+ \beta_Q(d)=\frac1{c(d)d},\qquad
+ c(d)=\max_{a\in Q} a/\gcd(a,d),
+\]
+and $c(d)$ depends only on $d\bmod R$. Thus
+$w_{t/a_*}(v)\le w_{Q,t}(v)\le w_t(v)$ and every minimizing $d$
+satisfies $d\asymp_Q 1+\sqrt{t/v}$. More precisely, when $t/v\to
+\infty$, the minimum is asymptotic to $2\sqrt{tv/a_*}$, and
+\[
+ d\sim\sqrt{t/(a_*v)},\qquad c(d)=a_*
+\]
+for every minimizer eventually. For the upper comparison choose an
+integer coprime to $R$ within $O_Q(1)$ of the real optimum. Any smaller
+$c(d)$ has a strictly larger minimum by the arithmetic--geometric mean
+inequality, which also forces the ratio of $d$ to the optimum to tend
+to one.
+
+The proof of Lemma~\ref{lem:cut} now gives a cutoff $x$ for each
+relaxation with $s=t/x$, $A=1+\sqrt{s}$ and
+\begin{equation}\label{eq:fixed-scales}
+ x\asymp_Q Z,\qquad n\asymp_Q A x^2/\log x,\qquad
+ K_Q\asymp_Q x/(A\log x).
+\end{equation}
+For detail, the initial upper and lower bounds on value follow by
+the two bounds on $\beta_Q$ and $K_Q\asymp_Q K$. In the finite dual
+$t=o(n^2)$, since for $t\ge c n^2$ comparison to
+$\lceil n/\sqrt q\rceil$ forces every used $d\gg_{Q,c}n/\sqrt q$
+by the lower bound on $\beta_Q$. This would give value $O_{Q,c}(\log n)$.
+The unrestricted minimum is therefore available. The logarithmic
+derivative on each segment is $v d/w_{Q,t}(v)\gg_Q1$, giving the
+same cutoff proof beyond a fixed constant. Costs on $x/2<p<x$
+give \eqref{eq:fixed-scales} as before.
+
+As $t/v$ increases, the minimizing $d$ increases in steps and its
+$\beta_Q(d)$ strictly decreases at each change. There are finitely many
+jumps on compact intervals and jumps at arbitrarily large ratios.
+Dominated convergence gives continuity of $a_Q,b_Q$. For $s_2>s_1$
+choose a jump at ratio $J>s_2$ and consider $s_1/J<u<s_2/J$.
+This proves strict monotonicity of both integrals in the required
+directions. Their orders at infinity are $\sqrt s$ and $1/\sqrt s$.
+Also $b_Q(0)=1/a_*$. This proves the asserted parametrization.
+The proof of \eqref{eq:budgets} applies verbatim with the new integrals
+and $K_Q$, since the uniform large-ratio behavior above gives the limits
+of both normalized costs away from zero. When $t=0$ the used density
+is asymptotic to $M_n/a_*\sim h(n)/a_*$. We obtain
+$s\to s_{Q,\lambda}$ and, for $\lambda>0$, $x\sim C_Q(\lambda)X$.
+Both relaxations are asymptotic to their cutoffs, which are equivalent
+to one another since discarding higher powers costs $O_Q(\sqrt x)$.
+The dual difference proof in Theorem~\ref{thm:square} uses only the
+cutoff, the negligible cost $\lambda' w_{Q,t}(p)=O_Q(x^{-1/4}\log x)$
+for $p\le\sqrt x$ at state price $\lambda'$, and the limiting ratio of
+the costs at $z^2x$ and $x$. The comparisons above give these, with
+limiting ratio $z$ at infinity. This proves the formula for $V_Q^+-V_Q$.
+
+\paragraph{Upper comparison.}
+Use the forward moduli $m_i$ from Theorem~\ref{thm:return}. Their
+least common multiple accounts for the period up to a factor at most
+$R$. If $k\ge h(n)/a_*$, split the forward moduli into prime powers
+as in Lemma~\ref{lem:cap}, using denominator one. Their total density
+is at most $h(n)/a_*$, so $V_Q^+$ already bounds their log product.
+Otherwise $K_Q=k$. In the proof of Proposition~\ref{prop:upper}, all
+return primes are below $T$ for large $n$. Thus \eqref{eq:returnproj}
+gives \eqref{eq:frac} with $1/d_i$ replaced by $\beta_Q(d_i)$.
+Correspondingly the row price is
+$\lambda'(m_i+t\gamma_i\beta_Q(d_i))$.
+For a multiple choose $b=\lceil a_* B/\delta\rceil$ so that
+$\beta_Q(bd_i)\le\gamma_i\beta_Q(d_i)$. The row price is at least
+$\lambda' w_{Q,t}(Q_i/b)$, where $Q_i$ is its active part. The two
+bounds on $w_{Q,t}$ give the dilation inequality
+$w_{Q,t}(cu)\gg_Q\sqrt c\,w_{Q,t}(u)$ for $c\ge1$.
+Increase the fixed $M$ in the definition of $U$ so that $T/b$ is large
+enough to pay all assignments as in that proof. For a nonisolated
+singleton replace $64$ by a sufficiently large constant depending on
+$Q$. Its possible deficit is still at most $\delta\log n$ below this
+threshold. The incidence count is unchanged, and
+\eqref{eq:fixed-scales} gives $A=o(\sqrt x)$. The resulting upper
+bound on the log period is $V_Q^++o(\sqrt x)$.
+
+\paragraph{Realization with congruence restrictions.}
+Use the prime-power optimum and set $J=\lceil x^{1/3}\rceil$.
+Choose $b=1$ if $A/J$ is bounded by $2R$, and otherwise take
+$b\asymp_Q A/J$ coprime to $R$. For every used $d$ round to neighboring
+multiples $b l$ congruent to $d$ modulo $R$. The spacing is $bR$,
+at most $O_Q(d/J)$ when rounding occurs, and $c(d)$ is unchanged.
+Reciprocal interpolation \eqref{eq:harmonic} preserves expected density
+and increases expected state cost by only $O_Q(n/J^2)$. As in
+Proposition~\ref{prop:pack} thin the nonzero mass, reserving $r+1$
+states, and drop at most two fractional groups. Discard the finitely
+many primes dividing $R$, losing $O_Q(\log n)$.
+
+Group separately within each residue modulo $R$ of the rounded $d=b l$,
+using group sizes $c(d)l$. Their reciprocal sum is at most $bK_Q$.
+The proof of Lemma~\ref{lem:group} produces at most $b k+O_Q(\log n)$
+groups across all residues. Within a group reduce each $l$ to its first
+value, which keeps the same $c(d)$ and can only reduce the state cost.
+Discard the smallest excess groups to leave at most $bk$, losing
+$O_Q(J\log^2 x)$ in log value as $A/b=O_Q(J)$. Assign groups to the
+$k$ copies of the classes modulo $b$. Each group uses distinct
+refinements modulo $bc(d)l=\lcm(d,a)$ for an $a\in Q$ attaining
+$c(d)$. Refine each to a single class modulo
+$q\lcm(d,a)=\lcm(qd,a)$, using $\gcd(q,R)=1$.
+
+Delete redundant moduli by Lemma~\ref{lem:irred}. Realize each remaining
+class using a forward cycle of length $qd$ with one designated exit
+position, and a return cycle of length $a$ with its starting point chosen
+to test the other residue. The two residues are compatible by construction.
+All forward cycles share one initial state, and there is one return
+cycle per $a\in Q$, each with a single final state. The overlap is at
+most $k$ and the least period is divisible by the product of the retained
+prime powers before redundant moduli were deleted. This proves the
+lower estimate with error $O_Q(x^{1/3}\log^2 x)$. Finiteness of the set
+of $Q$ completes the proof.
+\end{proof}

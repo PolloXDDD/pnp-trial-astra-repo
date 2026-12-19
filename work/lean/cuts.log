@@ -1,0 +1,4 @@
+'Certificate.words_exact' depends on axioms: [propext, Quot.sound]
+'Certificate.words_nodup' depends on axioms: [propext, Quot.sound]
+'Certificate.cut_composition' does not depend on any axioms
+'Certificate.width_two_every_cut' depends on axioms: [propext, Quot.sound]

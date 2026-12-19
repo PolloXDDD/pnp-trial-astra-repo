@@ -1,0 +1,146 @@
+\subsection{The sharp deficit for large parameters}\label{sec:deficit}
+
+\begin{theorem}\label{thm:deficit}
+As $b\to\infty$,
+\begin{equation}\label{eq:deficit}
+  \mathcal J(b)=1-\frac{1}{4608 b^2}+O(b^{-3}).
+\end{equation}
+This estimate also holds if every list in Definition~\ref{def:types}
+has length one.
+\end{theorem}
+
+\begin{proof}
+We first bound the loss forced by the integer $a$, independently of the
+availability of ordinary primes. Write $\Gamma(z)$ for the largest gain
+at $z$, allowing every $a$. For $z<1/2$ put $v=b/z^2$. Then
+\begin{equation}\label{eq:local-cost}
+ g_a(z)-2z=z\frac{(a-v)^2}{av},\qquad
+ 1-\Gamma(z)=\min\left(1-2z,\min_{a\in\N}z\frac{(a-v)^2}{av}\right).
+\end{equation}
+Every $a$ can be used in the pointwise comparison because we have
+relaxed the target constraint. As $\int 2z\dd\nu\le1$ and
+$\nu\le\dd z$, with $\nu=\sum_\tau\nu_\tau$, we have
+\begin{equation}\label{eq:point-upper}
+ \mathcal J(b)\le \tfrac12+\int_0^\infty(\Gamma(z)-z)_+\dd z
+              =1-\int_0^{1/2}(1-\Gamma(z))\dd z .
+\end{equation}
+Here $\Gamma(z)=1$ for $z\ge1/2$ and $\Gamma(z)\ge z$ below $1/2$.
+The inner minimum in \eqref{eq:local-cost} is attained at one of the
+two integers around $v$, by monotonicity on either side. Its value is
+\[
+ \frac{z^5}{b^2}\operatorname{dist}(v,\Z)^2+O(z^7/b^3).
+\]
+The outer minimum affects the integral by $O(b^{-4})$, since it can
+change the answer only within $O(b^{-2})$ of $1/2$.
+The remaining integral has an elementary mean value,
+\begin{align}
+ \int_0^{1/2}z^5\operatorname{dist}(b/z^2,\Z)^2\dd z
+ &=\frac{b^3}{2}\int_{4b}^\infty
+      \frac{\operatorname{dist}(v,\Z)^2}{v^4}\dd v
+   =\frac1{4608}+O(b^{-1}).\label{eq:average-deficit}
+\end{align}
+Indeed the periodic factor has mean $1/12$. Its centered primitive
+is bounded, so the error follows by integration by parts.
+This proves the upper estimate.
+
+\paragraph{A change of variables.}
+For the converse set $t=z^2$ and use only $0<t\le1$. Supply of
+density one in $z$ gives weight $\dd t$ in the target constraint.
+A fraction $r_h(t)$ of this supply using a singleton list $(h)$
+goes to
+\begin{equation}\label{eq:inv}
+ u=T_h(t)=\frac{b^2}{h^2t},\qquad |T_h'(t)|=u/t .
+\end{equation}
+Thus it suffices to place a measure on these graphs with source and
+target marginals bounded by Lebesgue measure. A source mass $\dd t$
+contributes $\Gamma_\tau(\sqrt t)\dd t/(2\sqrt t)$ to the objective.
+For a cube with list $(h)$, the covering requirement is exactly
+$h\mid a$. On $[1/4,1]$ use squares, each of gain one.
+
+\paragraph{Matching small coordinates to one another.}
+Let $I_-=[b^{-6},1/4)$ and $I_+=[1/4,1]$. The omitted interval
+$t<b^{-6}$ costs only $b^{-3}$ in the objective. For $t\in I_-$
+let $v=b/t$ and take $h$ nearest to $v$. Use the edge to
+$u=T_h(t)$ if $u\in I_-$ and $h$ is also nearest to $b/u$,
+ignoring null sets of ties. Assign it density
+$\min(1,u/t)$ at $t$ and use $a=h$. The rule is symmetric by the
+Jacobian in \eqref{eq:inv}, so the unused source and target densities
+are identical. Denote this common remainder by $e(t)$. We claim
+\begin{equation}\label{eq:remaining}
+ 0\le e\le1,\qquad \int_{I_-}e(t)\dd t=O(1/b).
+\end{equation}
+Indeed $u/t=(v/h)^2=1+O(1/b)$, so loss through the interval
+endpoints has length $O(1/b)$. Also
+$b/u=h^2/v=h-(v-h)+(v-h)^2/v$.
+The nearest integer test can therefore fail only within $O(1/h)$
+of the ends of a unit cell about $h$. Since $|\dd t|=b v^{-2}\dd v$,
+the total length of these exceptions is
+$O(\sum_{h\ge 4b-1} b/h^3)=O(1/b)$. This proves \eqref{eq:remaining}.
+
+\paragraph{Sending the remainder to the large coordinates.}
+For $t\in I_-$ put $j=\lceil1/(2\sqrt t)\rceil\ge2$ and use
+\begin{equation}\label{eq:cross}
+ h=\begin{cases}
+   \lfloor v/j\rfloor & t<3/16,\\
+   \lceil v/j\rceil & t\ge3/16 .
+ \end{cases}
+\end{equation}
+Send all $e(t)\dd t$ to $T_h(t)$, and include also the transposed
+measure. At the small end use $a=jh$, which satisfies the covering
+condition. In the first case $1/4\le j^2 t\le3/4$, since
+$j\ge3$ implies $j^2 t\le9/16$. Rounding down increases the image
+from $j^2t$ by a relative $O(1/b)$. In the second case $j=2$,
+$3/4\le j^2 t\le1$, and rounding up decreases it by a relative
+$O(1/b)$. All these images are in $I_+$ for large $b$.
+
+We check pointwise capacity at the large end. Fix $u\in I_+$
+and put $v'=b/u$. At a preimage, $v=h^2/v'$. In the floor case
+$0\le h^2/(jv')-h<1$, so
+\[
+ jv'\le h<jv'+1 .
+\]
+There is at most one label per $j$, with inverse Jacobian
+$t/u=(v'/h)^2\le1/j^2$. In the ceiling case $j=2$ and
+$0\le2v'-h<2v'/h=1+O(1/b)$. There are at most two such labels.
+For $u\le2/3$ only the floor case occurs for large $b$, giving total
+incoming density at most $\sum_{j\ge2}j^{-2}<0.65$. For $u>2/3$
+only $j=2$ occurs, with at most three labels of total density
+$\le3/4+O(1/b)$. Hence the common remainder $R(u)$ of source and
+target on $I_+$ lies in $[1/5,1]$ for large $b$.
+
+\paragraph{Balancing the large coordinates.}
+The remainder $R$ has total variation bounded by a fixed power of $b$.
+For clarity, $v\le b^7$ and $j\le b^3+1$ on $I_-$. Each nearest
+integer cell splits at a bounded number of endpoints for the reverse
+test, the interval test, and the two branches of the minimum defining
+the assigned density. On each piece $e$ is either constant or a
+constant plus a multiple of $1/t^2$. Refining by $j$ and the rounding
+in \eqref{eq:cross} uses at most polynomially many pieces, since $v$
+is monotone and all the labels are $O(b^7)$. The image of each piece
+contributes $e(T_h(u))T_h(u)/u$, a constant plus a multiple of $u^{-2}$
+on an interval. It is bounded, monotone there, and zero off the interval,
+so its variation is bounded by an absolute constant. This proves the
+assertion by summation.
+
+Set $x=-\log t$, $y=-\log u$ on $I_+$. The density to be matched is
+$g(x)=\ee^{-x}R(\ee^{-x})$ on $[0,\log4]$. It satisfies the hypotheses
+of Lemma~\ref{lem:reflections}, and $u=T_h(t)$ becomes precisely the
+reflection line in that lemma. Taking $D=3$ fills all but $O(b^{-3})$
+of the remaining mass. On $I_+$ this costs $O(b^{-3})$ in the objective
+as well. The construction uses finitely many labels for each $b$ and
+hence defines admissible measures in Definition~\ref{def:types}.
+
+\paragraph{Accounting for the gain.}
+On the first matching in $I_-$ the loss is at most
+$z^5\operatorname{dist}(v,\Z)^2/b^2+O(z^7/b^3)$ by
+\eqref{eq:local-cost} with $a=h$. For the remaining fraction at the
+small end we have $|jh-v|\le j\le1/\sqrt t$. Thus its loss is at most
+$O(z^3/b^2)$ per unit of $\dd z$. By \eqref{eq:remaining} the latter
+contribution is
+\[
+ O\left(b^{-2}\int_{I_-} e(t)t\dd t\right)=O(b^{-3}).
+\]
+All other matched mass has gain one. Equation~\eqref{eq:average-deficit}
+therefore proves the matching lower estimate, using only singleton
+lists.
+\end{proof}

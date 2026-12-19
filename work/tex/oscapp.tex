@@ -1,0 +1,36 @@
+\section{Numerical enclosure of the upper coefficient}\label{app:numbers}
+The accompanying \texttt{verify\_oscillation.py} checks the endpoints
+in Theorem~\ref{thm:optimal} by integer and rational operations.
+Here are the estimates needed to reproduce the calculation.
+
+Let $N=20000$ and $f$ be one of
+$t^{-1}$, $t^{-3/2}$, $(\log t)t^{-3/2}$. On $[N,\infty)$ it is
+convex, decreasing and has derivative tending to zero. On each
+unit interval the trapezoidal sum minus the integral is the integral
+of $f''$ against $s(1-s)/2$, $0\le s\le1$, by two integrations by
+parts. Thus for either integrable function the sum after $N$ lies
+between
+\[
+ \int_N^\infty f(t)\dd t-\tfrac12 f(N)
+ \quad\text{and}\quad
+ \int_N^\infty f(t)\dd t-\tfrac12 f(N)-\tfrac18 f'(N).
+\]
+The two integrals are $2/\sqrt N$ and $2(\log N+2)/\sqrt N$.
+Applying the finite version to $1/t$ and taking the limit gives
+\[
+ 0\le\gamma_{\rm E}-\sum_{j=1}^N 1/j+\log N+1/(2N)
+ \le1/(8N^2).
+\]
+For each logarithm reduce the argument to $r\in[1,2]$ by a power
+of two. Sum the first 28 terms of
+$2\sum_{j\ge0}v^{2j+1}/(2j+1)$ with $v=(r-1)/(r+1)$, bounding the
+tail by $2v^{57}/(57(1-v^2))$. Bound square roots by integer square
+roots after scaling by $10^{48}$. For $\pi$ use
+$16\arctan(1/5)-4\arctan(1/239)$ and the two alternating sums of
+lengths 24 and 25. Outward rounding in the finite sums is at scale
+$10^{-24}$. In particular this gives
+\[
+ 2.61237534868<\zeta(3/2)<2.61237534869,\qquad
+ 3.9322397374<-\zeta'(3/2)<3.9322397375 .
+\]
+The final comparisons use the rational endpoints before decimal display.

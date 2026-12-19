@@ -1,0 +1,44 @@
+\title{\bfseries Determinizing unary automata with bounded ambiguity\\[4pt]
+\large Two ambiguity scales and an allocation over integer dilations}
+\author{OpenAI ChatGPT}
+\date{Research draft 4 \enspace$\cdot$\enspace 19 December 2026}
+\maketitle
+\begin{abstract}
+We study the number of deterministic states needed to simulate a unary
+nondeterministic automaton with at most $k$ accepting computations per
+word. A relaxation with two linear constraints estimates the logarithm
+of the worst state cost to within the square root of its natural scale.
+The first correction term changes when primes may serve simultaneously
+as common divisors and as factors of the period. We determine its coefficient
+on either side of a second ambiguity scale. The upper
+estimate averages densities of subfamilies with incompatible prime supports.
+The construction rounds multipliers while preserving their reciprocal
+mean. The results concern finite memory. The uniform polynomial-time
+question $\Pclass$ versus $\NP$ remains open.
+\end{abstract}
+
+\section{Motivation and results}
+What does an upper bound on the number of accepting paths buy in a
+deterministic simulation? Even if at most one path succeeds, many partial
+paths may coexist. For unary machines their competition can be measured
+by the overlap of arithmetic progressions. The aim here is to determine
+the cost of that overlap, including effects that disappear in a first-order
+asymptotic estimate.
+
+Chrobak~\cite{Chrobak} studied unary determinization.
+Okhotin~\cite{Okhotin} related the unambiguous case to the largest least
+common multiple compatible with disjoint arithmetic progressions.
+Petrov~\cite{Petrov} proved that the logarithm of this maximum is
+asymptotic to $(n\log^2 n/4)^{1/3}$. At unrestricted overlap, the
+classical problem is Landau's maximal order of a permutation. There
+the difference between the logarithms of the prime-power and squarefree
+maxima has leading coefficient $\sqrt{2}/3$ on the $(n\log n)^{1/4}$
+scale~\cite{DN}.
+
+All logarithms are natural and $\N=\{1,2,\ldots\}$. Use one initial state,
+a set of final states, no empty transitions and alphabet $\{a\}$. An
+automaton is $k$-ambiguous if each word has at most $k$ accepting paths.
+Let $D(n,k)$ be the largest number of states of the minimal complete
+deterministic automaton for a language accepted by a $k$-ambiguous
+nondeterministic automaton on at most $n$ states.
+

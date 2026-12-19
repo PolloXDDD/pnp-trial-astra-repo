@@ -1,0 +1,88 @@
+\subsection{How far can the smooth upper bound be reduced?}
+The triangle inequality for the zero sum discards information about its
+phases. A near return of finitely many phases already gives a useful
+lower bound on the best possible upper coefficient. Here is a numerical
+interval derived entirely from the logarithmic derivative of $\xi$.
+
+\begin{theorem}[Upper coefficient using the classical zeta result]
+\label{thm:optimal}
+Use RH as established in the quoted formalization~\cite{Alpoge,LeanRH}.
+For every fixed $k\ge1$ and either choice of $H$, let
+\[
+ c_{\rm up}=\inf\{c\in\R:H(n,k)\le U(n,k)+c\sqrt{U(n,k)}
+                      \text{ for all sufficiently large }n\}.
+\]
+Then $c_{\rm up}$ is independent of $k$ and of the choice of $H$, and
+\begin{equation}\label{eq:upperwindow}
+ 0.77304021<c_{\rm up}<0.773082 .
+\end{equation}
+Each coefficient smaller than $c_{\rm up}$ fails on a set of positive
+lower logarithmic density. In particular, the upper inequality in
+Theorem~\ref{thm:RH} holds with $0.78$ replaced by $0.773082$.
+\end{theorem}
+
+\begin{proof}
+Let $W$ be the function of \eqref{eq:sign}. Absolute convergence gives
+uniform convergence, so $W$ is bounded and uniformly continuous. For
+every $\epsilon>0$, the set of real $t$ for which
+$\sup_v|W(v+t)-W(v)|<\epsilon$ has bounded gaps. Indeed truncate to
+finitely many frequencies and use the map
+$t\mapsto(\exp(i\gamma t))_\gamma$ into the corresponding torus.
+Cover the closure of its image by finitely many sufficiently small
+balls centered at image points with times $t_j$. For each $v$, one of
+$v-t_j$ has all phases close to one. This is the required assertion
+after bounding the uniform tail. Consequently $W$ returns within
+$\epsilon$ of its supremum on intervals of a fixed positive length
+with bounded gaps, by uniform continuity.
+
+For real $s$ tending to infinity, the derivative of
+$\log U(\ee^s,k)$ tends to $1/3$, by the defining integral of $U$.
+Hence these intervals pull back to intervals of positive minimum
+length and bounded gaps on the $s$ axis. Since
+$\sum_{\exp(a)<n\le\exp(b)}1/n=b-a+O(\exp(-a))$ for $0<a<b$,
+their sample on $s=\log n$ has positive lower logarithmic density,
+meaning that the lower limit of the sum of $1/n$ on the sample up
+to $N$, divided by $\log N$, is positive. This proves
+\[
+ c_{\rm up}=\tfrac34+\sup_{v\in\R}W(v)
+\]
+and the asserted frequency of violations, by \eqref{eq:zeros}.
+
+Write $C_0=1+\gamma_{\rm E}/2-\log(4\pi)/2$ and $W_0=W(0)$.
+For $\rho=1/2+i\gamma$ the real part of $-1/(\rho(\rho+1/2))$
+is $|\rho|^{-2}(1-3/(2(\gamma^2+1)))$. Its modulus is
+$|\rho|^{-2}\sqrt{1-3/(4(\gamma^2+1))}$. Cauchy--Schwarz with
+weights $1/(2|\rho|^2)$, of total mass $C_0$, gives
+\begin{equation}\label{eq:sharper}
+ W_0\le \sup_v W(v)\le
+ \tfrac12\sum_\rho\frac1{|\rho(\rho+1/2)|}
+ \le\sqrt{C_0(C_0+W_0)/2}.
+\end{equation}
+The logarithmic derivative of the Hadamard product at $-1/2$ and $0$,
+followed by reflection about $1/2$, gives
+\begin{align*}
+ W_0&=\frac{\xi'(3/2)}{\xi(3/2)}-\frac{\xi'(1)}{\xi(1)}\\
+    &=\frac53-\gamma_{\rm E}+\frac\pi4-\frac{\log2}{2}
+                         +\frac{\zeta'(3/2)}{\zeta(3/2)} .
+\end{align*}
+In the last line use $\Gamma'(3/4)/\Gamma(3/4)
+=-\gamma_{\rm E}+\pi/2-3\log 2$, from reflection and duplication.
+Appendix~\ref{app:numbers} gives certified intervals
+\[
+ 0.02309570<C_0<0.02309571,\qquad
+ 0.02304021<W_0<0.02304023 .
+\]
+Substitution proves \eqref{eq:upperwindow}.
+\end{proof}
+
+\begin{remark}[A separate independence assumption]
+If the distinct positive ordinates of the zeros are linearly independent
+over $\mathbb Q$, then the first upper bound in \eqref{eq:sharper} is
+an equality. For finitely many distinct positive ordinates, the flow
+of their phases is then dense in the torus. Indeed every nonconstant
+Fourier monomial has time average zero, and trigonometric approximation
+gives the same averages as Haar measure for all continuous functions.
+Thus one can align any finite set of conjugate pairs to make their
+contributions positive, and the absolute tail is arbitrarily small.
+No such independence is used in Theorem~\ref{thm:optimal}.
+\end{remark}

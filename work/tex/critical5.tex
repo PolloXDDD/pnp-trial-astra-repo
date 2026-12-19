@@ -1,0 +1,418 @@
+\section{The intermediate scale for the correction term}\label{sec:critical}
+
+Suppose that
+$k/\kappa_n\to\alpha\in(0,\infty)$. For either optimum, put
+$P=\sqrt x$, $\ell=\log x$, $m=x/\ell$. Theorem~\ref{thm:leading}
+and \eqref{eq:budgets} give
+\begin{equation}\label{eq:critical-b}
+ \frac{\sqrt t}{x}\ \longrightarrow\
+ b=\left(\frac53\right)^{2/3}\alpha^{-5/6},\qquad
+ k\sim\frac{2P}{3b\ell}.
+\end{equation}
+In particular $s\to\infty$. The quantities $T_0,D_0,B_0$ from
+Section~\ref{sec:sparse} satisfy $T_0/x=B_0\to b$ when defined from
+the prime optimum. In this range the factors $b_p$ used in
+Lemma~\ref{lem:reflect} would remain bounded on compact intervals of
+$p/P$. Rounding them can change the limiting answer.
+
+\subsection{An extremal problem on the positive real line}
+
+A prime $p=zP$ that occurs often can appear in an ordinary denominator
+$hp$ with $h\in\N$. For near equality in the price bound, an ordinary
+prime $q$ assigned to this denominator must have
+\[
+ \frac qx\approx u_h(z),\qquad u_h(z)=\frac{b^2}{h^2z^2}.
+\]
+There are $p$ possible digits modulo $p$. A special digit used to record
+$p^3$ needs room in those ordinary classes. We express the condition by
+a covering of a residue class.
+
+\begin{definition}[Types and admissible measures]\label{def:types}
+There are two kinds of types $\tau$.
+\begin{enumerate}
+\item A square type consists of one positive integer $h$, with list
+$H_\tau=(h)$.
+\item A cube type consists of $a\in\N$ and a finite nonempty list
+$H_\tau=(h_1,\ldots,h_d)$ of positive integers, with repetitions
+allowed. There must exist residues $r_i$ for which
+\begin{equation}\label{eq:cover}
+ a\Z\ \subseteq\ \bigcup_{i=1}^d (r_i+h_i\Z).
+\end{equation}
+A translated class on the left is equivalent by translation.
+\end{enumerate}
+For $z>0$ define
+\begin{align}
+ g_a(z)&=z^3a/b+b/(za),\qquad g_a(z)\ge2z,\label{eq:gc}\\
+ \Gamma_\tau(z)&=\min(1,2z)+
+ \begin{cases}
+  0&\text{for a square},\\
+  (1-g_a(z))_+&\text{for a cube}.
+ \end{cases}\label{eq:gamma}
+\end{align}
+Let $\nu_\tau$ be finite nonnegative Borel measures on $(0,\infty)$,
+one per type, with only finitely many nonzero. Require
+\begin{align}
+ &\sum_\tau\nu_\tau\le\dd z,\qquad
+ u_h(z)\le1\quad(\nu_\tau\text{-almost everywhere},\ h\in H_\tau),
+ \label{eq:supply}\\
+ &\sum_\tau\int 2z\sum_{h\in H_\tau}\varphi(u_h(z))\dd\nu_\tau(z)
+ \le\int_0^1\varphi(u)\dd u
+ \label{eq:demand}
+\end{align}
+for every nonnegative continuous $\varphi$ on $[0,1]$. The inequality
+between measures in \eqref{eq:supply} uses Lebesgue measure. Define
+\[
+ \mathcal J(b)=\sup\sum_\tau\int\Gamma_\tau(z)\dd\nu_\tau(z)
+\]
+over these measures. In \eqref{eq:demand}, repeated entries count
+separately.
+\end{definition}
+
+An interpretation of the normalization is useful. Each prime near
+$zP$ has mass $\ell/(2P)$ in \eqref{eq:supply}. A full set of $p$
+ordinary primes occupies $p/m=2z\cdot\ell/(2P)$ of the supply of primes
+near $x$. The term $\min(1,2z)$ credits an additional factor $p$ and
+subtracts the ordinary square benefit already present in $V^+$. For a
+cube, $g_a(z)$ is the price of the distinguished class in units of
+$\ell/2$.
+
+\begin{theorem}[Intermediate coefficient]\label{thm:crit}
+With \eqref{eq:critical-b}, one has
+\[
+ H=V^++\big(\mathcal J(b)+o(1)\big)\sqrt V
+   =V+\big(\tfrac14+\mathcal J(b)+o(1)\big)\sqrt V .
+\]
+This is a variational characterization. It does not require that the
+supremum be attained by a finite list of types.
+\end{theorem}
+
+\subsection{From a list of progressions to admissible measures}
+\begin{lemma}[Finite covers]\label{lem:cover}
+Fix $d_0,a_0\in\N$. Among unions of at most $d_0$ residue classes and
+target classes modulo $a\le a_0$, the density of the uncovered part of
+the target, if positive, is bounded below by a positive constant depending
+only on $d_0,a_0$. Moreover, whenever the target is covered there is a
+subcover using only moduli at most a constant depending only on $d_0,a_0$.
+\end{lemma}
+\begin{proof}
+Otherwise take a contradicting sequence. On a subsequence the target and
+list length are fixed, and each class either is fixed or has modulus
+tending to infinity. The latter classes have total density tending to
+zero. The fixed classes must cover the target, since any nonempty
+periodic remainder has positive density. This contradicts either a
+positive uncovered part or the absence of a bounded subcover.
+\end{proof}
+
+\begin{proof}[Upper estimate in Theorem~\ref{thm:crit}]
+Use the power optimum and the representatives, prices, and sets
+$\mathcal H,\mathcal B,I$ in the proof of
+Theorem~\ref{thm:shared-upper}. All estimates in that proof still apply.
+We first localize $z=p/P$ to a fixed compact interval $[r,R]$ with
+$0<r<1<R$. For primes in $\mathcal H\setminus\mathcal B$ outside this
+interval the sum of $\log p$ in \eqref{eq:h-parts} is bounded by
+\begin{equation}\label{eq:tails}
+ O((r+1/R)P)+O_{\epsilon,\delta}(\eta P)
+       +o_{\epsilon,\delta,\eta,r,R}(P).
+\end{equation}
+Use $\theta(rP)$ at the lower end and the sum bound on primes with
+$I_p\ne\varnothing$ at the upper end. Empty sets $I_p$ were estimated
+at the end of that proof. Take $\epsilon<r$.
+
+\paragraph{A more precise charge.}
+For primes in this compact interval,
+\begin{equation}\label{eq:sigma}
+ \sigma_p=\frac{\ell}{2}\big(1+(1-2z)_++o(1)\big)
+\end{equation}
+uniformly, by \eqref{eq:critical-b}, \eqref{eq:bounds} and the cutoff.
+Indeed the linear power costs $o(\ell)$ in dual price, the square
+costs $(z+o(1))\ell$, and the cube is beyond the cutoff. In
+\eqref{eq:h-parts} we may replace the charge $\log p$ at each such
+frequent prime by $(\ell/2)(\Gamma_p+o(1))$ up to the error specified
+below. If its full exponent is at most two, take
+$\Gamma_p=\min(1,2z)$, since even the entire contribution
+$2\log p$ minus \eqref{eq:sigma} is at most this charge. No row price
+is needed for this prime.
+
+For exponent at least three, write its representative as $p^3 a$.
+If $a$ exceeds a sufficiently large constant $a_0=a_0(r,R,b)$, then
+$\lambda p^3a\ge h\log n$, with $h=8$ the incidence bound in
+Theorem~\ref{thm:shared-upper}. Such a row pays the entire log powers
+of all its assigned primes. We can still use the square charge for $p$.
+For bounded $a$ the row is a singleton with reduced power $p^2$,
+and no other power is assigned to it. Its price satisfies
+\[
+ P_i\ge \lambda(p^3a+t/(pa))-\delta\lambda t/(pa)
+   \ge(\ell/2)\big(g_a(z)-O_{r,R,b}(\delta)-o(1)\big).
+\]
+Subtracting this and \eqref{eq:sigma} from $3\log p$ gives the charge
+$\Gamma_p=\min(1,2z)+(1-g_a(z))_+$, up to
+$O_{r,R,b}(\delta)+o(1)$ in units of $\ell/2$.
+Use the cube designation only when $g_a(z)<1$. Thus we have refined
+\eqref{eq:h-parts} using the same price sum \eqref{eq:payment}.
+There is no double counting, since the bounded-$a$ rows used in this
+refinement pay only their own power. The additional error is
+$O_{r,R,b}(\delta P)+o_{r,R,b}(P)$ by the prime number theorem.
+
+\paragraph{Choosing a digit.}
+Omit the primes with $I_p=\varnothing$, at the cost already allowed in
+\eqref{eq:tails}. For every remaining frequent prime in the compact
+interval, write $d_i=ph_i$ on $I_p$. For fixed $\epsilon,\eta,r,b$
+all the $h_i$ are bounded, by \eqref{eq:typical} and
+\eqref{eq:critical-b}. Project the private prime out of each row of
+$I$. Also include, for each cube designation, its special row $p^3a$
+projected onto $pa$. Lemma~\ref{lem:proj} applies, since each ordinary
+private prime occurs just once in this subfamily and each special $p$
+occurs elsewhere to exponent at most one. All $h_i$ and $a$ here are
+coprime to all these frequent primes for sufficiently large $n$.
+
+For a fixed $p$ and residue $j$ modulo $p$, let $F_{pj}(y)$ be the
+number of its projected ordinary classes matching digit $j$ and
+the remaining coordinate $y$ modulo their $h_i$. Write $F^*_{pj}$
+for the same count including the special projected class, if any.
+Write $\mathbb E_y$ for the mean over a common period in the other
+coordinates. The digits modulo the different $p$ can be chosen
+independently for each $y$, by the Chinese remainder theorem.
+All other ordinary rows in $I$ are independent of these digits.
+It follows that
+\begin{equation}\label{eq:max-loss}
+ \sum_p\mathbb E_y\left(\max_j F^*_{pj}(y)
+                  -\frac1p\sum_j F_{pj}(y)\right)
+ \le K-\sum_{i\in I}1/d_i
+ \le (O(\eta^{3/2})+o(1))k .
+\end{equation}
+Include in the period for $y$ the denominators of ordinary rows outside
+the selected $I_p$ as well. These are coprime to the selected primes.
+
+Choose a uniform digit for each $p$. Its list consists of the $h_i$
+from the ordinary rows at that digit. For a square, retain just one
+entry if possible. An empty list loses at least $c_{r,b}\sqrt\eta$
+in the corresponding mean deficit of \eqref{eq:max-loss}, since
+$I_p\ne\varnothing$ and $h_i=O_{r,b}(1/\sqrt\eta)$.
+For a cube, the uncovered density of its special residue class modulo
+$a$ in the chosen list is at most the corresponding mean deficit.
+The expected total list length is
+$\sum_p |I_p|/p\le(1+o(1))m/(rP)$. Discard lists longer than $d_0$.
+In units of mass $\ell/(2P)$ their total expected loss is $O(1/(rd_0))$.
+By Lemma~\ref{lem:cover}, for the remaining lists the expected mass
+lost by discarding noncovers and empty lists tends to zero as
+$\eta\downarrow0$ after $n\to\infty$, with $d_0,r,R,\epsilon,\delta$
+fixed. This follows from \eqref{eq:max-loss} since $k\asymp P/\ell$.
+Translate the special class to zero and keep a covering sublist.
+For each fixed $\eta$ only finitely many types can now occur.
+
+\paragraph{Passing to measures.}
+Give each retained type at $z=p/P$ mass $\ell/(2P)$ times its selection
+probability. Along a subsequence attaining the upper limit take weak
+limits of these finitely many measures on $[r,R]$. Their sum is dominated
+by $\dd z$ by the prime number theorem. To verify \eqref{eq:demand},
+each row of $I_p$ contributes at most
+\[
+ \frac{\ell}{2P}\,2z\,\frac1p=\frac1m
+\]
+to the image measure at $u_{h_i}(z)$. Except for $o(m)$ rows, the
+ordinary prime $q$ in the row satisfies
+$q/x=u_{h_i}(z)+o(1)$. More explicitly, for every fixed tolerance
+the number of violations is $o(m)$. Indeed \eqref{eq:stability} and
+the identity involving $y+1/y$ after \eqref{eq:n-normal} force
+$d_i/\sqrt{t/q}$ to approach one in this sense, since $q/x\ge\eta$,
+$t/x\to\infty$ and $d_i=ph_i$. Use \eqref{eq:critical-b} to conclude.
+The $q$ are distinct and only $o(m)$ can exceed $(1+\xi)x$ for
+any fixed $\xi>0$. The prime number theorem now bounds the limiting
+image measure by Lebesgue measure on $[0,1]$. This proves both the
+support condition and \eqref{eq:demand}.
+
+The gains are continuous on the compact interval, so the retained
+normalized gain is at most $\mathcal J(b)$ in the limit. First send
+$\eta$ to zero and $d_0$ to infinity, then $\epsilon,\delta$ to zero
+with $r,R$ fixed. Finally let $r\downarrow0$, $R\to\infty$ in
+\eqref{eq:tails}. This proves
+$\limsup (L-V^+)/P\le\mathcal J(b)$.
+\end{proof}
+
+\subsection{From admissible measures to cycles}
+\begin{proof}[Lower estimate in Theorem~\ref{thm:crit}]
+Fix any finite family of admissible measures. We may restrict it to
+a compact interval $[r,R]\subset(0,\infty)$ and to
+$u_h(z)\in[c,1-c]$ for some $c>0$, at arbitrarily small loss.
+Indeed there are finitely many entries $h$ and the measures are
+absolutely continuous. If a cube has $g_a(z)\ge1$, replace it there
+by a square with just one of its entries. This preserves the gain and
+can only decrease demand. Fix a small $\sigma>0$ and multiply all
+remaining measures by $1-\sigma$, retaining the notation $\nu_\tau$.
+Use $x,P,\ell,m,T_0,D_0,B_0$ from the prime optimum as in
+Section~\ref{sec:sparse}. In particular \eqref{eq:base} still holds
+and $B_0\to b$.
+
+\paragraph{Discretization.}
+Choose disjoint sets of primes $Q_\tau$ so that, with $\delta_z$ denoting
+a unit point mass, we have weak convergence
+\[
+ \frac{\ell}{2P}\sum_{p\in Q_\tau}\delta_{p/P}\longrightarrow\nu_\tau.
+\]
+ For each occurrence
+of $h\in H_\tau$ we also assign $p-1$ distinct ordinary primes $q$ with
+\begin{equation}\label{eq:ufit}
+ \left|\frac qx-\frac{B_0^2}{h^2(p/P)^2}\right|\le 2x^{-3/10}.
+\end{equation}
+All ordinary primes are used at most once. To prove this, partition the
+target $u$ range $[c/2,1-c/2]$ into cells of length between
+$x^{-3/10}$ and $2x^{-3/10}$. Split $[r,R]$ by a grid of that mesh
+and by the inverse images of all cell endpoints under the finitely
+many maps $z\mapsto B_0^2/(h^2 z^2)$. In each resulting interval $I$
+request $\lfloor(2P/\ell)\nu_\tau(I)\rfloor$ primes for each type.
+There are $O(x^{3/10})$ intervals. Lemma~\ref{lem:bins} with $Y=P$,
+and \eqref{eq:supply}, allow all requests with at most $o(P/\ell)$
+deletions. The rounding errors are also $o(P/\ell)$.
+
+The demand of each target cell, divided by $m$, is bounded by the
+left side of \eqref{eq:demand} on the cell with $b$ replaced by
+$B_0$, up to errors whose absolute sum tends to zero. In fact $p/m$
+is $(\ell/(2P))\,2z$, and replacing $z$ within each source interval
+incurs only the mesh error. Replacing $b$ by $B_0$ dilates all target
+positions by the same factor $(B_0/b)^2=1+o(1)$. Thus by the slack
+in \eqref{eq:demand} the cell bounds are at most
+$(1-\sigma/2)$ times their lengths, up to the stated errors. Reserve
+a fraction $\sigma/4$ of the ordinary primes in every cell, rounded
+down. Lemma~\ref{lem:bins} with $Y=x$ gives at most $o(m)$ total
+unmet demand. Delete whole selected $p$ until it fits. Each deletion
+removes at least $rP-1$ requests in the affected cell and overshoots
+by $O(P)$ at most, since the lists have bounded length. The total
+number deleted is $o(P/\ell)$. This proves the asserted discretization
+and leaves a positive supply on every fixed interior subinterval.
+Primes outside the target range are also unused at this stage.
+
+\paragraph{Fitting the congruences.}
+For each chosen $p$, fix residues $r_i$ witnessing \eqref{eq:cover}
+for its type, using residue zero for a square. We allow a common
+translation of all these classes and of the target class at that $p$.
+Let $B$ be a common multiple of all the $h_i$ and $a$ in the finite
+family. For each type distribute the translations evenly among the
+$B$ residues modulo $B$, up to a discrepancy of one in the counts.
+Consequently, at every integer the sum of the indicators of the
+translated ordinary classes differs by $O(1)$ from their mean
+\[
+ K_1=\sum_p\sum_{h\in H_{\tau(p)}}1/h.
+\]
+The constant here depends on the finite family. We have $K_1\le
+(1-\sigma/2)k$ for large $n$. Indeed
+\[
+ \frac{K_1}{k}\ \longrightarrow\
+ 3b\sum_\tau\int\sum_{h\in H_\tau}1/h\dd\nu_\tau(z)
+ \ \le\ 1-\sigma,
+\]
+by \eqref{eq:critical-b} and \eqref{eq:demand} with
+$\varphi(u)=\sqrt u$. The unused multiplicity at each residue modulo
+$B$ is therefore a nonnegative integer. It gives exactly $B(k-K_1)$
+available classes modulo $B$, with copies allowed.
+
+For each chosen $p$, refine every translated class modulo $h$ by the
+digit modulo $p$. Use the $p-1$ nonzero digits for the primes
+in \eqref{eq:ufit}, one prime per class with denominator $e=hp$.
+For digit zero perform the following operations.
+\begin{itemize}
+\item For a cube, the ordinary classes cover the translated class
+modulo $a$. Subdivide the ordinary classes modulo $B$. On each of the
+residues of the translated target remove one covering copy. Together
+the removed copies have exactly the indicator of the target. Use in
+their place the single target class with digit zero, denominator
+$e=ap$ and item $q=p^2$. Fill the other copies with fresh ordinary
+primes of denominator $Bp$.
+\item For a square with entry $h$, refine the zero digit into
+$f=\lceil\sigma^{-2}\rceil$ classes of denominator $fhp$.
+Use one for $q=p$ and the rest for fresh ordinary primes.
+\end{itemize}
+This preserves the indicator sum pointwise before the final refinements
+modulo $qe$. In particular no assumption of disjointness between the
+classes in \eqref{eq:cover} is needed. In both operations a fresh
+ordinary prime of denominator $jp$ can be chosen to satisfy
+$|jp\sqrt q/T_0-1|\le\sigma$. Indeed the target
+$B_0^2/(j^2 z^2)$ stays in a compact subinterval of $(0,1)$ for fixed
+parameters, since $j$ is a multiple of an ordinary entry and the
+family is finite. Every interval of the required fixed relative
+width contains $\gg_\sigma m$ available primes, with constants also
+depending on the fixed family. This follows by a finite subdivision
+and the reserved supply. Only $O_\sigma(P/\ell)$ primes are needed.
+We may keep a fixed interval just below $1$ unused.
+
+\paragraph{The exact cost of a cube.}
+Start from primes up to $x$ excluding primes up to $P/\sqrt\ell$.
+Write $\mathcal C$ for the chosen cube primes, $\mathcal S$ for the
+chosen square primes, and $\mathcal U$ for the unchosen primes left
+up to $P/2$. Use a squared item at every member of $\mathcal U$ and
+$\mathcal C$, and a linear item at all others. The set $\mathcal U$
+is handled by the ordinary rounding, without sharing its primes.
+Set $z_p=p/P$ and
+\[
+ g_{a,n}(z)=z^3a/B_0+B_0/(za),\qquad
+ N=\left\lceil \sum_{p\in\mathcal U}z_p+
+       \frac12\sum_{p\in\mathcal C}g_{a(p),n}(z_p)
+                       +\sigma P/\ell\right\rceil .
+\]
+Remove the $N$ largest primes, which are still available since
+$N=O(P/\ell)$. For a cube the penalty in \eqref{eq:energy} obeys
+the exact formula
+\begin{equation}\label{eq:cubecost}
+ p+\frac{T_0}{2}\frac{(1-ap^2/T_0)^2}{ap}
+      = \frac P2\,g_{a,n}(z_p).
+\end{equation}
+This is the reason for the factor $1/2$ in $N$.
+
+Here are details to verify both budgets. For the assigned items the
+total of $|1/e-\sqrt q/T_0|$ is
+$O_\sigma(kx^{-3/10}+k/P)$, using \eqref{eq:ufit} on the ordinary
+digits and bounded relative errors on the zero digits. The latter
+occupy total density $O(k/P)$, since the types are finite and
+$p\asymp P$. Apart from the cubes, the total penalty in
+\eqref{eq:energy} on assigned items is at most
+$O(\sigma^2 k/P)+o_\sigma(k/P)$. Here the constant on $\sigma^2$
+depends on the fixed compact range and the original family, independently
+of $\sigma$. Each square's exceptional item has only a $1/f$ fraction
+of its zero digit, and $fhp\sqrt p/T_0=o_\sigma(1)$.
+
+The total square-root sum differs from $S$ by $O(x/\ell)$. Assign
+real denominators proportional to $1/\sqrt q$ on all remaining items
+to fill density $k-K_1\ge\sigma k/2$. As in the proof of
+Theorem~\ref{thm:forth}, the proportionality constant is
+$T_0(1+O_\sigma(x^{-3/10}))$. This adds $o_\sigma(k/P)$ to the
+penalty. If $S'$ denotes the new square-root sum and $E$ the total
+penalty, \eqref{eq:cubecost} implies
+\[
+ S'-S+\frac{T_0}{2}E
+ \le -(\sigma-O(\sigma^2)-o_\sigma(1))\,x/\ell .
+\]
+Indeed a squared item increases the square-root sum by at most $p$,
+the deleted large primes remove $(1+o(1))NP$, and
+$T_0 k/P\asymp x/\ell$. Equation~\eqref{eq:energy} and \eqref{eq:base}
+now give a state cost at most $n(1-c'\sigma/P)$ for small fixed
+$\sigma$ and some $c'>0$. Apply the rounding on unused classes in
+Section~\ref{sec:sparse} with a multiple of $B$ between
+$D_0/(2\lceil x^{1/3}\rceil)$ and $D_0/\lceil x^{1/3}\rceil$ as base. This is possible since $D_0\asymp P$.
+The additional state cost is $o(n/P)$ and the loss in log product is
+$o(P)$. By Corollary~\ref{lem:preserve}, every item contributes
+its full power and every chosen $p$ contributes one more factor $p$
+through its denominator.
+
+\paragraph{Value.}
+Relative to $\theta(x)$ the log product gains $\log p$ for every
+$p\in\mathcal U\cup\mathcal C$ and another $\log p$ for every
+$p\in\mathcal C\cup\mathcal S$, and loses $N\ell+o(P)$.
+If all primes up to $P/2$ were upgraded without sharing, the normalized
+gain after the charge $\ell\sum_{p\le P/2} z_p$ would tend to
+$\int_0^{1/2}(1-2z)\dd z=1/4$. The changes from this reference gain
+at each chosen prime, in units of $\ell/2$, are
+\[
+ \begin{cases}
+ 1-(1-2z)_++o(1)&\text{for a square},\\
+ 2-g_a(z)-(1-2z)_++o(1)&\text{for a cube}.
+ \end{cases}
+\]
+These are exactly \eqref{eq:gamma} up to $o(1)$ on the retained types.
+The removed small primes contribute $o(P)$ and $\theta(x)=V+O(\ell)$.
+Using weak convergence and Theorem~\ref{thm:square} proves
+\[
+ \liminf\frac{H-V^+}{P}
+    \ge \sum_\tau\int\Gamma_\tau\dd\nu_\tau-\sigma .
+\]
+Let $\sigma\downarrow0$, remove the compact restrictions, and take
+the supremum. This proves Theorem~\ref{thm:crit}.
+\end{proof}

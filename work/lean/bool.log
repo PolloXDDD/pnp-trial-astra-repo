@@ -1,0 +1,113 @@
+BooleanSpace.lean:46:63: error: type mismatch
+  rfl
+has type
+  ?m.1541 = ?m.1541 : Prop
+but is expected to have type
+  (decide (tri a b c = (a ^^ b)) ^^ c) = true : Prop
+BooleanSpace.lean:62:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f (tri ?x ?y ?z)
+X Y Z : Type
+inst✝² : Space X
+inst✝¹ : Space Y
+inst✝ : Space Z
+f : X → Y
+g : X → Z
+hf : Aff f
+hg : Aff g
+x y z : X
+⊢ (fun x => (f x, g x)) (tri x y z) = tri ((fun x => (f x, g x)) x) ((fun x => (f x, g x)) y) ((fun x => (f x, g x)) z)
+BooleanSpace.lean:68:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f (tri ?x ?y ?z)
+X Y Z : Type
+inst✝² : Space X
+inst✝¹ : Space Y
+inst✝ : Space Z
+f : X → Y
+g : Y → Z
+hg : Aff g
+hf : Aff f
+x y z : X
+⊢ (fun x => g (f x)) (tri x y z) = tri ((fun x => g (f x)) x) ((fun x => g (f x)) y) ((fun x => g (f x)) z)
+BooleanSpace.lean:72:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f (tri ?x ?y ?z)
+X : Type
+inst✝ : Space X
+f : X → Bool
+hf : Aff f
+x y z : X
+⊢ (fun x => !f x) (tri x y z) = tri ((fun x => !f x) x) ((fun x => !f x) y) ((fun x => !f x) z)
+BooleanSpace.lean:79:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f (tri ?x ?y ?z)
+X : Type
+inst✝ : Space X
+f g : X → Bool
+hf : Aff f
+hg : Aff g
+x y z : X
+⊢ (fun x => f x ^^ g x) (tri x y z) = tri ((fun x => f x ^^ g x) x) ((fun x => f x ^^ g x) y) ((fun x => f x ^^ g x) z)
+BooleanSpace.lean:97:10: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  decide (tri ?a ?b ?c = (?a ^^ ?b)) ^^ ?c
+X Y : Type
+inst✝¹ : Space X
+inst✝ : Space Y
+g : X × Y → Bool
+hg : Aff g
+a b : X
+s t : Y
+e : g (a, t) = tri (g (a, s)) (g (b, s)) (g (b, t))
+eq : tri (a, s) (b, s) (b, t) = (a, t)
+⊢ (g (a, s) ^^ g (a, t)) = (g (b, s) ^^ g (b, t))
+BooleanSpace.lean:104:21: error: failed to synthesize
+  Decidable (g x)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+BooleanSpace.lean:103:25: error: failed to synthesize
+  Space Prop
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+BooleanSpace.lean:106:37: error: unknown identifier 'Flag'
+BooleanSpace.lean:107:4: error: unknown identifier 'Flag'
+BooleanSpace.lean:112:39: error: unknown identifier 'Flag'
+BooleanSpace.lean:113:4: error: unknown identifier 'Flag'
+BooleanSpace.lean:151:23: error: unknown identifier 'Flag'
+BooleanSpace.lean:152:4: error: unknown identifier 'Flag'
+BooleanSpace.lean:183:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f (tri ?x ?y ?z)
+X : Type
+inst✝ : Space X
+d : Nat
+f : X → Bool
+w : X → V d
+hf : Aff f
+hw : Aff w
+x y z : X
+⊢ (fun x => put (f x) (w x)) (tri x y z) =
+    tri ((fun x => put (f x) (w x)) x) ((fun x => put (f x) (w x)) y) ((fun x => put (f x) (w x)) z)
+BooleanSpace.lean:186:48: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f (tri ?x ?y ?z)
+X : Type
+inst✝ : Space X
+d : Nat
+f : X → V d
+hf : Aff f
+i : Fin d
+x y z : X
+⊢ (fun x => f x i) (tri x y z) = tri ((fun x => f x i) x) ((fun x => f x i) y) ((fun x => f x i) z)
+BooleanSpace.lean:189:19: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  f (tri ?x ?y ?z)
+X : Type
+inst✝ : Space X
+d : Nat
+f : X → V (d + 1)
+hf : Aff f
+x y z : X
+⊢ (fun x => rest (f x)) (tri x y z) = tri ((fun x => rest (f x)) x) ((fun x => rest (f x)) y) ((fun x => rest (f x)) z)
+BooleanSpace.lean:228:67: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  a ≥ 0
+  2*a - c ≤ -1
+where
+ a := ↑b.toNat * ↑(2 ^ n)
+ c := ↑b.toNat * ↑(2 ^ n * 2)
+BooleanSpace.lean:231:30: error: unexpected token ',*'; expected ']'

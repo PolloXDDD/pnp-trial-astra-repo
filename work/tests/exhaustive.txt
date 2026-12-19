@@ -1,0 +1,4 @@
+exhaustion using affine list representatives: 50304
+exhaustive four variables, private 1 pairs 402432
+exhaustive four variables, private 2 pairs 1207296
+exhaustive four variables, private 3 pairs 5231616

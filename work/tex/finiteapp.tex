@@ -1,0 +1,44 @@
+\section{Finite checks of the period model}\label{app:finite}
+These checks are independent of the asymptotic arguments. We enumerated
+all increasing irredundant lists of integers at least two with sum at
+most $60$, including the empty list. Lemma~\ref{lem:irred} justifies the
+restriction. Every sublist of an irredundant list is irredundant, so a
+redundant prefix cannot lead to a missed example.
+
+To reproduce the enumeration, start with an empty list, period $L=1$
+and no residues. Append a larger modulus $m$ if the new sum fits and
+deleting any entry changes the new least common multiple. For each
+append operation it suffices to take the new residue from
+$\{0,\ldots,\gcd(L,m)-1\}$. Indeed the translations preserving all
+previous residues are the multiples of $L$, and these give exactly one
+orbit for each residue modulo $\gcd(L,m)$. Update $L$ to $\lcm(L,m)$.
+Evaluate every prefix as well as every terminal list.
+
+The enumeration gave $8\,026$ lists and $19\,683$ residue assignments
+up to translation. Over $204\,939\,739$ positions taken across their
+individual periods, direct overlap agreed in every case with the maximum
+size of a subfamily passing the pairwise gcd tests. The least period of
+each union equaled the least common multiple. These are finite
+consistency checks, not evidence for a particular asymptotic constant.
+Table~\ref{tab:values} gives a sample of the resulting maxima. In
+particular the maximizing budget in \eqref{eq:exact} can be strictly
+less than $n-1$.
+\begin{table}[htbp]
+\centering
+\caption{Selected exact values. The state counts use \eqref{eq:exact}.}
+\label{tab:values}
+\begin{tabular}{r@{\qquad}rrr@{\qquad}rrr}
+\toprule
+&\multicolumn{3}{c}{$G(n,k)$}&\multicolumn{3}{c}{$D(n,k)$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$n$& $k=1$ & $k=2$ & $k=3$ & $k=1$ & $k=2$ & $k=3$\\
+\midrule
+10&12&21&30&11&21&21\\
+20&42&120&280&42&121&212\\
+30&120&440&1320&92&441&926\\
+40&240&1092&4680&242&1093&3962\\
+50&560&2640&12012&424&2641&10012\\
+60&880&6930&32760&882&5713&32761\\
+\bottomrule
+\end{tabular}
+\end{table}

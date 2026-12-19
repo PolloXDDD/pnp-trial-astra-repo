@@ -1,0 +1,109 @@
+\section{An upper bound from overlapping supports}\label{sec:color}
+Fix dual data for $W=V^+$ as in Lemma~\ref{lem:cut}. The difficulty
+with applying Lemma~\ref{lem:proj} to every prime at once is that a prime
+can occur in many moduli. We separate moduli containing several remaining
+primes from those containing just one. The former have a large enough
+product to compensate for projecting only a fraction of them at a time.
+
+\begin{proposition}\label{prop:upper}
+We have $\log G(n,k)\le V^++O(\sqrt x)$. When $A=o(\sqrt x)$ the
+error on the right is $o(\sqrt x)$.
+\end{proposition}
+\begin{proof}
+Take an optimizing list of overlap at most $K$ by Lemma~\ref{lem:cap}.
+Write $L=\log G(n,k)$, and let $q(p)$ be the highest power of $p$
+in the least common multiple. Fix $0<\epsilon,\delta<1/2$ and set
+$T=\epsilon\sqrt x$. We will let $n$ grow with these parameters fixed.
+The primes $p\le T$ contribute at most $\pi(T)\log n=O(\epsilon\sqrt x)$
+to $L$, with an absolute constant for sufficiently large $n$.
+
+For each prime $p>T$ present, choose a modulus divisible by $q(p)$
+as its representative. Keep just these moduli, without duplicating
+indices. There are at most $L/\log T$ of them. Each contains at most
+$h=8$ distinct primes above $T$, since $T^8>n$ for all sufficiently
+large $n$ by \eqref{eq:cut}. Define
+\[
+ M=(8h)^2,\qquad U=\frac{\delta T}{4hM}.
+\]
+Mark every prime above $T$ occurring in more than $U$ representatives.
+Their total contribution is at most
+\begin{equation}\label{eq:high}
+ \frac{hL}{U\log T}\log n=O_{\epsilon,\delta}(L/\sqrt x).
+\end{equation}
+The remaining primes above $T$ will be called active. Discard representatives
+that represent no active prime. In each surviving modulus $m_i$ write
+$m_i=Q_i d_i$ with $Q_i$ its full active part. A singleton contains
+one distinct active prime, a multiple contains at least two. Distinct
+singletons have different active primes, since each must represent its
+only active prime. Call a singleton isolated if its prime occurs in no
+multiple.
+
+Join two multiples when they share an active prime. This graph has maximum
+degree at most $hU$, so greedy coloring uses at most
+$B=\lceil hU\rceil+1$ colors. All singletons form one family with disjoint
+active supports. Each color class together with the isolated singletons
+also has disjoint active supports. Apply Lemma~\ref{lem:proj} to each
+of these families. Give weight $1-\delta$ to the singleton family and
+$\delta/B$ to each family from a color class, including empty colors.
+Thus
+\begin{equation}\label{eq:frac}
+ \sum_i\frac{\gamma_i}{d_i}\le K,\qquad
+ \gamma_i=
+ \begin{cases}
+  1&\text{isolated singleton},\\
+  1-\delta&\text{other singleton},\\
+  \delta/B&\text{multiple}.
+ \end{cases}
+\end{equation}
+Together with the state budget this gives
+\begin{equation}\label{eq:payment}
+ \sum_i P_i\le\lambda(n+tK),\qquad
+ P_i=\lambda(m_i+t\gamma_i/d_i).
+\end{equation}
+
+For an active $p$, put $q=q(p)$ and
+$R_p=\min\{\log q,\lambda w_t(q)\}$. Then
+$\log q\le \sigma_p+R_p$. Assign $R_p$ to its representative, with one
+exception. If the representative is a nonisolated singleton and $q=p$,
+assign $R_p$ to any multiple containing $p$. In every case the recipient
+contains the entire power $q$.
+\begin{itemize}
+\item An isolated singleton satisfies $P_i\ge\lambda w_t(q)\ge R_p$.
+\item In a multiple, $Q_i/q\ge T$ for any assigned power $q$. Set
+$b=\lceil B/\delta\rceil$, so $b\le T/M$ for large $n$. Using the
+integer denominator $bd_i$, we obtain
+\[
+ P_i\ge\lambda w_t(Q_i/b)\ge 2h\lambda w_t(q)
+\]
+by \eqref{eq:dilate}. There are at most $h$ assignments to this modulus.
+\item A nonisolated singleton retaining an assignment has $q\ge p^2$ and
+$P_i\ge(1-\delta)\lambda w_t(q)$. If $p\ge 64\sqrt x$, this is at
+least $8\log x$ by \eqref{eq:dilate}, more than $\log n$ for large
+$n$. For smaller $p$ its possible deficit is at most $\delta\log n$.
+Summed over these primes the deficit is $O(\delta\sqrt x)$.
+\end{itemize}
+By \eqref{eq:dual} and \eqref{eq:payment},
+\begin{equation}\label{eq:absorb}
+ L\le V^++O((\epsilon+\delta)\sqrt x)
+                 +O_{\epsilon,\delta}(L/\sqrt x).
+\end{equation}
+Taking $\epsilon=\delta=1/4$ and absorbing the last term first gives
+$L=O(x)$ and then the first assertion.
+
+For the sharper assertion we count only representatives incident to a
+different prime above $T$ from a prime they represent. Fix $0<\eta<1$.
+The number of representatives that can be assigned a represented prime
+at most $\eta x$ is at most $\pi(\eta x)$. All others containing two
+distinct primes above $T$ have state cost at least $\eta x T$. Their
+number is at most
+\[
+ \frac{n}{\eta x T}=O_{\epsilon,\eta}(A\sqrt x/\log x).
+\]
+Representatives containing only one prime above $T$ contribute at most
+one incidence per marked prime. Hence the number of marked primes is
+at most $h(\pi(\eta x)+n/(\eta xT))/(U-1)$. When $A=o(\sqrt x)$,
+first letting $x\to\infty$ and then $\eta\downarrow0$ shows that the
+marked contribution is $o_{\epsilon,\delta}(\sqrt x)$. Use this in
+place of \eqref{eq:high} and let $\epsilon,\delta\downarrow0$ in
+\eqref{eq:absorb}.
+\end{proof}

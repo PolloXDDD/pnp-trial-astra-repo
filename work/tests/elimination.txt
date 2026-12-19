@@ -1,0 +1,15 @@
+Four-bit affine closure: 50304
+m = 0 preserve 4 obstructions 0 distinct raw witnesses tested 0
+m = 1 preserve 8 obstructions 0 distinct raw witnesses tested 0
+m = 2 preserve 24 obstructions 8 distinct raw witnesses tested 4
+m = 3 preserve 104 obstructions 408 distinct raw witnesses tested 67
+m = 4 preserve 616 obstructions 130456 distinct raw witnesses tested 1068
+m = 0 preserving predicates 4 lists tested 40 free inputs 810
+m = 1 preserving predicates 8 lists tested 80 free inputs 1638
+m = 2 preserving predicates 24 lists tested 240 free inputs 4900
+m = 3 preserving predicates 104 lists tested 1040 free inputs 20962
+m = 4 preserving predicates 616 lists tested 6160 free inputs 134998
+1000 sequences of three quantifiers: every intermediate table agrees
+m = 16 five succinct thresholds, including both sides of each cut
+m = 64 five succinct thresholds, including both sides of each cut
+m = 256 five succinct thresholds, including both sides of each cut

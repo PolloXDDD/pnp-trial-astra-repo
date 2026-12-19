@@ -1,0 +1,118 @@
+\section{Cycles, transients and the least period}\label{sec:cycles}
+
+We first give an exact reduction with our conventions on initial states
+and missing transitions. The freedom to delete redundant moduli will
+be useful in all the constructions.
+
+\begin{lemma}[Irredundant moduli]\label{lem:irred}
+From any list in \eqref{eq:progressions} one may delete entries without
+changing the least common multiple, so that the union of the remaining
+classes has least eventual period equal to that least common multiple.
+\end{lemma}
+\begin{proof}
+Delete entries while the least common multiple stays the same. If the
+list becomes empty, the union has least period one. Otherwise each
+remaining modulus $m_j$ has a prime $p_j$ at which its exponent is
+strictly larger than in every other entry. The $p_j$ are distinct.
+
+Let $R>0$ lack some factor of the least common multiple, and choose $i$
+with $m_i\nmid R$. Take $z\equiv f_i\pmod{m_i}$. For each $j\ne i$,
+the highest digit of $z$ modulo $p_j^{\nu_{p_j}(m_j)}$ remains free,
+since $\nu_{p_j}(m_i)<\nu_{p_j}(m_j)$. Avoid the at most one digit
+that would make $z+R$ match class $j$ at that prime power. The Chinese
+remainder theorem permits these choices simultaneously at arbitrarily
+large $z$. The shift also misses class $i$, so $R$ cannot be an eventual
+period. Deleting entries only decreases overlap.
+\end{proof}
+
+\begin{theorem}[Exact state count]\label{lem:cycle}
+With $G(0,k)=1$ and $n,k\ge1$,
+\begin{equation}\label{eq:exact}
+ D(n,k)=\max_{0\le l\le n-1}\big\{n-l+G(l,k)\big\}.
+\end{equation}
+Consequently $G(n,k)/n\le D(n,k)\le n+G(n,k)$.
+\end{theorem}
+\begin{proof}
+Discard states lying on no accepting path. The empty language is immediate.
+Every strongly connected component containing a cycle is a simple directed
+cycle. Indeed, two internal outgoing edges at a vertex would give closed
+walks starting with different edges. Repeating each to a common length
+produces two choices for each of arbitrarily many blocks. Fixed entrance
+and exit paths turn these choices into arbitrarily large ambiguity.
+A strongly connected component with internal outdegree one at every vertex
+is a cycle.
+
+An accepting path cannot visit two cyclic components. If it did, one could
+allocate an arbitrary number of blocks of length the least common multiple
+of the two cycle lengths between them, obtaining different exit times from
+the first component at a fixed total length. Let $l$ be the sum of all
+cycle lengths $m_i$ and $a$ the number of acyclic states, so $a+l\le n$.
+An accepting path with no cycle has length less than $a$.
+Removing full turns from an accepting path visiting cycle $i$ leaves
+a simple path of length $f\le a+m_i-1$. Conversely one can insert any
+number of turns there. The progression $f+m_i\Z_{\ge0}$ therefore agrees
+with its full residue class from length $a$ on, since $f-m_i<a$.
+
+Choose one such reduced accepting path through each cycle. If $k+1$
+of the corresponding classes intersect, adding multiples of their common
+period produces arbitrarily large lengths accepted on $k+1$ distinct
+paths. This proves \eqref{eq:progressions}. Thus $a$ transient states
+and a cycle of length at most $G(l,k)$ suffice. When $l=n$, the initial
+state lies on a cycle and no other cycle can be useful, so at most $n$
+states suffice. This is covered by the $l=0$ term of \eqref{eq:exact}.
+
+Conversely choose a list attaining $G(l,k)$ and apply
+Lemma~\ref{lem:irred}. Use a chain of $a=n-l\ge1$ states, entering
+one separate cycle per retained modulus on the $a$th letter. Place one
+final state on each cycle to realize the specified class for lengths
+at least $a$. At length $a-1$, set the acceptance bit to the opposite
+of the union's periodic extension. Earlier states may reject. This
+uses at most $n$ states and preserves the ambiguity bound. For an empty
+list there is no transition out of the last chain state.
+Every complete deterministic automaton has a cycle length divisible
+by $G(l,k)$ by the lemma. Its cycle cannot begin by length $a-1$,
+as then that length and its shift by the cycle length would agree.
+This gives $a+G(l,k)$ states. Finally dropping one modulus if necessary
+reduces the budget $n$ to $n-1$ and loses a factor at most $n$.
+\end{proof}
+
+\begin{corollary}[Using a list of denominators]\label{lem:preserve}
+Suppose $q_i$ are pairwise coprime positive integers and classes modulo
+$e_i$ have overlap at most $k$. If $\sum_i q_i e_i\le n-1$ then
+$G(n,k)$ and $D(n,k)$ are at least $\prod_iq_i$.
+More generally any divisor of $\lcm_i(q_i e_i)$ gives a lower bound.
+\end{corollary}
+\begin{proof}
+Refine each given class to any single class modulo $q_i e_i$.
+The overlap cannot increase. Apply \eqref{eq:exact} with $l=n-1$.
+This also explains why no coprimality between $q_i$ and $e_j$ is needed.
+\end{proof}
+\begin{lemma}[Removing the ambiguity cap]\label{lem:cap}
+For $n\ge 3$, $G(n,k)=G(n,K)$.
+\end{lemma}
+\begin{proof}
+Split each
+$m_i>1$ into the maximal powers of its distinct prime divisors. The sum
+does not increase, since $ab\ge a+b$ for integers $a,b\ge2$. Keep just
+the largest power of each prime in the list. The least common multiple
+is unchanged, and there are at most $h(n)$ entries. This suffices when
+$k\ge h(n)$. For $k<h(n)$ no change is needed.
+\end{proof}
+
+The next observation is a bounded-overlap version of the density argument
+used for disjoint progressions by Petrov~\cite{Petrov}.
+\begin{lemma}[Projection]\label{lem:proj}
+Suppose a sublist in \eqref{eq:progressions} has factorizations
+$m_i=q_i d_i$ such that $\gcd(m_i,m_j)=\gcd(d_i,d_j)$ for $i\ne j$.
+Then $\sum_i1/d_i\le k$ on this sublist.
+\end{lemma}
+\begin{proof}
+The generalized Chinese remainder theorem says that a system of
+congruences is consistent precisely when each pair of residues agrees
+modulo the greatest common divisor of the corresponding moduli. For
+sufficiency, choose a congruence with maximal exponent for each prime
+and combine the resulting prime powers. Thus every subfamily that
+intersects after projection also intersected before it. Average the
+overlap of the classes modulo $d_i$ over a common period.
+\end{proof}
+

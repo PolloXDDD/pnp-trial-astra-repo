@@ -1,0 +1,26 @@
+\appendix
+\section{Integer check of the limiting constant}\label{app:cert}
+For reproducibility the following Python code uses integer arithmetic.
+With $Q=10^{22}$ and $s=\sum_{i\le j}\lfloor Q/i^2\rfloor$,
+one has $s\le Qa_j^4\le s+j$. Two consecutive integer square roots
+give a floor fourth root. The output interval is contained strictly in
+the decimal interval of Theorem~\ref{thm:limit}.
+\begin{small}
+\begin{verbatim}
+from math import isqrt
+N, Q = 100000, 10**22
+s = lo = hi = old_l = old_h = 0
+for j in range(1, N + 1):
+    s += Q // (j*j)
+    l = isqrt(isqrt(s * Q**3))
+    h = isqrt(isqrt((s+j) * Q**3)) + 1
+    lo += 4 * (l-old_h) // (3*j)
+    hi += (4 * (h-old_l) + 3*j-1) // (3*j)
+    old_l, old_h = l, h
+hi += (Q + 3*N*(N+1) - 1) // (3*N*(N+1))
+assert 1391767283*Q < lo*10**9 <= hi*10**9 < 1391767284*Q
+print(lo, hi)
+\end{verbatim}
+\end{small}
+The two numerators over $10^{22}$ are $13917672833019243041932$
+and $13917672833352573187559$.

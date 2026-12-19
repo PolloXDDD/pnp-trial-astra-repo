@@ -1,0 +1,50 @@
+\section{Limits of the method and open questions}\label{sec:limits}
+The estimates for $D,G$ and $D_2$ are unconditional. The smooth
+inequality of Theorem~\ref{thm:RH} is presented as an equivalence.
+Neither it nor the verifier comparison proves the Riemann hypothesis
+or decides $\Pclass$ versus $\NP$. Three points delimit the argument.
+
+\paragraph{Simultaneous successes.}
+The pumping argument uses a bound independent of word length.
+Even polynomial growth of ambiguity with length permits two cycles
+in sequence. A path may spend $i$ steps on a first self-loop, cross
+one edge, and spend $N-1-i$ steps on a second self-loop. There are
+$N$ accepting paths on length $N\ge1$. The single-cycle description
+of a run already fails in this example.
+
+\paragraph{Density and divisibility.}
+Example~\ref{ex:failure} rules out a direct upper bound by $V^+$,
+and Example~\ref{ex:two} shows that a real-valued capacity can also
+overestimate the true cost. The coefficient $\mathcal J$ includes
+covers with several entries. The singleton restriction gives the correct leading behavior at both
+ends by Theorems~\ref{thm:limit} and~\ref{thm:deficit}.
+\begin{question}
+Does restricting every list $H_\tau$ to length one leave
+$\mathcal J(b)$ unchanged for every $b>0$? Even a cover of
+$a\Z$ by two residue classes of modulus $2a$ has no subcover of
+length one. A positive answer would require a reassignment of
+resources across types.
+\end{question}
+
+\paragraph{Time and certificate consistency.}
+A machine reading fresh choices can merge histories that reach the
+same current state. With repeated queries, two histories at that state
+can prescribe different future answers. For example, test $y=x_1$,
+forget the value on success, and then test $y=x_2$, with absorbing
+failure. Fresh choices would incorrectly accept $(x_1,x_2)=(0,1)$.
+Theorem~\ref{thm:reset} integrates the later private queries into a
+count vector, but its update rule can fail at width three. The path-count restriction leaves this logical issue
+untouched. Proposition~\ref{prop:NP} identifies the strength of allowing
+arbitrary reordered second readings. The extra pass of
+Theorem~\ref{thm:return} sees only the public input length, so it has
+no such consistency requirement.
+
+\begin{question}
+For a fixed return budget $r$ with several prime divisors, do the
+outer coefficients in Theorem~\ref{thm:critreturn} always agree?
+The prime power argument uses a multiple $a'$ of the part of $a$
+coprime to $r$ in the interval $[a,a\chi_r(a)]$, itself coprime to $r$.
+For $r=6$ and $a=2$, neither 2, 3 nor 4 is coprime to $r$.
+The failure of this replacement leaves open whether a different
+choice of the covering moduli recovers the same value.
+\end{question}

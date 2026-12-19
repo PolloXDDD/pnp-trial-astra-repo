@@ -1,0 +1,128 @@
+\subsection{Eliminating a sequence of counting quantifiers}\label{sec:flags}
+
+The preceding count is not needed if we want only the Boolean function
+of the remaining variables. In that case a stronger closure property
+allows one to continue eliminating blocks. Write $\mathcal F_p$ for
+the functions of $p$ bits computed in width two with affine queries.
+We allow an affine subspace as the domain, using affine coordinates
+on it.
+
+\begin{lemma}[Normal form]\label{lem:flag}
+A function belongs to $\mathcal F_p$ precisely when it has the following
+description. Test affine bits in order. At the first true test return
+the corresponding affine output bit. If all tests fail, return a
+default affine bit. At most $p$ tests are needed. This description,
+called an affine decision list here, is closed under affine substitution
+and adding an affine bit to the output. A list with $s$ tests takes
+at most $2s+1$ width-two layers with affine queries.
+\end{lemma}
+\begin{proof}
+In a program, inspect layers in reverse order and test for a reset.
+This is an affine condition on the queried bit. On the corresponding
+exit the reset value plus the subsequent toggles is affine. Restrict
+to the remaining affine space after each test, omitting impossible
+exits and ending at a forced one. Every surviving nontrivial test
+lowers the dimension by one. This normalization takes polynomial time
+by row reduction. Conversely, use the tests as reset flags in reverse
+priority, interleaved with the $s+1$ affine toggles given by the
+telescoping construction of Theorem~\ref{thm:support}. Substitution
+and addition act directly on the list.
+\end{proof}
+
+\begin{theorem}[Counting quantifiers in width two]\label{thm:eliminate}
+Let $f(x,y)\in\mathcal F_{n+m}$ and $N_f(x)=\sum_y f(x,y)$, with
+the sum taken in the integers. Each of
+\[
+        [N_f\ge t],\qquad [N_f=t],\qquad [N_f\equiv1\pmod 2]
+\]
+belongs to $\mathcal F_n$. The corresponding lists can be constructed
+in deterministic polynomial time, including when $t$ is in binary.
+An arbitrary sequence of these operations and their complements on
+disjoint blocks, in any given order, still has a polynomial-time
+construction. In particular there is no bound on the number of
+alternations. At the end, with $n$ free bits, ordinary individual-bit
+queries suffice in width three and length $O((n+1)^2)$.
+\end{theorem}
+
+\begin{proof}
+Work in affine coordinates on the current joint domain, with the
+projection onto public inputs respected. Thus the free coordinates
+are $(x,z)$ with $x$ in the current public domain and $z$ running
+over a full $d$-dimensional private cube. This is valid initially,
+and after each restriction by solving the linear equations for a
+particular point and a kernel basis. At an affine output the number
+of successes is either $2^{d-1}$, if the output varies with $z$, or
+$2^d a(x)$ for an affine bit $a$. All three predicates therefore give
+affine outputs.
+
+At a test independent of $z$ keep the test as a public exit and
+use the preceding rule for its output. Continue on the complementary
+public half. At any other test, take the queried affine bit as a new
+private coordinate, by an invertible affine change on each fiber.
+Write $H=2^{d-1}$ and let $r(x)$ be the number of successes on the
+continuing half, so $0\le r\le H$. The exit contributes either a
+constant $H/2$ (only if $d\ge2$), or $H b(x)$ for an affine bit $b$.
+A constant contribution just translates the target, or changes the
+output parity by a constant. In the other case we must handle
+\begin{equation}\label{eq:halves}
+                         H b(x)+r(x).
+\end{equation}
+
+For a threshold $1\le t\le H$, exit with one on $b=1$ and otherwise
+continue with target $t$. For $H<t\le2H$, exit with zero on $b=0$
+and otherwise continue with target $t-H$. For equality $0\le t<H$
+one must have $b=0$, and for $H<t\le2H$ one must have $b=1$.
+Exit with zero on failure and subtract the required contribution
+on success. Targets outside the possible range are trivial. The
+midpoint equality is special. Write $a(x,z')$ for the output on the
+continuing half. Then
+\[
+ H b+r=H
+ \quad\Longleftrightarrow\quad
+ a(x,z')+b(x)=1\text{ in }\mathbb F_2\quad\text{for all }z'.
+\]
+It therefore requires just one universal quantifier on the continuing
+list with that output adjustment. For parity, add $(H\bmod 2)b$ to
+the output obtained from the continuing list. All additions to Boolean
+outputs are over $\mathbb F_2$.
+
+There is at most one continuing subproblem at every step. All changes
+of variables and operations on lists take polynomial time. After a
+block has been removed, Lemma~\ref{lem:flag} bounds the normalized
+length by the number of remaining coordinates, independently of the
+previous list lengths. This proves the assertion for repeated
+eliminations. A block with no variables acts on a single Boolean value
+and may also be handled directly. To use individual-bit queries, write
+each exit as two conditional constant overwrites, controlled by its
+test and the two possible values of its affine output. Include the
+default first and use reverse priority. The three-state construction
+in Theorem~\ref{thm:threshold} costs $O(n+1)$ per overwrite.
+\end{proof}
+
+\begin{corollary}\label{cor:cap-improved}
+The length in Corollary~\ref{cor:cap-reorder} can be reduced to
+$O(c(n+1)^2)$ with the same width. Both $|\mathcal U|$ and
+$\max_x |A_x|$ are computable in polynomial time even for mixed queries.
+\end{corollary}
+\begin{proof}
+Use the shorter threshold programs in the proof of the corollary.
+For the support size, interchange the roles of $x$ and $y$ and count
+the public assignments meeting threshold one. For the maximum use
+Theorem~\ref{thm:threshold}.
+\end{proof}
+
+\begin{example}[A Boolean condition that fails]\label{ex:bent}
+For four private bits one can arrange
+$N=8x_1+4x_2+2x_3+x_4$ using the last-reset groups of sizes
+$8,4,2,1,1$ and taking zero on the last group. Apply the predicate
+that returns $x_1x_2+x_3x_4$ on the four binary digits of this count,
+and is zero at count $16$. This result has no affine restriction to
+an affine hyperplane. Indeed the bilinear form
+$B(u,v)=f(u+v)+f(u)+f(v)+f(0)$ of this quadratic is nondegenerate,
+pairing coordinates one and two, and three and four. If a translate
+of a linear space $W$ gave an affine restriction, the second
+differences in directions from $W$ would vanish, so $W\subseteq
+W^\perp$. This forces $\dim W\le2$. By Lemma~\ref{lem:flag} the
+result is outside $\mathcal F_4$. The choice of counting predicate
+in Theorem~\ref{thm:eliminate} is essential.
+\end{example}

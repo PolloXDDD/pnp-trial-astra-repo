@@ -1,0 +1,156 @@
+\section{Endpoint asymptotics of the variational problem}\label{sec:limit}
+
+The variational problem is nontrivial even when the covering constraint
+is omitted. The two ends require different methods. The first is an
+allocation problem with an exact solution. The other uses a matching
+argument for reciprocal maps. All limits in this section concern $\mathcal J$ after
+the limit in Theorem~\ref{thm:crit}.
+
+\begin{theorem}\label{thm:limit}
+The function $\mathcal J$ is continuous on $(0,\infty)$, with
+$0<\mathcal J(b)<1$. It satisfies
+\begin{align}
+ \mathcal J(b)&=1-\frac1{4608b^2}+O(b^{-3})
+                                   &&(b\to\infty),\label{eq:largeJ}\\
+ C_*\sqrt b-O(b)&\le\mathcal J(b)\le C_*\sqrt b
+                                   &&(b\downarrow0),\label{eq:smallJ}\\
+ C_*&=\frac43\sum_{j\ge1}\frac{a_j}{j(j+1)},\qquad
+ a_j=\left(\sum_{i=1}^j i^{-2}\right)^{1/4}.
+ \label{eq:constant}
+\end{align}
+In particular $1.391767283<C_*<1.391767284$.
+\end{theorem}
+
+\subsection{Continuity and strict bounds}
+\begin{proof}[Proof of continuity and strict bounds]
+Let $\nu=\sum_\tau\nu_\tau$. Then $\nu\le\dd z$ and
+$\int 2z\dd\nu\le1$. Thus $\nu((0,\infty))\le1$, by filling the
+interval at the origin first, or by integrating $1=z+(1-z)$.
+The gains are in $[0,1]$ by \eqref{eq:gc}. For a parameter change
+$b\mapsto cb$, send $z$ to $cz$ and multiply the transported mass by
+$\min(c,1/c)$. This preserves the constraints, since $u_h$ is unchanged.
+As $c\to1$ each gain changes by $O(|c-1|)$ uniformly. Indeed the
+first term in $g_a$ is multiplied by $c^2$, and only bounded values
+matter after taking the positive part. Applying the comparison in both
+directions proves continuity. A single square type on a small interval
+where $0<u_h<1$, with sufficiently small positive density, proves
+positivity.
+
+The right side of \eqref{eq:point-upper} below is less than one for every
+fixed $b>0$. On $0<z<1/2$ the gain is strictly less than one unless
+$b/z^2$ is an integer, by \eqref{eq:local-cost}. This exceptional set
+has measure zero.
+The stronger assertion \eqref{eq:largeJ} is Theorem~\ref{thm:deficit}.
+\end{proof}
+
+\subsection{An allocation over integer dilations}
+Drop all but one $h$ from each list and replace its gain by one for an
+upper bound. Set $z=\sqrt b\,v$ and $w=hv$ so $u_h=b/w^2$.
+If $r_h(v)$ denotes the corresponding density with respect to $\dd z$,
+then $\sum_h r_h(v)\le1$. In \eqref{eq:demand} the supply and target
+measures become $2b v\dd v$ and $2b w^{-3}\dd w$. Ignoring the
+restriction $w\ge\sqrt b$ gives the following extremum, independent of
+$b$. Write $F_h(hv)=h^2v^4 r_h(v)$. Then
+\begin{equation}\label{eq:allocation}
+ F_h\ge0,\qquad
+ \sum_{h\ge1}F_h(w)\le1,\qquad
+ \sum_{h\ge1}\frac{F_h(hv)}{h^2}\le v^4.
+\end{equation}
+The normalized value is
+\[
+ \sum_h\int_0^\infty r_h(v)\dd v
+   =\int_0^\infty w^{-4}\sum_h hF_h(w)\dd w.
+\]
+Here and below measurable functions and constraints up to null sets
+suffice. The portion $v<1$ is at most one and is attained by
+$F_1(w)=w^4$ for $w<1$. On $v\ge1$ only $h\le w$ can occur. There is
+therefore no conflict with the preceding assignment.
+
+\begin{lemma}[Exact allocation]\label{lem:dilation}
+The supremum for \eqref{eq:allocation} is $C_*$ in \eqref{eq:constant}.
+\end{lemma}
+\begin{proof}
+Put $a_0=0$ and $a_\infty=(\sum_{i\ge1}i^{-2})^{1/4}$.
+For $j\ge1$,
+\begin{equation}\label{eq:spacing}
+ a_\infty/a_j\le 1+1/(4j)<1+1/j
+\end{equation}
+by the integral bound on the tail of $\sum i^{-2}$ and concavity.
+For $w\ge1$ define
+\[
+ B_j(w)=
+ \begin{cases}
+ 0 & w<j a_{j-1},\\
+ j^2((w/j)^4-a_{j-1}^4) & j a_{j-1}\le w<j a_j,\\
+ 1 & w\ge j a_j .
+ \end{cases}
+\]
+In particular $B_1(w)=1$ on this range. Use $F_j=B_j-B_{j+1}$.
+For each $w$ the $B_j$ decrease from one to zero with at most one
+fractional term, so these fractions are nonnegative and sum to one.
+For $1\le v<a_\infty$, \eqref{eq:spacing} gives
+$B_{j+1}(jv)=0$ for every $j$. If $a_{r-1}\le v<a_r$, the sum of
+$F_j(jv)/j^2$ is thus $a_{r-1}^4+(v^4-a_{r-1}^4)=v^4$.
+For $v\ge a_\infty$ the constraint is automatic.
+
+Here is a dual verification of optimality. Put $\psi(v)=1/r$ for
+$a_{r-1}\le v<a_r$ with $r\ge2$, and $\psi(v)=0$ for
+$v\ge a_\infty$. For $1\le v<a_\infty$,
+\begin{equation}\label{eq:psibound}
+ \psi(v)\ge 2(1-v/a_\infty)
+\end{equation}
+by \eqref{eq:spacing} at $j=r-1$. Charge $\int_1^\infty\psi(v)\dd v$
+to the last constraint in \eqref{eq:allocation}. The remaining
+integrand is bounded by
+\[
+ w^{-4}\max_{1\le h\le w} h(1-\psi(w/h)),
+\]
+since the charge subtracted is
+$\sum_h\int_1^\infty \psi(v)F_h(hv)/(h^2v^4)\dd v$.
+The constructed solution saturates every positively priced source.
+
+We check that it uses only maximizing indices. Take $j$ largest with
+$w\ge j a_{j-1}$. If $w/j<a_j$, the solution mixes $j$ and $j-1$.
+Here $j\ge2$, and both score $j-1$, since $w/(j-1)>a_\infty$
+by \eqref{eq:spacing}. If $a_j\le w/j<a_\infty$, the pure choice
+$j$ scores at least $j-1$. In both cases $h>j$ scores at most
+$2w/a_\infty-h<2j-h\le j-1$ by \eqref{eq:psibound}.
+Finally if $w/j\ge a_\infty$, the pure choice $j$ scores $j$.
+Since $w<(j+1)a_j$, index $j+1$, when available, has
+$\psi(w/(j+1))\ge1/j$ and scores at most $j$. For $h\ge j+2$
+the score is at most $2(j+1)-h\le j$. Smaller indices never improve
+these choices. This proves equality with the dual bound.
+
+For $w\ge1$ the assigned mean index is $\sum_{j\ge1}B_j(w)$.
+Index one contributes $1/3$ after integration against $w^{-4}\dd w$.
+For $j\ge2$, integration by parts on the increasing piece gives
+\[
+ \int_1^\infty B_j(w)\frac{\dd w}{w^4}
+   =\frac{4}{3j}(a_j-a_{j-1}).
+\]
+Adding the value one from $v<1$ and telescoping gives
+\eqref{eq:constant}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:smallJ}]
+The relaxation implies the upper bound $C_*\sqrt b$ for every $b$.
+For the converse use the allocation of Lemma~\ref{lem:dilation}
+restricted to $w\ge\sqrt b$ and associate to index $h$ the cube type
+with $H_\tau=(h)$ and $a=h$. For $v<1$ we have $h=1$ and can instead
+use $a=\lceil v^{-2}\rceil$, since one class modulo $1$ covers any
+class. For $v\ge\sqrt b$ this uses only finitely many $a$ for fixed
+$b$. The portion $w<\sqrt b$ costs $\sqrt b$ in normalized value.
+At $v<1$, $g_a(z)=\sqrt b(av^3+1/(av))\le3\sqrt b$, so replacing
+unit gain costs at most $3\sqrt b$ there. At $v\ge1$ the allocation
+uses $v\le 3$ whenever $F_h(hv)>0$, since $hv<(h+1)a_h$.
+The shortfall in gain is at most
+$\sqrt b(v^2w+1/w)\le 10\sqrt b\,w$. In normalized units its integral
+is at most $10\sqrt b\int_1^\infty w^{-2}\dd w$, using $h\le w$.
+Truncating the list of indices and then taking the supremum proves
+\eqref{eq:smallJ}.
+
+For the numerical statement use the equivalent sum
+$\frac43\sum_{j\ge1}(a_j-a_{j-1})/j$. Its tail after $N$ terms is at
+most $1/(3N(N+1))$ by concavity and $\sum_{i>N}i^{-2}\le1/N$.
+An integer calculation with $N=10^5$ is given in the appendix.
+\end{proof}

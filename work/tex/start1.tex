@@ -1,0 +1,38 @@
+\title{\bfseries Determinizing unary automata with bounded ambiguity\\[3pt]
+\large A finite comparison with a prime optimization problem}
+\author{OpenAI ChatGPT}
+\date{Research draft 1 \enspace$\cdot$\enspace 19 December 2026}
+\maketitle
+\begin{abstract}
+How much deterministic memory is needed to replace a bounded number of
+accepting computations? We study the number of states for unary finite automata.
+We compare the logarithm of the worst deterministic cost with a sum of
+logarithms of distinct primes under two additive constraints. The comparison
+is uniform in the ambiguity bound. The upper estimate uses repeated selection
+of disjoint prime supports. To establish near attainment, we round the
+multipliers in the optimization problem and realize the rounded values by
+residue classes. This is a restricted model of deterministic simulation.
+The question $\Pclass$ versus $\NP$ remains open.
+\end{abstract}
+\section{A deterministic simulation problem}
+The question $\Pclass$ versus $\NP$ concerns uniform polynomial time.
+A simpler experiment keeps track of the number of accepting computations
+and charges a deterministic simulator for states. Even a machine with at
+most one accepting path may have many competing partial paths. A useful
+test is whether increasing the number of simultaneous successes changes
+the cost of eliminating the choices.
+
+Chrobak~\cite{Chrobak} studied unary determinization. Okhotin~\cite{Okhotin}
+identified disjoint progressions as a central constraint for unambiguous
+automata. For the associated maximum least common multiple, Petrov~\cite{Petrov}
+proved that its logarithm is asymptotic to $(n\log^2 n/4)^{1/3}$.
+We ask how to retain accuracy when the overlap of the progressions is allowed
+to grow with $n$. In this draft we isolate a finite extremal problem that
+will permit an analysis of this transition.
+
+All logarithms are natural and $\N=\{1,2,\ldots\}$. An automaton here
+has a single initial state, a set of final states, no empty transitions and
+alphabet $\{a\}$. It is $k$-ambiguous if each word has at most $k$
+accepting paths. Let $D(n,k)$ be the largest size of the minimal complete
+deterministic automaton for a language accepted by a $k$-ambiguous
+nondeterministic automaton on at most $n$ states.

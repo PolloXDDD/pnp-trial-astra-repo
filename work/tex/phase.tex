@@ -1,0 +1,156 @@
+\section{The transition as ambiguity increases}\label{sec:phase}
+Put $X=\sqrt{n\log n}$ and $M_n=X/\log X$.
+For $s\ge0$ set
+\begin{equation}\label{eq:ab}
+ a(s)=\int_0^1 u d_s(u)\dd u,\qquad
+ b(s)=\int_0^1\frac{\dd u}{d_s(u)},\qquad
+ c(s)=(2a(s))^{-1/2},\quad \rho(s)=c(s)b(s).
+\end{equation}
+These integrals retain the integer in the definition of $d_s$. Replacing
+it by a real minimizer changes the leading answer in the transition range.
+
+\begin{theorem}[Leading terms]\label{thm:leading}
+The function $\rho(s)$ decreases continuously from $1$ to $0$ as $s$
+increases from $0$ to infinity. Define $C(\rho(s))=c(s)$, $C(0)=0$,
+and $C(r)=1$ for $r\ge1$. Then
+\begin{align}
+ \frac{k}{M_n}\longrightarrow0
+ &\quad\Longrightarrow\quad
+ H\sim\left(\frac{nk}{4}\log^2(nk)\right)^{1/3},\label{eq:low}\\
+ \frac{k}{M_n}\longrightarrow r\in(0,\infty]
+ &\quad\Longrightarrow\quad H\sim C(r)X .
+ \label{eq:critical}
+\end{align}
+Here and below $C(\infty)=1$.
+\end{theorem}
+
+\begin{proof}
+For $j\ge1$ let $z_j=\min\{1,s/[j(j+1)]\}$. The event $d_s(u)>j$
+has length $z_j$ and is an initial interval, up to endpoints. Telescoping
+gives
+\begin{equation}\label{eq:series}
+ 2a(s)=1+\sum_{j\ge1}z_j^2,\qquad
+ b(s)=1-\sum_{j\ge1}\frac{z_j}{j(j+1)}.
+\end{equation}
+On every bounded interval in $s$ the sums converge uniformly. The first
+is strictly increasing and the second strictly decreasing by the
+unsaturated terms. As $s\to\infty$,
+\begin{equation}\label{eq:alarge}
+ a(s)\sim\tfrac23\sqrt{s},\qquad b(s)\sim\tfrac{2}{3\sqrt{s}}
+\end{equation}
+by \eqref{eq:bounds}. This proves the assertions about $\rho$.
+
+Take dual data for either relaxation. On any sequence with $s\to s_0$
+in $[0,\infty]$, we claim
+\begin{equation}\label{eq:budgets}
+ n\sim \frac{x^2}{\log x}a(s),\qquad
+ K\sim \frac{x}{\log x}b(s).
+\end{equation}
+Indeed, outside primes $p\le\sqrt x$ and a possible boundary prime, all
+primes up to $x$ appear at full mass with $q=p$. Each group costs at most
+$O(Ax)$ and $O(1/A)$ respectively. The exceptional groups are negligible
+on the scales of \eqref{eq:scale}. On $u=p/x$ in $[\eta,1]$ for fixed
+$\eta>0$, the prime number theorem gives the uniform limiting measure
+$\dd u$ after scaling counts by $(\log x)/x$. For finite $s_0$,
+$d_s(u)$ is eventually constant locally away from the finitely many ties
+in this interval. Neighborhoods of these ties can have arbitrarily small
+limiting measure. For $s_0=\infty$, the normalized costs $u d_s(u)/A$
+and $A/d_s(u)$ both converge uniformly there to $\sqrt{u}$, even for
+either tie choice. The omitted interval $u<\eta$ contributes $O(\eta)$
+to the normalized sums as $\eta\downarrow0$. Complementary slackness
+proves \eqref{eq:budgets} if $t>0$. If $t=0$, the first relation gives
+$x\sim X$, and the used density is asymptotic to $M_n\sim h(n)$, so
+$K$ is squeezed between asymptotically equal quantities.
+
+For finite $s_0$, the first relation in \eqref{eq:budgets} gives
+$x/X\to c(s_0)$, and the second gives $K/M_n\to\rho(s_0)$.
+If $s_0=\infty$, then $x/X\to0$ by \eqref{eq:scale} and $K/M_n\to0$.
+Since $h(n)\sim M_n$, this determines every subsequential limit of
+$s$ from the limit of $k/M_n$. In the last case $K=k$ eventually and
+$n k\sim4x^3/(9\log^2 x)$, which inverts to \eqref{eq:low}.
+Finally $H\sim x$ for either choice of dual data by
+Theorem~\ref{thm:comp} and Lemma~\ref{lem:cut}.
+\end{proof}
+
+\begin{corollary}[Integer transitions]\label{cor:arcs}
+For an integer $j\ge0$ write $l=j+1$ and
+$\kappa_j=\sum_{i>j}1/(i^2(i+1)^2)$. When
+$j(j+1)\le s\le (j+1)(j+2)$, one has
+\begin{equation}\label{eq:arcs}
+ c=(l+\kappa_j s^2)^{-1/2},\qquad
+ r=c(1/l-\kappa_j s),\qquad
+ (c/l-r)^2=\kappa_j(1-lc^2),
+\end{equation}
+where $r=\rho(s)$, $c=C(r)$. The function $C$ is strictly concave on
+$(0,1)$ and continuously differentiable there. Its second derivative
+jumps at every interior junction.
+\end{corollary}
+\begin{proof}
+Separate the first $j$ terms in \eqref{eq:series}. Within each open arc,
+\[
+ C'(r)=\frac{s}{l+s/l},\qquad
+ C''(r)=-\frac{l}{\kappa_j c^3(l+s/l)^3}.
+\]
+At $s=j(j+1)$ with $j\ge1$, $l+s/l=2j+1$ on both sides. The first
+derivatives agree, while $l/\kappa_j$ strictly increases on passing to
+the next index. Only finitely many junctions occur in any compact
+subinterval of $(0,1)$.
+\end{proof}
+
+\section{The contribution of prime squares}\label{sec:squares}
+Define
+\begin{equation}\label{eq:Phi}
+ \Phi(s)=\int_0^1\left(1-2\frac{w_s(z^2)}{w_s(1)}\right)_+\dd z
+ \quad(0\le s<\infty),\qquad \Phi(\infty)=\tfrac14 ,
+\end{equation}
+with $w_s(0)$ interpreted by continuity. For a sequence with
+$k/M_n\to r\in[0,\infty]$, let $s_r$ solve $\rho(s_r)=r$ in the
+interior, with $s_0=\infty$ and $s_r=0$ for $r\ge1$.
+
+\begin{theorem}[Correction to the prime relaxation]\label{thm:square}
+If $k/M_n\to r$, then
+\[
+ V^+-V=(\Phi(s_r)+o(1))\sqrt V .
+\]
+Consequently, if also $k/(n^{1/5}(\log n)^{-4/5})\to\infty$, then
+\begin{equation}\label{eq:second}
+ H= V + \big(\Phi(s_r)+o(1)\big)\sqrt V .
+\end{equation}
+For all other sequences with the same limiting $r$, the right side
+gives a lower estimate up to $o(\sqrt V)$.
+\end{theorem}
+\begin{proof}
+At any dual prices from Lemma~\ref{lem:cut}, let $E$ be the increase
+in the dual objective from permitting all powers in the maxima
+$\sigma_p$. Evaluating both dual problems at the two optima shows that
+$V^+-V$ lies between $E$ at a power optimum and $E$ at a prime optimum.
+For both, $x\sim V$ and $s\to s_r$ by the proof of
+Theorem~\ref{thm:leading}.
+
+Primes $p\le x^{1/3}$ contribute $O(x^{1/3})$ to $E$. Higher powers
+above $x$ give no surplus, so the remaining change comes only from
+squares, with $x^{1/3}<p\le\sqrt x$. At such primes the increase is
+\[
+ \pos{\log p-\lambda w_t(p^2)+\lambda w_t(p)}.
+\]
+By \eqref{eq:dilate}, $\lambda w_t(p)=O(x^{-1/4}\log x)$ uniformly
+there. Also $w_t(p^2)/w_t(x)=w_s((p/\sqrt{x})^2)/w_s(1)$.
+On $\eta\sqrt x\le p\le\sqrt x$ the term divided by $\log x$
+converges uniformly to
+$(1/2-w_{s_r}(z^2)/w_{s_r}(1))_+$ at $z=p/\sqrt x$. At infinity
+interpret the ratio as $z$, using
+$2\sqrt{su}\le w_s(u)\le u+2\sqrt{su}$. By the prime number theorem
+the scaled counting measure $(\log x)/\sqrt x$ times the prime count
+converges to $2\dd z$. The omitted primes contribute
+$O(\eta\sqrt x)$ for each fixed $\eta>0$ as $x\to\infty$.
+Letting $\eta\downarrow0$ yields the same limit for both prices.
+The rest follows from Theorem~\ref{thm:comp}.
+\end{proof}
+
+At saturation, $\Phi(0)=\int_0^{1/\sqrt2}(1-2z^2)\dd z=\sqrt2/3$,
+as in the leading correction for Landau's function~\cite[Theorem 1.5]{DN}.
+At the opposite end $\int_0^{1/2}(1-2z)\dd z=1/4$.
+Theorem~\ref{thm:square} gives the latter coefficient for the actual
+automata when $k/M_n\to0$ and $k/\kappa_n\to\infty$. For fixed $k$
+the high-incidence term in \eqref{eq:high} has the same scale as this
+correction. We next show that it changes the coefficient.

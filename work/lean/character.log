@@ -1,0 +1,3 @@
+'AffineCount.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.all_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]

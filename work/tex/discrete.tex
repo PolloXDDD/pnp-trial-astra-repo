@@ -1,0 +1,77 @@
+\section{Finite bounds for the intermediate coefficient}\label{sec:computable}
+One might worry that Definition~\ref{def:types} trades an asymptotic
+limit for an inaccessible supremum. There is a finite approximation
+with an explicit error. The point is that a small common dilation of all
+positions $z$ moves \emph{every} image coordinate by the same factor,
+independently of its integer label.
+
+\begin{proposition}\label{prop:finitelp}
+For rational $b>0$ and any positive rational tolerance, one can bound
+$\mathcal J(b)$ from both sides to that tolerance by finite rational
+linear programs.
+\end{proposition}
+\begin{proof}
+Choose rational $0<r<1<R$ and integer $H_0\ge1$. Restrict $z$ to
+$[r,R]$ and all entries $h$ to $h\le H_0$. The total possible loss is
+at most
+\begin{equation}\label{eq:remove-tail}
+ r+\frac1{2R}+\frac{b^2}{2r^3H_0^2}.
+\end{equation}
+The first two terms follow from the mass bounds in the proof of
+Theorem~\ref{thm:limit}. A type containing some $h>H_0$ consumes
+weight at least $2r$ per unit mass in the target interval
+$[0,b^2/(H_0r)^2]$. Types with $a>b/r^3$ may be replaced by squares.
+In testing \eqref{eq:cover}, duplicate copies of the same residue
+modulo the same $h$ can be deleted. Thus at most $h$ occurrences of
+each $h$ are needed, leaving finitely many types. Their covering
+condition can be checked over a common period.
+
+Let $0<d\le1/4$ be rational, $D=1+d$ and $E=1+d^2$. Divide the
+target interval up to $1$ at $E^{-2j}$ for integers $j\ge0$, stopping
+just below $b^2/(H_0R)^2$ if the latter is at most one. If it exceeds
+one, the restricted value is zero. Partition $[r,R]$ geometrically
+with endpoint ratios at most $E$, inserting all inverse images $bE^j/h$
+of the target cuts. This uses only rational endpoints.
+
+On each source cell $I=[l,u]$ allow masses $m_{\tau I}$ for types
+admissible on its interior. Their sum is at most $|I|$.
+For each $h$ in the type, assign $2l m_{\tau I}$ to the target cell
+containing the image of the interior. Require total assigned weight
+at most the length of each target cell and total source mass at most
+one. Maximize $\sum_{\tau,I}\Gamma_\tau(u)m_{\tau I}$ and write $W$
+for the result. Every restricted measure yields such a feasible
+assignment, because endpoint sets have zero mass. A dilation by a
+factor in $[1,1+t]$ for $0<t\le1/4$ changes each gain by at most
+$5t$. Indeed the change of the first term of \eqref{eq:gamma} is at
+most $t$, and the ratio of the two values of $g_a$ is between
+$(1+t)^{-1}$ and $(1+t)^3$. Thus $W+5d^2$ bounds the restricted
+value from above.
+
+Conversely put the LP masses at the right endpoints $u$, and spread
+each of them by the same rule $u\mapsto u\lambda$ for $\lambda$ uniform
+on $[1,D]$. All target coordinates remain at most one. The source
+density at $z$ is at most
+\[
+ L_1=\frac{D}{d}\left(1-\frac1{DE}\right).
+\]
+Indeed the contributing right endpoints lie in $[z/D,z]$, so their
+cells have total length at most $z-z/(DE)$, and the density per unit
+mass is at most $D/(dz)$. For an individual target coordinate $y_0$
+the new coordinate is $y_0/\lambda^2$ and its weight is multiplied
+by $\lambda$. At $y$ the density per unit of original target weight
+is at most $D^2/(2dy)$. Contributing $y_0$ lie in $[y,D^2y]$, so their
+assigned cells lie in $[y/E^2,D^2E^2y]$. Passing from the left to
+the right source endpoint increases weights by at most $E$. Thus
+target density is at most
+\[
+ L_2=\frac{ED^2}{2d}(D^2E^2-E^{-2}).
+\]
+After division by $\max(1,L_1,L_2)$ both constraints are satisfied.
+In particular
+\[
+ \frac{W-5d}{\max(1,L_1,L_2)}
+ \le\mathcal J(b)\le W+5d^2+r+\frac1{2R}+\frac{b^2}{2r^3H_0^2}.
+\]
+Here $0\le W\le1$ and $L_1,L_2\to1$ as $d\downarrow0$. Choose the
+truncations first and then the mesh to obtain the stated precision.
+\end{proof}

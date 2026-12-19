@@ -1,0 +1,1801 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,headheight=14pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
+\hypersetup{pdftitle={Determinizing unary automata with bounded ambiguity},pdfauthor={OpenAI ChatGPT},pdfsubject={State complexity and upper bounds for deterministic simulation}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Determinizing unary automata with bounded ambiguity}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lf}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\argmin}{arg\,min}
+\allowdisplaybreaks[2]
+\widowpenalty=7000
+\clubpenalty=7000
+\begin{document}
+\title{\bfseries Determinizing unary automata with bounded ambiguity\\[4pt]
+\large Two ambiguity scales and an allocation over integer dilations}
+\author{OpenAI ChatGPT}
+\date{Research draft 4 \enspace$\cdot$\enspace 19 December 2026}
+\maketitle
+\begin{abstract}
+We study the number of deterministic states needed to simulate a unary
+nondeterministic automaton with at most $k$ accepting computations per
+word. A relaxation with two linear constraints estimates the logarithm
+of the worst state cost to within the square root of its natural scale.
+The first correction term changes when primes may serve simultaneously
+as common divisors and as factors of the period. We determine its coefficient
+on either side of a second ambiguity scale. The upper
+estimate averages densities of subfamilies with incompatible prime supports.
+The construction rounds multipliers while preserving their reciprocal
+mean. The results concern finite memory. The uniform polynomial-time
+question $\Pclass$ versus $\NP$ remains open.
+\end{abstract}
+
+\section{Motivation and results}
+What does an upper bound on the number of accepting paths buy in a
+deterministic simulation? Even if at most one path succeeds, many partial
+paths may coexist. For unary machines their competition can be measured
+by the overlap of arithmetic progressions. The aim here is to determine
+the cost of that overlap, including effects that disappear in a first-order
+asymptotic estimate.
+
+Chrobak~\cite{Chrobak} studied unary determinization.
+Okhotin~\cite{Okhotin} related the unambiguous case to the largest least
+common multiple compatible with disjoint arithmetic progressions.
+Petrov~\cite{Petrov} proved that the logarithm of this maximum is
+asymptotic to $(n\log^2 n/4)^{1/3}$. At unrestricted overlap, the
+classical problem is Landau's maximal order of a permutation. There
+the difference between the logarithms of the prime-power and squarefree
+maxima has leading coefficient $\sqrt{2}/3$ on the $(n\log n)^{1/4}$
+scale~\cite{DN}.
+
+All logarithms are natural and $\N=\{1,2,\ldots\}$. Use one initial state,
+a set of final states, no empty transitions and alphabet $\{a\}$. An
+automaton is $k$-ambiguous if each word has at most $k$ accepting paths.
+Let $D(n,k)$ be the largest number of states of the minimal complete
+deterministic automaton for a language accepted by a $k$-ambiguous
+nondeterministic automaton on at most $n$ states.
+
+For integers $n,k\ge1$ let $G(n,k)$ be the maximum of
+$\lcm(m_1,\ldots,m_\ell)$ over lists of positive integers satisfying
+\begin{equation}\label{eq:progressions}
+ \sum_{i=1}^{\ell}m_i\le n,\qquad
+ \exists f_1,\ldots,f_\ell\in\Z\quad
+ \sup_{z\in\Z}\#\{i:z\equiv f_i\pmod {m_i}\}\le k.
+\end{equation}
+The empty list has least common multiple one. We write $h(n)$ for the maximum number of distinct primes whose sum is
+at most $n$, and $K=\min\{k,h(n)\}$. By the prime number theorem,
+$h(n)\sim 2\sqrt{n/\log n}$.
+
+
+In what follows $n\ge3$. Let
+\[
+ Z=(nK\log^2 n)^{1/3}.
+\]
+A symbol $H$ stands for either $\log D(n,k)$ or $\log G(n,k)$. We use
+the same estimates for both, without assuming an exact equality.
+
+\begin{definition}[Two relaxations]\label{def:lp}
+For each prime $p\le n$ one may choose at most one pair $(q,d)$, where
+$q=p^a\le n$, $a\in\N$, and $d$ is an integer in $[1,n]$. The pair has
+value $\log q$, state cost $qd$ and density cost $1/d$. Allow a probability
+distribution at each prime over these pairs and an option of zero value
+and zero costs. Subject to the two sums of expected costs being at most
+$n$ and $K$, write $V^+$ for the maximum expected total value. Let $V$
+denote the analogous maximum with only $a=1$ allowed.
+\end{definition}
+
+\begin{theorem}[State comparison]\label{thm:comp}
+Uniformly in $k\ge1$, as $n\to\infty$,
+\begin{align}
+ V\le V^+&= V+O(\sqrt Z),\qquad V\asymp Z,\label{eq:vv}\\
+ V^+-O(Z^{1/3}\log^2 Z)&\le H\le V^++O(\sqrt Z).
+ \label{eq:near}
+\end{align}
+If $k/(n^{1/5}(\log n)^{-4/5})\to\infty$, then
+$H=V^++o(\sqrt Z)$.
+\end{theorem}
+
+The reciprocal cost is the density after certain prime powers have been
+removed. This is a relaxation. Classes modulo $2$ and $3$ always meet,
+although $1/2+1/3<1$. A realization of a near optimum will require
+changing the denominators.
+
+\section{Cycles and density}\label{sec:cycles}
+\begin{lemma}\label{lem:cycle}
+For every $n,k$ one has $D(n,k)\le n+G(n,k)$.
+\end{lemma}
+\begin{proof}
+Discard states lying on no accepting path. The empty language is immediate.
+Every strongly connected component containing a cycle is a simple directed
+cycle. Indeed, two internal outgoing edges at a vertex would give closed
+walks starting with different edges. Repeating each to a common length
+produces two choices for each of arbitrarily many blocks. Fixed entrance
+and exit paths turn these choices into arbitrarily large ambiguity.
+A strongly connected component with internal outdegree one at every vertex
+is a cycle.
+
+An accepting path cannot visit two cyclic components. If it did, one could
+allocate an arbitrary number of blocks of length the least common multiple
+of the two cycle lengths between them, obtaining different exit times from
+the first component at a fixed total length. Removing full turns from an
+accepting path now leaves a simple path of length less than $n$. Conversely
+one can insert any number of full turns at a visited cycle. Consequently
+acceptance from length $n$ on is periodic with period dividing the least
+common multiple of the cycle lengths.
+
+Choose one such reduced accepting path through each cyclic component,
+of length $f_i$, and let $m_i$ be the corresponding cycle length.
+The sum of the $m_i$ is at most $n$. If $k+1$ of the corresponding classes
+intersect, adding multiples of their common period yields arbitrarily large
+lengths accepted along $k+1$ distinct paths. This proves
+\eqref{eq:progressions}. A deterministic chain of length $n$ followed by
+a cycle gives the claim.
+\end{proof}
+
+\begin{lemma}[Removing the ambiguity cap]\label{lem:cap}
+For $n\ge 3$, $G(n,k)=G(n,K)$.
+\end{lemma}
+\begin{proof}
+Split each
+$m_i>1$ into the maximal powers of its distinct prime divisors. The sum
+does not increase, since $ab\ge a+b$ for integers $a,b\ge2$. Keep just
+the largest power of each prime in the list. The least common multiple
+is unchanged, and there are at most $h(n)$ entries. This suffices when
+$k\ge h(n)$. For $k<h(n)$ no change is needed.
+\end{proof}
+
+The next observation is a bounded-overlap version of the density argument
+used for disjoint progressions by Petrov~\cite{Petrov}.
+\begin{lemma}[Projection]\label{lem:proj}
+Suppose a sublist in \eqref{eq:progressions} has factorizations
+$m_i=q_i d_i$ such that $\gcd(m_i,m_j)=\gcd(d_i,d_j)$ for $i\ne j$.
+Then $\sum_i1/d_i\le k$ on this sublist.
+\end{lemma}
+\begin{proof}
+The generalized Chinese remainder theorem says that a system of
+congruences is consistent precisely when each pair of residues agrees
+modulo the greatest common divisor of the corresponding moduli. For
+sufficiency, choose a congruence with maximal exponent for each prime
+and combine the resulting prime powers. Thus every subfamily that
+intersects after projection also intersected before it. Average the
+overlap of the classes modulo $d_i$ over a common period.
+\end{proof}
+
+\section{The two prices and a prime cutoff}\label{sec:dual}
+The following standard fact about linear programming will also be useful
+when converting fractional choices to actual cycles.
+
+\begin{lemma}[Two fractional groups]\label{lem:round}
+In a product of finitely many probability simplices intersected with two
+closed half-spaces, a linear objective on a nonempty feasible set has a
+maximizer with at most two nonintegral components of the product.
+\end{lemma}
+\begin{proof}
+Take an extreme maximizer. If three groups each have at least two positive
+coordinates, within each such group shift mass between two of them. A
+nonzero combination of the three shifts preserves both linear forms.
+Both signs of a small multiple are feasible, contrary to extremality.
+\end{proof}
+
+For $u>0$, $t\ge0$ define
+\[
+ w_t(u)=\min_{d\in\N}(ud+t/d),\qquad
+ d_t(u)=\min\{d\in\N:d(d+1)\ge t/u\}.
+\]
+Comparing successive costs shows that $d_t(u)$ is the smaller minimizer
+in case of a tie. Every minimizer satisfies
+\begin{equation}\label{eq:bounds}
+ |d-\sqrt{t/u}|\le1,\qquad
+ \tfrac12(u+\sqrt{tu})\le w_t(u)\le u+2\sqrt{tu}.
+\end{equation}
+The lower estimate uses both $ud\ge u$ and the arithmetic--geometric
+mean inequality. For the upper estimate take $d=\lfloor\sqrt{t/u}\rfloor+1$.
+In particular $w_t$ is increasing, and
+\begin{equation}\label{eq:dilate}
+ w_t(cu)\ge \tfrac14\sqrt c\,w_t(u)\quad(c\ge1).
+\end{equation}
+
+\begin{lemma}[Cutoff and scale]\label{lem:cut}
+For either relaxation, denoted by $W$, there are prices $\lambda>0$,
+$\mu=\lambda t\ge0$ such that
+\begin{equation}\label{eq:dual}
+ W=\lambda(n+tK)+\sum_{p\le n}\sigma_p,\qquad
+ \sigma_p=\max_{q}\pos{\log q-\lambda w_t(q)} ,
+\end{equation}
+where $q$ ranges over allowed powers of $p$. For sufficiently large $n$
+there is a unique $x> \ee^3$ with $\lambda w_t(x)=\log x$.
+Writing $s=t/x$, $A=1+\sqrt{s}$ and
+$\theta(z)=\sum_{p\le z}\log p$, one has
+\begin{align}
+ x&\asymp Z,\quad
+ W=\theta(x)+O(\sqrt{x}),\quad
+ V=\theta(x)+O(\log x)\ \text{if }W=V,\label{eq:cut}\\
+ n&\asymp A x^2/\log x,\qquad K\asymp x/(A\log x).
+ \label{eq:scale}
+\end{align}
+Every positive-mass nonzero option at a primal optimum has $q\le x$ and
+$d$ minimizing $qd+t/d$. Every prime in $(\ee^3,x)$ has total nonzero
+mass one.
+\end{lemma}
+\begin{proof}
+First $V\gg Z$. Take the $m$ primes at most $cZ$, each with denominator
+$\lceil m/K\rceil$. Their state cost is
+$O(c^2Z^2/\log Z+c^3 Z^3/(K\log^2 Z))$, at most $n$ for a sufficiently
+small absolute $c>0$, since $K\le h(n)$ and $\log Z\asymp\log n$.
+The prime number theorem gives the claim. For the reverse inequality
+discard at most two fractional groups by Lemma~\ref{lem:round}, losing
+at most $2\log n$. For the $m$ integral nonzero groups, Cauchy--Schwarz
+and the prime number theorem give
+\[
+ m^{3/2}\sqrt{\log(2m)}\ll\sum_i\sqrt{q_i}\le\sqrt{nK}.
+\]
+Thus $m=O(Z/\log n)$, by treating $m<n^{1/4}$ separately. Hence
+$V^+=O(Z)$.
+
+Finite linear programming duality gives prices $\lambda,\mu\ge0$ for
+the two constraints, with the residual value in each group equal to
+the maximum of $0$ and $\log q-\lambda qd-\mu/d$ over its options.
+If $\lambda=0$, taking every prime with $d=n$ respects the density
+constraint and gives the dual lower bound $\theta(n)$, contradicting
+$W=O(Z)$. Put $t=\mu/\lambda$. If $t\ge n^2/4$, each minimizing
+$d$ in $[1,n]$ has $d\ge n/(4\sqrt q)$ by comparing consecutive costs.
+Complementary slackness would then force each used option to cost at
+least $n/4$ states, giving $W\le4\log n$. Thus $t<n^2/4$, so the
+unrestricted minimum in $w_t(q)$ is available, proving \eqref{eq:dual}.
+
+On a linear piece of $w_t(u)$, its logarithmic derivative with respect
+to $u$ is $ud^2/(ud^2+t)\ge1/3$, using $t\le ud(d+1)$. Accordingly
+$w_t(u)/\log u$ is strictly increasing on $(\ee^3,\infty)$, including
+across breakpoints by continuity. Some used $q>\ee^3$ has nonnegative
+surplus since $W\gg Z$. The crossing must be below $n$, since selecting
+all primes strictly between $\ee^3$ and $n$ would violate the state
+constraint. Complementary slackness gives the asserted cutoff rules.
+
+The elementary bound
+$\sum_{a\ge2}\theta(x^{1/a})=O(\sqrt{x})$
+follows from $\theta(y)=O(y)$ and $O(\log x)$ nonempty terms. This
+and the cutoff rules imply \eqref{eq:cut} by the prime number theorem.
+In particular a power optimum loses $O(\sqrt Z)$ if all its higher
+powers are discarded. This proves \eqref{eq:vv}.
+
+Since $\lambda>0$, the state budget is tight. Each used option has
+$qd=O(Ax)$, and all primes in $(x/2,x)$ use $q=p$ and $d\asymp A$.
+This gives the estimate for $n$. Every used denominator is
+$\gg A$, with $d\asymp A$ on the same interval. The estimate for $K$
+follows if $t>0$ by tightness. When $t=0$, we have $A=1$ and
+$K\le h(n)=O(x/\log x)$, which supplies the missing direction.
+\end{proof}
+\section{An upper bound from overlapping supports}\label{sec:color}
+Fix dual data for $W=V^+$ as in Lemma~\ref{lem:cut}. The difficulty
+with applying Lemma~\ref{lem:proj} to every prime at once is that a prime
+can occur in many moduli. We separate moduli containing several remaining
+primes from those containing just one. The former have a large enough
+product to compensate for projecting only a fraction of them at a time.
+
+\begin{proposition}\label{prop:upper}
+We have $\log G(n,k)\le V^++O(\sqrt x)$. When $A=o(\sqrt x)$ the
+error on the right is $o(\sqrt x)$.
+\end{proposition}
+\begin{proof}
+Take an optimizing list of overlap at most $K$ by Lemma~\ref{lem:cap}.
+Write $L=\log G(n,k)$, and let $q(p)$ be the highest power of $p$
+in the least common multiple. Fix $0<\epsilon,\delta<1/2$ and set
+$T=\epsilon\sqrt x$. We will let $n$ grow with these parameters fixed.
+The primes $p\le T$ contribute at most $\pi(T)\log n=O(\epsilon\sqrt x)$
+to $L$, with an absolute constant for sufficiently large $n$.
+
+For each prime $p>T$ present, choose a modulus divisible by $q(p)$
+as its representative. Keep just these moduli, without duplicating
+indices. There are at most $L/\log T$ of them. Each contains at most
+$h=8$ distinct primes above $T$, since $T^8>n$ for all sufficiently
+large $n$ by \eqref{eq:cut}. Define
+\[
+ M=(4h)^2,\qquad U=\frac{\delta T}{4hM}.
+\]
+Mark every prime above $T$ occurring in more than $U$ representatives.
+Their total contribution is at most
+\begin{equation}\label{eq:high}
+ \frac{hL}{U\log T}\log n=O_{\epsilon,\delta}(L/\sqrt x).
+\end{equation}
+The remaining primes above $T$ will be called active. Discard representatives
+that represent no active prime. In each surviving modulus $m_i$ write
+$m_i=Q_i d_i$ with $Q_i$ its full active part. A singleton contains
+one distinct active prime, a multiple contains at least two. Distinct
+singletons have different active primes, since each must represent its
+only active prime. Call a singleton isolated if its prime occurs in no
+multiple.
+
+Join two multiples when they share an active prime. This graph has maximum
+degree at most $hU$, so greedy coloring uses at most
+$B=\lceil hU\rceil+1$ colors. All singletons form one family with disjoint
+active supports. Each color class together with the isolated singletons
+also has disjoint active supports. Apply Lemma~\ref{lem:proj} to each
+of these families. Give weight $1-\delta$ to the singleton family and
+$\delta/B$ to each family from a color class, including empty colors.
+Thus
+\begin{equation}\label{eq:frac}
+ \sum_i\frac{\gamma_i}{d_i}\le K,\qquad
+ \gamma_i=
+ \begin{cases}
+  1&\text{isolated singleton},\\
+  1-\delta&\text{other singleton},\\
+  \delta/B&\text{multiple}.
+ \end{cases}
+\end{equation}
+Together with the state budget this gives
+\begin{equation}\label{eq:payment}
+ \sum_i P_i\le\lambda(n+tK),\qquad
+ P_i=\lambda(m_i+t\gamma_i/d_i).
+\end{equation}
+
+For an active $p$, put $q=q(p)$ and
+$R_p=\min\{\log q,\lambda w_t(q)\}$. Then
+$\log q\le \sigma_p+R_p$. Assign $R_p$ to its representative, with one
+exception. If the representative is a nonisolated singleton and $q=p$,
+assign $R_p$ to any multiple containing $p$. In every case the recipient
+contains the entire power $q$.
+\begin{itemize}
+\item An isolated singleton satisfies $P_i\ge\lambda w_t(q)\ge R_p$.
+\item In a multiple, $Q_i/q\ge T$ for any assigned power $q$. Set
+$b=\lceil B/\delta\rceil$, so $b\le T/M$ for large $n$. Using the
+integer denominator $bd_i$, we obtain
+\[
+ P_i\ge\lambda w_t(Q_i/b)\ge h\lambda w_t(q)
+\]
+by \eqref{eq:dilate}. There are at most $h$ assignments to this modulus.
+\item A nonisolated singleton retaining an assignment has $q\ge p^2$ and
+$P_i\ge(1-\delta)\lambda w_t(q)$. If $p\ge 64\sqrt x$, this is at
+least $8\log x$ by \eqref{eq:dilate}, more than $\log n$ for large
+$n$. For smaller $p$ its possible deficit is at most $\delta\log n$.
+Summed over these primes the deficit is $O(\delta\sqrt x)$.
+\end{itemize}
+By \eqref{eq:dual} and \eqref{eq:payment},
+\begin{equation}\label{eq:absorb}
+ L\le V^++O((\epsilon+\delta)\sqrt x)
+                 +O_{\epsilon,\delta}(L/\sqrt x).
+\end{equation}
+Taking $\epsilon=\delta=1/4$ and absorbing the last term first gives
+$L=O(x)$ and then the first assertion.
+
+For the sharper assertion we count only representatives incident to a
+different prime above $T$ from a prime they represent. Fix $0<\eta<1$.
+The number of representatives that can be assigned a represented prime
+at most $\eta x$ is at most $\pi(\eta x)$. All others containing two
+distinct primes above $T$ have state cost at least $\eta x T$. Their
+number is at most
+\[
+ \frac{n}{\eta x T}=O_{\epsilon,\eta}(A\sqrt x/\log x).
+\]
+Representatives containing only one prime above $T$ contribute at most
+one incidence per marked prime. Hence the number of marked primes is
+at most $h(\pi(\eta x)+n/(\eta xT))/(U-1)$. When $A=o(\sqrt x)$,
+first letting $x\to\infty$ and then $\eta\downarrow0$ shows that the
+marked contribution is $o_{\epsilon,\delta}(\sqrt x)$. Use this in
+place of \eqref{eq:high} and let $\epsilon,\delta\downarrow0$ in
+\eqref{eq:absorb}.
+\end{proof}
+\section{Realizing the prime powers}\label{sec:pack}
+For an accurate converse one must simultaneously control the rounding
+of the denominators, the overlap, and the least period of the union.
+The last issue is significant since a union of progressions can have a
+period smaller than the least common multiple of their moduli.
+
+\begin{lemma}[Grouping]\label{lem:group}
+Let $b$ be a positive integer and let $m$ positive integers $r_i\le n$
+satisfy $\sum_i1/r_i\le bK$. After deleting at most
+$m(1+\log n)/(bK)$ indices, there are $r_i'\le r_i$ among the original
+values and congruence classes modulo $br_i'$ of overlap at most $K$.
+\end{lemma}
+\begin{proof}
+Sort the $r_i$ in nondecreasing order. Form a group of $r$ consecutive
+indices where $r$ is the first $r_i$ still available. Repeat, permitting
+a shorter final group. In each group set $r_i'=r$. A full group with
+first and last values $r$ and $r'$ contributes at least $r/r'$ to
+$\sum_i1/r_i$, losing at most $1-r/r'\le\log(r'/r)$ from one.
+The losses sum to at most $\log n$ by the ordering. Including a last
+partial group, the number $J$ of groups is at most $bK+\log n+1$.
+If $J>bK$, discard the $J-bK$ smallest groups by cardinality. This
+removes at most $(J-bK)m/J\le m(1+\log n)/(bK)$ indices.
+
+Take $K$ copies of the $b$ classes modulo $b$. Assign each surviving group
+to a different copy of a class, and give its members distinct refinements
+modulo $br$. For a fixed integer at most one member in each of the $K$
+copies can match.
+\end{proof}
+
+\begin{lemma}[Preservation of powers]\label{lem:preserve}
+Let $q_i>1$ be pairwise coprime. Suppose given classes modulo $e_i$
+of overlap at most $K$, where every $q_i$ is coprime to every $e_j$.
+If $\sum_i q_i e_i\le n-1$, then both $D(n,k)$ and $G(n,k)$ are at
+least $\prod_i q_i$.
+\end{lemma}
+\begin{proof}
+Intersect the $i$th class with $z\equiv0\pmod{q_i}$.
+These classes modulo $q_i e_i$ have overlap at most $K$. Their moduli
+have least common multiple divisible by $\prod_i q_i$. Realize each by
+a separate cycle entered on the first letter from the initial state.
+Place the sole final state on each cycle to recognize its prescribed
+class at positive lengths.
+
+Suppose $R$ is an eventual period and $q_i\nmid R$. Choose an arbitrarily
+large $z$ in class $i$, imposing $z\not\equiv -R\pmod {q_j}$ for each
+$j\ne i$. The Chinese remainder theorem allows these choices. Then $z$
+is accepted and $z+R$ fails every class. Thus $\prod_i q_i$ divides every
+eventual period, including the cycle length of a minimal unary deterministic
+automaton.
+\end{proof}
+
+\begin{proposition}[Rounding the multipliers]\label{prop:pack}
+For either choice of $H$, $H\ge V^+-O(x^{1/3}\log^2 x)$ with $x$ from
+Lemma~\ref{lem:cut} for $V^+$.
+\end{proposition}
+\begin{proof}
+Set $R=\lceil x^{1/3}\rceil$ and $b=\max\{1,\lfloor A/R\rfloor\}$.
+Use only denominators $br$ where
+\[
+ r\in\mathcal R=\{2^j u:j\ge0,\ j\in\Z,\ 1\le u\le2R,\ u\in\N\}.
+\]
+Discard the primes $p\le2R$ and primes dividing $b$ from an optimum.
+The losses are $O(R)$ and $O(\log^2 x)$ respectively, by
+$\pi(2R)=O(R/\log R)$, $\log b=O(\log x)$ and the cutoff. Every
+remaining prime is coprime to every allowed denominator.
+
+For each used $d$, choose the neighboring allowed values $a\le d\le c$.
+If $b>1$, then $d/b\gg R$ by \eqref{eq:bounds}. For $b=1$ every
+$d\le2R$ is already allowed. At arguments $v\ge2R$ the set $\mathcal R$
+has gaps of size at most $2v/R$, by scaling the integer grid in $[R,2R]$
+by powers of two. Thus $c-a=O(d/R)$, taking $a=c=d$ whenever possible.
+Randomly replace $d$ by $e\in\{a,c\}$ with $\mathbb E(1/e)=1/d$. Then
+\begin{equation}\label{eq:harmonic}
+ \mathbb E(e)-d=\frac{(d-a)(c-d)}{d}=O(d/R^2).
+\end{equation}
+Indeed, for $a<c$ the mass on $a$ is $a(c-d)/(d(c-a))$.
+The density cost is unchanged, and the state cost increases by a relative
+$O(R^{-2})$. Transfer a fraction $C/R^2$ of all nonzero mass to the zero
+option for a sufficiently large constant $C$. The resulting costs are
+at most $n-1$ and $K$, since $n/R^2\to\infty$. The value loss is
+$O(x/R^2)$.
+
+Maximize over just the rounded options and the zero option with these
+new budgets. Apply Lemma~\ref{lem:round} and discard the at most two
+fractional groups, at cost $O(\log x)$. There are $m\le\pi(x)$
+remaining indices with integer denominators $br_i$, so by
+\eqref{eq:scale},
+\[
+  \frac{m}{bK}=O(A/b)=O(R).
+\]
+Apply Lemma~\ref{lem:group}, losing $O(R\log^2 x)$ in value. The new
+denominators still have the required coprimality, and the state cost
+can only decrease. Lemma~\ref{lem:preserve} finishes the proof.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:comp}]
+Combine Lemmas~\ref{lem:cycle} and~\ref{lem:cut} with
+Propositions~\ref{prop:upper} and~\ref{prop:pack}. Passing from $G$
+to $n+G$ increases its logarithm by at most $\log(n+1)$.
+Finally, \eqref{eq:scale} and $x\asymp Z$ give
+\[
+ \frac{A}{\sqrt x}\asymp
+ \frac{\sqrt x}{K\log x}\asymp
+ \left(\frac{n}{K^5\log^4 n}\right)^{1/6}.
+\]
+As $h(n)\sim2\sqrt{n/\log n}$, the stated growth condition is equivalent
+to $A=o(\sqrt x)$.
+\end{proof}
+\section{The transition as ambiguity increases}\label{sec:phase}
+Put $X=\sqrt{n\log n}$ and $M_n=X/\log X$.
+For $s\ge0$ set
+\begin{equation}\label{eq:ab}
+ a(s)=\int_0^1 u d_s(u)\dd u,\qquad
+ b(s)=\int_0^1\frac{\dd u}{d_s(u)},\qquad
+ c(s)=(2a(s))^{-1/2},\quad \rho(s)=c(s)b(s).
+\end{equation}
+These integrals retain the integer in the definition of $d_s$. Replacing
+it by a real minimizer changes the leading answer in the transition range.
+
+\begin{theorem}[Leading terms]\label{thm:leading}
+The function $\rho(s)$ decreases continuously from $1$ to $0$ as $s$
+increases from $0$ to infinity. Define $C(\rho(s))=c(s)$, $C(0)=0$,
+and $C(r)=1$ for $r\ge1$. Then
+\begin{align}
+ \frac{k}{M_n}\longrightarrow0
+ &\quad\Longrightarrow\quad
+ H\sim\left(\frac{nk}{4}\log^2(nk)\right)^{1/3},\label{eq:low}\\
+ \frac{k}{M_n}\longrightarrow r\in(0,\infty]
+ &\quad\Longrightarrow\quad H\sim C(r)X .
+ \label{eq:critical}
+\end{align}
+Here and below $C(\infty)=1$.
+\end{theorem}
+
+\begin{proof}
+For $j\ge1$ let $z_j=\min\{1,s/[j(j+1)]\}$. The event $d_s(u)>j$
+has length $z_j$ and is an initial interval, up to endpoints. Telescoping
+gives
+\begin{equation}\label{eq:series}
+ 2a(s)=1+\sum_{j\ge1}z_j^2,\qquad
+ b(s)=1-\sum_{j\ge1}\frac{z_j}{j(j+1)}.
+\end{equation}
+On every bounded interval in $s$ the sums converge uniformly. The first
+is strictly increasing and the second strictly decreasing by the
+unsaturated terms. As $s\to\infty$,
+\begin{equation}\label{eq:alarge}
+ a(s)\sim\tfrac23\sqrt{s},\qquad b(s)\sim\tfrac{2}{3\sqrt{s}}
+\end{equation}
+by \eqref{eq:bounds}. This proves the assertions about $\rho$.
+
+Take dual data for either relaxation. On any sequence with $s\to s_0$
+in $[0,\infty]$, we claim
+\begin{equation}\label{eq:budgets}
+ n\sim \frac{x^2}{\log x}a(s),\qquad
+ K\sim \frac{x}{\log x}b(s).
+\end{equation}
+Indeed, outside primes $p\le\sqrt x$ and a possible boundary prime, all
+primes up to $x$ appear at full mass with $q=p$. Each group costs at most
+$O(Ax)$ and $O(1/A)$ respectively. The exceptional groups are negligible
+on the scales of \eqref{eq:scale}. On $u=p/x$ in $[\eta,1]$ for fixed
+$\eta>0$, the prime number theorem gives the uniform limiting measure
+$\dd u$ after scaling counts by $(\log x)/x$. For finite $s_0$,
+$d_s(u)$ is eventually constant locally away from the finitely many ties
+in this interval. Neighborhoods of these ties can have arbitrarily small
+limiting measure. For $s_0=\infty$, the normalized costs $u d_s(u)/A$
+and $A/d_s(u)$ both converge uniformly there to $\sqrt{u}$, even for
+either tie choice. The omitted interval $u<\eta$ contributes $O(\eta)$
+to the normalized sums as $\eta\downarrow0$. Complementary slackness
+proves \eqref{eq:budgets} if $t>0$. If $t=0$, the first relation gives
+$x\sim X$, and the used density is asymptotic to $M_n\sim h(n)$, so
+$K$ is squeezed between asymptotically equal quantities.
+
+For finite $s_0$, the first relation in \eqref{eq:budgets} gives
+$x/X\to c(s_0)$, and the second gives $K/M_n\to\rho(s_0)$.
+If $s_0=\infty$, then $x/X\to0$ by \eqref{eq:scale} and $K/M_n\to0$.
+Since $h(n)\sim M_n$, this determines every subsequential limit of
+$s$ from the limit of $k/M_n$. In the last case $K=k$ eventually and
+$n k\sim4x^3/(9\log^2 x)$, which inverts to \eqref{eq:low}.
+Finally $H\sim x$ for either choice of dual data by
+Theorem~\ref{thm:comp} and Lemma~\ref{lem:cut}.
+\end{proof}
+
+\begin{corollary}[Integer transitions]\label{cor:arcs}
+For an integer $j\ge0$ write $l=j+1$ and
+$\kappa_j=\sum_{i>j}1/(i^2(i+1)^2)$. When
+$j(j+1)\le s\le (j+1)(j+2)$, one has
+\begin{equation}\label{eq:arcs}
+ c=(l+\kappa_j s^2)^{-1/2},\qquad
+ r=c(1/l-\kappa_j s),\qquad
+ (c/l-r)^2=\kappa_j(1-lc^2),
+\end{equation}
+where $r=\rho(s)$, $c=C(r)$. The function $C$ is strictly concave on
+$(0,1)$ and continuously differentiable there. Its second derivative
+jumps at every interior junction.
+\end{corollary}
+\begin{proof}
+Separate the first $j$ terms in \eqref{eq:series}. Within each open arc,
+\[
+ C'(r)=\frac{s}{l+s/l},\qquad
+ C''(r)=-\frac{l}{\kappa_j c^3(l+s/l)^3}.
+\]
+At $s=j(j+1)$ with $j\ge1$, $l+s/l=2j+1$ on both sides. The first
+derivatives agree, while $l/\kappa_j$ strictly increases on passing to
+the next index. Only finitely many junctions occur in any compact
+subinterval of $(0,1)$.
+\end{proof}
+
+\section{The contribution of prime squares}\label{sec:squares}
+Define
+\begin{equation}\label{eq:Phi}
+ \Phi(s)=\int_0^1\left(1-2\frac{w_s(z^2)}{w_s(1)}\right)_+\dd z
+ \quad(0\le s<\infty),\qquad \Phi(\infty)=\tfrac14 ,
+\end{equation}
+with $w_s(0)$ interpreted by continuity. For a sequence with
+$k/M_n\to r\in[0,\infty]$, let $s_r$ solve $\rho(s_r)=r$ in the
+interior, with $s_0=\infty$ and $s_r=0$ for $r\ge1$.
+
+\begin{theorem}[Correction to the prime relaxation]\label{thm:square}
+If $k/M_n\to r$, then
+\[
+ V^+-V=(\Phi(s_r)+o(1))\sqrt V .
+\]
+Consequently, if also $k/(n^{1/5}(\log n)^{-4/5})\to\infty$, then
+\begin{equation}\label{eq:second}
+ H= V + \big(\Phi(s_r)+o(1)\big)\sqrt V .
+\end{equation}
+For all other sequences with the same limiting $r$, the right side
+gives a lower estimate up to $o(\sqrt V)$.
+\end{theorem}
+\begin{proof}
+At any dual prices from Lemma~\ref{lem:cut}, let $E$ be the increase
+in the dual objective from permitting all powers in the maxima
+$\sigma_p$. Evaluating both dual problems at the two optima shows that
+$V^+-V$ lies between $E$ at a power optimum and $E$ at a prime optimum.
+For both, $x\sim V$ and $s\to s_r$ by the proof of
+Theorem~\ref{thm:leading}.
+
+Primes $p\le x^{1/3}$ contribute $O(x^{1/3})$ to $E$. Higher powers
+above $x$ give no surplus, so the remaining change comes only from
+squares, with $x^{1/3}<p\le\sqrt x$. At such primes the increase is
+\[
+ \pos{\log p-\lambda w_t(p^2)+\lambda w_t(p)}.
+\]
+By \eqref{eq:dilate}, $\lambda w_t(p)=O(x^{-1/4}\log x)$ uniformly
+there. Also $w_t(p^2)/w_t(x)=w_s((p/\sqrt{x})^2)/w_s(1)$.
+On $\eta\sqrt x\le p\le\sqrt x$ the term divided by $\log x$
+converges uniformly to
+$(1/2-w_{s_r}(z^2)/w_{s_r}(1))_+$ at $z=p/\sqrt x$. At infinity
+interpret the ratio as $z$, using
+$2\sqrt{su}\le w_s(u)\le u+2\sqrt{su}$. By the prime number theorem
+the scaled counting measure $(\log x)/\sqrt x$ times the prime count
+converges to $2\dd z$. The omitted primes contribute
+$O(\eta\sqrt x)$ for each fixed $\eta>0$ as $x\to\infty$.
+Letting $\eta\downarrow0$ yields the same limit for both prices.
+The rest follows from Theorem~\ref{thm:comp}.
+\end{proof}
+
+At saturation, $\Phi(0)=\int_0^{1/\sqrt2}(1-2z^2)\dd z=\sqrt2/3$,
+as in the leading correction for Landau's function~\cite[Theorem 1.5]{DN}.
+At the opposite end $\int_0^{1/2}(1-2z)\dd z=1/4$.
+Theorem~\ref{thm:square} gives this latter coefficient for the actual
+automata in the range
+$n^{1/5}(\log n)^{-4/5}\ll k\ll M_n$ when both ratios tend to infinity
+in the indicated directions. For fixed $k$ the high-incidence term in
+\eqref{eq:high} is still on the scale of the proposed correction.
+\section{How often can a prime be shared?}\label{sec:sharing}
+
+In the regime of small ambiguity a prime can serve two purposes. It may
+divide many denominators used to separate progressions, and an additional
+power of it may enlarge the period. We bound the total contribution of
+such extra factors. We continue to use $x,t,A,\lambda$ from a power
+optimum. Write $L=\log G(n,k)$, $P=\sqrt x$, $\ell=\log x$ and
+$m=x/\ell$. The symbols $P$ and $m$ in this section denote scales,
+not necessarily integers.
+
+\begin{theorem}[Cost of sharing]\label{thm:shared-upper}
+If $s=t/x\to\infty$, then
+\[
+ L\le V^+ +(1+o(1))P .
+\]
+\end{theorem}
+
+\begin{proof}
+The proof has three steps. We first charge all but one power at each
+frequently occurring prime by the argument of
+Proposition~\ref{prop:upper}. We then use near equality to locate most
+of the density. Finally, a second projection bounds the total size of
+the frequently occurring primes.
+
+\paragraph{Retaining repeated powers.}
+Fix $0<\epsilon,\delta<1/2$ and keep the representative list,
+$T=\epsilon P$, $U$ and $h$ of Proposition~\ref{prop:upper}, before
+any representatives are discarded. Write $\mathcal H$ for the primes
+above $T$ occurring in more than $U$ representatives, and $\mathcal B$
+for those whose \emph{squares} occur in more than $U$ representatives.
+We know $L=O(x)$, so the list has $O(m)$ members and
+$|\mathcal H|=O_{\epsilon,\delta}(P/\ell)$. In fact
+\begin{equation}\label{eq:square-heavy}
+ |\mathcal B|=o_{\epsilon,\delta}(P/\ell).
+\end{equation}
+To see this, a prime occurs in at most one modulus as the prime whose
+representative was chosen for it. Count the other incidences of squares.
+For fixed $\eta>0$, at most $\pi(\eta x)$ representatives represent a
+prime at most $\eta x$. Each remaining incidence of $p^2$ with a modulus
+representing another prime costs at least $T^2\eta x$ states at that
+modulus. Hence
+\[
+ (U-1)|\mathcal B|\le h\left(\pi(\eta x)+\frac{n}{T^2\eta x}\right).
+\]
+By \eqref{eq:scale}, $A=O(x/\ell)$ and $n=O(x^3/\ell^2)$. Divide
+by $m$, let $n\to\infty$ and then let $\eta\downarrow0$ to get
+\eqref{eq:square-heavy}.
+
+Ignore primes at most $T$ and those in $\mathcal B$, at total cost
+$O(\epsilon P)+o_{\epsilon,\delta}(P)$ in $L$. For other primes let
+$\beta_p=1$ on $\mathcal H$ and $\beta_p=0$ elsewhere. In each modulus
+$m_i$ form $Q_i$ by keeping
+\[
+  (\nu_p(m_i)-\beta_p)_+
+\]
+copies of each nonignored prime $p$, where $\nu_p$ denotes its exponent.
+Put $d_i=m_i/Q_i$. The power to be represented at $p$ is now
+$q(p)/p^{\beta_p}$. Drop trivial powers and all representatives no longer
+needed. Each prime occurs in at most $U$ of the $Q_i$. Disjoint supports
+of the $Q_i$ still imply the gcd condition in Lemma~\ref{lem:proj}.
+Indeed, for each nonignored prime the smaller of its two exponents then
+does not exceed $\beta_p$, so taking the gcd is unaffected by truncation.
+
+Use \eqref{eq:frac} and \eqref{eq:payment} with these new $Q_i$,
+defining singletons and multiples from their supports. The same assignment
+of the $R_p$ works with the reduced powers in place of $q(p)$. It gives
+\begin{equation}\label{eq:h-parts}
+ L\le V^++\sum_{p\in\mathcal H}\log p
+      +O((\epsilon+\delta)P)+o_{\epsilon,\delta}(P).
+\end{equation}
+Here and in what follows the coefficient of $(\epsilon+\delta)P$ is
+absolute. The sum in \eqref{eq:h-parts} is $O_{\epsilon,\delta}(P)$
+by the cardinality bound.
+
+\paragraph{Stability of the density estimate.}
+We detail the precision needed from near equality. With $P_i$ as in
+\eqref{eq:payment}, put $R_i^*=\sum R_p$ over powers assigned to $i$,
+and $E_i=(P_i-R_i^*)_+$. The total negative part of $P_i-R_i^*$ is
+$O(\delta P)$ by the singleton estimate. Keeping the unused density
+and the positive parts in the preceding proof gives
+\begin{equation}\label{eq:stability}
+ \lambda t\left(K-\sum_i\gamma_i/d_i\right)+\sum_i E_i
+       =O_{\epsilon,\delta}(P).
+\end{equation}
+Indeed these quantities can be added to the left side of
+\eqref{eq:h-parts}, and Proposition~\ref{prop:pack} gives
+$L\ge V^+-o(P)$. Both terms are nonnegative.
+
+Choose $M=(8h)^2$ in the definition of $U$ from the outset. Then for
+a multiple $P_i\ge2 R_i^*$, so the sum of $P_i$ over multiples is
+$O_{\epsilon,\delta}(P)$. Nonisolated singletons assigned no power
+have the same bound. Any remaining singleton whose assigned power has
+exponent at least two has $p\le64P$ or $P_i\ge 2\log n$ for large $n$,
+by \eqref{eq:dilate}. The former contribute
+$O(\pi(64P)\log n+\sum E_i)=O_{\epsilon,\delta}(P)$, and in the
+latter case $P_i\le 2E_i$. Thus all these rows together have total
+price $O_{\epsilon,\delta}(P)$. Their number is $o_{\epsilon,\delta}(m)$
+as well. Indeed, every retained modulus represents at least one reduced
+prime power above $T$ and
+\[
+ P_i\ge2\lambda\sqrt{t\gamma_i Q_i}
+       \gg_{\epsilon,\delta} x^{-1/4}\ell.
+\]
+For this last bound use $Q_i\ge T$, $\gamma_i\ge1/2$ on singletons,
+$Q_i\ge T^2$, $\gamma_i\gg_{\epsilon,\delta}1/T$ on multiples, and
+$\lambda\sqrt{t}\sim\ell/(2P)$ when $s\to\infty$.
+
+Consider the isolated singletons with reduced power $p$ to exponent one.
+Those with $p\in\mathcal H$ have total price $O_{\epsilon,\delta}(P)$
+by their number and \eqref{eq:stability}. All others have
+$m_i=p d_i$. For a fixed $0<\eta<1/4$ retain only
+\begin{equation}\label{eq:typical}
+ \eta x\le p\le 2x,\qquad
+ \tfrac12\sqrt{t/p}\le d_i\le 2\sqrt{t/p}.
+\end{equation}
+Call this set of rows $I$. We claim
+\begin{align}
+ |I|&\le(1+o(1))m,\quad
+ \#\{\text{original representatives outside } I\}
+             \le O(\eta m)+o_{\epsilon,\delta,\eta}(m),\label{eq:n-normal}\\
+ \sum_{i\in I}1/d_i&\ge K\left(1-O(\eta^{3/2})
+                        -o_{\epsilon,\delta,\eta}(1)\right).
+ \label{eq:d-normal}
+\end{align}
+To verify these estimates, $p<\eta x$ accounts for at most $\pi(\eta x)$
+rows and has total assigned value
+$\sum R_p\le\pi(\eta x)\lambda w_t(\eta x)=O(\eta^{3/2}x)$.
+For each fixed $\xi>0$, primes $p\ge(1+\xi)x$ have
+$\lambda w_t(p)-\log p\gg_\xi\ell$, by monotonicity of
+$w_t(p)/\log p$ and $w_t((1+\xi)x)/w_t(x)\to\sqrt{1+\xi}$.
+They therefore account for only $O_{\epsilon,\delta,\xi}(P/\ell)$
+rows and $O_{\epsilon,\delta,\xi}(P)$ total price. This also proves
+the first bound in \eqref{eq:n-normal} by letting $\xi\downarrow0$.
+In the indicated prime range, a failure of the denominator condition
+in \eqref{eq:typical} costs $\gg_\eta\ell$ in $E_i$, since for
+$y=d_i/\sqrt{t/p}$ one has
+\[
+ pd_i+t/d_i=\sqrt{tp}(y+1/y),\qquad
+ w_t(p)\le2\sqrt{tp}+p .
+\]
+Rows removed before assigning prices could only have represented
+primes in $\mathcal H$. This proves the counting bounds.
+For the density bound use \eqref{eq:stability},
+$\lambda tK\asymp x$, and $\lambda t\gamma_i/d_i\le P_i$ on
+all omitted priced rows. The constants multiplying the displayed powers
+of $\eta$ are absolute.
+
+\paragraph{Projecting a shared prime.}
+For $i\in I$, \eqref{eq:typical} gives
+$d_i\le 2A/\sqrt\eta=o(T^2)$. Each such $d_i$ is divisible by at most
+one prime in $\mathcal H$, and then only once. Write
+$I_p=\{i\in I:p\mid d_i\}$ for $p\in\mathcal H$. These sets are disjoint.
+After removing the private prime from each row of $I$, for any nonempty
+$I_p$ we may either keep its rows as they stand or keep only one row,
+projecting out $p$ as well. These choices can be made independently,
+since the extra primes removed are now private to the selected rows.
+Lemma~\ref{lem:proj} yields
+\begin{align*}
+ K-\sum_{i\in I}d_i^{-1}
+ &\ge \sum_{\substack{p\in\mathcal H\\I_p\ne\varnothing}}
+ \left(p\max_{i\in I_p}d_i^{-1}-\sum_{i\in I_p}d_i^{-1}\right)_+\\
+ &\ge \frac{\sqrt\eta}{2A}
+      \sum_{\substack{p\in\mathcal H\\I_p\ne\varnothing}}(p-|I_p|)_+.
+\end{align*}
+By \eqref{eq:n-normal}, \eqref{eq:d-normal} and $AK\asymp m$, this gives
+\[
+ \sum_{\substack{p\in\mathcal H\\I_p\ne\varnothing}}p
+     \le (1+O(\eta)+o_{\epsilon,\delta,\eta}(1))m .
+\]
+A set of distinct primes of sum at most $Y$ has logarithmic product
+at most $(1+o(1))\sqrt{Y\log Y}$. For example, use the monotonicity of
+$(\log u)/u$ for $u>\ee$ with cutoff $\sqrt{Y\log Y}$ and the prime
+number theorem, adding $O(1)$ for the prime $2$. Hence the last
+display bounds the corresponding log product by
+$(1+O(\eta)+o_{\epsilon,\delta,\eta}(1))P$.
+
+Primes in $\mathcal H$ with $I_p=\varnothing$ use more than $U$
+incidences outside $I$. By \eqref{eq:n-normal} their total log product
+is $O_{\epsilon,\delta}(\eta P)+o_{\epsilon,\delta,\eta}(P)$.
+First let $\eta\downarrow0$ after taking the limit superior in $n$.
+Then let $\epsilon,\delta\downarrow0$ in \eqref{eq:h-parts}.
+\end{proof}
+\section{Attaining the extra term at small ambiguity}\label{sec:sparse}
+
+The preceding upper bound allows one more power of each prime up to
+about $\sqrt x$. Can all those powers coexist? The following theorem
+answers this question when $k$ grows sufficiently slowly, in particular
+for every fixed positive $k$.
+\begin{theorem}[Small ambiguity]\label{thm:forth}
+If $k=o(n^{1/5}(\log n)^{-4/5})$, then
+\begin{equation}\label{eq:five}
+ H=V^++(1+o(1))\sqrt V
+   = V+\left(\tfrac54+o(1)\right)\sqrt V .
+\end{equation}
+\end{theorem}
+
+We give details of the construction. The precision in this result is
+relative to the finite prime optimum $V$. Replacing that optimum by a
+first-order asymptotic would obscure the entire correction.
+
+\subsection{Two scales of primes}
+In this section use the cutoff $x$ of the prime optimum $V$ and let
+\[
+ P=\sqrt x,\quad \ell=\log x,\quad m=x/\ell,\quad
+ S=\sum_{p\le x}\sqrt p,\quad T_0=S/k,\quad
+ D_0=T_0/P,\quad B_0=D_0/P.
+\]
+By \eqref{eq:budgets} and the prime number theorem,
+$D_0\sim 2x/(3k\ell)$, $B_0\to\infty$, $K=k$ and
+\begin{equation}\label{eq:base}
+ V=\theta(x)+O(\ell),\quad S\le\sqrt{nk}+O(P),\quad
+ T_0^2 k\le n(1+O(\ell/x)).
+\end{equation}
+Indeed Cauchy--Schwarz bounds the sum of the square roots of the selected
+primes counted with their fractional masses by $\sqrt{nk}$. Only a
+possible boundary prime and primes at most $\ee^3$ need to be added.
+For an item of value $\log q$, with $q$ a prime or prime square, the
+desired denominator will be $T_0/\sqrt q$.
+
+We use a consequence of the prime number theorem in almost all short
+intervals. We state the needed form to clarify how little uniformity is
+required.
+\begin{lemma}[Partition estimate]\label{lem:bins}
+Fix $0<a<b$. For a partition of $[aY,bY]$ into $O(Y^{3/5})$
+intervals $J$, with endpoints assigned consistently, one has
+\begin{equation}\label{eq:partition}
+ \sum_J\left|\#\{p\in J\}-\frac{|J|}{\log Y}\right|=o(Y/\log Y).
+\end{equation}
+The same holds for disjoint intervals in this range and, with the
+appropriate integral, for counts weighted by a fixed continuous function
+of $p/Y$.
+\end{lemma}
+\begin{proof}
+For $y$ in this range outside a set of measure $o(Y)$, the number of
+primes in $(y,y+y^{3/8}]$ is $(1+o(1))y^{3/8}/\log Y$.
+This follows from the prime number theorem in almost all short
+intervals~\cite[Theorem 1.1(ii) and the discussion after Table 1]{GT}.
+In passing from the von Mangoldt sum to the prime count, the higher powers
+contribute $O(\log^2 Y)$ on each such interval. For each exponent at
+least two the spacing of consecutive powers there is $\gg\sqrt Y$.
+
+For each $J$ integrate this count divided by $y^{3/8}$ over good
+starting points with the short interval inside $J$. Each prime in $J$
+contributes at most $1+o(1)$, since $y/p=1+O(Y^{-5/8})$ whenever it
+contributes. The total length removed at right endpoints is
+$O(Y^{3/5+3/8})=o(Y)$. Thus the sum of the deficits in
+\eqref{eq:partition} is $o(Y/\log Y)$. The ordinary prime number
+theorem on the entire range gives the same estimate for the surpluses.
+Extra intervals may be added to fill gaps. For the weighted assertion
+approximate the weight uniformly by a step function, splitting at its
+fixed breakpoints, and then let the approximation error tend to zero.
+\end{proof}
+
+\begin{lemma}[Assignment of primes]\label{lem:reflect}
+Fix a sufficiently small $0<\varepsilon<1/10$. For all sufficiently
+large $n$ one can choose a set $\mathcal P$ of primes $p$ with
+$v_p=p^2/x\in[\varepsilon^2,1-\varepsilon]$, integers $b_p$ and
+disjoint sets $J_p$ of $p-1$ primes $q$ each, with the following
+properties.
+\begin{enumerate}
+\item The omitted primes have
+$\sum_{p\le P,\ p\notin\mathcal P}\log p\le O(\varepsilon P)+o_\varepsilon(P)$
+with an absolute constant in the first term.
+\item There is a power of two $b_0\to\infty$ with $b_0=o(B_0)$.
+All $b_p$ are multiples of $b_0$ of order $\asymp_\varepsilon B_0$.
+The primes with any one $b_p=b$ can be partitioned into groups
+of $b/b_0$ primes. Moreover
+$\sum_{p\in\mathcal P}1/b_p\le (1-c_\varepsilon)k$
+for some $c_\varepsilon>0$.
+\item Put $u_p=(B_0/b_p)^2/v_p$. Then $u_p$ and $v_p$ belong to a
+common interval $[a,b]\subset[\varepsilon^2,1-\varepsilon]$ with
+$b/a\le1+\varepsilon^2$. All $q\in J_p$ have $q/x$ in this interval
+and
+\[
+ |q/x-u_p|\le2x^{-3/10}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take $b_0$ a power of two between $\sqrt{B_0}/2$ and $\sqrt{B_0}$.
+Partition $[\varepsilon^2,1-\varepsilon]$ into finitely many intervals
+$[a,b]$ as in the statement, with $1/4$ among the endpoints. Work
+in one such interval. Round $B_0/\sqrt{ab}$ to a nearest multiple $g$
+of $b_0$. For $v=p^2/x$ in $[a,b]$ set $b_p=g$ and map
+\[
+ v\longmapsto u=\frac{(B_0/g)^2}{v}.
+\]
+In the limit this map exchanges the endpoints. Discard the primes that
+map outside the interval, losing $o_\varepsilon(P/\ell)$ primes by
+the ordinary prime number theorem and $(B_0/g)^2\to ab$.
+
+Divide the target interval in $u$ into cells $E$ with lengths between
+$x^{-3/10}$ and $2x^{-3/10}$. The number of available primes $q$
+with $q/x\in E$ is $m|E|$ up to errors whose absolute sum is
+$o_\varepsilon(m)$ by Lemma~\ref{lem:bins} with $Y=x$. Count demand in
+each cell by summing $p$ over primes mapped there. Apply the weighted
+version of the lemma with $Y=P$ to the inverse images in $p/P$. There
+are $O_\varepsilon(P^{3/5})$ such intervals. The substitution
+$v=(p/P)^2$ gives the limiting density $m\dd v$, since
+$P^2/\log P=2m$. Thus the demand in each cell is
+\[
+ m\int_E \mathbf{1}_{[a,b]}\big((B_0/g)^2/u\big)
+                 \frac{(B_0/g)^2}{u^2}\dd u
+\]
+up to errors with total absolute value $o_\varepsilon(m)$. The integrand
+is bounded by $1+2\varepsilon^2$ for large $n$.
+
+Whenever a cell has too much demand, remove whole primes $p$ until
+enough primes $q$ are available. The overshoot per cell is at most $P$.
+Over all intervals the total removed demand is at most
+$2\varepsilon^2m+o_\varepsilon(m)$, since $Px^{3/10}=o(m)$.
+Each removed prime is at least $\varepsilon P$, so the log product
+lost here is $O(\varepsilon P)+o_\varepsilon(P)$. In each original
+interval discard fewer than $g/b_0=O_\varepsilon(B_0/b_0)$ further
+primes to form complete groups. This costs $o_\varepsilon(P)$ in log
+product since $B_0=O(P/\ell)$. The two ends omitted from $(0,1]$
+also cost $O(\varepsilon P)+o_\varepsilon(P)$ by the prime number
+theorem. We can now assign $p-1$ distinct available primes to each
+retained $p$.
+
+Finally, for $q\in J_p$,
+\begin{equation}\label{eq:fit}
+ \frac{b_p p\sqrt q}{T_0}=\sqrt{(q/x)/u_p}
+                   =1+O_\varepsilon(x^{-3/10}).
+\end{equation}
+Thus $\sum_p(p-1)/(b_p p)$ is at most
+$((1-\varepsilon)^{3/2}+o_\varepsilon(1))k$, by summing
+$\sqrt q/T_0$ over primes $q\le(1-\varepsilon)x$.
+The remaining sum $\sum_p1/(b_p p)$ is $O(k/P)$, since
+$1/(b_p p)=\sqrt{u_p}/D_0\le1/D_0$ and $|\mathcal P|\le\pi(P)$.
+\end{proof}
+
+\subsection{Using a prime in both the denominator and the period}
+\begin{proof}[Proof of Theorem~\ref{thm:forth}]
+The upper estimate follows from Theorems~\ref{thm:square}
+and~\ref{thm:shared-upper}, Lemma~\ref{lem:cycle} and the fact that
+$B_0\to\infty$ puts us at $s_r=\infty$. For the converse fix
+$\varepsilon$ as in Lemma~\ref{lem:reflect}. Start with one item per
+prime up to $x$, remove the primes at most $P/\sqrt\ell$, and remove
+\begin{equation}\label{eq:reserve}
+ \left\lceil(1/4+\varepsilon)P/\ell\right\rceil
+\end{equation}
+of the largest primes. These last primes exceed $(1-\varepsilon)x$ for
+large $n$, so the assignment in Lemma~\ref{lem:reflect} remains available.
+For each $p\in\mathcal P$ with $p\le P/2$, replace its item $q=p$ by
+$q=p^2$. Keep $q=p$ at the other members of $\mathcal P$.
+If $S'$ denotes the sum of $\sqrt q$ over all these items, then
+\begin{equation}\label{eq:slack}
+ S-O(x/\ell)\le S'\le S-(\varepsilon+o_\varepsilon(1))x/\ell.
+\end{equation}
+Indeed $\sum_{p\le P/2}p\sim x/(4\ell)$, while the largest primes
+removed in \eqref{eq:reserve} are all $(1+o(1))x$. The small primes
+removed cost $o(x/\ell)$ in the square-root sum.
+
+\paragraph{Assigning congruences.}
+Take $k$ copies of all the classes modulo $b_0$. For a group of
+$b/b_0$ primes with $b_p=b$, allocate a single class in one copy
+and split it into $b/b_0$ classes modulo $b$, one for each $p$.
+There are enough classes by Lemma~\ref{lem:reflect}. For this $p$
+refine its class into $p$ classes modulo $b_p p$, giving $p-1$ to the
+primes in $J_p$. The remaining class is used as follows.
+\begin{itemize}
+\item If $p\le P/2$, assign it to the item $q=p^2$ with denominator
+$e=b_p p$. Its eventual modulus $qe=b_p p^3$ contains a cube.
+\item If $p>P/2$, split it further into $f=\lceil\varepsilon^{-2}\rceil$
+classes modulo $e=f b_p p$. One goes to $q=p$ and gives the modulus
+$f b_p p^2$. Assign the other $f-1$ classes to distinct previously
+unused primes $q$ with $q/x\in[a/f^2,b/f^2]$, where $[a,b]$ is the
+interval of the group. For fixed $\varepsilon$, these are fixed positive
+intervals below $\varepsilon^2$, and each supplies $\gg_\varepsilon m$
+primes. Only $O_\varepsilon(P/\ell)$ such primes are needed.
+\end{itemize}
+For large $n$ these assignments are all disjoint within each copy.
+In the preceding description a denominator $e$ still means a class
+to be refined to a single class modulo $qe$.
+
+\paragraph{Balancing the two costs.}
+For each assigned pair put $w=\sqrt q/T_0$. The identity
+\begin{equation}\label{eq:energy}
+ \frac{qe}{T_0^2}+\frac1e-2w=\frac{(1-ew)^2}{e}
+\end{equation}
+makes the necessary accuracy explicit. Let $J$ be the set of assigned
+items and $K_1=\sum_{J}1/e=\sum_{p\in\mathcal P}1/b_p$.
+Equation~\eqref{eq:fit} bounds the relative error $|1-ew|$ for every
+$q\in J_p$ by $O_\varepsilon(x^{-3/10})$. At a cube,
+$ew=b_p p^2/T_0=\sqrt{v_p/u_p}$, within $O(\varepsilon^2)$ of one.
+The same relative bound holds for the $f-1$ extra primes, by their
+choice. On the one class assigned to $q=p$ for $p>P/2$, we have
+$ew=O_\varepsilon(x^{-1/4})$, and its fraction of the final class
+is $1/f\le\varepsilon^2$. Since
+$\sum_{p\in\mathcal P}1/(b_p p)=O(k/P)$ with an absolute constant,
+\begin{align}
+ \sum_J\frac{(1-ew)^2}{e}
+   &\le O(\varepsilon^2 k/P)+o_\varepsilon(k/P),\label{eq:penalty}\\
+ \left|\sum_J (1/e-w)\right|
+   &=O_\varepsilon(kx^{-3/10}).\label{eq:linear}
+\end{align}
+For the first estimate use $x^{-6/10}=o(1/P)$ on the ordinary
+assigned primes. For the second use the absolute relative errors
+directly.
+
+There remains capacity $K_2=k-K_1\ge c_\varepsilon k$, an integer
+multiple of $1/b_0$. On the remaining items take real denominators
+$e=T_2/\sqrt q$ with
+$T_2=(S'-\sum_J\sqrt q)/K_2$, so their total density is $K_2$.
+By \eqref{eq:slack} and \eqref{eq:linear},
+$T_2/T_0=1+O_\varepsilon(x^{-3/10})$. Their contribution to the
+right of \eqref{eq:energy} is $o_\varepsilon(k/P)$. Summing that
+identity now gives
+\[
+ \frac{\sum qe}{T_0^2}
+ \le k-\frac{(2\varepsilon+o_\varepsilon(1))x}{\ell T_0}
+       +O(\varepsilon^2 k/P)+o_\varepsilon(k/P).
+\]
+As $x/(\ell T_0)\sim 3k/(2P)$, for every sufficiently small fixed
+$\varepsilon$ the state cost is at most $n(1-c\varepsilon/P)$ for
+some absolute $c>0$, by \eqref{eq:base}.
+
+\paragraph{Rounding on the unused classes.}
+Round only the remaining items. Use $R=\lceil x^{1/3}\rceil$ and
+a power of two $b_*$ with
+$D_0/(2R)\le b_*\le D_0/R$. It is a multiple of $b_0$ for
+large $n$, since $D_0/(R b_0)\to\infty$. Each remaining real
+denominator satisfies $e/b_*\gg R$. The grid and reciprocal interpolation
+of Proposition~\ref{prop:pack} leave density unchanged and increase
+state cost by $O(n/R^2)=o(n/P)$. This fits within the slack, reserving
+one initial state. As before, maximize the retained value over these
+rounded choices and a zero option, and discard at most two fractional
+groups. Lemma~\ref{lem:group} now applies with $b_*K_2$ available
+classes modulo $b_*$, obtained by refining all unused classes modulo
+$b_0$. Its proof uses only the number of available classes. Since
+$m/(b_*K_2)=O_\varepsilon(R)$, the total loss at rounding and grouping
+is $O_\varepsilon(R\ell^2)=o_\varepsilon(P)$ in log product.
+
+\paragraph{Verifying the period.}
+For an item based on a prime outside $\mathcal P$, intersect its assigned
+class with $z\equiv0\pmod q$. For $p\in\mathcal P$ lift its assigned
+class modulo $e$ arbitrarily to one class modulo $qe$. Here $p$
+already divides $e$ once. All factors of $b_p$, $f$, $b_0$ and the
+remaining grid denominators are below $P/\sqrt\ell$ for sufficiently
+large $n$. For $b_p$ this uses $B_0=O(P/\ell)$.
+Consequently each underlying prime has a unique modulus exhibiting
+its full power, and every other modulus has strictly smaller exponent.
+The full power is $p^3$ or $p^2$ for $p\in\mathcal P$, and $q$ for the
+ordinary prime items.
+
+For completeness, let $r$ be a proposed eventual period lacking one
+of the full powers. Choose $z$ in its distinguished class. For each
+other underlying prime, select the highest digit of $z$ modulo its
+full power so that $z+r$ avoids the corresponding distinguished class.
+That digit is free since the exponent in the chosen modulus is smaller.
+At most one digit value is forbidden. These choices are jointly possible
+by the Chinese remainder theorem, and $z$ can be arbitrarily large.
+The shift fails the initially chosen class as well. Thus the least
+eventual period is divisible by the product of the full powers.
+The cycles from Lemma~\ref{lem:preserve} realize the classes with the
+same overlap bound.
+
+The logarithm of this product is at least
+\begin{align*}
+ \theta(x)&-(1/4+\varepsilon+o_\varepsilon(1))P
+    +\sum_{p\in\mathcal P}\log p
+    +\sum_{\substack{p\in\mathcal P\\p\le P/2}}\log p-o_\varepsilon(P)\\
+ &\ge V+\big(5/4-O(\varepsilon)-o_\varepsilon(1)\big)P .
+\end{align*}
+Here the two positive sums contribute $P$ and $P/2$ up to
+$O(\varepsilon P)+o_\varepsilon(P)$, respectively. Letting
+$\varepsilon\downarrow0$ proves the theorem.
+\end{proof}
+\section{The intermediate scale for the correction term}\label{sec:critical}
+
+Write $\kappa_n=n^{1/5}(\log n)^{-4/5}$. Suppose that
+$k/\kappa_n\to\alpha\in(0,\infty)$. For either optimum, put
+$P=\sqrt x$, $\ell=\log x$, $m=x/\ell$. Theorem~\ref{thm:leading}
+and \eqref{eq:budgets} give
+\begin{equation}\label{eq:critical-b}
+ \frac{\sqrt t}{x}\ \longrightarrow\
+ b=\left(\frac53\right)^{2/3}\alpha^{-5/6},\qquad
+ k\sim\frac{2P}{3b\ell}.
+\end{equation}
+In particular $s\to\infty$. The quantities $T_0,D_0,B_0$ from
+Section~\ref{sec:sparse} satisfy $T_0/x=B_0\to b$ when defined from
+the prime optimum. In this range the factors $b_p$ used in
+Lemma~\ref{lem:reflect} would remain bounded on compact intervals of
+$p/P$. Rounding them can change the limiting answer.
+
+\subsection{An extremal problem on the positive real line}
+
+A prime $p=zP$ that occurs often can appear in an ordinary denominator
+$hp$ with $h\in\N$. For near equality in the price bound, an ordinary
+prime $q$ assigned to this denominator must have
+\[
+ \frac qx\approx u_h(z),\qquad u_h(z)=\frac{b^2}{h^2z^2}.
+\]
+There are $p$ possible digits modulo $p$. A special digit used to record
+$p^3$ needs room in those ordinary classes. We express the condition by
+a covering of a residue class.
+
+\begin{definition}[Types and admissible measures]\label{def:types}
+There are two kinds of types $\tau$.
+\begin{enumerate}
+\item A square type consists of one positive integer $h$, with list
+$H_\tau=(h)$.
+\item A cube type consists of $a\in\N$ and a finite nonempty list
+$H_\tau=(h_1,\ldots,h_d)$ of positive integers, with repetitions
+allowed. There must exist residues $r_i$ for which
+\begin{equation}\label{eq:cover}
+ a\Z\ \subseteq\ \bigcup_{i=1}^d (r_i+h_i\Z).
+\end{equation}
+A translated class on the left is equivalent by translation.
+\end{enumerate}
+For $z>0$ define
+\begin{align}
+ g_a(z)&=z^3a/b+b/(za),\qquad g_a(z)\ge2z,\label{eq:gc}\\
+ \Gamma_\tau(z)&=\min(1,2z)+
+ \begin{cases}
+  0&\text{for a square},\\
+  (1-g_a(z))_+&\text{for a cube}.
+ \end{cases}\label{eq:gamma}
+\end{align}
+Let $\nu_\tau$ be finite nonnegative Borel measures on $(0,\infty)$,
+one per type, with only finitely many nonzero. Require
+\begin{align}
+ &\sum_\tau\nu_\tau\le\dd z,\qquad
+ u_h(z)\le1\quad(\nu_\tau\text{-almost everywhere},\ h\in H_\tau),
+ \label{eq:supply}\\
+ &\sum_\tau\int 2z\sum_{h\in H_\tau}\varphi(u_h(z))\dd\nu_\tau(z)
+ \le\int_0^1\varphi(u)\dd u
+ \label{eq:demand}
+\end{align}
+for every nonnegative continuous $\varphi$ on $[0,1]$. The inequality
+between measures in \eqref{eq:supply} uses Lebesgue measure. Define
+\[
+ \mathcal J(b)=\sup\sum_\tau\int\Gamma_\tau(z)\dd\nu_\tau(z)
+\]
+over these measures. In \eqref{eq:demand}, repeated entries count
+separately.
+\end{definition}
+
+An interpretation of the normalization is useful. Each prime near
+$zP$ has mass $\ell/(2P)$ in \eqref{eq:supply}. A full set of $p$
+ordinary primes occupies $p/m=2z\cdot\ell/(2P)$ of the supply of primes
+near $x$. The term $\min(1,2z)$ credits an additional factor $p$ and
+subtracts the ordinary square benefit already present in $V^+$. For a
+cube, $g_a(z)$ is the price of the distinguished class in units of
+$\ell/2$.
+
+\begin{theorem}[Intermediate coefficient]\label{thm:crit}
+With \eqref{eq:critical-b}, one has
+\[
+ H=V^++\big(\mathcal J(b)+o(1)\big)\sqrt V
+   =V+\big(\tfrac14+\mathcal J(b)+o(1)\big)\sqrt V .
+\]
+This is a variational characterization. It does not require that the
+supremum be attained by a finite list of types.
+\end{theorem}
+
+\subsection{From a list of progressions to admissible measures}
+\begin{lemma}[Finite covers]\label{lem:cover}
+Fix $d_0,a_0\in\N$. Among unions of at most $d_0$ residue classes and
+target classes modulo $a\le a_0$, the density of the uncovered part of
+the target, if positive, is bounded below by a positive constant depending
+only on $d_0,a_0$. Moreover, whenever the target is covered there is a
+subcover using only moduli at most a constant depending only on $d_0,a_0$.
+\end{lemma}
+\begin{proof}
+Otherwise take a contradicting sequence. On a subsequence the target and
+list length are fixed, and each class either is fixed or has modulus
+tending to infinity. The latter classes have total density tending to
+zero. The fixed classes must cover the target, since any nonempty
+periodic remainder has positive density. This contradicts either a
+positive uncovered part or the absence of a bounded subcover.
+\end{proof}
+
+\begin{proof}[Upper estimate in Theorem~\ref{thm:crit}]
+Use the power optimum and the representatives, prices, and sets
+$\mathcal H,\mathcal B,I$ in the proof of
+Theorem~\ref{thm:shared-upper}. All estimates in that proof still apply.
+We first localize $z=p/P$ to a fixed compact interval $[r,R]$ with
+$0<r<1<R$. For primes in $\mathcal H\setminus\mathcal B$ outside this
+interval the sum of $\log p$ in \eqref{eq:h-parts} is bounded by
+\begin{equation}\label{eq:tails}
+ O((r+1/R)P)+O_{\epsilon,\delta}(\eta P)
+       +o_{\epsilon,\delta,\eta,r,R}(P).
+\end{equation}
+Use $\theta(rP)$ at the lower end and the sum bound on primes with
+$I_p\ne\varnothing$ at the upper end. Empty sets $I_p$ were estimated
+at the end of that proof. Take $\epsilon<r$.
+
+\paragraph{A more precise charge.}
+For primes in this compact interval,
+\begin{equation}\label{eq:sigma}
+ \sigma_p=\frac{\ell}{2}\big(1+(1-2z)_++o(1)\big)
+\end{equation}
+uniformly, by \eqref{eq:critical-b}, \eqref{eq:bounds} and the cutoff.
+Indeed the linear power costs $o(\ell)$ in dual price, the square
+costs $(z+o(1))\ell$, and the cube is beyond the cutoff. In
+\eqref{eq:h-parts} we may replace the charge $\log p$ at each such
+frequent prime by $(\ell/2)(\Gamma_p+o(1))$ up to the error specified
+below. If its full exponent is at most two, take
+$\Gamma_p=\min(1,2z)$, since even the entire contribution
+$2\log p$ minus \eqref{eq:sigma} is at most this charge. No row price
+is needed for this prime.
+
+For exponent at least three, write its representative as $p^3 a$.
+If $a$ exceeds a sufficiently large constant $a_0=a_0(r,R,b)$, then
+$\lambda p^3a\ge h\log n$, with $h=8$ the incidence bound in
+Theorem~\ref{thm:shared-upper}. Such a row pays the entire log powers
+of all its assigned primes. We can still use the square charge for $p$.
+For bounded $a$ the row is a singleton with reduced power $p^2$,
+and no other power is assigned to it. Its price satisfies
+\[
+ P_i\ge \lambda(p^3a+t/(pa))-\delta\lambda t/(pa)
+   \ge(\ell/2)\big(g_a(z)-O_{r,R,b}(\delta)-o(1)\big).
+\]
+Subtracting this and \eqref{eq:sigma} from $3\log p$ gives the charge
+$\Gamma_p=\min(1,2z)+(1-g_a(z))_+$, up to
+$O_{r,R,b}(\delta)+o(1)$ in units of $\ell/2$.
+Use the cube designation only when $g_a(z)<1$. Thus we have refined
+\eqref{eq:h-parts} using the same price sum \eqref{eq:payment}.
+There is no double counting, since the bounded-$a$ rows used in this
+refinement pay only their own power. The additional error is
+$O_{r,R,b}(\delta P)+o_{r,R,b}(P)$ by the prime number theorem.
+
+\paragraph{Choosing a digit.}
+Omit the primes with $I_p=\varnothing$, at the cost already allowed in
+\eqref{eq:tails}. For every remaining frequent prime in the compact
+interval, write $d_i=ph_i$ on $I_p$. For fixed $\epsilon,\eta,r,b$
+all the $h_i$ are bounded, by \eqref{eq:typical} and
+\eqref{eq:critical-b}. Project the private prime out of each row of
+$I$. Also include, for each cube designation, its special row $p^3a$
+projected onto $pa$. Lemma~\ref{lem:proj} applies, since each ordinary
+private prime occurs just once in this subfamily and each special $p$
+occurs elsewhere to exponent at most one. All $h_i$ and $a$ here are
+coprime to all these frequent primes for sufficiently large $n$.
+
+For a fixed $p$ and residue $j$ modulo $p$, let $F_{pj}(y)$ be the
+number of its projected ordinary classes matching digit $j$ and
+the remaining coordinate $y$ modulo their $h_i$. Write $F^*_{pj}$
+for the same count including the special projected class, if any.
+Write $\mathbb E_y$ for the mean over a common period in the other
+coordinates. The digits modulo the different $p$ can be chosen
+independently for each $y$, by the Chinese remainder theorem.
+All other ordinary rows in $I$ are independent of these digits.
+It follows that
+\begin{equation}\label{eq:max-loss}
+ \sum_p\mathbb E_y\left(\max_j F^*_{pj}(y)
+                  -\frac1p\sum_j F_{pj}(y)\right)
+ \le K-\sum_{i\in I}1/d_i
+ \le (O(\eta^{3/2})+o(1))k .
+\end{equation}
+Include in the period for $y$ the denominators of ordinary rows outside
+the selected $I_p$ as well. These are coprime to the selected primes.
+
+Choose a uniform digit for each $p$. Its list consists of the $h_i$
+from the ordinary rows at that digit. For a square, retain just one
+entry if possible. An empty list loses at least $c_{r,b}\sqrt\eta$
+in the corresponding mean deficit of \eqref{eq:max-loss}, since
+$I_p\ne\varnothing$ and $h_i=O_{r,b}(1/\sqrt\eta)$.
+For a cube, the uncovered density of its special residue class modulo
+$a$ in the chosen list is at most the corresponding mean deficit.
+The expected total list length is
+$\sum_p |I_p|/p\le(1+o(1))m/(rP)$. Discard lists longer than $d_0$.
+In units of mass $\ell/(2P)$ their total expected loss is $O(1/(rd_0))$.
+By Lemma~\ref{lem:cover}, for the remaining lists the expected mass
+lost by discarding noncovers and empty lists tends to zero as
+$\eta\downarrow0$ after $n\to\infty$, with $d_0,r,R,\epsilon,\delta$
+fixed. This follows from \eqref{eq:max-loss} since $k\asymp P/\ell$.
+Translate the special class to zero and keep a covering sublist.
+For each fixed $\eta$ only finitely many types can now occur.
+
+\paragraph{Passing to measures.}
+Give each retained type at $z=p/P$ mass $\ell/(2P)$ times its selection
+probability. Along a subsequence attaining the upper limit take weak
+limits of these finitely many measures on $[r,R]$. Their sum is dominated
+by $\dd z$ by the prime number theorem. To verify \eqref{eq:demand},
+each row of $I_p$ contributes at most
+\[
+ \frac{\ell}{2P}\,2z\,\frac1p=\frac1m
+\]
+to the image measure at $u_{h_i}(z)$. Except for $o(m)$ rows, the
+ordinary prime $q$ in the row satisfies
+$q/x=u_{h_i}(z)+o(1)$. More explicitly, for every fixed tolerance
+the number of violations is $o(m)$. Indeed \eqref{eq:stability} and
+the identity involving $y+1/y$ after \eqref{eq:n-normal} force
+$d_i/\sqrt{t/q}$ to approach one in this sense, since $q/x\ge\eta$,
+$t/x\to\infty$ and $d_i=ph_i$. Use \eqref{eq:critical-b} to conclude.
+The $q$ are distinct and only $o(m)$ can exceed $(1+\xi)x$ for
+any fixed $\xi>0$. The prime number theorem now bounds the limiting
+image measure by Lebesgue measure on $[0,1]$. This proves both the
+support condition and \eqref{eq:demand}.
+
+The gains are continuous on the compact interval, so the retained
+normalized gain is at most $\mathcal J(b)$ in the limit. First send
+$\eta$ to zero and $d_0$ to infinity, then $\epsilon,\delta$ to zero
+with $r,R$ fixed. Finally let $r\downarrow0$, $R\to\infty$ in
+\eqref{eq:tails}. This proves
+$\limsup (L-V^+)/P\le\mathcal J(b)$.
+\end{proof}
+
+\subsection{From admissible measures to cycles}
+\begin{proof}[Lower estimate in Theorem~\ref{thm:crit}]
+Fix any finite family of admissible measures. We may restrict it to
+a compact interval $[r,R]\subset(0,\infty)$ and to
+$u_h(z)\in[c,1-c]$ for some $c>0$, at arbitrarily small loss.
+Indeed there are finitely many entries $h$ and the measures are
+absolutely continuous. If a cube has $g_a(z)\ge1$, replace it there
+by a square with just one of its entries. This preserves the gain and
+can only decrease demand. Fix a small $\sigma>0$ and multiply all
+remaining measures by $1-\sigma$, retaining the notation $\nu_\tau$.
+Use $x,P,\ell,m,T_0,D_0,B_0$ from the prime optimum as in
+Section~\ref{sec:sparse}. In particular \eqref{eq:base} still holds
+and $B_0\to b$.
+
+\paragraph{Discretization.}
+Choose disjoint sets of primes $Q_\tau$ so that, with $\delta_z$ denoting
+a unit point mass, we have weak convergence
+\[
+ \frac{\ell}{2P}\sum_{p\in Q_\tau}\delta_{p/P}\longrightarrow\nu_\tau.
+\]
+ For each occurrence
+of $h\in H_\tau$ we also assign $p-1$ distinct ordinary primes $q$ with
+\begin{equation}\label{eq:ufit}
+ \left|\frac qx-\frac{B_0^2}{h^2(p/P)^2}\right|\le 2x^{-3/10}.
+\end{equation}
+All ordinary primes are used at most once. To prove this, partition the
+target $u$ range $[c/2,1-c/2]$ into cells of length between
+$x^{-3/10}$ and $2x^{-3/10}$. Split $[r,R]$ by a grid of that mesh
+and by the inverse images of all cell endpoints under the finitely
+many maps $z\mapsto B_0^2/(h^2 z^2)$. In each resulting interval $I$
+request $\lfloor(2P/\ell)\nu_\tau(I)\rfloor$ primes for each type.
+There are $O(x^{3/10})$ intervals. Lemma~\ref{lem:bins} with $Y=P$,
+and \eqref{eq:supply}, allow all requests with at most $o(P/\ell)$
+deletions. The rounding errors are also $o(P/\ell)$.
+
+The demand of each target cell, divided by $m$, is bounded by the
+left side of \eqref{eq:demand} on the cell with $b$ replaced by
+$B_0$, up to errors whose absolute sum tends to zero. In fact $p/m$
+is $(\ell/(2P))\,2z$, and replacing $z$ within each source interval
+incurs only the mesh error. Replacing $b$ by $B_0$ dilates all target
+positions by the same factor $(B_0/b)^2=1+o(1)$. Thus by the slack
+in \eqref{eq:demand} the cell bounds are at most
+$(1-\sigma/2)$ times their lengths, up to the stated errors. Reserve
+a fraction $\sigma/4$ of the ordinary primes in every cell, rounded
+down. Lemma~\ref{lem:bins} with $Y=x$ gives at most $o(m)$ total
+unmet demand. Delete whole selected $p$ until it fits. Each deletion
+removes at least $rP-1$ requests in the affected cell and overshoots
+by $O(P)$ at most, since the lists have bounded length. The total
+number deleted is $o(P/\ell)$. This proves the asserted discretization
+and leaves a positive supply on every fixed interior subinterval.
+Primes outside the target range are also unused at this stage.
+
+\paragraph{Fitting the congruences.}
+For each chosen $p$, fix residues $r_i$ witnessing \eqref{eq:cover}
+for its type, using residue zero for a square. We allow a common
+translation of all these classes and of the target class at that $p$.
+Let $B$ be a common multiple of all the $h_i$ and $a$ in the finite
+family. For each type distribute the translations evenly among the
+$B$ residues modulo $B$, up to a discrepancy of one in the counts.
+Consequently, at every integer the sum of the indicators of the
+translated ordinary classes differs by $O(1)$ from their mean
+\[
+ K_1=\sum_p\sum_{h\in H_{\tau(p)}}1/h.
+\]
+The constant here depends on the finite family. We have $K_1\le
+(1-\sigma/2)k$ for large $n$. Indeed
+\[
+ \frac{K_1}{k}\ \longrightarrow\
+ 3b\sum_\tau\int\sum_{h\in H_\tau}1/h\dd\nu_\tau(z)
+ \ \le\ 1-\sigma,
+\]
+by \eqref{eq:critical-b} and \eqref{eq:demand} with
+$\varphi(u)=\sqrt u$. The unused multiplicity at each residue modulo
+$B$ is therefore a nonnegative integer. It gives exactly $B(k-K_1)$
+available classes modulo $B$, with copies allowed.
+
+For each chosen $p$, refine every translated class modulo $h$ by the
+digit modulo $p$. Use the $p-1$ nonzero digits for the primes
+in \eqref{eq:ufit}, one prime per class with denominator $e=hp$.
+For digit zero perform the following operations.
+\begin{itemize}
+\item For a cube, the ordinary classes cover the translated class
+modulo $a$. Subdivide the ordinary classes modulo $B$. On each of the
+residues of the translated target remove one covering copy. Together
+the removed copies have exactly the indicator of the target. Use in
+their place the single target class with digit zero, denominator
+$e=ap$ and item $q=p^2$. Fill the other copies with fresh ordinary
+primes of denominator $Bp$.
+\item For a square with entry $h$, refine the zero digit into
+$f=\lceil\sigma^{-2}\rceil$ classes of denominator $fhp$.
+Use one for $q=p$ and the rest for fresh ordinary primes.
+\end{itemize}
+This preserves the indicator sum pointwise before the final refinements
+modulo $qe$. In particular no assumption of disjointness between the
+classes in \eqref{eq:cover} is needed. In both operations a fresh
+ordinary prime of denominator $jp$ can be chosen to satisfy
+$|jp\sqrt q/T_0-1|\le\sigma$. Indeed the target
+$B_0^2/(j^2 z^2)$ stays in a compact subinterval of $(0,1)$ for fixed
+parameters, since $j$ is a multiple of an ordinary entry and the
+family is finite. Every interval of the required fixed relative
+width contains $\gg_\sigma m$ available primes, with constants also
+depending on the fixed family. This follows by a finite subdivision
+and the reserved supply. Only $O_\sigma(P/\ell)$ primes are needed.
+We may keep a fixed interval just below $1$ unused.
+
+\paragraph{The exact cost of a cube.}
+Start from primes up to $x$ excluding primes up to $P/\sqrt\ell$.
+Write $\mathcal C$ for the chosen cube primes, $\mathcal S$ for the
+chosen square primes, and $\mathcal U$ for the unchosen primes left
+up to $P/2$. Use a squared item at every member of $\mathcal U$ and
+$\mathcal C$, and a linear item at all others. The set $\mathcal U$
+is handled by the ordinary rounding, without sharing its primes.
+Set $z_p=p/P$ and
+\[
+ g_{a,n}(z)=z^3a/B_0+B_0/(za),\qquad
+ N=\left\lceil \sum_{p\in\mathcal U}z_p+
+       \frac12\sum_{p\in\mathcal C}g_{a(p),n}(z_p)
+                       +\sigma P/\ell\right\rceil .
+\]
+Remove the $N$ largest primes, which are still available since
+$N=O(P/\ell)$. For a cube the penalty in \eqref{eq:energy} obeys
+the exact formula
+\begin{equation}\label{eq:cubecost}
+ p+\frac{T_0}{2}\frac{(1-ap^2/T_0)^2}{ap}
+      = \frac P2\,g_{a,n}(z_p).
+\end{equation}
+This is the reason for the factor $1/2$ in $N$.
+
+Here are details to verify both budgets. For the assigned items the
+total of $|1/e-\sqrt q/T_0|$ is
+$O_\sigma(kx^{-3/10}+k/P)$, using \eqref{eq:ufit} on the ordinary
+digits and bounded relative errors on the zero digits. The latter
+occupy total density $O(k/P)$, since the types are finite and
+$p\asymp P$. Apart from the cubes, the total penalty in
+\eqref{eq:energy} on assigned items is at most
+$O(\sigma^2 k/P)+o_\sigma(k/P)$. Here the constant on $\sigma^2$
+depends on the fixed compact range and the original family, independently
+of $\sigma$. Each square's exceptional item has only a $1/f$ fraction
+of its zero digit, and $fhp\sqrt p/T_0=o_\sigma(1)$.
+
+The total square-root sum differs from $S$ by $O(x/\ell)$. Assign
+real denominators proportional to $1/\sqrt q$ on all remaining items
+to fill density $k-K_1\ge\sigma k/2$. As in the proof of
+Theorem~\ref{thm:forth}, the proportionality constant is
+$T_0(1+O_\sigma(x^{-3/10}))$. This adds $o_\sigma(k/P)$ to the
+penalty. If $S'$ denotes the new square-root sum and $E$ the total
+penalty, \eqref{eq:cubecost} implies
+\[
+ S'-S+\frac{T_0}{2}E
+ \le -(\sigma-O(\sigma^2)-o_\sigma(1))\,x/\ell .
+\]
+Indeed a squared item increases the square-root sum by at most $p$,
+the deleted large primes remove $(1+o(1))NP$, and
+$T_0 k/P\asymp x/\ell$. Equation~\eqref{eq:energy} and \eqref{eq:base}
+now give a state cost at most $n(1-c'\sigma/P)$ for small fixed
+$\sigma$ and some $c'>0$. Apply the rounding on unused classes in
+Section~\ref{sec:sparse} with a base that is $B$ times a power of
+two between $D_0/(2\lceil x^{1/3}\rceil)$ and
+$D_0/\lceil x^{1/3}\rceil$. This is possible since $D_0\asymp P$.
+The additional state cost is $o(n/P)$ and the loss in log product is
+$o(P)$. All primes in the rounding denominators are below $P/\sqrt\ell$
+for large $n$, as are the prime factors of the fixed integers $a,h,B,f$.
+The same highest-digit argument as in Section~\ref{sec:sparse} verifies
+the period, including the unshared squared items.
+
+\paragraph{Value.}
+Relative to $\theta(x)$ the log product gains $\log p$ for every
+$p\in\mathcal U\cup\mathcal C$ and another $\log p$ for every
+$p\in\mathcal C\cup\mathcal S$, and loses $N\ell+o(P)$.
+If all primes up to $P/2$ were upgraded without sharing, the normalized
+gain after the charge $\ell\sum_{p\le P/2} z_p$ would tend to
+$\int_0^{1/2}(1-2z)\dd z=1/4$. The changes from this reference gain
+at each chosen prime, in units of $\ell/2$, are
+\[
+ \begin{cases}
+ 1-(1-2z)_++o(1)&\text{for a square},\\
+ 2-g_a(z)-(1-2z)_++o(1)&\text{for a cube}.
+ \end{cases}
+\]
+These are exactly \eqref{eq:gamma} up to $o(1)$ on the retained types.
+The removed small primes contribute $o(P)$ and $\theta(x)=V+O(\ell)$.
+Using weak convergence and Theorem~\ref{thm:square} proves
+\[
+ \liminf\frac{H-V^+}{P}
+    \ge \sum_\tau\int\Gamma_\tau\dd\nu_\tau-\sigma .
+\]
+Let $\sigma\downarrow0$, remove the compact restrictions, and take
+the supremum. This proves Theorem~\ref{thm:crit}.
+\end{proof}
+\section{A solvable limit of the variational problem}\label{sec:limit}
+
+The variational problem is nontrivial even when the covering constraint
+is omitted. In one limit it reduces to a simpler allocation problem with
+an exact solution. All limits in this section concern $\mathcal J$ after
+the limit in Theorem~\ref{thm:crit}.
+
+\begin{theorem}\label{thm:limit}
+The function $\mathcal J$ is continuous on $(0,\infty)$, with
+$0<\mathcal J(b)<1$. It satisfies
+\begin{align}
+ 1-O(1/b)&\le\mathcal J(b)\le1-\Omega(1/b^2)
+                                   &&(b\to\infty),\label{eq:largeJ}\\
+ C_*\sqrt b-O(b)&\le\mathcal J(b)\le C_*\sqrt b
+                                   &&(b\downarrow0),\label{eq:smallJ}\\
+ C_*&=\frac43\sum_{j\ge1}\frac{a_j}{j(j+1)},\qquad
+ a_j=\left(\sum_{i=1}^j i^{-2}\right)^{1/4}.
+ \label{eq:constant}
+\end{align}
+In particular $1.391767283<C_*<1.391767284$.
+\end{theorem}
+
+\subsection{Continuity and the large-parameter limit}
+\begin{proof}[Proof of continuity and \eqref{eq:largeJ}]
+Let $\nu=\sum_\tau\nu_\tau$. Then $\nu\le\dd z$ and
+$\int 2z\dd\nu\le1$. Thus $\nu((0,\infty))\le1$, by filling the
+interval at the origin first, or by integrating $1=z+(1-z)$.
+The gains are in $[0,1]$ by \eqref{eq:gc}. For a parameter change
+$b\mapsto cb$, send $z$ to $cz$ and multiply the transported mass by
+$\min(c,1/c)$. This preserves the constraints, since $u_h$ is unchanged.
+As $c\to1$ each gain changes by $O(|c-1|)$ uniformly. Indeed the
+first term in $g_a$ is multiplied by $c^2$, and only bounded values
+matter after taking the positive part. Applying the comparison in both
+directions proves continuity. A single square type on a small interval
+where $0<u_h<1$, with sufficiently small positive density, proves
+positivity.
+
+Let $\Gamma(z)$ be the pointwise supremum of the gains, allowing every
+integer $a$. Then
+\[
+ \mathcal J(b)\le \tfrac12+\int_0^1(\Gamma(z)-z)_+\dd z.
+\]
+For $0<z<1/2$, $\Gamma(z)<1$ unless $b/z^2$ is an integer, since
+equality requires $g_a(z)=2z$. This proves strictness. On
+$[1/4,1/3]$ the deficit $1-\Gamma(z)$ is bounded below by a constant
+times $\operatorname{dist}(b/z^2,\Z)^2/b^2$ for large $b$.
+Indeed $g_a(z)-2z=z(y-1)^2/y$ with $y=az^2/b$; outside
+$1/2\le y\le2$ the deficit for that choice is bounded away from zero.
+The substitution $v=b/z^2$ gives an integral of the squared distance
+bounded below by a positive constant, since the interval in $v$ has
+length $7b$ and the Jacobian is of order $1/b$.
+Also $\Gamma(z)\ge z$ there. This gives the upper estimate.
+
+For the converse put $v=z^2$. For each integer $j\ge\lceil b\rceil+1$
+use the band
+\[
+ \frac{b}{j+1/2}\le v\le\frac{b(j+1/2)}{j^2}.
+\]
+It lies in the disjoint range $[b/(j+1/2),b/(j-1/2)]$ and is
+mapped onto itself by $v\mapsto b^2/(j^2v)$. Take the cube type
+$a=j$, $H_\tau=(j)$, of density $(1+1/(2j))^{-2}$ in $z$ there.
+The image of $2z\dd z=\dd v$ has density at most $(1+1/(2j))^2$,
+so this is feasible. The loss in gain per unit mass is $O(1/j^2)$
+by the formula for $g_a-2z$ above. The missing length in $z$ between
+successive bands is $O(\sqrt b\,j^{-5/2})$, by subtracting their squared
+endpoints and dividing by the sum of their square roots. The gap to $1$
+is $O(1/b)$, as is the sum of the interior gaps. Taking longer finite
+lists of bands gives the lower estimate in \eqref{eq:largeJ}.
+\end{proof}
+
+\subsection{An allocation over integer dilations}
+Drop all but one $h$ from each list and replace its gain by one for an
+upper bound. Set $z=\sqrt b\,v$ and $w=hv$ so $u_h=b/w^2$.
+If $r_h(v)$ denotes the corresponding density with respect to $\dd z$,
+then $\sum_h r_h(v)\le1$. In \eqref{eq:demand} the supply and target
+measures become $2b v\dd v$ and $2b w^{-3}\dd w$. Ignoring the
+restriction $w\ge\sqrt b$ gives the following extremum, independent of
+$b$. Write $F_h(hv)=h^2v^4 r_h(v)$. Then
+\begin{equation}\label{eq:allocation}
+ F_h\ge0,\qquad
+ \sum_{h\ge1}F_h(w)\le1,\qquad
+ \sum_{h\ge1}\frac{F_h(hv)}{h^2}\le v^4.
+\end{equation}
+The normalized value is
+\[
+ \sum_h\int_0^\infty r_h(v)\dd v
+   =\int_0^\infty w^{-4}\sum_h hF_h(w)\dd w.
+\]
+Here and below measurable functions and constraints up to null sets
+suffice. The portion $v<1$ is at most one and is attained by
+$F_1(w)=w^4$ for $w<1$. On $v\ge1$ only $h\le w$ can occur. There is
+therefore no conflict with the preceding assignment.
+
+\begin{lemma}[Exact allocation]\label{lem:dilation}
+The supremum for \eqref{eq:allocation} is $C_*$ in \eqref{eq:constant}.
+\end{lemma}
+\begin{proof}
+Put $a_0=0$ and $a_\infty=(\sum_{i\ge1}i^{-2})^{1/4}$.
+For $j\ge1$,
+\begin{equation}\label{eq:spacing}
+ a_\infty/a_j\le 1+1/(4j)<1+1/j
+\end{equation}
+by the integral bound on the tail of $\sum i^{-2}$ and concavity.
+For $w\ge1$ define
+\[
+ B_j(w)=
+ \begin{cases}
+ 0 & w<j a_{j-1},\\
+ j^2((w/j)^4-a_{j-1}^4) & j a_{j-1}\le w<j a_j,\\
+ 1 & w\ge j a_j .
+ \end{cases}
+\]
+In particular $B_1(w)=1$ on this range. Use $F_j=B_j-B_{j+1}$.
+For each $w$ the $B_j$ decrease from one to zero with at most one
+fractional term, so these fractions are nonnegative and sum to one.
+For $1\le v<a_\infty$, \eqref{eq:spacing} gives
+$B_{j+1}(jv)=0$ for every $j$. If $a_{r-1}\le v<a_r$, the sum of
+$F_j(jv)/j^2$ is thus $a_{r-1}^4+(v^4-a_{r-1}^4)=v^4$.
+For $v\ge a_\infty$ the constraint is automatic.
+
+Here is a dual verification of optimality. Put $\psi(v)=1/r$ for
+$a_{r-1}\le v<a_r$ with $r\ge2$, and $\psi(v)=0$ for
+$v\ge a_\infty$. For $1\le v<a_\infty$,
+\begin{equation}\label{eq:psibound}
+ \psi(v)\ge 2(1-v/a_\infty)
+\end{equation}
+by \eqref{eq:spacing} at $j=r-1$. Charge $\int_1^\infty\psi(v)\dd v$
+to the last constraint in \eqref{eq:allocation}. The remaining
+integrand is bounded by
+\[
+ w^{-4}\max_{1\le h\le w} h(1-\psi(w/h)),
+\]
+since the charge subtracted is
+$\sum_h\int_1^\infty \psi(v)F_h(hv)/(h^2v^4)\dd v$.
+The constructed solution saturates every positively priced source.
+
+We check that it uses only maximizing indices. Take $j$ largest with
+$w\ge j a_{j-1}$. If $w/j<a_j$, the solution mixes $j$ and $j-1$.
+Here $j\ge2$, and both score $j-1$, since $w/(j-1)>a_\infty$
+by \eqref{eq:spacing}. If $a_j\le w/j<a_\infty$, the pure choice
+$j$ scores at least $j-1$. In both cases $h>j$ scores at most
+$2w/a_\infty-h<2j-h\le j-1$ by \eqref{eq:psibound}.
+Finally if $w/j\ge a_\infty$, the pure choice $j$ scores $j$.
+Since $w<(j+1)a_j$, index $j+1$, when available, has
+$\psi(w/(j+1))\ge1/j$ and scores at most $j$. For $h\ge j+2$
+the score is at most $2(j+1)-h\le j$. Smaller indices never improve
+these choices. This proves equality with the dual bound.
+
+For $w\ge1$ the assigned mean index is $\sum_{j\ge1}B_j(w)$.
+Index one contributes $1/3$ after integration against $w^{-4}\dd w$.
+For $j\ge2$, integration by parts on the increasing piece gives
+\[
+ \int_1^\infty B_j(w)\frac{\dd w}{w^4}
+   =\frac{4}{3j}(a_j-a_{j-1}).
+\]
+Adding the value one from $v<1$ and telescoping gives
+\eqref{eq:constant}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:limit}]
+The relaxation implies the upper bound $C_*\sqrt b$ for every $b$.
+For the converse use the allocation of Lemma~\ref{lem:dilation}
+restricted to $w\ge\sqrt b$ and associate to index $h$ the cube type
+with $H_\tau=(h)$ and $a=h$. For $v<1$ we have $h=1$ and can instead
+use $a=\lceil v^{-2}\rceil$, since one class modulo $1$ covers any
+class. For $v\ge\sqrt b$ this uses only finitely many $a$ for fixed
+$b$. The portion $w<\sqrt b$ costs $\sqrt b$ in normalized value.
+At $v<1$, $g_a(z)=\sqrt b(av^3+1/(av))\le3\sqrt b$, so replacing
+unit gain costs at most $3\sqrt b$ there. At $v\ge1$ the allocation
+uses $v\le 3$ whenever $F_h(hv)>0$, since $hv<(h+1)a_h$.
+The shortfall in gain is at most
+$\sqrt b(v^2w+1/w)\le 10\sqrt b\,w$. In normalized units its integral
+is at most $10\sqrt b\int_1^\infty w^{-2}\dd w$, using $h\le w$.
+Truncating the list of indices and then taking the supremum proves
+\eqref{eq:smallJ}.
+
+For the numerical statement use the equivalent sum
+$\frac43\sum_{j\ge1}(a_j-a_{j-1})/j$. Its tail after $N$ terms is at
+most $1/(3N(N+1))$ by concavity and $\sum_{i>N}i^{-2}\le1/N$.
+An integer calculation with $N=10^5$ is given in the appendix.
+\end{proof}
+\appendix
+\section{Integer check of the limiting constant}\label{app:cert}
+For reproducibility the following Python code uses integer arithmetic.
+With $Q=10^{22}$ and $s=\sum_{i\le j}\lfloor Q/i^2\rfloor$,
+one has $s\le Qa_j^4\le s+j$. Two consecutive integer square roots
+give a floor fourth root. The output interval is contained strictly in
+the decimal interval of Theorem~\ref{thm:limit}.
+\begin{small}
+\begin{verbatim}
+from math import isqrt
+N, Q = 100000, 10**22
+s = lo = hi = old_l = old_h = 0
+for j in range(1, N + 1):
+    s += Q // (j*j)
+    l = isqrt(isqrt(s * Q**3))
+    h = isqrt(isqrt((s+j) * Q**3)) + 1
+    lo += 4 * (l-old_h) // (3*j)
+    hi += (4 * (h-old_l) + 3*j-1) // (3*j)
+    old_l, old_h = l, h
+hi += (Q + 3*N*(N+1) - 1) // (3*N*(N+1))
+assert 1391767283*Q < lo*10**9 <= hi*10**9 < 1391767284*Q
+print(lo, hi)
+\end{verbatim}
+\end{small}
+The two numerators over $10^{22}$ are $13917672833019243041932$
+and $13917672833352573187559$.
+\begin{thebibliography}{10}
+\bibitem{Chrobak}
+M.~Chrobak.
+Finite automata and unary languages.
+\emph{Theoretical Computer Science} 47 (1986), 149--158.
+\href{https://doi.org/10.1016/0304-3975(86)90142-8}{doi:10.1016/0304-3975(86)90142-8}.
+\bibitem{DN}
+M.~Del\'eglise and J.-L.~Nicolas.
+The Landau function and the Riemann Hypothesis.
+\href{https://arxiv.org/abs/1907.07664}{arXiv:1907.07664} (2019).
+\bibitem{GT}
+A.~Gafni and T.~Tao.
+On the number of exceptional intervals to the prime number theorem in short intervals.
+\emph{Essential Number Theory} 5 (2026), 221--241.
+\href{https://doi.org/10.2140/ent.2026.5.221}{doi:10.2140/ent.2026.5.221}.
+Theorem numbering follows \href{https://arxiv.org/abs/2505.24017v1}{arXiv:2505.24017v1}.
+\bibitem{Okhotin}
+A.~Okhotin.
+Unambiguous finite automata over a unary alphabet.
+\emph{Information and Computation} 212 (2012), 15--36.
+\href{https://doi.org/10.1016/j.ic.2012.01.003}{doi:10.1016/j.ic.2012.01.003}.
+\bibitem{Petrov}
+F.~Petrov.
+Logarithmic asymptotics of Landau--Okhotin function.
+\emph{Acta Mathematica Hungarica} 169 (2023), 272--276.
+\href{https://doi.org/10.1007/s10474-023-01299-6}{doi:10.1007/s10474-023-01299-6}.
+\end{thebibliography}
+\end{document}

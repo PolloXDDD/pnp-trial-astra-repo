@@ -1,0 +1,2 @@
+'AffineCount.literal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.sharp_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

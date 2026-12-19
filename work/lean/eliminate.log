@@ -1,0 +1,10 @@
+Eliminate.lean:26:68: error: unexpected token 'omit'; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'class', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_tactic_tag', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'
+Eliminate.lean:155:6: error: dsimp made no progress
+Eliminate.lean:180:2: error: type mismatch, term
+  h
+after simplification has type
+  Flag fun x => q x 0 != (q x (count d f x) != q x 0) : Prop
+but is expected to have type
+  Flag fun x => q x (count d f x) : Prop
+'AffineCount.projection_general' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AffineCount.preserves' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

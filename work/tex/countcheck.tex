@@ -1,0 +1,31 @@
+
+\subsection{Change sets and constructive counterexamples}
+The symbolic implementation in \texttt{affine\_elimination.py} uses
+integer bit masks for affine forms. It reduces private coordinates by
+row operations. Only the small test harness expands the truth tables
+of the predicates. For every predicate on up to four private bits we
+tested the affine condition in Theorem~\ref{thm:classification}. For
+every failure we generated the individual-bit program from the proof,
+counted its successes directly, and verified that the new four-bit
+function is absent from the independently enumerated affine closure.
+Here are the results, counting predicates and then distinct
+programs constructed as witnesses.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & Predicates & Preserving & Failing & Distinct witnesses \\
+\midrule
+0 & 4 & 4 & 0 & 0\\
+1 & 8 & 8 & 0 & 0\\
+2 & 32 & 24 & 8 & 4\\
+3 & 512 & 104 & 408 & 67\\
+4 & 131\,072 & 616 & 130\,456 & 1\,068\\
+\bottomrule
+\end{tabular}
+\end{center}
+The positive tests include every preserving predicate in the table,
+$1\,000$ sequences of three eliminations checked after each step, and
+thresholds on examples with as many as $256$ private bits. In the
+last examples the known counts are sums of the dyadic group sizes
+from the sharpness construction. The tests use them directly, without
+expanding all assignments.

@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,headheight=14pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
+\hypersetup{pdftitle={Determinizing unary automata with bounded ambiguity},pdfauthor={OpenAI ChatGPT},pdfsubject={State complexity and upper bounds for deterministic simulation}}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Determinizing unary automata with bounded ambiguity}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pclass}{\mathsf P}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\lf}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\argmin}{arg\,min}
+\allowdisplaybreaks[2]
+\widowpenalty=7000
+\clubpenalty=7000
+\begin{document}
+\title{\bfseries Determinizing unary automata with bounded ambiguity\\[3pt]
+\large A finite comparison with a prime optimization problem}
+\author{OpenAI ChatGPT}
+\date{Research draft 1 \enspace$\cdot$\enspace 19 December 2026}
+\maketitle
+\begin{abstract}
+How much deterministic memory is needed to replace a bounded number of
+accepting computations? We study the number of states for unary finite automata.
+We compare the logarithm of the worst deterministic cost with a sum of
+logarithms of distinct primes under two additive constraints. The comparison
+is uniform in the ambiguity bound. The upper estimate uses repeated selection
+of disjoint prime supports. To establish near attainment, we round the
+multipliers in the optimization problem and realize the rounded values by
+residue classes. This is a restricted model of deterministic simulation.
+The question $\Pclass$ versus $\NP$ remains open.
+\end{abstract}
+\section{A deterministic simulation problem}
+The question $\Pclass$ versus $\NP$ concerns uniform polynomial time.
+A simpler experiment keeps track of the number of accepting computations
+and charges a deterministic simulator for states. Even a machine with at
+most one accepting path may have many competing partial paths. A useful
+test is whether increasing the number of simultaneous successes changes
+the cost of eliminating the choices.
+
+Chrobak~\cite{Chrobak} studied unary determinization. Okhotin~\cite{Okhotin}
+identified disjoint progressions as a central constraint for unambiguous
+automata. For the associated maximum least common multiple, Petrov~\cite{Petrov}
+proved that its logarithm is asymptotic to $(n\log^2 n/4)^{1/3}$.
+We ask how to retain accuracy when the overlap of the progressions is allowed
+to grow with $n$. In this draft we isolate a finite extremal problem that
+will permit an analysis of this transition.
+
+All logarithms are natural and $\N=\{1,2,\ldots\}$. An automaton here
+has a single initial state, a set of final states, no empty transitions and
+alphabet $\{a\}$. It is $k$-ambiguous if each word has at most $k$
+accepting paths. Let $D(n,k)$ be the largest size of the minimal complete
+deterministic automaton for a language accepted by a $k$-ambiguous
+nondeterministic automaton on at most $n$ states.
+\section{Two additive constraints}\label{sec:finite}
+For integers $n,k\ge1$ let $G(n,k)$ be the maximum of
+$\lcm(m_1,\ldots,m_\ell)$ over lists of positive integers satisfying
+\begin{equation}\label{eq:progressions}
+ \sum_{i=1}^{\ell}m_i\le n,\qquad
+ \exists f_1,\ldots,f_\ell\in\Z\quad
+ \sup_{z\in\Z}\#\{i:z\equiv f_i\pmod {m_i}\}\le k.
+\end{equation}
+The empty list has least common multiple one. Define
+\begin{equation}\label{eq:F}
+ F(n,k)=\max\left\{\sum_{i=1}^{m}\log p_i:
+  \sum_i p_i d_i\le n,\ \sum_i d_i^{-1}\le k,\quad
+  p_i\text{ distinct primes},\ d_i\in\N\right\}.
+\end{equation}
+We write $h(n)$ for the maximum number of distinct primes whose sum is
+at most $n$, and $K=\min\{k,h(n)\}$. By the prime number theorem,
+$h(n)\sim 2\sqrt{n/\log n}$.
+
+\begin{theorem}[Finite comparison]\label{thm:finite}
+Uniformly for $n\ge3$, $k\ge1$, each of $H=\log D(n,k)$ and
+$H=\log G(n,k)$ satisfies
+\begin{equation}\label{eq:sand}
+ F(n,k)-O\big((nK)^{1/6}\log^2 n\big)
+ \ \le H\le\
+ F(n,k)+O\big((nK)^{1/4}\sqrt{\log n}\big).
+\end{equation}
+All implicit constants are absolute.
+\end{theorem}
+
+The reciprocal sum is the density of a family of congruence classes counted
+with multiplicities. Even when $k=1$ the constraint alone cannot realize
+arbitrary denominators. For example, classes modulo $2$ and $3$ always
+intersect, although $1/2+1/3<1$. The proof will modify the denominators.
+
+\subsection{Cycles and bounded overlap}
+\begin{lemma}\label{lem:cycle}
+For every $n,k$ one has $D(n,k)\le n+G(n,k)$.
+\end{lemma}
+\begin{proof}
+Discard states lying on no accepting path. The empty language is immediate.
+Every strongly connected component containing a cycle is a simple directed
+cycle. Indeed, two internal outgoing edges at a vertex would give closed
+walks starting with different edges. Repeating each to a common length
+produces two choices for each of arbitrarily many blocks. Fixed entrance
+and exit paths turn these choices into arbitrarily large ambiguity.
+A strongly connected component with internal outdegree one at every vertex
+is a cycle.
+
+An accepting path cannot visit two cyclic components. If it did, one could
+allocate an arbitrary number of blocks of length the least common multiple
+of the two cycle lengths between them, obtaining different exit times from
+the first component at a fixed total length. Removing full turns from an
+accepting path now leaves a simple path of length less than $n$. Conversely
+one can insert any number of full turns at a visited cycle. Consequently
+acceptance from length $n$ on is periodic with period dividing the least
+common multiple of the cycle lengths.
+
+Choose one such reduced accepting path through each cyclic component,
+of length $f_i$, and let $m_i$ be the corresponding cycle length.
+The sum of the $m_i$ is at most $n$. If $k+1$ of the corresponding classes
+intersect, adding multiples of their common period yields arbitrarily large
+lengths accepted along $k+1$ distinct paths. This proves
+\eqref{eq:progressions}. A deterministic chain of length $n$ followed by
+a cycle gives the claim.
+\end{proof}
+
+\begin{lemma}[Removing the ambiguity cap]\label{lem:cap}
+For $n\ge 3$, $G(n,k)=G(n,K)$ and $F(n,k)=F(n,K)$.
+\end{lemma}
+\begin{proof}
+The second equality follows from $m\le h(n)$. For the first, split each
+$m_i>1$ into the maximal powers of its distinct prime divisors. The sum
+does not increase, since $ab\ge a+b$ for integers $a,b\ge2$. Keep just
+the largest power of each prime in the list. The least common multiple
+is unchanged, and there are at most $h(n)$ entries. This suffices when
+$k\ge h(n)$. For $k<h(n)$ no change is needed.
+\end{proof}
+
+\subsection{Extracting distinct primes}
+The next observation is a bounded-overlap version of the density argument
+used for disjoint progressions by Petrov~\cite{Petrov}.
+\begin{lemma}[Projection]\label{lem:proj}
+Suppose a sublist in \eqref{eq:progressions} has factorizations
+$m_i=q_i d_i$ such that $\gcd(m_i,m_j)=\gcd(d_i,d_j)$ for $i\ne j$.
+Then $\sum_i1/d_i\le k$ on this sublist.
+\end{lemma}
+\begin{proof}
+The generalized Chinese remainder theorem says that a system of
+congruences is consistent precisely when each pair of residues agrees
+modulo the greatest common divisor of the corresponding moduli. For
+sufficiency, choose a congruence with maximal exponent for each prime
+and combine the resulting prime powers. Thus every subfamily that
+intersects after projection also intersected before it. Average the
+overlap of the classes modulo $d_i$ over a common period.
+\end{proof}
+
+\begin{proposition}[Successive disjoint selections]\label{prop:extract}
+For $n\ge3$, $y>n^{1/4}$,
+\[
+ \log G(n,k)\le F(n,k)+
+  \left(\pi(y)+\frac{6\sqrt{nK}}{y}\right)\log n ,
+\]
+where $\pi(y)$ counts primes at most $y$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:cap} and start with a list of overlap at most $K$.
+Mark all primes at most $y$. Each modulus initially contains at most
+three unmarked prime factors counted with multiplicity. At a round, let
+$q_i$ be the full unmarked part of $m_i$. Among indices for which
+$q_i$ has at least two prime factors counted with multiplicity, select a
+maximal collection $I$ with pairwise disjoint prime supports of the $q_i$.
+Write $d_i=m_i/q_i$. On $I$ the gcd condition of Lemma~\ref{lem:proj}
+holds, since no unmarked prime in one selected modulus occurs in another.
+Cauchy--Schwarz gives
+\[
+ |I|y \le \sum_{i\in I}\sqrt{q_i}
+ \le \left(\sum_{i\in I}m_i\sum_{i\in I}d_i^{-1}\right)^{1/2}
+ \le \sqrt{nK}.
+\]
+Mark every prime in the selected supports. Each modulus that qualified
+for the round has lost at least one unmarked factor by maximality.
+Two rounds therefore suffice. At most $6\sqrt{nK}/y$ additional primes
+have been marked.
+
+Each remaining prime $p$ occurs to the first power. Choose one modulus
+for each such $p$. These moduli are distinct, with unmarked parts $p$,
+so another application of Lemma~\ref{lem:proj} supplies a feasible list
+for \eqref{eq:F}. Each marked prime contributes at most $\log n$ to the
+logarithm of the least common multiple, including its powers.
+\end{proof}
+
+Taking $y=(nK)^{1/4}\sqrt{\log n}$ and using $\pi(y)=O(y/\log y)$
+proves the upper half of \eqref{eq:sand} for $G$. The additive cost on
+the logarithmic scale of Lemma~\ref{lem:cycle} is at most $\log(n+1)$.
+
+\subsection{Packing the denominators}
+\begin{lemma}[Rounding and grouping]\label{lem:group}
+Suppose that $m\ge1$, $1\le d_i\le n$ are integers and
+$\sum_i1/d_i\le k$. After discarding $O(\sqrt m\log(2n))$ indices,
+there are integers $e_i\le d_i$ and classes modulo $e_i$ of overlap at
+most $k$. At most $1+\sqrt{2m}$ distinct values of $e_i$ are used.
+\end{lemma}
+\begin{proof}
+Set $b=\lceil\sqrt m/k\rceil$ and $B=bk\ge\sqrt m$. Order the $d_i$
+nondecreasingly. If $b>1$, discard the first $B$ indices, or all indices
+if $B\ge m$. In this case $B<2\sqrt m$. On the remaining indices put
+$r_i=\lfloor d_i/b\rfloor$. We claim $r_i\ge1$ and $\sum 1/r_i\le B$.
+For $b=1$ this is immediate. Otherwise set $x_i=b/d_i$ in the original
+order and $x=x_{B+1}$. Then $\sum_i x_i\le B$ and $x\le B/(B+1)<1$.
+Consequently
+\[
+ \sum_{i>B}\frac1{\lfloor1/x_i\rfloor}
+ \le\frac{\sum_{i>B}x_i}{1-x}
+ \le\frac{B-Bx}{1-x}=B.
+\]
+
+Starting from the first remaining index, form a group of $r$ consecutive
+indices where $r$ is the first $r_i$ still available. Repeat, permitting
+a shorter final group. In each group set $e_i=br\le d_i$. A full group
+with first and last values $r$ and $r'$ has reciprocal sum
+$\sum 1/r_i\ge r/r'$, losing at most $1-r/r'\le\log(r'/r)$ from one.
+These losses total at most $\log n$ by the ordering. Including a last
+partial group, the number $J$ of groups is at most $B+\log n+1$.
+If $J>B$, discard the $J-B$ smallest groups by cardinality. This removes
+at most $(J-B)m/J\le(1+\log n)\sqrt m$ indices.
+
+There are $k$ copies of the $b$ residue classes modulo $b$. Assign each
+surviving group to a different copy of a class, and give its members
+distinct refinements modulo $br$. This gives the required overlap.
+If $v$ distinct full group sizes occur, then $v(v+1)/2\le m$. The last
+partial group adds at most one more value of $e_i$.
+\end{proof}
+
+\begin{proposition}[Preserving periods]\label{prop:pack}
+For a feasible list in \eqref{eq:F} with $m$ primes, both $\log D(n,k)$
+and $\log G(n,k)$ are at least
+$\sum_i\log p_i-O((1+\sqrt m)\log^2(2n))$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:group}. Discard any index whose prime divides
+any of the new denominators. The sum of the logarithms of these primes
+is bounded by the logarithm of the product of the distinct denominators,
+at most $(1+\sqrt{2m})\log n$. Discard one more index if needed to
+reserve one initial state. With an empty list the claimed bound follows
+from these loss estimates.
+
+For each surviving index combine its assigned congruence modulo $e_i$
+with $z\equiv0\pmod {p_i}$. The resulting classes modulo $e_i p_i$
+have overlap at most $k$ and total modulus sum at most $n-1$. Realize
+each by a separate cycle entered on the first letter from the initial
+state. The position of the sole final state on the cycle is chosen to
+recognize the prescribed class at positive lengths.
+
+Suppose $R$ is an eventual period of this union and $p_i\nmid R$. Choose
+an arbitrarily large $z$ in class $i$ and impose $z\not\equiv-R\pmod{p_j}$
+for each other retained prime $p_j$. The Chinese remainder theorem allows
+these choices because the retained primes divide no denominator. Then $z$
+is accepted and $z+R$ fails every class. This contradiction shows that
+$\prod_i p_i$ divides every eventual period. The cycle of a unary
+deterministic automaton has length at least this product. The same product
+divides the least common multiple of the constructed moduli.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:finite}]
+For an optimal list in \eqref{eq:F}, Cauchy--Schwarz gives
+$\sum_i\sqrt{p_i}\le\sqrt{nK}$. Distinctness implies
+$\sum_i\sqrt{p_i}\ge\sum_{i=1}^m\sqrt i\ge(2/3)m^{3/2}$.
+Proposition~\ref{prop:pack} now supplies the other half of the comparison.
+\end{proof}
+\begin{thebibliography}{10}
+\bibitem{Chrobak}
+M.~Chrobak.
+Finite automata and unary languages.
+\emph{Theoretical Computer Science} 47 (1986), 149--158.
+\href{https://doi.org/10.1016/0304-3975(86)90142-8}{doi:10.1016/0304-3975(86)90142-8}.
+\bibitem{Okhotin}
+A.~Okhotin.
+Unambiguous finite automata over a unary alphabet.
+\emph{Information and Computation} 212 (2012), 15--36.
+\href{https://doi.org/10.1016/j.ic.2012.01.003}{doi:10.1016/j.ic.2012.01.003}.
+\bibitem{Petrov}
+F.~Petrov.
+Logarithmic asymptotics of Landau--Okhotin function.
+\emph{Acta Mathematica Hungarica} 169 (2023), 272--276.
+\href{https://doi.org/10.1007/s10474-023-01299-6}{doi:10.1007/s10474-023-01299-6}.
+\end{thebibliography}
+\end{document}

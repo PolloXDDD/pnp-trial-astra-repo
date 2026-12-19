@@ -1,0 +1,45 @@
+For integers $n,k\ge1$ let $G(n,k)$ be the maximum of
+$\lcm(m_1,\ldots,m_\ell)$ over lists of positive integers satisfying
+\begin{equation}\label{eq:progressions}
+ \sum_{i=1}^{\ell}m_i\le n,\qquad
+ \exists f_1,\ldots,f_\ell\in\Z\quad
+ \sup_{z\in\Z}\#\{i:z\equiv f_i\pmod {m_i}\}\le k.
+\end{equation}
+The empty list has least common multiple one. We write $h(n)$ for the maximum number of distinct primes whose sum is
+at most $n$, and $K=\min\{k,h(n)\}$. By the prime number theorem,
+$h(n)\sim 2\sqrt{n/\log n}$.
+
+
+In what follows $n\ge3$. Let
+\[
+ Z=(nK\log^2 n)^{1/3}.
+\]
+The symbol $H$ stands for either $\log D(n,k)$ or $\log G(n,k)$. We use
+the same estimates for both, without assuming an exact equality.
+
+\begin{definition}[Two relaxations]\label{def:lp}
+For each prime $p\le n$ one may choose at most one pair $(q,d)$, where
+$q=p^a\le n$, $a\in\N$, and $d$ is an integer in $[1,n]$. The pair has
+value $\log q$, state cost $qd$ and density cost $1/d$. Allow a probability
+distribution at each prime over these pairs and an option of zero value
+and zero costs. Subject to the two sums of expected costs being at most
+$n$ and $K$, write $V^+$ for the maximum expected total value. Let $V$
+denote the analogous maximum with only $a=1$ allowed.
+\end{definition}
+
+\begin{theorem}[State comparison]\label{thm:comp}
+Uniformly in $k\ge1$, as $n\to\infty$,
+\begin{align}
+ V\le V^+&= V+O(\sqrt Z),\qquad V\asymp Z,\label{eq:vv}\\
+ V^+-O(Z^{1/3}\log^2 Z)&\le H\le V^++O(\sqrt Z).
+ \label{eq:near}
+\end{align}
+If $k/(n^{1/5}(\log n)^{-4/5})\to\infty$, then
+$H=V^++o(\sqrt Z)$.
+\end{theorem}
+
+The reciprocal cost is the density after certain prime powers have been
+removed. This is a relaxation. Classes modulo $2$ and $3$ always meet,
+although $1/2+1/3<1$. A realization of a near optimum will require
+changing the denominators.
+

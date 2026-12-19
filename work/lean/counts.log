@@ -1,0 +1,19 @@
+Counts.lean:101:25: error: unknown identifier 'g'
+Counts.lean:146:28: error: tactic 'split' failed, consider using `set_option trace.split.failure true`
+case endpoint
+X : Type
+inst✝ : Space X
+d : Nat
+x : X
+a✝ : X → Bool
+ha : Aff a✝
+⊢ (a✝ x).toNat * 2 ^ d ≤ 2 ^ d
+Counts.lean:147:33: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - 2*b ≥ 1
+where
+ a := ↑((fun x => 2 ^ k) x)
+ b := ↑2 ^ k
+'AffineCount.form_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

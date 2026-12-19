@@ -1,0 +1,135 @@
+\subsection{Repeated queries and the last reset}\label{sec:reset}
+
+Here is a quantitative upper bound that permits unrestricted reuse of
+private bits. Throughout this section an \emph{oblivious} layered program
+has a fixed query at each layer, common to every state at that layer.
+It has no early exits. Queries may repeat, and there may be layers
+applying a fixed transformation without a query. We regard these as
+public layers. A reset is a transformation with a one-point image.
+The two possible transformations at a query are classified separately.
+Write $d\ge2$ for the width, $L$ for the length and $m$ for the number
+of private bits, including unused ones. Identify all state sets with
+$[d]=\{1,\ldots,d\}$.
+
+Suppose every private nonreset transformation commutes with every
+other private nonreset transformation and with each public nonreset
+transformation. Public transformations need not commute with one
+another. The condition holds automatically at width two, since the
+only nonresets there are the identity and the transposition.
+The fixed schedule is essential to the statement. For background on
+width two see Borodin et al.~\cite{BDFP} and the layer decomposition
+of Bogdanov et al.~\cite[Section 2.2]{BDVY}. More general branching
+programs can query different bits at different nodes of a single
+level~\cite{Makita}.
+
+\begin{theorem}[Projection with the public schedule preserved]\label{thm:reset}
+Under the commutation condition above, for every public input the
+vector of counts of private strings ending in the $d$ states can be
+computed in polynomial time in $d,L,m$. For any positive integer $c$,
+a deterministic program following the original public schedule can
+output the number of accepting private strings truncated at $c$ in
+width at most
+\begin{equation}\label{eq:capwidth}
+ (c+1)^d-c^d .
+\end{equation}
+In particular decision takes at most $2^d-1$ states per layer. The
+construction is polynomial in $d,L,m$ and the displayed width. The
+bound is sharp for $d=2$ at every $c$ and for $c=1$ at every $d$,
+when the simulation must preserve the public queries in order, without
+additional queries.
+\end{theorem}
+
+\begin{proof}
+Adjoin an initial reset at time zero to the prescribed start state.
+A state count made at an intermediate time will already take account
+of private queries still to come. To define it, for each layer $i$ let
+$E_i$ be the set of full private strings on which \emph{every private
+layer after $i$} is a nonreset. Let $B_i(y)$ be the composite of those
+later private transformations on $y\in E_i$, in chronological order.
+For a state $s$, define the vector
+\[
+ A_i(s)=\sum_{y\in E_i}\mathbf e_{B_i(y)s},
+\]
+using the coordinate vectors $\mathbf e_j$. For a private layer $i$
+also define
+\[
+ R_i=\sum_{y\in E_i\setminus E_{i-1}}
+       \mathbf e_{B_i(y)r_i(y)},
+\]
+where $r_i(y)$ is the state to which layer $i$ resets. Both kinds of
+vector are independent of the public input.
+
+These vectors can be precomputed without listing the private strings.
+For $A_i(s)$ each private variable has a set of allowed bits, given by
+intersecting its nonreset requirements after $i$. For each allowed
+bit compose the corresponding transformations of that variable.
+Start with unit mass at $s$. For each variable replace the mass vector
+by the sum of its images under the allowed composites, counting equal
+images with multiplicity. The private nonresets commute, so the order
+chosen for the variables has no effect. An unused variable doubles the
+mass. For $R_i$, fix each possible resetting bit at $i$ in turn and
+use its reset state as the start. This also enforces every later
+constraint on that same bit. Each computation uses polynomially many
+operations on integers of at most $m+1$ bits.
+
+Let $s_i(x,y)$ be the true state after layer $i$. Maintain
+\begin{equation}\label{eq:invariant}
+ v_i=\sum_{y\in E_i}\mathbf e_{B_i(y)s_i(x,y)} .
+\end{equation}
+Initially $v_0=A_0(s_0)$. A public reset to $s$ sets $v_i=A_i(s)$.
+A public nonreset $f$ sends $v_{i-1}$ to its image under $f$, adding
+masses at collisions. This uses commutation with $B_i(y)$. A private
+layer simply adds $R_i$. Indeed, on $E_{i-1}$ the private transformation
+at $i$ was already included in $B_{i-1}(y)$, and the other strings
+in $E_i$ reset at $i$. At the end $B_L$ is the identity and $E_L$
+contains every string. This proves the exact assertion.
+
+For the truncated assertion all updates use only replacement,
+addition and routing of nonnegative counts. Capping each coordinate at
+$c$ after every operation therefore preserves the capped answer.
+The uncapped total $T_i=|E_i|$ is fixed at each layer. Among the
+$(c+1)^d$ vectors with entries in $\{0,\ldots,c\}$, count first the
+ones having a saturated coordinate. There are $(c+1)^d-c^d$ such
+vectors. Any attainable vector with no saturated coordinate has sum
+$T_i$. Changing its first coordinate to $c$ gives a saturated vector
+of sum greater than $T_i$, hence an unattainable one. This injection
+proves \eqref{eq:capwidth}. Enumerating vectors and retaining those
+consistent with $T_i$ gives the stated uniform construction, since
+$(c+1)^d\le(c+1)((c+1)^d-c^d)$ and $c$ is bounded by the latter
+difference for $d\ge2$.
+
+For sharpness use a cyclic set of $d$ states with accepting state zero.
+There are $m$ fresh private queries, each choosing between the identity
+and a reset to zero. Insert independent public rotations after the
+initial state zero and after each private query. A rotation is
+implemented by a block of new public bits choosing binary increments
+modulo $d$. The private strings are partitioned by their last reset,
+including the initial reset, into groups of sizes
+\[
+ 1,1,2,4,\ldots,2^{m-1}.
+\]
+Each group ends at its own suffix sum of rotations. All $m+1$
+destinations may be prescribed independently by taking successive
+differences. Append one more public rotation as a suffix test.
+It can send any designated coordinate to the accepting state. Thus
+different capped vectors at the cut before this test require distinct
+states, as the public variables in the suffix are fresh.
+
+For decision take $m+1\ge d$. Every nonempty support is attainable.
+For $d=2$, take $2^m\ge2c$. The subset sums of the displayed sizes are
+all integers from zero to $2^m$. Capping the pairs $(j,2^m-j)$ gives
+$c$ distinct pairs at either end and one common middle pair. This
+requires $2c+1$ states.
+\end{proof}
+
+\begin{example}[Where the invariant fails]\label{ex:noncomm}
+On three states, let a public map exchange 1 and 2, and a private
+map exchange 2 and 3. Starting at 1, applying the public map first
+gives 3 after the private map. Moving the private map to the beginning
+gives 2. Both maps are permutations. In particular, the public image
+rule in \eqref{eq:invariant} can fail even when the two individual maps
+have full rank. Failure of this invariant alone has no complexity
+consequence.
+\end{example}
+
+\subsection{Two visits to the certificate}

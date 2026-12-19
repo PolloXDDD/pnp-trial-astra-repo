@@ -1,0 +1,168 @@
+\section{Exact threshold counts with mixed queries}\label{sec:threshold}
+
+For width two, even arbitrary mixing of the public and private
+variables in a single affine query leaves a second route to a polynomial
+upper bound. The global support from Theorem~\ref{thm:support} can now
+be exponential at ambiguity one. Instead we use a nested sequence
+of affine subspaces. Write $N(x)=|A_x|$.
+
+\begin{theorem}[Two levels of counting]\label{thm:threshold}
+Given a width-two program with affine queries on $(x,y)$ and an integer
+$t\ge0$ in binary, one can compute
+\[
+             \#\{x\in\mathbb F_2^n:N(x)\ge t\}
+\]
+in deterministic polynomial time in the explicit program size, $n,m$
+and the bit length of $t$. In particular the maximum ambiguity is
+computable in polynomial time. For each $t$, the threshold predicate on
+$x$ has a polynomial-length deterministic width-three program with
+ordinary single-bit public queries. Its schedule may differ from the
+original schedule.
+\end{theorem}
+
+\begin{proof}
+Adjoin an initial reset at zero. For $0\le i\le L$ let $E_i$ be
+the pairs for which all layers strictly after $i$ are nonresets,
+and put $E_{-1}=\varnothing$. Each nonreset requirement is empty,
+universal, or one affine equation. Thus
+\[
+ E_{-1}\subseteq E_0\subseteq\cdots\subseteq E_L
+       =\mathbb F_2^{n+m}
+\]
+is a nested sequence of affine sets. Whenever both consecutive sets
+are nonempty, their dimensions differ by at most one. On
+$E_i\setminus E_{i-1}$ the output is an affine bit $\lambda_i(x,y)$.
+Indeed layer $i$ supplies the reset value and the subsequent layers add
+affine toggle bits. A partially specified bit on the permitted answers
+of a query can always be extended to an affine function of that answer.
+
+\paragraph{Projecting the nested sets.}
+Let $X_i$ be the projection of $E_i$ to the public coordinates. Each
+nonempty $E_i$ has fibers of the same dimension $d_i$ over $X_i$.
+A particular solution affine in $x$ and a basis for the common kernel
+are obtained by row reduction. Both the dimensions of nonempty $X_i$
+and the $d_i$ are nondecreasing, and their sum is $\dim E_i$.
+Hence each strict nonempty inclusion $X_{i-1}\subsetneq X_i$ has
+codimension one, provided $X_{i-1}\ne\varnothing$.
+
+Partition public inputs by the first index $j$ for which $x\in X_j$.
+The nonempty regions $R_j=X_j\setminus X_{j-1}$ are affine and number
+at most $n+1$. In decreasing order of $j$ they are selected by testing
+one affine bit at a time. Indeed after rejecting the larger regions
+one knows $x\in X_j$ and tests membership in its affine hyperplane
+$X_{j-1}$, stopping unconditionally on the last region.
+
+\paragraph{Weights within a region.}
+Fix a nonempty $R_j$. In the fiber over $x$ the first block, with
+last reset $j$, has size $2^{d_j}$. For $i>j$, equal consecutive
+dimensions $d_{i-1}=d_i$ give identical fibers, so no block. At each
+increase the old fiber is an affine hyperplane of the new one. Its
+complement is the parallel affine hyperplane, of size $2^{d_{i-1}}$.
+The new block thus has exactly as many elements as all preceding
+blocks together. All these blocks have descriptions by affine equations
+with right sides affine in $x$. For a new block one simply imposes the
+opposite of the nonreset equation at layer $i$.
+
+On each block the affine output either varies in a kernel direction,
+giving exactly half the block as successes for every $x\in R_j$, or is
+constant on each fiber, with its value an affine bit of $x$. Absorb
+constant counts into $C_j$ and list the remaining blocks in reverse
+chronological order. We have proved the representation
+\begin{equation}\label{eq:lex}
+ N(x)=C_j+\sum_{\ell=1}^{s_j}w_\ell\, b_\ell(x),\qquad
+ w_\ell\ge\sum_{i>\ell}w_i,
+ \quad x\in R_j ,
+\end{equation}
+with affine bits $b_\ell$, viewed as integers in this sum. Deleting
+blocks only weakens the right side of the weight inequality. There are
+at most $m+1$ nonempty blocks per region.
+
+\paragraph{Thresholds and counting.}
+On \emph{all} bit strings the weighted sum is nondecreasing in
+lexicographic order, by the first differing position. Equality is
+allowed. If the threshold is attainable even on the unrestricted cube,
+find its first qualifying string by binary search using
+$O(s_j+1)$ evaluations. The predicate is now a lexicographic
+comparison with that string. Partition the qualifying public inputs
+by the first strict difference, with a separate equality case. Each
+piece is given by affine equations on $x$ together with $x\in R_j$.
+Inconsistent systems contribute zero, and a consistent system of
+rank $r$ contributes $2^{n-r}$. All pieces are disjoint. All counts
+and weights have polynomial bit length. Binary search in $[0,2^m]$
+gives the maximum ambiguity.
+
+\paragraph{Eliminating the affine queries.}
+Each region has a list of affine tests returning a constant at the
+first difference, with a default at equality. The regions themselves
+are selected by a list of affine tests. Process the latter list from
+lowest to highest priority. For each region conditionally overwrite
+the current answer by the default and then process its inner tests in
+reverse priority, overwriting on the conjunction of the outer and inner
+conditions. Each overwrite is controlled by two affine bits $g,h$,
+allowing a constant test.
+
+Here is a three-state implementation using the group commutator idea
+of bounded-width programs~\cite{Barrington}. Label the states $0,1,*$.
+Take two distinct transpositions $A,B$. The sequence
+$A^g,B^h,A^g,B^h$ is the identity unless both bits are one, in which
+case it is a three-cycle. Reversing the sequence gives its inverse.
+Choose the orientation that maps $\{0,1\}$ onto $\{a,*\}$ for the
+desired answer $a$. Then map $*$ to $a$, leaving $0,1$ fixed.
+Each controlled transposition requires at most $n$ bit queries and
+one fixed update by adding the terms of the affine form modulo two.
+Thus the resulting length is $O((n+1)^2(m+1))$. In the constant
+threshold cases the same bound holds trivially.
+\end{proof}
+
+\begin{example}[A tie in the lexicographic comparison]\label{ex:tie}
+Suppose two successive private bits reset to zero when they equal one
+and otherwise leave the state unchanged. Use public toggles between
+the resets to prescribe the three affine outputs
+$b_1,b_2,b_3$ for the last reset at the second bit, the first bit,
+and the initial state, respectively. This uses the telescoping
+construction in Theorem~\ref{thm:support}. Then
+$N=2b_1+b_2+b_3$. Threshold two starts at the string $011$, while
+$100$ gives the same count. Treating the three bits as an ordinary
+binary representation of $N$ would give a wrong cut.
+\end{example}
+
+\begin{corollary}[Changing the public schedule]\label{cor:cap-reorder}
+For any positive integer $c$, $\min(c,N(x))$ can be output in width
+$c+2$ and length $O(c(n+1)^2(m+1))$ with ordinary public queries.
+For individual bit queries and ambiguity at most one, the projection
+can be computed deterministically in width two.
+\end{corollary}
+\begin{proof}
+Use states $0,\ldots,c$ and one temporary state. At stage $j=1,\ldots,c$
+run the preceding threshold program for $N\ge j$ on
+$\{j-1,j,*\}$, leaving all lower answers fixed. Its input state is
+$j-1$ whenever the earlier tests succeeded. On failure it ends there,
+so subsequent stages leave it unchanged.
+
+For the second assertion, reduce \eqref{eq:lex} modulo two. On each
+region this gives the exact answer as a single affine bit, since
+$N\in\{0,1\}$. With single-bit queries the outer region tests are
+public literals. Indeed each nonreset equation is either public or
+private, and a proper change between two nonempty public projections
+must come from a public equation. Use these literals as reset flags
+and the telescoping construction of Theorem~\ref{thm:support} to
+produce the corresponding affine public outputs. They use only
+ordinary public toggles.
+\end{proof}
+
+\begin{remark}[A genuine difference at ambiguity two]
+The width-two conclusion for unambiguous projection can fail at
+ambiguity two even if public bits may be queried repeatedly in any order.
+Use one private selector to choose one of $x_1+x_2$ and $x_3+x_4$
+over $\mathbb F_2$, by a single conditional reset with surrounding
+public toggles. The projection is their Boolean disjunction.
+A deterministic width-two single-bit program either has no possible
+reset after initialization, and hence is affine, or has a last layer
+where a reset is possible. Fixing its queried bit to a resetting value
+then leaves an affine function on that restriction. An unconditional
+last reset leaves an affine function on the whole cube. In the
+disjunction, fixing any one bit leaves a product of variables from
+the two pairs in its multilinear polynomial over $\mathbb F_2$.
+Thus no such restriction is affine. Width three suffices by
+Theorem~\ref{thm:threshold}.
+\end{remark}

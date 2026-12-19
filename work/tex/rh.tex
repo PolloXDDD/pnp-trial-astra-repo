@@ -1,0 +1,236 @@
+\section{An upper bound equivalent to the Riemann hypothesis}\label{sec:rh}
+
+For fixed ambiguity the finite linear program can be removed altogether.
+This makes it possible to compare the state bound with a smooth function
+of $n$. The precision of the comparison is sensitive to prime number
+fluctuations. There is precedent for this phenomenon at the opposite
+end of the ambiguity range, in the work of Del\'eglise and Nicolas on
+Landau's function~\cite{DN}. Here the relevant weight is a square root,
+and the sign of the main correction is different.
+
+Put
+\[
+ S(y)=\sum_{p\le y}\sqrt p,\qquad
+ w(y)=\frac{\sqrt y}{\log y},\qquad F(y)=\int_2^y w(v)\dd v,\qquad
+ U=U(n,k)=F^{-1}(\sqrt{nk}).
+\]
+The unindexed $w$ in this section is a smooth function, distinct from
+the discrete minimum $w_t$ used earlier. Write $y=y(n,k)$ for the
+largest prime with $S(y)\le\sqrt{nk}$ when $nk$ is large.
+
+\begin{lemma}[A prime sum in place of the relaxation]\label{lem:psum}
+If $k=O(\kappa_n)$, then $V=\theta(y)+O(\log y)$ and $y\sim U\sim V$.
+In particular, for $k=o(\kappa_n)$,
+\begin{equation}\label{eq:clean}
+ H=\theta(y)+\tfrac54\sqrt y+o(\sqrt y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the prime optimum with cutoff $x$. Here $K=k$, $t>0$,
+$A\gg\sqrt{x}$ and $x\sim U\sim y$, the last assertions following
+from the prime number theorem, \eqref{eq:budgets} and
+\eqref{eq:alarge}. Let $S_*$ be the sum of $\sqrt p$ weighted by the
+nonzero masses in the optimum. Then $S_*=S(x)+O(\sqrt x)$. Both
+constraints are tight. For every used denominator,
+\[
+ pd+t/d-2\sqrt{tp}
+ =\frac{p}{d}(d-\sqrt{t/p})^2=O(\sqrt{tp}/A^2)
+\]
+by \eqref{eq:bounds}. Thus Cauchy--Schwarz and the arithmetic--geometric
+mean inequality give
+\[
+ S_*\le\sqrt{nk}\le\frac{n+tk}{2\sqrt t}
+       \le S_*(1+O(A^{-2})).
+\]
+Consequently $S(x)=\sqrt{nk}+O(\sqrt x)$.
+The gap from $S(y)$ to $\sqrt{nk}$ is at most the square root of the
+next prime, $O(\sqrt y)$ by the prime number theorem. Each prime between
+the cutoffs therefore accounts for $\asymp\sqrt y$ in a difference of
+order $O(\sqrt y)$. Only $O(1)$ primes separate them. Apply
+Lemma~\ref{lem:cut} and Theorem~\ref{thm:forth}.
+\end{proof}
+
+For example, for fixed $k$ an unconditional expansion in elementary
+functions follows. With $R=\sqrt{nk}$, $L=\log R$ and $l=\log L$,
+\begin{equation}\label{eq:expansion}
+ H=(RL)^{2/3}
+ \left(1+\frac{2(l-1)}{3L}
+ +\frac{2(l-2)/3-(l-1)^2/9}{L^2}
+ +O\left(\frac{l^3}{L^3}\right)\right).
+\end{equation}
+Indeed the classical prime number theorem with de la Vall\'ee Poussin
+error~\cite{MV} and partial summation give
+$H=U+O(U\exp(-c\sqrt{\log U}))$ for some $c>0$. To see the inversion,
+$F(U)=\int_{2^{3/2}}^{U^{3/2}}\dd v/\log v$. Three integrations by
+parts give, at the upper endpoint $s$, the expansion
+$s(\log s)^{-1}(1+1/\log s+2/\log^2s+O(1/\log^3s))$.
+Substitution and the mean value theorem yield
+$U^{3/2}=R(L+l-1+(l-2)/L+O(l^2/L^2))$.
+Expanding the power $2/3$ proves \eqref{eq:expansion}.
+The error in any fixed truncation of this expansion is too large
+to identify the term of order $\sqrt y$ in \eqref{eq:clean}.
+
+\begin{theorem}[Smooth upper bound]\label{thm:RH}
+Fix an integer $k\ge1$ and take $H=\log D(n,k)$ or $H=\log G(n,k)$.
+The following three statements are equivalent.
+\begin{enumerate}
+\item The Riemann hypothesis holds.
+\item For all sufficiently large integers $n$,
+$H\le U+0.78\sqrt U$.
+\item For all sufficiently large integers $n$,
+$H\ge U+0.72\sqrt U$.
+\end{enumerate}
+More precisely, under the Riemann hypothesis,
+\begin{equation}\label{eq:zeros}
+ \frac{H-U}{\sqrt U}
+   =\frac34-\frac12\sum_\rho
+       \frac{U^{\,i\operatorname{Im}\rho}}{\rho(\rho+1/2)}+o(1),
+\end{equation}
+where the sum is over the nontrivial zeros of $\zeta$, with multiplicity.
+If there is a zero of real part greater than $\beta>1/2$, then
+$(H-U)/U^\beta$ is unbounded in each direction.
+\end{theorem}
+
+\subsection{The implication under the Riemann hypothesis}
+\begin{proof}[Proof of \eqref{eq:zeros} and the two inequalities under RH]
+Use the weighted error
+\[
+ A(y)=w(y)(\theta(y)-y)-S(y)+F(y)
+     =-2w(2)+\int_2^y w'(v)(\theta(v)-v)\dd v .
+\]
+The second equality is partial summation, including the prime two.
+On RH the classical estimate $\theta(y)-y=O(\sqrt y\log^2 y)$
+holds~\cite{Schoenfeld}. Thus $S(y)-F(y)=O(y\log y)$, so
+$|U-y|=O(\sqrt y\log^2 y)$ since $S(y)=F(U)+O(\sqrt y)$.
+Taylor's theorem gives
+\begin{equation}\label{eq:linearRH}
+ \theta(y)-U=\frac{A(y)}{w(y)}+O(\log^4 y).
+\end{equation}
+
+Let $\psi(v)=\sum_{p^a\le v}\log p$, with $a\ge1$. Then
+$\psi(v)-\theta(v)=\sqrt v+o(\sqrt v)$ by the prime number theorem.
+Use the classical integrated explicit formula, for example
+\cite[Section 1]{DGM},
+\[
+ \int_2^v(\psi(u)-u)\dd u
+   =-\sum_\rho \frac{v^{\rho+1}}{\rho(\rho+1)}+O(v).
+\]
+Integrate against $w'$ by parts. On every compact interval the displayed
+series converges absolutely and uniformly, so the integration of the
+primitive can be performed term by term. The $O(v)$ term costs
+$O(\sqrt y)$ after integration by parts, using
+$w''(v)=O(v^{-3/2}/\log v)$ for large $v$. For each zero one obtains
+\[
+ \int_2^y w'(v)v^\rho\dd v
+ =\frac{y^{\rho+1/2}}{2(\rho+1/2)\log y}
+       +O\left(\frac{y}{|\rho+1/2|\log^2 y}\right).
+\]
+Indeed integrate $v^{\rho-1/2}$ once, differentiating
+$1/(2\log v)-1/\log^2 v$. The bound uses $\Re\rho=1/2$
+and is uniform in the zero. The additional factor $1/\rho$ from the
+explicit formula makes the errors summable. Finally
+$\int_2^y w'(v)\sqrt v\dd v\sim y/(2\log y)$.
+It follows that
+\[
+ \frac{A(y)}{w(y)\sqrt y}
+  =-\frac12-\frac12\sum_\rho
+       \frac{y^{\,i\operatorname{Im}\rho}}{\rho(\rho+1/2)}+o(1).
+\]
+Now \eqref{eq:clean} contributes $5/4$. Absolute convergence and
+$y/U\to1$ permit replacing $y$ by $U$ in the oscillating terms.
+Together with \eqref{eq:linearRH} this proves \eqref{eq:zeros}.
+
+On RH the absolute size of the oscillating term is at most
+\[
+ \tfrac12\sum_\rho|\rho|^{-2}
+    =\tfrac12(2+\gamma_{\rm E}-\log(4\pi))<0.024 ,
+\]
+where $\gamma_{\rm E}$ is Euler's constant. For the identity take the
+difference of the logarithmic derivatives of the completed entire
+function $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$
+at $1$ and $0$. Its Hadamard product gives
+$\sum_\rho 1/(\rho(1-\rho))$ and the functional equation gives
+$2\xi'(1)/\xi(1)=2+\gamma_{\rm E}-\log(4\pi)$, by the Laurent
+expansion at $1$~\cite{MV}. On RH $\rho(1-\rho)=|\rho|^2$.
+Both inequalities follow.
+\end{proof}
+
+\subsection{The converse and the direction of the inequalities}
+A two-sided Taylor expansion with the preceding error would require
+information on the zeros. For the converse we instead use two different
+one-sided comparisons.
+
+\begin{lemma}[One-sided transfer]\label{lem:one}
+Fix $1/2\le\beta<1$. If $H-U\le C U^\beta$ eventually for some $C>0$,
+then $A(Y)\le C'Y^{\beta+1/2}$ for all sufficiently large real $Y$.
+The same assertion holds with both signs reversed.
+\end{lemma}
+\begin{proof}
+For the upper bound choose $n=\lceil S(Y)^2/k\rceil$.
+Then $S(Y)\le F(U)=S(Y)+O_k(1/S(Y))$, $U\sim Y$ and
+$\theta(Y)\le\theta(y(n,k))$. By \eqref{eq:clean},
+$\theta(Y)\le H+O(\sqrt Y)$. The function $F$ is convex on the
+interval between $Y$ and $U$ for large $Y$. Thus
+$F(U)-F(Y)\ge w(Y)(U-Y)$ and
+\[
+ A(Y)\le w(Y)(\theta(Y)-U)+O_k(1/S(Y)).
+\]
+This proves the claim.
+
+For the lower bound, use $n=\lfloor F(Y)^2/k\rfloor$, so $U=Y+o(1)$
+and $S(y(n,k))\le F(Y)$. For large $Y$, the quantity
+$w(Y)\theta(z)-S(z)$ is maximized at $z=Y$. Each prime $p$
+contributes $(w(Y)-w(p))\log p$, nonnegative up to $Y$ and
+nonpositive thereafter, since $w$ eventually increases to infinity.
+Putting $z=y(n,k)$ gives
+\[
+ A(Y)\ge w(Y)(\theta(z)-Y)+F(Y)-S(z)
+       \ge w(Y)(H-Y-O(\sqrt Y)).
+\]
+This proves the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of the converse in Theorem~\ref{thm:RH}]
+For $\Re s>3/2$ set
+\[
+ B(s)=\int_2^\infty A(y)y^{-s-1}\dd y,\quad
+ Z_0(s)=\int_2^\infty(\theta(y)-y)y^{-s-1/2}\dd y.
+\]
+The equality $A'=w'(\theta-y)$ almost everywhere, integration by parts,
+and two derivatives in $s$ yield
+\begin{equation}\label{eq:mellin}
+ \big(sB(s)-2^{-s}A(2)\big)''=-\tfrac12 Z_0'(s)-Z_0(s).
+\end{equation}
+In fact $w'(y)=y^{-1/2}(1/(2\log y)-1/\log^2 y)$, so the derivatives
+remove both logarithmic denominators. With $v=s-1/2$, the Euler
+product gives
+\[
+ Z_0(s)=\frac1v\left(-\frac{\zeta'(v)}{\zeta(v)}
+       -\sum_{p,\ a\ge2}\frac{\log p}{p^{av}}\right)
+        -\frac{2^{1-v}}{v-1}.
+\]
+The double sum is holomorphic for $\Re v>1/2$. The pole at $v=1$
+cancels. Hence the right side of \eqref{eq:mellin} is meromorphic for
+$\Re s>1$, holomorphic near every real $s>1$ since $\zeta$ has no
+real zero in $(0,1)$, and has a double pole at $s=\rho+1/2$ whenever
+$\Re\rho>1/2$. Integrating twice along the real axis therefore
+continues $B$ analytically near every real $s>1$.
+
+Suppose either one-sided bound of Lemma~\ref{lem:one} holds. On a
+sufficiently large tail, one of $C' y^{\beta+1/2}\pm A(y)$ is
+nonnegative. Its Mellin integral against $y^{-s-1}$ continues
+analytically near every real $s>\beta+1/2$ by the preceding paragraph.
+It must converge throughout that half-plane. To see this, a finite
+abscissa of convergence of a nonnegative Mellin integral is singular
+on the real axis. Otherwise expand at a real point just to its right.
+For a displacement to the left the Taylor terms integrate the
+nonnegative terms of $\exp(h\log y)$ for $h>0$. Monotone convergence
+then gives convergence beyond the abscissa, a contradiction.
+
+Subtract the transform of the pure power and restore the finite
+initial interval. Thus $B$ is holomorphic on $\Re s>\beta+1/2$.
+Identity~\eqref{eq:mellin} rules out a zero with $\Re\rho>\beta$.
+Taking $\beta=1/2$ and using the functional equation proves both
+converses. For $\beta>1/2$ the same argument proves the claimed
+two-sided unboundedness if a zero lies farther to the right.
+\end{proof}

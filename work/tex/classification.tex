@@ -1,0 +1,222 @@
+\section{Which counting quantifiers preserve width two?}\label{sec:classification}
+
+The special cases in Theorem~\ref{thm:eliminate} suggest a converse
+problem. A counting quantifier on $m$ bits is a predicate
+$q\colon\{0,\ldots,2^m\}\to\mathbb F_2$. It acts on a Boolean function
+$f(x,y)$ by returning $q(N_f(x))$. Say that it \emph{preserves width
+two} if, for every $n$ and every $f\in\mathcal F_{n+m}$, the result
+belongs to $\mathcal F_n$. As in Lemma~\ref{lem:flag}, the queries
+in this definition are affine.
+
+Write $\langle i\rangle_m$ for the $m$-bit representation of
+$0\le i<2^m$, most significant bit first, and put
+\begin{equation}\label{eq:changes}
+   S(q)=\{\langle i\rangle_m:q(i)\ne q(i+1)\}.
+\end{equation}
+The index is the smaller of the two adjacent counts. No truncation of
+the count $2^m$ is involved.
+
+\begin{theorem}[Characterization by the changes of a predicate]
+\label{thm:classification}
+A counting quantifier preserves width two if and only if $S(q)$ is
+empty or is an affine subspace of $\mathbb F_2^m$. The conclusion is
+effective in both directions.
+\begin{enumerate}
+\item Given $q(0)$ and a system of affine equations defining $S(q)$,
+one can eliminate the block in polynomial time without expanding the
+truth table of $q$. This works for any sequence of such blocks.
+\item If $S(q)$ fails the condition, a single-bit width-two program
+of length $O(m+1)$ with just four public bits witnesses failure.
+The number four is minimal.
+\end{enumerate}
+\end{theorem}
+
+For instance, a nonconstant threshold changes at a single point.
+A nontrivial interval of counts has at most two changes, and two
+points form a line over $\mathbb F_2$. The $j$th binary digit of the
+count, numbering from zero, changes exactly when the $j$ low bits
+of the smaller count are all one. Thus arbitrary interval tests,
+their complements and extraction of a binary digit all preserve
+width two. The criterion also permits many sets of changes whose
+elements are far apart in the ordinary integer order.
+
+\subsection{An invariant under taking half of a fiber}\label{sec:half}
+
+We use a public-dependent generalization of the predicate during
+elimination. On an affine space $D$ of public inputs, suppose the
+remaining private dimension is $d$. Maintain a family of predicates
+$q_x$ on $\{0,\ldots,2^d\}$ with the two properties
+\begin{align}
+ a(x)&=q_x(0) \quad\text{is affine on }D,\label{eq:initial-bit}\\
+ S&=\{(x,u):x\in D,\ u\in S(q_x)\}
+       \quad\text{is empty or affine in }D\times\mathbb F_2^d.
+ \label{eq:flat}
+\end{align}
+The value at $v$ is obtained by adding to $a(x)$ the parity of the
+changes at indices strictly below $v$.
+
+We record two elementary facts about affine spaces. First, for an
+affine family of nonempty fibers $T_x$ over $D$, the sum in
+$\mathbb F_2$ of an affine bit $\ell(x,u)$ over $u\in T_x$ is affine
+in $x$. Indeed write $T_x=s(x)+W$ with a common direction space and
+an affine section. The sum is $|W|\ell(x,s(x))$ plus a constant.
+For a basis $w_1,\ldots,w_e$ of $W$ with $e>0$, this constant equals
+$2^{e-1}$ times the sum of the linear part in the directions $w_i$.
+It is zero for $e=0$. This gives a polynomial computation.
+Second, if $S$ is nonempty we may restrict $D$ to its projection.
+Outside that projection the answer is $a(x)$, so test the defining
+equations successively and return $a(x)$ on failure. If $S$ is empty,
+return $a(x)$ everywhere.
+
+\begin{lemma}[Translation of a half interval]\label{lem:half}
+Assume \eqref{eq:initial-bit}--\eqref{eq:flat} and that every $S_x$ is
+nonempty. Set $H=2^{d-1}$ for $d\ge1$. Suppose
+\[
+ o(x)=H b(x)\quad\text{for an affine bit }b,\qquad
+ \text{or}\qquad o(x)=H/2\quad(d\ge2).
+\]
+For $0\le j\le H$ set $q'_x(j)=q_x(o(x)+j)$. On the subset of $D$
+where $q'_x$ has a change, the family $q'_x$ satisfies
+\eqref{eq:initial-bit}--\eqref{eq:flat} with $d-1$ in place of $d$.
+The remaining subset is empty, all of $D$, or an affine half of $D$.
+On it $q'_x$ is constant in $j$ with value affine in $x$.
+\end{lemma}
+
+\begin{proof}
+For indices $0\le j<H$ the translation into $[o,o+H)$ has a
+particularly simple description in binary. Write $u_i$ for bits in
+order from the left.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Offset & Image of $\langle j\rangle_{d-1}$ & Image condition &
+Bit for $u<o$ off the image\\
+\midrule
+$H b$ & $v\mapsto (b,v)$ & $u_1=b$ & $b$\\
+$H/2$ & $(v_1,v')\mapsto(v_1,1+v_1,v')$ &
+$u_1+u_2=1$ & $1+u_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $u<o$ refers to the integer represented by $u$. In the second
+row the two excluded prefixes are $00$ and $11$. Thus the changes
+of $q'_x$ form the affine inverse image of $S$ under the displayed
+map. To compute the new initial bit, add to $a(x)$ the sum of the
+last column over those $u\in S_x$ that fail the image condition.
+
+If the image condition varies on the common direction space of
+$S_x$, both halves of $S_x$ are nonempty for every $x$, with fixed
+direction spaces and affine sections. The first elementary fact
+gives an affine new initial bit. Otherwise the image condition is
+constant on each $S_x$, and its value is affine in $x$. On the side
+where all changes are retained the initial bit is unchanged. On the
+other side sum the last column over the whole fiber. This again gives
+an affine bit and there are no subsequent changes there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}, sufficiency]
+Use the list of Lemma~\ref{lem:flag}. Begin with $q_x=q$ and $D$ the
+full public space. At each step remove empty change fibers as above.
+Then $q_x(2^d)+q_x(0)$ is the parity of the common fiber size, hence
+constant. Also $q_x(2^{d-1})$ for $d\ge1$ is affine. Indeed it differs
+from $a(x)$ by the sum of $1+u_1$ over $S_x$. Consequently at an
+affine output of the list we can return an affine answer. A balanced
+output uses the midpoint. An output independent of the private bits
+uses one of the two endpoints selected by an affine bit, and the
+endpoint difference is constant.
+
+Keep a public test and apply this argument to its exit. At a test
+that depends on the remaining private bits, make the test one of
+the private coordinates, as in Theorem~\ref{thm:eliminate}. The
+number contributed by its exit is exactly one of the two offsets
+of Lemma~\ref{lem:half}. That lemma produces at most one public
+exit with an affine output and leaves a single continuing problem
+in dimension $d-1$. All steps are operations on polynomial-size
+binary matrices and affine forms. Normalization after each block
+bounds the resulting list by the number of remaining public bits.
+This proves the positive direction including iterated elimination.
+\end{proof}
+
+\subsection{Four public coordinates suffice for every obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}, necessity]
+A nonempty set is affine if and only if it is closed under the
+operation $(a,b,c)\mapsto a+b+c$. Indeed, translating one member
+to zero then gives closure under addition. If $S(q)$ is not affine
+and is nonempty, take three members whose sum is missing. They
+are distinct and span an affine plane with exactly three members
+of $S(q)$. Parametrize this plane by $u\in\mathbb F_2^2$ and let
+$A(u)$ denote the integer represented by the resulting $m$ bits.
+Each bit of $A$ is affine in $u$. Put
+\[
+        B(u)=q(A(u)),\qquad
+        D(u)=q(A(u))+q(A(u)+1).
+\]
+The function $D$ has weight three. Of $B$ and $B+D$ exactly one
+has odd weight. Choose $c\in\mathbb F_2$ so that $B+cD$ has odd
+weight and is therefore nonaffine on the plane.
+
+Use two further public bits $z_1,z_2$. A width-two single-bit program
+can realize the integer count
+\begin{equation}\label{eq:obstruction}
+              N_f(u,z)= A(u)+(c+z_1z_2\bmod 2).
+\end{equation}
+Compute $c+z_1z_2$ in the initial state, using individual bits.
+Next use the $m$ private reset flags of Theorem~\ref{thm:reset}
+with last-reset group sizes $2^{m-1},\ldots,1$ and one more group
+of size one for no reset. Prescribe the corresponding bits of $A$
+on the first $m$ groups by the telescoping toggles, with zero total
+toggle on the no-reset group. In particular the initial computation
+survives precisely where needed, and each toggle costs $O(1)$
+ordinary bit queries.
+
+The resulting Boolean function after applying $q$ is
+\begin{equation}\label{eq:badfunction}
+              B(u)+cD(u)+D(u)z_1z_2 .
+\end{equation}
+It has no affine restriction to a hyperplane. A hyperplane involving
+only $u$ contains a point with $D=1$ and leaves the nonlinear product
+of the two $z$ bits there. If the hyperplane involves $z$, its fibers
+over $u$ are parallel lines. For an affine restriction, the difference
+along their common nonzero direction would be constant. At the point
+where $D=0$ it is zero, so every line must give a constant. At each
+$u$ with $D=1$ this forces the line to avoid $(1,1)$, since the
+product is one at that point alone. On the hyperplane the function
+would then equal $B+cD$. Taking an affine section over $u$ contradicts
+the odd weight of $B+cD$. Lemma~\ref{lem:flag} proves failure.
+
+For minimality, every Boolean function on at most two bits has a
+list as in Lemma~\ref{lem:flag}. On three bits some affine plane
+has even weight. If the total weight is odd, take a complementary
+pair of planes. If it is even, choose a nonzero linear form vanishing
+on the vector sum of the support points. Its one-set has even
+intersection with the support. On a plane, even weight is equivalent
+to affineness by interpolation at three affinely independent points.
+Use this plane as the first exit and continue on the other plane.
+Thus all three-bit functions belong to $\mathcal F_3$, as claimed.
+\end{proof}
+
+\begin{corollary}[How many quantifiers survive?]\label{cor:howmany}
+The number of preserving predicates on $\{0,\ldots,2^m\}$ is
+\[
+ 2\left(1+\sum_{i=0}^m 2^{m-i}
+       \prod_{j=0}^{i-1}\frac{2^m-2^j}{2^i-2^j}\right).
+\]
+For $m=0,1,2,3,4$ the values are $4,8,24,104,616$.
+\end{corollary}
+\begin{proof}
+The product counts linear $i$-spaces by counting ordered independent
+$i$-tuples and dividing by the number of bases of one space. Each
+linear space has $2^{m-i}$ translates. Include the empty set and the
+two possible initial bits. These data determine $q$ uniquely.
+\end{proof}
+
+\begin{example}[The first obstruction]\label{ex:four}
+For $m=2$, take the values of $q$ in order to be $0,1,0,1,1$.
+Its set of changes consists of $00,01,10$. Write $A=2u_1+u_2$,
+so $B=u_2$, $D=1+u_1u_2$, and take $c=1$. In contrast to
+Example~\ref{ex:bent}, only two private bits suffice. The obstruction
+concerns preservation of the two-state model. The count can still
+be computed on every fixed input.
+\end{example}

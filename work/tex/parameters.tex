@@ -1,0 +1,153 @@
+\subsection{The predicate may depend on parameters}\label{sec:variable}
+
+A threshold may itself be part of the public data. Let $p$ be a
+string of parameter bits, and $q_p$ a predicate on
+$\{0,\ldots,2^m\}$. Ask when $q_p(N_f(p,x))$ belongs to the affine
+list class for every number of additional public bits $x$ and every
+joint list $f(p,x,y)$. Define
+\[
+ S=\{(p,u):u\in S(q_p)\},\qquad
+ D=\{p:S(q_p)\ne\varnothing\},\qquad a(p)=q_p(0).
+\]
+For an affine set $D$ of parameters, say that a list for $a$ has
+\emph{default region $D$} if the set of points that reach its
+default is exactly $D$. This convention allows $D=\varnothing$,
+by a final unconditional exit.
+
+\begin{theorem}[Parameter-dependent classification]\label{thm:parameter}
+On the full count range the operation above preserves affine decision
+lists exactly when both of the following conditions hold.
+\begin{enumerate}
+\item The joint set $S$ is affine or empty.
+\item The function $a$ has an affine decision list with default
+region $D$.
+\end{enumerate}
+If $a$ is affine, only the first condition needs to be checked. In
+that case, with the additional promise $N_f\le k$, it is necessary
+and sufficient that the part of $S$ with indices in $I_k$ extend
+to an affine space or the empty set on the joint domain.
+\end{theorem}
+
+\begin{proof}
+To prove the first condition necessary, apply
+Lemma~\ref{lem:triple} to the joint set of parameters and indices.
+If the condition fails, choose an affine plane of pairs
+$(p(u),\langle A(u)\rangle_m)$, $u\in\mathbb F_2^2$, with exactly
+three changes, all indices below the relevant bound. Form the count
+$A(u)+(c+z_1z_2\bmod 2)$ of \eqref{eq:obstruction}, initially
+ignoring the parameter bits. After quantification substitute
+$p=p(u)$. The proof of \eqref{eq:badfunction} applies with
+$B(u)=q_{p(u)}(A(u))$, since the output class is closed under affine
+substitution.
+
+When $a$ is affine, the first condition suffices by the proof of
+Theorem~\ref{thm:classification}, starting with
+\eqref{eq:initial-bit}--\eqref{eq:flat} on the joint domain.
+Under a promise, use any extension of the changes and the same initial
+bit. For general $a$ on the full range, $D$ is the projection of $S$,
+so it is affine or empty. If the second condition holds, use the
+given list until reaching $D$. All earlier answers are correct
+regardless of the count, since the predicate never changes there.
+On $D$ the initial bit is affine, and we may apply the same elimination
+in affine coordinates on $D$. The list on the smaller space extends
+to the larger one by extending each affine form.
+
+It remains to prove necessity of the second condition on the full
+range. If $D$ is empty, any input list gives $a$ as the result.
+Otherwise, for $p\in D$ let $w(p)$ be the least change index in its
+binary coordinates. The map $w$ is affine on $D$. Indeed the fibers
+are cosets of a fixed linear space. Choose a row-echelon basis of
+that space with leading positions ordered from the most significant
+bit. Zeroing those positions in an affine section by the basis
+vectors is an affine operation, and any other point first differs
+at a leading position, where it has a one. Extend $w$ affinely
+to all parameters. With two fresh public bits $z_1,z_2$, use the
+construction of \eqref{eq:obstruction} to realize the count
+$\operatorname{val}(w(p))+z_1z_2$, where $\operatorname{val}$ reads
+a binary word as an integer. Preservation implies that
+\begin{equation}\label{eq:parameter-obstruction}
+                  a(p)+[p\in D]z_1z_2
+\end{equation}
+has an affine list.
+
+First $a$ must be affine on $D$. Otherwise its failure of the
+ternary identity gives a two-dimensional plane in $D$ on which it
+has odd weight. In coordinates on that plane, removing an affine
+summand from \eqref{eq:parameter-obstruction} gives
+$u_1u_2+z_1z_2$, excluded by Example~\ref{ex:bent}.
+
+Now work on a parameter space containing $D$ and inspect the first
+nontrivial exit of a normalized list for \eqref{eq:parameter-obstruction}.
+Such an exit exists since at any $p\in D$ the function is nonlinear
+in $z$. If $a$ is affine on the current parameter space, use equations
+for $D$ as tests and return that affine bit on every exit and at the
+default. Otherwise $D$ is a proper subset. An exit involving $z$
+would give parallel lines over all parameters. At a parameter outside
+$D$ the difference along the line is zero, hence it is zero on
+every line. As in the proof of Theorem~\ref{thm:classification},
+every line over $D$ must avoid $(1,1)$. On the exit the answer is
+therefore $a(p)$ everywhere, and an affine section would make $a$
+affine on the current parameter space, a contradiction. Thus the
+exit involves only $p$ and is disjoint from $D$, since a parameter
+in $D$ would leave the full quadratic in $z$. Use this exit in the
+list for $a$ by setting $z=0$ in its output, and continue on the
+other parameter half. The dimension decreases, proving necessity.
+\end{proof}
+
+\begin{corollary}[Variable thresholds and intervals]\label{cor:threshold-p}
+Let $1\le t(p)\le2^m$. The comparison $N_f\ge t(p)$ preserves the
+class for every $f$ if and only if the binary digits of $t(p)-1$
+are affine functions of $p$. For
+$1\le l(p)\le r(p)<2^m$ the interval test
+$l(p)\le N_f\le r(p)$ preserves it if and only if the digits of
+$l(p)-1$ are affine and the bitwise exclusive-or of $l(p)-1$ and
+$r(p)$ is independent of $p$.
+\end{corollary}
+\begin{proof}
+For thresholds the change set is a graph over the full parameter
+space. A graph is affine if and only if the map is affine. The
+interval has two changes at each parameter. An affine family of
+two-point fibers must have a fixed nonzero difference vector, and
+the smaller endpoint is an affine section by the leading-position
+argument above. These conditions also suffice since translating the
+section by the common difference gives the other endpoint.
+\end{proof}
+
+For example, let $m=3$ and $t(p)=4+2p_1+p_2$ with integer arithmetic.
+The threshold has affine digits, yet the top digit of $t(p)-1$ is
+$p_1\lor p_2$. This threshold fails the classification. In contrast
+$t(p)=1+2p_1+p_2$ passes it. An equality test at an interior integer
+$t(p)$ requires, in particular, the same number of trailing binary
+zeros in $t(p)$ at all parameter values, since the two changes occur
+at $t(p)-1$ and $t(p)$.
+
+\paragraph{A complication for partial tables.}
+For a promise $N_f\le k$, write $D_k$ for the parameters with a
+change below $k$. Even when the changes are extendible, $D_k$ can be
+nonaffine. For $m=2$, $k=3$ and the graph of the identity on two bits,
+$D_k$ consists of three points. In particular one cannot simply require
+$D_k$ to be the default region. The following case admits an exact
+replacement.
+
+\begin{proposition}[A common separating count]\label{prop:separator}
+Suppose that for some $0\le j\le k$ every $p\in D_k$ satisfies
+$q_p(j)\ne a(p)$. Then on this promise preservation is equivalent to
+extendibility of the joint changes and the existence of a list for
+$a$ whose default region is the affine hull of $D_k$.
+\end{proposition}
+\begin{proof}
+For sufficiency run the parameter tests to the default, then use any
+affine extension of the changes, with the affine initial value on
+that region. For necessity of extendibility the plane argument is
+unchanged. Realize the constant count $j$ using dyadic groups and two
+final resets on $z_1=0$ and $z_2=0$ to obtain $N_f=j z_1z_2$. Thus
+\eqref{eq:parameter-obstruction} holds with $D_k$ in place of $D$.
+The exit argument there applies to any parameter subspace containing
+$D_k$. If the current space equals $D_k$, the quadratic argument
+forces $a$ to be affine there. Otherwise an exit involving $z$
+still forces $a$ affine on the whole current space. Every exit
+involving only $p$ must avoid $D_k$, so the continuing half contains
+its entire affine hull. At the first stage where $a$ is affine we
+may shrink to that hull by testing its equations. The empty case
+is immediate.
+\end{proof}

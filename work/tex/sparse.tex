@@ -1,0 +1,287 @@
+\section{Attaining the extra term at small ambiguity}\label{sec:sparse}
+
+The preceding upper bound allows one more power of each prime up to
+about $\sqrt x$. Can all those powers coexist? The following theorem
+answers this question when $k$ grows sufficiently slowly, in particular
+for every fixed positive $k$.
+\begin{theorem}[Small ambiguity]\label{thm:forth}
+If $k=o(n^{1/5}(\log n)^{-4/5})$, then
+\begin{equation}\label{eq:five}
+ H=V^++(1+o(1))\sqrt V
+   = V+\left(\tfrac54+o(1)\right)\sqrt V .
+\end{equation}
+\end{theorem}
+
+We give details of the construction. The precision in this result is
+relative to the finite prime optimum $V$. Replacing that optimum by a
+first-order asymptotic would obscure the entire correction.
+
+\subsection{Two scales of primes}
+In this section use the cutoff $x$ of the prime optimum $V$ and let
+\[
+ P=\sqrt x,\quad \ell=\log x,\quad m=x/\ell,\quad
+ S=\sum_{p\le x}\sqrt p,\quad T_0=S/k,\quad
+ D_0=T_0/P,\quad B_0=D_0/P.
+\]
+By \eqref{eq:budgets} and the prime number theorem,
+$D_0\sim 2x/(3k\ell)$, $B_0\to\infty$, $K=k$ and
+\begin{equation}\label{eq:base}
+ V=\theta(x)+O(\ell),\quad S\le\sqrt{nk}+O(P),\quad
+ T_0^2 k\le n(1+O(\ell/x)).
+\end{equation}
+Indeed Cauchy--Schwarz bounds the sum of the square roots of the selected
+primes counted with their fractional masses by $\sqrt{nk}$. Only a
+possible boundary prime and primes at most $\ee^3$ need to be added.
+For an item of value $\log q$, with $q$ a prime or prime square, the
+desired denominator will be $T_0/\sqrt q$.
+
+We use a consequence of the prime number theorem in almost all short
+intervals. We state the needed form to clarify how little uniformity is
+required.
+\begin{lemma}[Partition estimate]\label{lem:bins}
+Fix $0<a<b$. For a partition of $[aY,bY]$ into $O(Y^{3/5})$
+intervals $J$, with endpoints assigned consistently, one has
+\begin{equation}\label{eq:partition}
+ \sum_J\left|\#\{p\in J\}-\frac{|J|}{\log Y}\right|=o(Y/\log Y).
+\end{equation}
+The same holds for disjoint intervals in this range and, with the
+appropriate integral, for counts weighted by a fixed continuous function
+of $p/Y$.
+\end{lemma}
+\begin{proof}
+For $y$ in this range outside a set of measure $o(Y)$, the number of
+primes in $(y,y+y^{3/8}]$ is $(1+o(1))y^{3/8}/\log Y$.
+This follows from the prime number theorem in almost all short
+intervals~\cite[Theorem 1.1(ii) and the discussion after Table 1]{GT}.
+In passing from the von Mangoldt sum to the prime count, the higher powers
+contribute $O(\log^2 Y)$ on each such interval. For each exponent at
+least two the spacing of consecutive powers there is $\gg\sqrt Y$.
+
+For each $J$ integrate this count divided by $y^{3/8}$ over good
+starting points with the short interval inside $J$. Each prime in $J$
+contributes at most $1+o(1)$, since $y/p=1+O(Y^{-5/8})$ whenever it
+contributes. The total length removed at right endpoints is
+$O(Y^{3/5+3/8})=o(Y)$. Thus the sum of the deficits in
+\eqref{eq:partition} is $o(Y/\log Y)$. The ordinary prime number
+theorem on the entire range gives the same estimate for the surpluses.
+Extra intervals may be added to fill gaps. For the weighted assertion
+approximate the weight uniformly by a step function, splitting at its
+fixed breakpoints, and then let the approximation error tend to zero.
+\end{proof}
+
+\begin{lemma}[Assignment of primes]\label{lem:reflect}
+Fix a sufficiently small $0<\varepsilon<1/10$. For all sufficiently
+large $n$ one can choose a set $\mathcal P$ of primes $p$ with
+$v_p=p^2/x\in[\varepsilon^2,1-\varepsilon]$, integers $b_p$ and
+disjoint sets $J_p$ of $p-1$ primes $q$ each, with the following
+properties.
+\begin{enumerate}
+\item The omitted primes have
+$\sum_{p\le P,\ p\notin\mathcal P}\log p\le O(\varepsilon P)+o_\varepsilon(P)$
+with an absolute constant in the first term.
+\item There is a power of two $b_0\to\infty$ with $b_0=o(B_0)$.
+All $b_p$ are multiples of $b_0$ of order $\asymp_\varepsilon B_0$.
+The primes with any one $b_p=b$ can be partitioned into groups
+of $b/b_0$ primes. Moreover
+$\sum_{p\in\mathcal P}1/b_p\le (1-c_\varepsilon)k$
+for some $c_\varepsilon>0$.
+\item Put $u_p=(B_0/b_p)^2/v_p$. Then $u_p$ and $v_p$ belong to a
+common interval $[a,b]\subset[\varepsilon^2,1-\varepsilon]$ with
+$b/a\le1+\varepsilon^2$. All $q\in J_p$ have $q/x$ in this interval
+and
+\[
+ |q/x-u_p|\le2x^{-3/10}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take $b_0$ a power of two between $\sqrt{B_0}/2$ and $\sqrt{B_0}$.
+Partition $[\varepsilon^2,1-\varepsilon]$ into finitely many intervals
+$[a,b]$ as in the statement, with $1/4$ among the endpoints. Work
+in one such interval. Round $B_0/\sqrt{ab}$ to a nearest multiple $g$
+of $b_0$. For $v=p^2/x$ in $[a,b]$ set $b_p=g$ and map
+\[
+ v\longmapsto u=\frac{(B_0/g)^2}{v}.
+\]
+In the limit this map exchanges the endpoints. Discard the primes that
+map outside the interval, losing $o_\varepsilon(P/\ell)$ primes by
+the ordinary prime number theorem and $(B_0/g)^2\to ab$.
+
+Divide the target interval in $u$ into cells $E$ with lengths between
+$x^{-3/10}$ and $2x^{-3/10}$. The number of available primes $q$
+with $q/x\in E$ is $m|E|$ up to errors whose absolute sum is
+$o_\varepsilon(m)$ by Lemma~\ref{lem:bins} with $Y=x$. Count demand in
+each cell by summing $p$ over primes mapped there. Apply the weighted
+version of the lemma with $Y=P$ to the inverse images in $p/P$. There
+are $O_\varepsilon(P^{3/5})$ such intervals. The substitution
+$v=(p/P)^2$ gives the limiting density $m\dd v$, since
+$P^2/\log P=2m$. Thus the demand in each cell is
+\[
+ m\int_E \mathbf{1}_{[a,b]}\big((B_0/g)^2/u\big)
+                 \frac{(B_0/g)^2}{u^2}\dd u
+\]
+up to errors with total absolute value $o_\varepsilon(m)$. The integrand
+is bounded by $1+2\varepsilon^2$ for large $n$.
+
+Whenever a cell has too much demand, remove whole primes $p$ until
+enough primes $q$ are available. The overshoot per cell is at most $P$.
+Over all intervals the total removed demand is at most
+$2\varepsilon^2m+o_\varepsilon(m)$, since $Px^{3/10}=o(m)$.
+Each removed prime is at least $\varepsilon P$, so the log product
+lost here is $O(\varepsilon P)+o_\varepsilon(P)$. In each original
+interval discard fewer than $g/b_0=O_\varepsilon(B_0/b_0)$ further
+primes to form complete groups. This costs $o_\varepsilon(P)$ in log
+product since $B_0=O(P/\ell)$. The two ends omitted from $(0,1]$
+also cost $O(\varepsilon P)+o_\varepsilon(P)$ by the prime number
+theorem. We can now assign $p-1$ distinct available primes to each
+retained $p$.
+
+Finally, for $q\in J_p$,
+\begin{equation}\label{eq:fit}
+ \frac{b_p p\sqrt q}{T_0}=\sqrt{(q/x)/u_p}
+                   =1+O_\varepsilon(x^{-3/10}).
+\end{equation}
+Thus $\sum_p(p-1)/(b_p p)$ is at most
+$((1-\varepsilon)^{3/2}+o_\varepsilon(1))k$, by summing
+$\sqrt q/T_0$ over primes $q\le(1-\varepsilon)x$.
+The remaining sum $\sum_p1/(b_p p)$ is $O(k/P)$, since
+$1/(b_p p)=\sqrt{u_p}/D_0\le1/D_0$ and $|\mathcal P|\le\pi(P)$.
+\end{proof}
+
+\subsection{Using a prime in both the denominator and the period}
+\begin{proof}[Proof of Theorem~\ref{thm:forth}]
+The upper estimate follows from Theorems~\ref{thm:square}
+and~\ref{thm:shared-upper}, Lemma~\ref{lem:cycle} and the fact that
+$B_0\to\infty$ puts us at $s_r=\infty$. For the converse fix
+$\varepsilon$ as in Lemma~\ref{lem:reflect}. Start with one item per
+prime up to $x$, remove the primes at most $P/\sqrt\ell$, and remove
+\begin{equation}\label{eq:reserve}
+ \left\lceil(1/4+\varepsilon)P/\ell\right\rceil
+\end{equation}
+of the largest primes. These last primes exceed $(1-\varepsilon)x$ for
+large $n$, so the assignment in Lemma~\ref{lem:reflect} remains available.
+For each $p\in\mathcal P$ with $p\le P/2$, replace its item $q=p$ by
+$q=p^2$. Keep $q=p$ at the other members of $\mathcal P$.
+If $S'$ denotes the sum of $\sqrt q$ over all these items, then
+\begin{equation}\label{eq:slack}
+ S-O(x/\ell)\le S'\le S-(\varepsilon+o_\varepsilon(1))x/\ell.
+\end{equation}
+Indeed $\sum_{p\le P/2}p\sim x/(4\ell)$, while the largest primes
+removed in \eqref{eq:reserve} are all $(1+o(1))x$. The small primes
+removed cost $o(x/\ell)$ in the square-root sum.
+
+\paragraph{Assigning congruences.}
+Take $k$ copies of all the classes modulo $b_0$. For a group of
+$b/b_0$ primes with $b_p=b$, allocate a single class in one copy
+and split it into $b/b_0$ classes modulo $b$, one for each $p$.
+There are enough classes by Lemma~\ref{lem:reflect}. For this $p$
+refine its class into $p$ classes modulo $b_p p$, giving $p-1$ to the
+primes in $J_p$. The remaining class is used as follows.
+\begin{itemize}
+\item If $p\le P/2$, assign it to the item $q=p^2$ with denominator
+$e=b_p p$. Its eventual modulus $qe=b_p p^3$ contains a cube.
+\item If $p>P/2$, split it further into $f=\lceil\varepsilon^{-2}\rceil$
+classes modulo $e=f b_p p$. One goes to $q=p$ and gives the modulus
+$f b_p p^2$. Assign the other $f-1$ classes to distinct previously
+unused primes $q$ with $q/x\in[a/f^2,b/f^2]$, where $[a,b]$ is the
+interval of the group. For fixed $\varepsilon$, these are fixed positive
+intervals below $\varepsilon^2$, and each supplies $\gg_\varepsilon m$
+primes. Only $O_\varepsilon(P/\ell)$ such primes are needed.
+\end{itemize}
+For large $n$ these assignments are all disjoint within each copy.
+In the preceding description a denominator $e$ still means a class
+to be refined to a single class modulo $qe$.
+
+\paragraph{Balancing the two costs.}
+For each assigned pair put $w=\sqrt q/T_0$. The identity
+\begin{equation}\label{eq:energy}
+ \frac{qe}{T_0^2}+\frac1e-2w=\frac{(1-ew)^2}{e}
+\end{equation}
+makes the necessary accuracy explicit. Let $J$ be the set of assigned
+items and $K_1=\sum_{J}1/e=\sum_{p\in\mathcal P}1/b_p$.
+Equation~\eqref{eq:fit} bounds the relative error $|1-ew|$ for every
+$q\in J_p$ by $O_\varepsilon(x^{-3/10})$. At a cube,
+$ew=b_p p^2/T_0=\sqrt{v_p/u_p}$, within $O(\varepsilon^2)$ of one.
+The same relative bound holds for the $f-1$ extra primes, by their
+choice. On the one class assigned to $q=p$ for $p>P/2$, we have
+$ew=O_\varepsilon(x^{-1/4})$, and its fraction of the final class
+is $1/f\le\varepsilon^2$. Since
+$\sum_{p\in\mathcal P}1/(b_p p)=O(k/P)$ with an absolute constant,
+\begin{align}
+ \sum_J\frac{(1-ew)^2}{e}
+   &\le O(\varepsilon^2 k/P)+o_\varepsilon(k/P),\label{eq:penalty}\\
+ \left|\sum_J (1/e-w)\right|
+   &=O_\varepsilon(kx^{-3/10}).\label{eq:linear}
+\end{align}
+For the first estimate use $x^{-6/10}=o(1/P)$ on the ordinary
+assigned primes. For the second use the absolute relative errors
+directly.
+
+There remains capacity $K_2=k-K_1\ge c_\varepsilon k$, an integer
+multiple of $1/b_0$. On the remaining items take real denominators
+$e=T_2/\sqrt q$ with
+$T_2=(S'-\sum_J\sqrt q)/K_2$, so their total density is $K_2$.
+By \eqref{eq:slack} and \eqref{eq:linear},
+$T_2/T_0=1+O_\varepsilon(x^{-3/10})$. Their contribution to the
+right of \eqref{eq:energy} is $o_\varepsilon(k/P)$. Summing that
+identity now gives
+\[
+ \frac{\sum qe}{T_0^2}
+ \le k-\frac{(2\varepsilon+o_\varepsilon(1))x}{\ell T_0}
+       +O(\varepsilon^2 k/P)+o_\varepsilon(k/P).
+\]
+As $x/(\ell T_0)\sim 3k/(2P)$, for every sufficiently small fixed
+$\varepsilon$ the state cost is at most $n(1-c\varepsilon/P)$ for
+some absolute $c>0$, by \eqref{eq:base}.
+
+\paragraph{Rounding on the unused classes.}
+Round only the remaining items. Use $R=\lceil x^{1/3}\rceil$ and
+a power of two $b_*$ with
+$D_0/(2R)\le b_*\le D_0/R$. It is a multiple of $b_0$ for
+large $n$, since $D_0/(R b_0)\to\infty$. Each remaining real
+denominator satisfies $e/b_*\gg R$. The grid and reciprocal interpolation
+of Proposition~\ref{prop:pack} leave density unchanged and increase
+state cost by $O(n/R^2)=o(n/P)$. This fits within the slack, reserving
+one initial state. As before, maximize the retained value over these
+rounded choices and a zero option, and discard at most two fractional
+groups. Lemma~\ref{lem:group} now applies with $b_*K_2$ available
+classes modulo $b_*$, obtained by refining all unused classes modulo
+$b_0$. Its proof uses only the number of available classes. Since
+$m/(b_*K_2)=O_\varepsilon(R)$, the total loss at rounding and grouping
+is $O_\varepsilon(R\ell^2)=o_\varepsilon(P)$ in log product.
+
+\paragraph{Verifying the period.}
+For an item based on a prime outside $\mathcal P$, intersect its assigned
+class with $z\equiv0\pmod q$. For $p\in\mathcal P$ lift its assigned
+class modulo $e$ arbitrarily to one class modulo $qe$. Here $p$
+already divides $e$ once. All factors of $b_p$, $f$, $b_0$ and the
+remaining grid denominators are below $P/\sqrt\ell$ for sufficiently
+large $n$. For $b_p$ this uses $B_0=O(P/\ell)$.
+Consequently each underlying prime has a unique modulus exhibiting
+its full power, and every other modulus has strictly smaller exponent.
+The full power is $p^3$ or $p^2$ for $p\in\mathcal P$, and $q$ for the
+ordinary prime items.
+
+For completeness, let $r$ be a proposed eventual period lacking one
+of the full powers. Choose $z$ in its distinguished class. For each
+other underlying prime, select the highest digit of $z$ modulo its
+full power so that $z+r$ avoids the corresponding distinguished class.
+That digit is free since the exponent in the chosen modulus is smaller.
+At most one digit value is forbidden. These choices are jointly possible
+by the Chinese remainder theorem, and $z$ can be arbitrarily large.
+The shift fails the initially chosen class as well. Thus the least
+eventual period is divisible by the product of the full powers.
+The cycles from Lemma~\ref{lem:preserve} realize the classes with the
+same overlap bound.
+
+The logarithm of this product is at least
+\begin{align*}
+ \theta(x)&-(1/4+\varepsilon+o_\varepsilon(1))P
+    +\sum_{p\in\mathcal P}\log p
+    +\sum_{\substack{p\in\mathcal P\\p\le P/2}}\log p-o_\varepsilon(P)\\
+ &\ge V+\big(5/4-O(\varepsilon)-o_\varepsilon(1)\big)P .
+\end{align*}
+Here the two positive sums contribute $P$ and $P/2$ up to
+$O(\varepsilon P)+o_\varepsilon(P)$, respectively. Letting
+$\varepsilon\downarrow0$ proves the theorem.
+\end{proof}

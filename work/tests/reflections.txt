@@ -1,0 +1,8 @@
+b 32 sampled edges 3925 largest truncated inverse density 0.6150855364734708 at u 1/4
+b 71 sampled edges 3921 largest truncated inverse density 0.6150855364734708 at u 1/4
+b 120 sampled edges 3918 largest truncated inverse density 0.6150855364734708 at u 1/4
+b 5 weighted integral, truncated and with tail bound 0.00021682437580 0.00021682437584
+b 10 weighted integral, truncated and with tail bound 0.00021696644043 0.00021696644076
+b 50 weighted integral, truncated and with tail bound 0.00021701197633 0.00021701201750
+b 100 weighted integral, truncated and with tail bound 0.00021701330569 0.00021701363115
+limiting coefficient 0.0002170138888888888888888888889

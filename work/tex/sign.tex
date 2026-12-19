@@ -1,0 +1,70 @@
+\subsection{An unconditional change of sign}
+There is a consequence for variable ambiguity which does not assume
+the Riemann hypothesis. It uses both the combinatorial correction
+and the analytic one.
+
+\begin{theorem}\label{thm:sign}
+For $\alpha>0$ let $k_n=\max(1,\lfloor\alpha\kappa_n\rfloor)$ and
+put $U_n=U(n,k_n)$. There exists
+$\alpha_*\in((5/3)^{4/5},200)$ such that at $\alpha=\alpha_*$,
+\[
+ \liminf_{n\to\infty}\frac{H(n,k_n)-U_n}{\sqrt{U_n}}<0<
+ \limsup_{n\to\infty}\frac{H(n,k_n)-U_n}{\sqrt{U_n}} .
+\]
+This holds for both $H=\log D$ and $H=\log G$ with the same $\alpha_*$.
+At $\alpha=200$, the eventual upper bound $H(n,k_n)<U_n$ is
+equivalent to the Riemann hypothesis.
+\end{theorem}
+\begin{proof}
+First assume RH. With $b$ as in \eqref{eq:critical-b}, the proof
+of \eqref{eq:zeros}, using Theorem~\ref{thm:crit} and
+Lemma~\ref{lem:psum}, gives
+\begin{equation}\label{eq:sign}
+ \frac{H(n,k_n)-U_n}{\sqrt{U_n}}
+    =\mathcal J(b)-\tfrac14+W(\log U_n)+o(1),\quad
+ W(v)=-\tfrac12\sum_\rho
+       \frac{\exp(i v\operatorname{Im}\rho)}{\rho(\rho+1/2)} .
+\end{equation}
+In particular $|W|<0.024$. At the left endpoint in the theorem
+$b=1$. The square with $h=1$ and density $z^{-4}$ on $z\ge1$
+satisfies both constraints, since $u=z^{-2}$ has
+$|\dd u|=2z^{-3}\dd z$. Hence $\mathcal J(1)\ge1/3$.
+At $\alpha=200$, $b<0.02$ and
+$\mathcal J(b)\le C_*\sqrt b<0.20$. Continuity gives a choice of
+$\alpha_*$ with $\mathcal J(b)=1/4$, independently of RH.
+At $\alpha=200$ equation~\eqref{eq:sign} gives the asserted strict
+upper estimate.
+
+For the sign changes under RH, the zero series is real and uniformly
+convergent. Its mean on $[0,T]$ tends to zero, since all frequencies
+are nonzero. Its mean square tends to a positive number, the sum of
+the squared absolute coefficients after equal frequencies are grouped.
+Indeed the assertions hold for the finite sums by integration, and
+uniform convergence allows passage to the limit. At least one coefficient
+is nonzero since nontrivial zeros exist and equal ordinates on RH
+contribute with the same phase. A bounded function of zero limiting
+mean with positive limiting mean square must have positive upper limit
+and negative lower limit. Otherwise the means of both its positive
+and negative parts would tend to zero, forcing the mean square to vanish.
+The series is uniformly continuous, and $\log U_n$ increases eventually
+to infinity with gaps tending to zero. Sampling therefore preserves
+the two strict signs.
+
+If RH fails, a zero has real part greater than some $\beta>1/2$.
+We check the only change in the converse argument for variable $k_n$.
+The numbers $R_n=\sqrt{nk_n}$ increase eventually, with relative jumps
+$O(1/k_n)=O(\log U_n/\sqrt{U_n})$ by \eqref{eq:critical-b}, since
+successive $k_n$ differ by at most one for large $n$.
+For the upper comparison in Lemma~\ref{lem:one} take the first $n$
+with $R_n\ge S(Y)$, and for the lower comparison the last with
+$R_n\le F(Y)$. In either case $U_n\sim Y$ and the overshoot or undershoot
+in the square-root budget is $O(Y)$, using
+$F(Y)\asymp Y^{3/2}/\log Y$. This corresponds to
+$O(\sqrt Y\log Y)=o(Y^\beta)$ in the inverse variable.
+Moreover $H(n,k_n)=\theta(y(n,k_n))+O(\sqrt{U_n})$ unconditionally
+by Theorem~\ref{thm:comp} and Lemma~\ref{lem:psum}.
+The one-sided bounds on $A(Y)$ and the Mellin argument thus still apply
+at this $\beta$. They rule out an eventual bound of either sign of
+order $U_n^\beta$. This proves the sign assertion in the remaining
+case and the converse for $\alpha=200$.
+\end{proof}

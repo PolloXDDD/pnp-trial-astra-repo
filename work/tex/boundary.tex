@@ -1,0 +1,80 @@
+\section{What the simulation measures}\label{sec:boundary}
+
+For a unary automaton a path is a certificate. Fix an ordering of the
+outgoing edges at each state. A block of fresh bits selects one outgoing
+edge by its index, rejecting out-of-range indices. Use a common fixed
+block length large enough for the maximum outdegree and a unique code
+for every edge. The resulting verifier has exactly as many successful
+certificates as accepting paths at each length. The verifier never
+revisits a certificate bit. Its finite control repeats the same rule
+at every letter.
+
+It matters that the cost in this paper is charged for retaining a state
+between successive letters. Given an explicit $n$-state automaton and a
+word of length $N$, one can propagate the set of reachable states in
+$O((N+1)n^2)$ time. The question about $D(n,k)$ asks how few possible
+internal states suffice for a single deterministic machine that must work
+at \emph{all} lengths. Even when the answer is very large, the run-time
+bound just given remains polynomial. The following comparison makes the
+other important restriction, the treatment of certificates, precise.
+
+\begin{proposition}[Certificate access]\label{prop:NP}
+Consider deterministic layered branching programs of polynomial length
+and width at most three. Each layer reads one designated public input
+bit or one designated certificate bit and updates the state. Constant
+updates are allowed. A polynomial-time generator given $1^n$ specifies
+the entire program, including its query schedule, for public input
+length $n$. Project away the certificate by existential quantification.
+\begin{enumerate}
+\item If each certificate bit is queried at most once, every projected
+language is in $\Pclass$.
+\item If the certificate bits are read once in order and then once
+in a prescribed permutation, the projected languages are precisely
+$\NP$. Public input queries may be interspersed. The representation
+can preserve the number of accepting certificates of the original
+verifier.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In the first case, propagate a set of possible states. At a private
+query both outgoing updates are possible independently of every earlier
+choice. Induction over the layers proves exactness. In the second case
+membership in $\NP$ follows by guessing the certificate once and
+evaluating the program with the same bits at both occurrences.
+
+Conversely, take a polynomial-time verifier with fixed polynomial
+certificate length. Use the standard uniform circuit simulation of
+deterministic computation and the local gate constraints of the
+Cook--Levin construction~\cite{Cook,AB}. In detail, unroll the verifier
+for its polynomial time bound, with a separate bit for each circuit
+gate value. For each gate of fan-in at most two, exclude each forbidden
+local input-output tuple by a clause false exactly on that tuple.
+Require the circuit output to be one. For a fixed public input and
+certificate the acyclic circuit uniquely determines all gate bits.
+If a certificate bit would be unused, include a tautology containing
+it. Thus each accepting certificate has exactly one extension.
+
+Give every occurrence of a nonpublic variable in these clauses its own
+private bit. In the first pass visit occurrences in clause order. The
+three states mean that the current clause is still unsatisfied, that it
+has been satisfied, or that a previous clause failed. A constant update
+at the end of the clause resets a successful test and permanently rejects
+a failed one. In the second pass visit the occurrence bits grouped by
+their original variable. Two live states remember the first bit of
+each group, and the third is the absorbing failure state. Use the first
+query in a group to overwrite the remembered bit and reject subsequent
+disagreements. This is a permutation of the first private schedule.
+All occurrences are now consistent, and each satisfying assignment
+corresponds to exactly one accepted occurrence string. All layers and
+their order can be generated in polynomial time from the public length.
+\end{proof}
+
+Consequently, polynomial-time decision for every projected family in
+part 2 is equivalent to $\Pclass=\NP$. The proposition is a normal
+form for the familiar verifier characterization, not a claim of priority.
+The distinction also holds under uniqueness of the accepting certificate
+if one replaces $\NP$ by the class $\mathsf{UP}$ of unambiguous polynomial
+time. In particular a small bound on successes alone does not supply
+the independence used in part 1. The arithmetic arguments below rely
+on the stronger fact that a successful unary run can be reduced to a
+simple path and repetitions of one cycle.

@@ -1,0 +1,137 @@
+\subsection{Matching the remaining mass on an interval}\label{sec:matching}
+
+To obtain the sharp large-$b$ term we will need to match unused
+capacities supported on $1/4\le z^2\le1$. The permitted maps are
+reciprocals times squares of rational scales. After taking logarithms
+they become reflections. We give the analytic step separately.
+
+\begin{lemma}[Matching by discrete reflections]\label{lem:reflections}
+Fix $I=[0,L]$ with $L>0$. For each sufficiently large real $b$, let
+$g=g_b$ on $I$ satisfy
+\[
+ 0<c_0\le g\le C_0,\qquad \Var_I g=O(b^A)
+\]
+with fixed constants, where $\Var_I$ denotes total variation. For every
+fixed $D>0$ there is a nonnegative measure on $I\times I$, supported on
+the finite union of lines
+\[
+ x+y=2\log(h/b),\qquad h\in\N,\quad b\le h\le b\ee^L,
+\]
+whose two marginals are dominated by $g(x)\dd x$ and whose mass is
+$\int_I g(x)\dd x-O(b^{-D})$.
+\end{lemma}
+
+\begin{proof}
+Take a nonnegative smooth compactly supported function $\chi$ equal
+to one on $[0,2L]$. Define
+\[
+ \mu_b=\sum_{h\ge1}\frac{2}{h}\chi(2\log(h/b))\,\delta_{2\log(h/b)},
+ \qquad
+ Kf(x)=\int f(y-x)\dd\mu_b(y),\quad x\in I,
+\]
+where functions on $I$ are extended by zero. Integrating against
+$\chi(y)\dd y$ instead gives the constant $\int_I f$. The operator
+$K$ is symmetric for Lebesgue measure by the reflection substitution,
+$\mu_b(\R)=O(1)$, and $K1=L+O(1/b)$ uniformly by a Riemann sum on an
+interval. The notation $1$ here denotes the constant on $I$.
+
+\paragraph{A frequency estimate.}
+For every fixed $B>1$ there is a $\delta>0$ for which
+\begin{equation}\label{eq:low-frequency}
+ \sup_{|\xi|\le b^B}
+       |\widehat\mu_b(\xi)-\widehat\chi(\xi)|=O_B(b^{-\delta}).
+\end{equation}
+Use the Fourier convention $\exp(-i\xi x)$. For $|\xi|\le b^{1/2}$
+the Riemann sum has error $O((1+|\xi|)/b)$ by integrating the
+absolute derivative of its smooth summand as a function of $h/b$.
+At larger frequencies the integral is small by integration by parts.
+It remains to bound the discrete transform. Partial summation reduces
+it to a power saving over $O(b)$ for every partial exponential sum with
+phase $F(h)=-2\xi\log(h/b)$ on the support $h\asymp b$.
+
+Here are details of the derivative estimate used in that step.
+The derivatives of orders $j\ge2$ of this phase have fixed signs and
+absolute sizes $\asymp_j T b^{-j}$ with $T=|\xi|$. Only finitely many
+orders, depending on $B$, will be needed. When
+$b^{1/4}\le T\le b^{3/2}$, write $\lambda=T/b^2$. The increments
+$F(h+1)-F(h)$ are monotone with successive spacings comparable to
+$\lambda$. Their range meets $O(1+b\lambda)$ periods of length
+$2\pi$. Within each period there are $O(1+\lambda^{-1/2})$
+increments within $\sqrt\lambda$ of an endpoint. For an intervening
+block, write $\ee^{iF(h)}$ as
+\[
+  \frac{\ee^{iF(h)}-\ee^{iF(h+1)}}
+       {1-\ee^{i(F(h+1)-F(h))}} .
+\]
+Summation by parts bounds the block by $O(\lambda^{-1/2})$ since
+the reciprocal denominator has size and total variation of this
+order away from the endpoints. The total is
+$O(\sqrt T+b/\sqrt T)$, a power saving throughout this range.
+
+For $T>b^{3/2}$, use shifts $1\le r\le H_0=\lfloor b^{1/4}\rfloor$.
+For a sum $S$ with terms of modulus one on an interval of length
+$O(b)$, extended by zero, one has
+\[
+ \frac{|S|^2}{b^2}\ll
+ \frac1{H_0}+\frac1{bH_0}\sum_{r=1}^{H_0}
+       \left|\sum_h\exp(i(F(h+r)-F(h)))\right|,
+\]
+where the inner sum is over the overlap. This follows by averaging
+$H_0$ translates, applying Cauchy--Schwarz in $h$, and expanding the
+square. Each difference phase has the same derivative bounds, with
+one fewer available order and parameter $Tr/b$ by integration of the
+next derivative. This parameter is between $b^{1/2}$ and $b^{B-3/4}$.
+Iteration a bounded number of times thus gives a power saving for all
+the required partial sums. The weights $2\chi(2\log(h/b))/h$ have
+size and total variation $O(1/b)$. This proves \eqref{eq:low-frequency}.
+
+\paragraph{An estimate on functions of bounded variation.}
+By Plancherel applied to convolution with the reflected function,
+\eqref{eq:low-frequency} implies
+\begin{equation}\label{eq:mix}
+ \left\|Kf-\int_I f\right\|_2
+ \le C_B b^{-\delta}\|f\|_2+
+ C b^{-B/2}(\|f\|_\infty+\Var_I f).
+\end{equation}
+Indeed at frequencies above $b^B$ use the bounded total masses and
+$|\widehat f(\xi)|\ll(\Var_I f+\|f\|_\infty)/|\xi|$ by integration
+by parts, including the endpoint jumps. The norm on the left is
+restricted to $I$. This estimate is only needed for functions whose
+variation grows at most polynomially.
+
+\paragraph{Balancing the two marginals.}
+Starting from $f_0=g/\int_I g$, put
+\[
+ Z_j=\int_I\frac{g}{Kf_j},\qquad
+ f_{j+1}=\frac{g}{Z_j Kf_j}.
+\]
+For any fixed number of steps the $f_j$, $Kf_j$ and $Z_j$ are bounded
+above and away from zero by constants independent of $b$. This follows
+inductively from the bound for $K1$. Moreover
+$\Var_I f_j=O_j(1+b^A)$, since
+$\Var_I Kf\le\mu_b(\R)(\Var_I f+2\|f\|_\infty)$ and products and
+reciprocals preserve this estimate under the stated bounds. Every
+$f_j$ has integral one. For $j\ge1$ it follows that
+\[
+ \|f_{j+1}-f_j\|_2\ll_j\|K(f_j-f_{j-1})\|_2
+ \ll_{j,B} b^{-\delta}\|f_j-f_{j-1}\|_2+
+          b^{-B/2}(1+b^A).
+\]
+The first inequality uses the Lipschitz bound for reciprocals on a
+fixed positive interval and Cauchy--Schwarz for the normalization.
+The second uses the zero integral of the difference. Choose
+$B>2(D+|A|+1)$ and then a fixed $j$ with $j\delta>D$.
+We obtain $\|f_{j+1}-f_j\|_2=O(b^{-D})$.
+
+Use the measure with density $Z_j f_{j+1}(x)f_j(y)$ relative to the
+symmetric measure
+\[
+ \dd x\sum_h(2/h)\,\delta_{2\log(h/b)-x}(\dd y)
+ \quad\text{on }I^2.
+\]
+The first marginal is exactly $g$. The second has density
+$Z_j f_j Kf_{j+1}$, at distance $O(b^{-D})$ from $g$ in $L^1$
+by the last estimate and boundedness of $K$ on $L^2$.
+Multiplying each column by the factor needed to cap its density at
+$g$ removes $O(b^{-D})$ mass and can only decrease the first marginal.
+\end{proof}

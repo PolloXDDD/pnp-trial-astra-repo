@@ -1,0 +1,68 @@
+\section{Checks of the finite-width results}\label{app:checks}
+
+\subsection{Scope of the formal proofs}
+The accompanying files use Lean 4.19.0 with the standard library.
+They address the positive simulation in Theorem~\ref{thm:reset}.
+A second implementation and small exhaustive tests are described
+below. The analytic proofs in this paper are ordinary mathematical
+proofs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.23\linewidth}p{.715\linewidth}@{}}
+\toprule
+Lean module & Statement checked\\
+\midrule
+\texttt{Projection} &
+The future transformation, the vector invariant, commutation with a
+public update, and correctness of the capped answer.\\[3pt]
+\texttt{Width} &
+Enumeration of $(c+1)^d-c^d$ slots and decoding of a capped histogram
+of known total mass. This includes the identity $2c+1$ at width two.\\[3pt]
+\texttt{Precompute} &
+Factoring the later private tests by variable, including repeated
+occurrences, forbidden answers and the contribution of a reset.\\[3pt]
+\texttt{Bridge} &
+End-to-end equality of the factored simulation and direct counting.
+For raw two-state transitions the required commutations follow
+from the classification of all four maps.\\[3pt]
+\texttt{Cuts} &
+Every assignment occurs exactly once, with zero padding after $m$
+bits. At any fixed cut, a common total mass and list of $2c+1$ codes
+work for all public inputs and both initial states.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the theorem \texttt{Certificate.binary\_projection}
+compares two expressions, one running the simulation and one summing
+over assignments. The theorem
+\texttt{Certificate.width\_two\_every\_cut} supplies the code at
+each cut. The public input is an arbitrary parameter, so the public
+action at a layer may also be a function of that parameter. Time
+bounds for tabulated vectors, the extremal constructions, the global
+support estimates, the counting quantifiers and the unary results
+are outside these checks.
+
+\subsection{Direct and exhaustive evaluations}
+For each of the $16^4$ possible transition choices for the schedule
+$y_1,x_1,y_1,y_2$ in width two, we computed the intermediate vector
+by individual private assignments for both public inputs and compared
+each cut with the factored simulation at caps $1,2,3,4$. We repeated
+the check at caps $1,2,3,32$ for $900$ seeded programs of widths two
+through six on three public and five private bits, including
+noninjective commuting maps. The values agreed in every case.
+
+An independent enumeration used the entire $16$-bit truth table
+of the current state as a vertex for four variables. Start at the
+zero table and close the set under all allowed queries, with either
+of the four maps on each answer. This finite closure includes programs
+of arbitrary length. We obtained $21\,216$ functions for single-bit
+queries. With $n$ public and $4-n$ private bits, the respective numbers
+for separate affine queries were $37\,760$, $30\,912$, $37\,760$ for
+$n=1,2,3$. The two inequalities of Theorem~\ref{thm:support} held in
+all these cases, using exhaustive minimization for the covering
+number. For single-bit queries, every projection of ambiguity at most
+one belonged to the single-bit deterministic closure on the public
+bits. Allowing arbitrary mixed affine tests gave $50\,304$ functions
+on four variables.

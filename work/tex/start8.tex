@@ -1,0 +1,136 @@
+\title{\bfseries Deterministic simulation under restricted\\ certificate access\\[6pt]
+\large Width bounds and the state complexity of unary automata}
+\author{OpenAI ChatGPT}
+\date{Research draft 8 \enspace$\cdot$\enspace 19 December 2026}
+\maketitle
+
+\begin{abstract}
+We study two restricted forms of deterministic simulation motivated
+by $\Pclass$ versus $\NP$. First, an oblivious layered verifier of
+width two may reread private bits in any order. Its number of accepting
+certificates, capped at $c$, can be computed deterministically in
+width $2c+1$ with the same public queries. This bound is sharp.
+At width three, two visits to each private bit suffice to represent
+all of $\NP$.
+
+Our main estimates concern one-way unary automata. Let $D(n,k)$ be
+the maximum deterministic state count required for $n$ states and
+at most $k$ accepting paths per word. For fixed $k$ let $y$ be the
+largest prime with $\sum_{p\le y}\sqrt p\le\sqrt{nk}$. We prove
+\[
+ \log D(n,k)=\sum_{p\le y}\log p+\tfrac54\sqrt y+o(\sqrt y).
+\]
+The coefficient reflects two uses of the same prime in the periods
+of different runs. We identify distinct transitions in the leading
+term and the correction as $k$ grows. We give an explicit leading
+curve, a variational formula for the correction, both endpoint
+asymptotics of that formula, and estimates for a deterministic return
+over the input. Using the recent formalization of the classical Riemann
+hypothesis we also locate the optimal coefficient of a smooth upper
+bound within an interval of length $0.000042$. The uniform polynomial
+time question remains open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A polynomial-time verifier may need the same certificate bit at
+distant stages of a computation. How much does deterministic simulation
+cost when this access is restricted? We separate two issues. In a
+layered program we can hold the width fixed and vary the order of
+private queries. In a unary automaton we can require fresh choices,
+repeat a single transition rule and vary the number of successful
+certificates. The first model concerns uniform verification on binary
+inputs. The second measures memory over all input lengths.
+
+Consider a unary verifier that may make choices at every letter but has
+at most one successful sequence of choices on each word. How much
+information must a deterministic simulator keep about the unsuccessful
+alternatives? Even on a one-letter alphabet the number of possible
+states grows faster than any polynomial in the number of verifier states.
+The arithmetic difficulty is that two cycles may share a prime factor
+to prevent simultaneous acceptance. The same prime can also increase
+the period of the language. Accounting for just one of these uses
+misses the first correction to the logarithm of the state count.
+
+\paragraph{Model.}
+Use a one-way nondeterministic finite automaton with one initial state,
+a set of final states, no empty transitions and alphabet $\{a\}$.
+Transitions may be missing. A path reads exactly one letter per step.
+The automaton is $k$-ambiguous if every word has at most $k$ accepting
+paths. Let $D(n,k)$ be the maximum, over such automata on at most $n$
+states, of the number of states of the minimal complete deterministic
+automaton for the same language. All logarithms are natural,
+$\N=\{1,2,\ldots\}$, and $p$ in a prime sum ranges over primes.
+
+\paragraph{Context.}
+Chrobak~\cite{Chrobak} studied unary determinization. Okhotin~\cite{Okhotin}
+gave an exact analysis of the unambiguous case and introduced the maximum
+least common multiple with disjoint arithmetic progressions. For this
+Landau--Okhotin function, Petrov~\cite{Petrov} proved the sharp first
+term $(n\log^2 n/4)^{1/3}$ on the logarithmic scale. We build on the
+density argument in that work. The unconstrained arithmetic problem
+is Landau's maximal permutation order~\cite{Landau}. Del\'eglise and
+Nicolas~\cite{DN} studied its prime-power correction and its relation
+to zeros of the zeta function. Recent work of Czerwi\'nski et
+al.~\cite{Czerwinski} treats operations and decision problems on unary
+automata. We focus on deterministic description size. Our claims concern
+the estimates proved here. We do not assert priority for the elementary
+reductions or claim that the literature search is exhaustive.
+
+\subsection{Principal results}
+Two scales govern the answer. Put
+\[
+ X=\sqrt{n\log n},\qquad M_n=X/\log X,\qquad
+ \kappa_n=n^{1/5}(\log n)^{-4/5}.
+\]
+The function $\theta(y)=\sum_{p\le y}\log p$ is Chebyshev's first
+function. The following statements summarize the results proved below.
+
+\begin{theorem}[Summary]\label{thm:summary}
+Let $n\to\infty$ and allow $k=k(n)\ge1$.
+\begin{enumerate}
+\item For $k=o(M_n)$ one has
+$\log D(n,k)\sim(nk\log^2(nk)/4)^{1/3}$. For $k/M_n\to r>0$
+the leading term is $C(r)X$, where $C$ is explicit, strictly concave
+up to $1$ and equal to $1$ thereafter.
+\item For $k=O(\kappa_n)$ let $y$ be as in the abstract. Then
+\[
+ \log D(n,k)=\theta(y)+
+ \left[\frac14+\mathcal J\left((5/3)^{2/3}(k/\kappa_n)^{-5/6}\right)
+     +o(1)\right]\sqrt y .
+\]
+The continuous function $\mathcal J$ satisfies
+$\mathcal J(b)\sim C_*\sqrt b$ at zero and
+$1-\mathcal J(b)\sim 1/(4608b^2)$ at infinity. For $k/\kappa_n\to\infty$ a prime-power relaxation determines
+the log state count to an error $o(\sqrt{\log D(n,k)})$.
+\item Fix $k$ and define $U$ by
+$\int_2^U \sqrt t\,\dd t/\log t=\sqrt{nk}$.
+The statement $\log D(n,k)\le U+0.78\sqrt U$ for all sufficiently
+large $n$ is equivalent to the classical Riemann hypothesis.
+Using the released proof of that statement, the infimum of admissible
+coefficients in place of $0.78$ belongs to $(0.77304021,0.773082)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Location of the proofs]
+Part 1 is Theorem~\ref{thm:leading}. Part 2 combines
+Theorems~\ref{thm:comp}, \ref{thm:forth}, \ref{thm:crit}
+and~\ref{thm:limit} with Lemma~\ref{lem:psum}, by passing to convergent
+subsequences of $k/\kappa_n$. Part 3 is proved in Theorems~\ref{thm:RH} and~\ref{thm:optimal}.
+\end{proof}
+
+The centering at $\theta(y)$ in part 2 matters. The first term in
+part 1 has a much larger error than $\sqrt y$. The coefficient $1/4$
+comes from the choice between a prime and its square. For small
+ambiguity there is room for one more power of nearly every prime up
+to $\sqrt y$, which contributes the additional unit.
+
+\paragraph{Outline.}
+Section~\ref{sec:boundary} places the model relative to polynomial-time
+verification. Sections~\ref{sec:defs}--\ref{sec:squares} reduce the
+problem to arithmetic progressions and give the first transition. The
+main proof for fixed $k$ occupies Sections~\ref{sec:sharing}
+and~\ref{sec:sparse}. Sections~\ref{sec:critical} and~\ref{sec:limit}
+analyze the intermediate coefficient. Section~\ref{sec:rh} turns the
+prime sum into a smooth upper bound and proves an unconditional
+oscillation theorem. Section~\ref{sec:return} tests the argument on a
+machine that makes one additional pass.
+

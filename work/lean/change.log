@@ -1,0 +1,42 @@
+Changes.lean:52:4: error: simp made no progress
+Changes.lean:63:24: error: unsolved goals
+d : Nat
+q : Nat → Bool
+⊢ (parity (d + 1) fun z => edge q (val (d + 1) z) && !put false z 1) = (q 0 ^^ q (2 ^ d))
+Changes.lean:94:4: error: unsolved goals
+case false
+X : Type
+inst✝ : Space X
+d✝ d : Nat
+a : X → Bool
+ha : Aff a
+q : X → Nat → Bool
+x : X
+e : a x = false
+⊢ (parity (d + 1) fun z => (z 0 ^^ a x) && edge (q x) (val (d + 1) z) && a x) = (q x 0 ^^ q x ((a x).toNat * 2 ^ d))
+Changes.lean:97:6: error: type mismatch
+  half_edges d (q x)
+has type
+  (parity (d + 1) fun v => edge (q x) (val (d + 1) v) && !v 0) = (q x 0 ^^ q x (2 ^ d)) : Prop
+but is expected to have type
+  (parity (d + 1) fun z => (z 0 ^^ a x) && edge (q x) (val (d + 1) z) && a x) =
+    (q x 0 ^^ q x ((a x).toNat * 2 ^ d)) : Prop
+Changes.lean:108:24: error: tactic 'rewrite' failed, equality or iff proof expected
+  Nat
+X : Type
+inst✝ : Space X
+d✝ d : Nat
+x : X
+v : V (d + 1)
+⊢ ((x, v).snd 0).toNat * 2 ^ (d + 1) + ((!(x, v).snd 0).toNat * 2 ^ d + val d (rest (x, v).snd)) = 2 ^ d + val (d + 1) v
+Changes.lean:110:12: error: unsolved goals
+X : Type
+inst✝ : Space X
+d✝ d : Nat
+x : X
+v : V (d + 1)
+⊢ ¬v 0 = put (v 0) (put (!v 0) (rest v)) 1
+Changes.lean:120:39: error: unknown identifier 'k'
+Changes.lean:127:0: error: cannot omit referenced section variable 'inst✝'
+Changes.lean:134:8: warning: declaration uses 'sorry'
+'AffineCount.translated_flat' depends on axioms: [propext, sorryAx, Quot.sound]

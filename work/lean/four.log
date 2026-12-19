@@ -1,0 +1,11 @@
+FourBits.lean:24:12: error: failed to synthesize
+  Decidable
+    (∀ (a b c : Bool) (u v w : Two), plane a b c (tri u v w) = tri (plane a b c u) (plane a b c v) (plane a b c w))
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FourBits.lean:57:2: error: dsimp made no progress
+FourBits.lean:98:14: error: failed to synthesize
+  Decidable (∀ (a b c d e : Bool) (x : Four), rep a b c d e x = true → (a || b || c || d || e) = true)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'AffineCount.core_obstruction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

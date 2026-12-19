@@ -1,0 +1,224 @@
+\section{Ambiguity promises and bounds on query size}\label{sec:arity}
+
+There are two different ways to weaken the quantifier problem.
+The count may be promised to lie in a shorter interval, and the
+verifier may use only short parities. We give an exact bound that
+takes both restrictions into account. In particular, allowing
+arbitrary affine queries as an intermediate representation need
+not be harmless when converting back to the initial model.
+
+\subsection{A partial table of counts}\label{sec:prefix-flat}
+
+For $1\le k\le 2^m$ let
+$I_k=\{\langle i\rangle_m:0\le i<k\}$. Only the values of $q$
+on $\{0,\ldots,k\}$ will matter. Write
+\[
+ S_k(q)=\{\langle i\rangle_m\in I_k:q(i)\ne q(i+1)\}.
+\]
+Call a subset $S\subseteq I_k$ \emph{extendible} if it is the
+intersection of $I_k$ with an affine subspace or the empty set.
+
+\begin{lemma}[Completion on an initial interval]\label{lem:triple}
+A set $S\subseteq I_k$ is extendible if and only if
+\[
+       a,b,c\in S,\quad a+b+c\in I_k
+       \quad\Longrightarrow\quad a+b+c\in S .
+\]
+The same assertion holds with $I_k$ replaced by $P\times I_k$ for
+any binary affine space $P$.
+\end{lemma}
+\begin{proof}
+Necessity follows from closure under ternary sums. For sufficiency
+use induction on $m$, allowing the extra factor $P$. The full cube
+case follows by translating a nonempty set to contain zero, and
+includes the base case. If $k\le 2^{m-1}$, suppress the leading zero
+and apply induction. Otherwise the leading-zero half is full and
+the leading-one half is again an initial interval. Write $S_0,S_1$
+for the two parts with the leading bit suppressed. If either is
+empty, apply the full cube case or induction to the other and fix
+its leading bit. If both are nonempty, $S_0$ is an affine space
+$a+W$. For $b,c\in S_1$ we have $a+b+c\in S_0$, so $S_1\subseteq b+W$.
+Conversely every point $b+w$ in the allowed second half belongs to
+$S_1$ by taking the ternary sum of $b,a,a+w$ with their respective
+leading bits. Thus $S$ is cut out by the affine space consisting of
+the two parallel copies $a+W$ at zero and $b+W$ at one.
+\end{proof}
+
+\begin{corollary}[Classification with a promise]\label{cor:cap-flat}
+Suppose $N_f\le k$ is promised. The operation $q(N_f)$ preserves
+width two with affine queries on every public dimension if and
+only if $S_k(q)$ is extendible. For a nonextendible set the
+four-bit counterexample of Theorem~\ref{thm:classification} can
+respect the promise.
+\end{corollary}
+\begin{proof}
+An extension gives a full counting predicate with the same initial
+bit, to which the theorem applies. If there is no extension, the
+lemma gives a plane with all four indices in $I_k$ and exactly three
+changes. In \eqref{eq:obstruction} the count is therefore at most
+$k$, even when the last summand equals one.
+\end{proof}
+
+The interval restriction is material. For example, on a domain of
+indices consisting of $0,e_1,\ldots,e_4,e_1+e_2+e_3+e_4$ in
+$\mathbb F_2^4$, the first five points pass the relative ternary
+test but span the missing last point. Here $e_i$ are the unit
+vectors. Local tests need not suffice on an arbitrary promise set.
+
+\subsection{The exact cost in parity length}\label{sec:arity-cost}
+
+The \emph{arity} of an affine query is the number of its nonzero
+linear coefficients. Arity zero allows constants. The arity of
+a program is the maximum arity of any of its queries. With positive
+arity available, the restriction concerns only the reset tests
+in Lemma~\ref{lem:flag}. Its output bits are arbitrary affine forms
+because they can be added by a sequence of individual toggles.
+
+For $s\ge1$, $n\ge1$, let $B(n,m,k,s;q)$ be the least arity sufficient
+to compute $q(N_f)$ in deterministic width two for \emph{every}
+width-two program on $n$ public and $m$ private bits of arity at most
+$s$ and ambiguity at most $k$. Rereading and reordering the public
+queries are allowed. Put $B=\infty$ if no finite arity suffices.
+For later use define
+\[
+ A_n=\begin{cases}
+ 1&1\le n\le2,\\
+ 2&n=3,\\
+ n&n\ge4,
+ \end{cases}
+ \qquad
+ L(s,m)=s+\max\{s-2,0\}m .
+\]
+
+\begin{theorem}[Exact maximum arity]\label{thm:arity}
+With $S=S_k(q)$ and $1\le k\le2^m$, the answer is
+\begin{equation}\label{eq:arity}
+ B(n,m,k,s;q)=
+ \begin{cases}
+  0 & S=\varnothing,\\
+  \min\{A_n,L(s,m)\} & S=I_k,\\
+  A_n & \varnothing\ne S\ne I_k,\quad
+            (S\text{ extendible or }n\le3),\\
+  \infty & S\text{ not extendible and }n\ge4 .
+ \end{cases}
+\end{equation}
+The second case is parity or its complement on the promised range.
+Its extremal examples have ambiguity at most one. In particular for
+individual bit queries the only predicates preserving individual
+bit queries in all public dimensions are constants, parity and
+complemented parity on the promised range.
+\end{theorem}
+
+\begin{proof}[Upper bounds]
+Constant predicates are immediate. Every function of one or two
+public variables has a list with individual tests. For three variables
+it suffices to choose an even-weight plane whose normal has weight
+at most two. If one of $x_1=0$ and $x_2=0$ has even weight, use it.
+Otherwise their symmetric difference $x_1+x_2=1$ has even weight.
+Continue on the complementary plane using an individual variable
+that varies there. Each of the remaining lines has an affine output.
+This gives $A_n$ in small dimensions. For $n\ge4$ the general
+extendible case follows from Corollary~\ref{cor:cap-flat}.
+
+For the parity case, use the nested projections $X_i$ in the proof
+of Theorem~\ref{thm:threshold}. On a region the count modulo two is
+affine, by \eqref{eq:lex}. Consider an exit that distinguishes two
+successive nonempty, unequal public projections. The new nonreset
+equation has private vector $v$, and the later equations already
+hold for at least one private string. The vector $v$ must be in the
+span of the later private vectors. Otherwise a direction in the
+common kernel varies the new bit and the public projection cannot
+shrink.
+
+Write $v$ as a sum of $t\le m$ independent later vectors, taking
+$t=0$ for $v=0$. Adding the corresponding equations to the new
+one yields exactly the public test required on the current region.
+At least $t$ private coordinates occur among these rows by their
+independence. Each occurs an even number of times in the sum of
+all $t+1$ rows. Hence the public arity is at most
+\[
+                       (t+1)s-2t\le L(s,m).
+\]
+The resulting list compiles using these reset tests and individual
+toggles. We may always use the smaller of this bound and $A_n$.
+\end{proof}
+
+\begin{lemma}[Forcing a particular public test]\label{lem:force-guard}
+Let $p$ be a nonzero linear bit on $n\ge4$ variables. Choose three
+individual coordinates $v_1,v_2,v_3$ such that their forms and $p$
+are independent. Write $F=v_1+v_2v_3$. The function $pF$, even after
+addition of any affine bit, requires a test with linear part $p$ in
+every affine decision list.
+\end{lemma}
+\begin{proof}
+Such coordinates exist by omitting a position occurring in $p$.
+Subtract the affine summand from all the outputs. The function $F$
+is balanced on the three-bit cube and is nonaffine. It cannot be
+constant on any plane there, since balance would then force the
+complementary plane to have the opposite constant value.
+
+Consider a hyperplane with normal different from $p$. On it $p$
+takes both values. An affine restriction of $pF$ would vanish on
+the $p=0$ half, and hence be constant on the $p=1$ half. But within
+$p=1$, imposing just one additional equation leaves the image on
+the three coordinates either the full cube or a plane. This
+contradicts the preceding observation. The full function is also
+nonaffine by restriction to $p=1$. Apply the first nontrivial test
+of the list.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:arity}]
+If the set of changes is nonextendible and $n\ge4$, use the
+single-bit counterexample of Corollary~\ref{cor:cap-flat}, ignoring
+surplus public coordinates. Its four-bit restriction still excludes
+every width-two affine program.
+
+First suppose $S=I_k$ and $n\ge4$. Choose $p$ of weight
+$h=\min\{n,L(s,m)\}$ and take $F$ from Lemma~\ref{lem:force-guard}.
+Compute $F$ first by individual queries. It remains to enforce $p=1$
+with exactly one private extension on success. For $m=0$ simply test
+$p$. For $s=1$ test $p$ and force every private bit to zero. In
+the other cases partition the terms of $p$ into $m+1$ linear bits
+$p_0,\ldots,p_m$ with disjoint supports, allowing empty groups.
+The two end groups have capacity $s-1$ each, and the $m-1$ inner
+groups have capacity $s-2$ each, for total capacity $L(s,m)$.
+Require
+\begin{align*}
+ p_0+y_1&=0,\\
+ y_i+p_i+y_{i+1}&=0 &&(1\le i<m),\\
+ y_m+p_m&=1.
+\end{align*}
+A failed equation resets to zero and a passed one does nothing.
+The private string is uniquely determined by the first $m$ equations
+and the last equation tests $p=1$. Thus $N_f=pF$, proving the lower
+bound even under unambiguity.
+
+If $\varnothing\ne S\ne I_k$, take $a,b<k$ with no change at $a$
+and a change at $b$. Choose $p$ with weight $n$ and form the
+integer $T(x)$ equal to $a$ on $p=0$ and $b$ on $p=1$. Each bit of
+$T$ is affine. As in \eqref{eq:obstruction}, realize $N_f=T+F$
+by individual queries. Its maximum is at most $k$, and
+\[
+                q(N_f)=q(T)+pF\quad\text{in }\mathbb F_2.
+\]
+Here $q(T)$ is affine, so Lemma~\ref{lem:force-guard} gives the
+required arity $n$ whenever a representation exists.
+
+For $n=3$ and a desired lower bound of two, use
+$p=x_1+x_2$ and $F=x_2+x_3$ in the same constructions. In the parity
+case this bound is required only for $s\ge2$, so the displayed
+chain still applies. Fixing any one variable leaves a quadratic
+term on the other two. No first individual test can give an affine
+exit. Finally, in any dimension $n\ge1$ a single change at $a<k$
+already permits the nonconstant example $N_f=a+x_1$, by the same
+choice of last-reset groups, including the case $m=0$. This proves
+all finite lower bounds of one.
+\end{proof}
+
+\begin{example}[Why arity two is different]
+Under unambiguity the existential predicate is parity on the promised
+range. Equations involving at most two variables can therefore be
+eliminated with the same arity. At arity three, the worst query
+requires $m+3$ bits when $n\ge m+3$. Simply allowing a public input
+to be reread does not remove this difference at width two.
+\end{example}

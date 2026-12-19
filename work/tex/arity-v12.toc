@@ -1,0 +1,101 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {paragraph}{Model.}{3}{section*.2}%
+\contentsline {paragraph}{Context.}{3}{section*.3}%
+\contentsline {subsection}{\numberline {1.1}Principal results}{3}{subsection.1.1}%
+\contentsline {paragraph}{Outline.}{4}{section*.4}%
+\contentsline {section}{\numberline {2}What the simulation measures}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Repeated queries and the last reset}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Two visits to the certificate}{7}{subsection.2.2}%
+\contentsline {section}{\numberline {3}How many certificates can ever succeed?}{8}{section.3}%
+\contentsline {paragraph}{Sharpness of the support bound.}{9}{section*.5}%
+\contentsline {paragraph}{Sharpness of the exposure bound.}{9}{section*.6}%
+\contentsline {subsection}{\numberline {3.1}What changes under mixed affine queries?}{9}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Exact threshold counts with mixed queries}{10}{section.4}%
+\contentsline {paragraph}{Projecting the nested sets.}{11}{section*.7}%
+\contentsline {paragraph}{Weights within a region.}{11}{section*.8}%
+\contentsline {paragraph}{Thresholds and counting.}{11}{section*.9}%
+\contentsline {paragraph}{Eliminating the affine queries.}{11}{section*.10}%
+\contentsline {subsection}{\numberline {4.1}Eliminating a sequence of counting quantifiers}{12}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Which counting quantifiers preserve width two?}{14}{section.5}%
+\contentsline {subsection}{\numberline {5.1}An invariant under taking half of a fiber}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Four public coordinates suffice for every obstruction}{16}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Ambiguity promises and bounds on query size}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}A partial table of counts}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}The exact cost in parity length}{18}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}The predicate may depend on parameters}{20}{subsection.6.3}%
+\contentsline {paragraph}{A complication for partial tables.}{21}{section*.11}%
+\contentsline {section}{\numberline {7}Arithmetic formulation and the comparison theorem}{22}{section.7}%
+\contentsline {section}{\numberline {8}Cycles, transients and the least period}{22}{section.8}%
+\contentsline {section}{\numberline {9}The two prices and a prime cutoff}{24}{section.9}%
+\contentsline {section}{\numberline {10}An upper bound from overlapping supports}{25}{section.10}%
+\contentsline {section}{\numberline {11}Realizing the prime powers}{27}{section.11}%
+\contentsline {section}{\numberline {12}The transition as ambiguity increases}{28}{section.12}%
+\contentsline {section}{\numberline {13}The contribution of prime squares}{29}{section.13}%
+\contentsline {section}{\numberline {14}How often can a prime be shared?}{30}{section.14}%
+\contentsline {paragraph}{Retaining repeated powers.}{30}{section*.12}%
+\contentsline {paragraph}{Stability of the density estimate.}{31}{section*.13}%
+\contentsline {paragraph}{Projecting a shared prime.}{32}{section*.14}%
+\contentsline {section}{\numberline {15}Attaining the extra term at small ambiguity}{32}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Two scales of primes}{33}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Using a prime in both the denominator and the period}{34}{subsection.15.2}%
+\contentsline {paragraph}{Assigning congruences.}{35}{section*.15}%
+\contentsline {paragraph}{Balancing the two costs.}{35}{section*.16}%
+\contentsline {paragraph}{Rounding on the unused classes.}{35}{section*.17}%
+\contentsline {paragraph}{Verifying the period.}{36}{section*.18}%
+\contentsline {section}{\numberline {16}The intermediate scale for the correction term}{36}{section.16}%
+\contentsline {subsection}{\numberline {16.1}An extremal problem on the positive real line}{36}{subsection.16.1}%
+\contentsline {subsection}{\numberline {16.2}From a list of progressions to admissible measures}{37}{subsection.16.2}%
+\contentsline {paragraph}{A more precise charge.}{38}{section*.19}%
+\contentsline {paragraph}{Choosing a digit.}{38}{section*.20}%
+\contentsline {paragraph}{Passing to measures.}{39}{section*.21}%
+\contentsline {subsection}{\numberline {16.3}From admissible measures to cycles}{39}{subsection.16.3}%
+\contentsline {paragraph}{Discretization.}{39}{section*.22}%
+\contentsline {paragraph}{Fitting the congruences.}{40}{section*.23}%
+\contentsline {paragraph}{The exact cost of a cube.}{40}{section*.24}%
+\contentsline {paragraph}{Value.}{41}{section*.25}%
+\contentsline {section}{\numberline {17}Endpoint asymptotics of the variational problem}{41}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Continuity and strict bounds}{42}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}An allocation over integer dilations}{42}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}Matching the remaining mass on an interval}{43}{subsection.17.3}%
+\contentsline {paragraph}{A frequency estimate.}{44}{section*.26}%
+\contentsline {paragraph}{An estimate on functions of bounded variation.}{45}{section*.27}%
+\contentsline {paragraph}{Balancing the two marginals.}{45}{section*.28}%
+\contentsline {subsection}{\numberline {17.4}The sharp deficit for large parameters}{45}{subsection.17.4}%
+\contentsline {paragraph}{A change of variables.}{46}{section*.29}%
+\contentsline {paragraph}{Matching small coordinates to one another.}{46}{section*.30}%
+\contentsline {paragraph}{Sending the remainder to the large coordinates.}{46}{section*.31}%
+\contentsline {paragraph}{Balancing the large coordinates.}{47}{section*.32}%
+\contentsline {paragraph}{Accounting for the gain.}{47}{section*.33}%
+\contentsline {section}{\numberline {18}An upper bound equivalent to the Riemann hypothesis}{47}{section.18}%
+\contentsline {paragraph}{Analytic input and date of the manuscript.}{47}{section*.34}%
+\contentsline {subsection}{\numberline {18.1}The implication under the Riemann hypothesis}{49}{subsection.18.1}%
+\contentsline {subsection}{\numberline {18.2}The converse and the direction of the inequalities}{50}{subsection.18.2}%
+\contentsline {subsection}{\numberline {18.3}An unconditional change of sign}{51}{subsection.18.3}%
+\contentsline {subsection}{\numberline {18.4}How far can the smooth upper bound be reduced?}{52}{subsection.18.4}%
+\contentsline {section}{\numberline {19}One deterministic return over the public input}{53}{section.19}%
+\contentsline {subsection}{\numberline {19.1}The upper estimates}{54}{subsection.19.1}%
+\contentsline {subsection}{\numberline {19.2}The correction with a fixed return budget}{54}{subsection.19.2}%
+\contentsline {paragraph}{Prices.}{55}{section*.35}%
+\contentsline {paragraph}{Upper comparison.}{56}{section*.36}%
+\contentsline {paragraph}{Realization with congruence restrictions.}{56}{section*.37}%
+\contentsline {subsection}{\numberline {19.3}Matching constructions}{56}{subsection.19.3}%
+\contentsline {subsection}{\numberline {19.4}Sparse ambiguity and the second transition with a return}{57}{subsection.19.4}%
+\contentsline {paragraph}{Realization using copies.}{58}{section*.38}%
+\contentsline {paragraph}{Lower estimate in part 2.}{58}{section*.39}%
+\contentsline {paragraph}{The return cycle used by an optimum.}{59}{section*.40}%
+\contentsline {paragraph}{Upper estimate in part 2.}{59}{section*.41}%
+\contentsline {paragraph}{Prime powers.}{59}{section*.42}%
+\contentsline {paragraph}{A strict loss in part 3.}{59}{section*.43}%
+\contentsline {section}{\numberline {20}Limits of the method and open questions}{60}{section.20}%
+\contentsline {paragraph}{Simultaneous successes.}{60}{section*.44}%
+\contentsline {paragraph}{Density and divisibility.}{60}{section*.45}%
+\contentsline {paragraph}{Time and certificate consistency.}{60}{section*.46}%
+\contentsline {section}{\numberline {A}Integer check of the limiting constant}{61}{appendix.A}%
+\contentsline {section}{\numberline {B}Numerical enclosure of the upper coefficient}{61}{appendix.B}%
+\contentsline {section}{\numberline {C}Finite bounds for the intermediate coefficient}{61}{appendix.C}%
+\contentsline {section}{\numberline {D}Finite checks of the period model}{63}{appendix.D}%
+\contentsline {section}{\numberline {E}Checks of the finite-width results}{63}{appendix.E}%
+\contentsline {subsection}{\numberline {E.1}Scope of the formal proofs}{63}{subsection.E.1}%
+\contentsline {paragraph}{The counting theorem.}{64}{section*.47}%
+\contentsline {subsection}{\numberline {E.2}Direct and exhaustive evaluations}{64}{subsection.E.2}%
+\contentsline {subsection}{\numberline {E.3}Change sets and constructive counterexamples}{65}{subsection.E.3}%

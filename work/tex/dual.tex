@@ -1,0 +1,104 @@
+\section{The two prices and a prime cutoff}\label{sec:dual}
+The following standard fact about linear programming will also be useful
+when converting fractional choices to actual cycles.
+
+\begin{lemma}[Two fractional groups]\label{lem:round}
+In a product of finitely many probability simplices intersected with two
+closed half-spaces, a linear objective on a nonempty feasible set has a
+maximizer with at most two nonintegral components of the product.
+\end{lemma}
+\begin{proof}
+Take an extreme maximizer. If three groups each have at least two positive
+coordinates, within each such group shift mass between two of them. A
+nonzero combination of the three shifts preserves both linear forms.
+Both signs of a small multiple are feasible, contrary to extremality.
+\end{proof}
+
+For $u>0$, $t\ge0$ define
+\[
+ w_t(u)=\min_{d\in\N}(ud+t/d),\qquad
+ d_t(u)=\min\{d\in\N:d(d+1)\ge t/u\}.
+\]
+Comparing successive costs shows that $d_t(u)$ is the smaller minimizer
+in case of a tie. Every minimizer satisfies
+\begin{equation}\label{eq:bounds}
+ |d-\sqrt{t/u}|\le1,\qquad
+ \tfrac12(u+\sqrt{tu})\le w_t(u)\le u+2\sqrt{tu}.
+\end{equation}
+The lower estimate uses both $ud\ge u$ and the arithmetic--geometric
+mean inequality. For the upper estimate take $d=\lfloor\sqrt{t/u}\rfloor+1$.
+In particular $w_t$ is increasing, and
+\begin{equation}\label{eq:dilate}
+ w_t(cu)\ge \tfrac14\sqrt c\,w_t(u)\quad(c\ge1).
+\end{equation}
+
+\begin{lemma}[Cutoff and scale]\label{lem:cut}
+For either relaxation, denoted by $W$, there are prices $\lambda>0$,
+$\mu=\lambda t\ge0$ such that
+\begin{equation}\label{eq:dual}
+ W=\lambda(n+tK)+\sum_{p\le n}\sigma_p,\qquad
+ \sigma_p=\max_{q}\pos{\log q-\lambda w_t(q)} ,
+\end{equation}
+where $q$ ranges over allowed powers of $p$. For sufficiently large $n$
+there is a unique $x> \ee^3$ with $\lambda w_t(x)=\log x$.
+Writing $s=t/x$, $A=1+\sqrt{s}$ and
+$\theta(z)=\sum_{p\le z}\log p$, one has
+\begin{align}
+ x&\asymp Z,\quad
+ W=\theta(x)+O(\sqrt{x}),\quad
+ V=\theta(x)+O(\log x)\ \text{if }W=V,\label{eq:cut}\\
+ n&\asymp A x^2/\log x,\qquad K\asymp x/(A\log x).
+ \label{eq:scale}
+\end{align}
+Every positive-mass nonzero option at a primal optimum has $q\le x$ and
+$d$ minimizing $qd+t/d$. Every prime in $(\ee^3,x)$ has total nonzero
+mass one.
+\end{lemma}
+\begin{proof}
+First $V\gg Z$. Take the $m$ primes at most $cZ$, each with denominator
+$\lceil m/K\rceil$. Their state cost is
+$O(c^2Z^2/\log Z+c^3 Z^3/(K\log^2 Z))$, at most $n$ for a sufficiently
+small absolute $c>0$, since $K\le h(n)$ and $\log Z\asymp\log n$.
+The prime number theorem gives the claim. For the reverse inequality
+discard at most two fractional groups by Lemma~\ref{lem:round}, losing
+at most $2\log n$. For the $m$ integral nonzero groups, Cauchy--Schwarz
+and the prime number theorem give
+\[
+ m^{3/2}\sqrt{\log(2m)}\ll\sum_i\sqrt{q_i}\le\sqrt{nK}.
+\]
+Thus $m=O(Z/\log n)$, by treating $m<n^{1/4}$ separately. Hence
+$V^+=O(Z)$.
+
+Finite linear programming duality gives prices $\lambda,\mu\ge0$ for
+the two constraints, with the residual value in each group equal to
+the maximum of $0$ and $\log q-\lambda qd-\mu/d$ over its options.
+If $\lambda=0$, taking every prime with $d=n$ respects the density
+constraint and gives the dual lower bound $\theta(n)$, contradicting
+$W=O(Z)$. Put $t=\mu/\lambda$. If $t\ge n^2/4$, each minimizing
+$d$ in $[1,n]$ has $d\ge n/(4\sqrt q)$ by comparing consecutive costs.
+Complementary slackness would then force each used option to cost at
+least $n/4$ states, giving $W\le4\log n$. Thus $t<n^2/4$, so the
+unrestricted minimum in $w_t(q)$ is available, proving \eqref{eq:dual}.
+
+On a linear piece of $w_t(u)$, its logarithmic derivative with respect
+to $u$ is $ud^2/(ud^2+t)\ge1/3$, using $t\le ud(d+1)$. Accordingly
+$w_t(u)/\log u$ is strictly increasing on $(\ee^3,\infty)$, including
+across breakpoints by continuity. Some used $q>\ee^3$ has nonnegative
+surplus since $W\gg Z$. The crossing must be below $n$, since selecting
+all primes strictly between $\ee^3$ and $n$ would violate the state
+constraint. Complementary slackness gives the asserted cutoff rules.
+
+The elementary bound
+$\sum_{a\ge2}\theta(x^{1/a})=O(\sqrt{x})$
+follows from $\theta(y)=O(y)$ and $O(\log x)$ nonempty terms. This
+and the cutoff rules imply \eqref{eq:cut} by the prime number theorem.
+In particular a power optimum loses $O(\sqrt Z)$ if all its higher
+powers are discarded. This proves \eqref{eq:vv}.
+
+Since $\lambda>0$, the state budget is tight. Each used option has
+$qd=O(Ax)$, and all primes in $(x/2,x)$ use $q=p$ and $d\asymp A$.
+This gives the estimate for $n$. Every used denominator is
+$\gg A$, with $d\asymp A$ on the same interval. The estimate for $K$
+follows if $t>0$ by tightness. When $t=0$, we have $A=1$ and
+$K\le h(n)=O(x/\log x)$, which supplies the missing direction.
+\end{proof}

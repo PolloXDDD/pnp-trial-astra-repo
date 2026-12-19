@@ -1,0 +1,182 @@
+\section{How often can a prime be shared?}\label{sec:sharing}
+
+In the regime of small ambiguity a prime can serve two purposes. It may
+divide many denominators used to separate progressions, and an additional
+power of it may enlarge the period. We bound the total contribution of
+such extra factors. We continue to use $x,t,A,\lambda$ from a power
+optimum. Write $L=\log G(n,k)$, $P=\sqrt x$, $\ell=\log x$ and
+$m=x/\ell$. The symbols $P$ and $m$ in this section denote scales,
+not necessarily integers.
+
+\begin{theorem}[Cost of sharing]\label{thm:shared-upper}
+If $s=t/x\to\infty$, then
+\[
+ L\le V^+ +(1+o(1))P .
+\]
+\end{theorem}
+
+\begin{proof}
+The proof has three steps. We first charge all but one power at each
+frequently occurring prime by the argument of
+Proposition~\ref{prop:upper}. We then use near equality to locate most
+of the density. Finally, a second projection bounds the total size of
+the frequently occurring primes.
+
+\paragraph{Retaining repeated powers.}
+Fix $0<\epsilon,\delta<1/2$ and keep the representative list,
+$T=\epsilon P$, $U$ and $h$ of Proposition~\ref{prop:upper}, before
+any representatives are discarded. Write $\mathcal H$ for the primes
+above $T$ occurring in more than $U$ representatives, and $\mathcal B$
+for those whose \emph{squares} occur in more than $U$ representatives.
+We know $L=O(x)$, so the list has $O(m)$ members and
+$|\mathcal H|=O_{\epsilon,\delta}(P/\ell)$. In fact
+\begin{equation}\label{eq:square-heavy}
+ |\mathcal B|=o_{\epsilon,\delta}(P/\ell).
+\end{equation}
+To see this, a prime occurs in at most one modulus as the prime whose
+representative was chosen for it. Count the other incidences of squares.
+For fixed $\eta>0$, at most $\pi(\eta x)$ representatives represent a
+prime at most $\eta x$. Each remaining incidence of $p^2$ with a modulus
+representing another prime costs at least $T^2\eta x$ states at that
+modulus. Hence
+\[
+ (U-1)|\mathcal B|\le h\left(\pi(\eta x)+\frac{n}{T^2\eta x}\right).
+\]
+By \eqref{eq:scale}, $A=O(x/\ell)$ and $n=O(x^3/\ell^2)$. Divide
+by $m$, let $n\to\infty$ and then let $\eta\downarrow0$ to get
+\eqref{eq:square-heavy}.
+
+Ignore primes at most $T$ and those in $\mathcal B$, at total cost
+$O(\epsilon P)+o_{\epsilon,\delta}(P)$ in $L$. For other primes let
+$\beta_p=1$ on $\mathcal H$ and $\beta_p=0$ elsewhere. In each modulus
+$m_i$ form $Q_i$ by keeping
+\[
+  (\nu_p(m_i)-\beta_p)_+
+\]
+copies of each nonignored prime $p$, where $\nu_p$ denotes its exponent.
+Put $d_i=m_i/Q_i$. The power to be represented at $p$ is now
+$q(p)/p^{\beta_p}$. Drop trivial powers and all representatives no longer
+needed. Each prime occurs in at most $U$ of the $Q_i$. Disjoint supports
+of the $Q_i$ still imply the gcd condition in Lemma~\ref{lem:proj}.
+Indeed, for each nonignored prime the smaller of its two exponents then
+does not exceed $\beta_p$, so taking the gcd is unaffected by truncation.
+
+Use \eqref{eq:frac} and \eqref{eq:payment} with these new $Q_i$,
+defining singletons and multiples from their supports. The same assignment
+of the $R_p$ works with the reduced powers in place of $q(p)$. It gives
+\begin{equation}\label{eq:h-parts}
+ L\le V^++\sum_{p\in\mathcal H}\log p
+      +O((\epsilon+\delta)P)+o_{\epsilon,\delta}(P).
+\end{equation}
+Here and in what follows the coefficient of $(\epsilon+\delta)P$ is
+absolute. The sum in \eqref{eq:h-parts} is $O_{\epsilon,\delta}(P)$
+by the cardinality bound.
+
+\paragraph{Stability of the density estimate.}
+We detail the precision needed from near equality. With $P_i$ as in
+\eqref{eq:payment}, put $R_i^*=\sum R_p$ over powers assigned to $i$,
+and $E_i=(P_i-R_i^*)_+$. The total negative part of $P_i-R_i^*$ is
+$O(\delta P)$ by the singleton estimate. Keeping the unused density
+and the positive parts in the preceding proof gives
+\begin{equation}\label{eq:stability}
+ \lambda t\left(K-\sum_i\gamma_i/d_i\right)+\sum_i E_i
+       =O_{\epsilon,\delta}(P).
+\end{equation}
+Indeed these quantities can be added to the left side of
+\eqref{eq:h-parts}, and Proposition~\ref{prop:pack} gives
+$L\ge V^+-o(P)$. Both terms are nonnegative.
+
+By our choice $M=(8h)^2$ in the definition of $U$, for
+a multiple $P_i\ge2 R_i^*$, so the sum of $P_i$ over multiples is
+$O_{\epsilon,\delta}(P)$. Nonisolated singletons assigned no power
+have the same bound. Any remaining singleton whose assigned power has
+exponent at least two has $p\le64P$ or $P_i\ge 2\log n$ for large $n$,
+by \eqref{eq:dilate}. The former contribute
+$O(\pi(64P)\log n+\sum E_i)=O_{\epsilon,\delta}(P)$, and in the
+latter case $P_i\le 2E_i$. Thus all these rows together have total
+price $O_{\epsilon,\delta}(P)$. Their number is $o_{\epsilon,\delta}(m)$
+as well. Indeed, every retained modulus represents at least one reduced
+prime power above $T$ and
+\[
+ P_i\ge2\lambda\sqrt{t\gamma_i Q_i}
+       \gg_{\epsilon,\delta} x^{-1/4}\ell.
+\]
+For this last bound use $Q_i\ge T$, $\gamma_i\ge1/2$ on singletons,
+$Q_i\ge T^2$, $\gamma_i\gg_{\epsilon,\delta}1/T$ on multiples, and
+$\lambda\sqrt{t}\sim\ell/(2P)$ when $s\to\infty$.
+
+Consider the isolated singletons with reduced power $p$ to exponent one.
+Those with $p\in\mathcal H$ have total price $O_{\epsilon,\delta}(P)$
+by their number and \eqref{eq:stability}. All others have
+$m_i=p d_i$. For a fixed $0<\eta<1/4$ retain only
+\begin{equation}\label{eq:typical}
+ \eta x\le p\le 2x,\qquad
+ \tfrac12\sqrt{t/p}\le d_i\le 2\sqrt{t/p}.
+\end{equation}
+Call this set of rows $I$. We claim
+\begin{align}
+ |I|&\le(1+o(1))m,\quad
+ \#\{\text{original representatives outside } I\}
+             \le O(\eta m)+o_{\epsilon,\delta,\eta}(m),\label{eq:n-normal}\\
+ \sum_{i\in I}1/d_i&\ge K\left(1-O(\eta^{3/2})
+                        -o_{\epsilon,\delta,\eta}(1)\right).
+ \label{eq:d-normal}
+\end{align}
+To verify these estimates, $p<\eta x$ accounts for at most $\pi(\eta x)$
+rows and has total assigned value
+$\sum R_p\le\pi(\eta x)\lambda w_t(\eta x)=O(\eta^{3/2}x)$.
+For each fixed $\xi>0$, primes $p\ge(1+\xi)x$ have
+$\lambda w_t(p)-\log p\gg_\xi\ell$, by monotonicity of
+$w_t(p)/\log p$ and $w_t((1+\xi)x)/w_t(x)\to\sqrt{1+\xi}$.
+They therefore account for only $O_{\epsilon,\delta,\xi}(P/\ell)$
+rows and $O_{\epsilon,\delta,\xi}(P)$ total price. This also proves
+the first bound in \eqref{eq:n-normal} by letting $\xi\downarrow0$.
+In the indicated prime range, a failure of the denominator condition
+in \eqref{eq:typical} costs $\gg_\eta\ell$ in $E_i$, since for
+$y=d_i/\sqrt{t/p}$ one has
+\[
+ pd_i+t/d_i=\sqrt{tp}(y+1/y),\qquad
+ w_t(p)\le2\sqrt{tp}+p .
+\]
+Rows removed before assigning prices could only have represented
+primes in $\mathcal H$. This proves the counting bounds.
+For the density bound use \eqref{eq:stability},
+$\lambda tK\asymp x$, and $\lambda t\gamma_i/d_i\le P_i$ on
+all omitted priced rows. The constants multiplying the displayed powers
+of $\eta$ are absolute.
+
+\paragraph{Projecting a shared prime.}
+For $i\in I$, \eqref{eq:typical} gives
+$d_i\le 2A/\sqrt\eta=o(T^2)$. Each such $d_i$ is divisible by at most
+one prime in $\mathcal H$, and then only once. Write
+$I_p=\{i\in I:p\mid d_i\}$ for $p\in\mathcal H$. These sets are disjoint.
+After removing the private prime from each row of $I$, for any nonempty
+$I_p$ we may either keep its rows as they stand or keep only one row,
+projecting out $p$ as well. These choices can be made independently,
+since the extra primes removed are now private to the selected rows.
+Lemma~\ref{lem:proj} yields
+\begin{align*}
+ K-\sum_{i\in I}d_i^{-1}
+ &\ge \sum_{\substack{p\in\mathcal H\\I_p\ne\varnothing}}
+ \left(p\max_{i\in I_p}d_i^{-1}-\sum_{i\in I_p}d_i^{-1}\right)_+\\
+ &\ge \frac{\sqrt\eta}{2A}
+      \sum_{\substack{p\in\mathcal H\\I_p\ne\varnothing}}(p-|I_p|)_+.
+\end{align*}
+By \eqref{eq:n-normal}, \eqref{eq:d-normal} and $AK\asymp m$, this gives
+\[
+ \sum_{\substack{p\in\mathcal H\\I_p\ne\varnothing}}p
+     \le (1+O(\eta)+o_{\epsilon,\delta,\eta}(1))m .
+\]
+A set of distinct primes of sum at most $Y$ has logarithmic product
+at most $(1+o(1))\sqrt{Y\log Y}$. For example, use the monotonicity of
+$(\log u)/u$ for $u>\ee$ with cutoff $\sqrt{Y\log Y}$ and the prime
+number theorem, adding $O(1)$ for the prime $2$. Hence the last
+display bounds the corresponding log product by
+$(1+O(\eta)+o_{\epsilon,\delta,\eta}(1))P$.
+
+Primes in $\mathcal H$ with $I_p=\varnothing$ use more than $U$
+incidences outside $I$. By \eqref{eq:n-normal} their total log product
+is $O_{\epsilon,\delta}(\eta P)+o_{\epsilon,\delta,\eta}(P)$.
+First let $\eta\downarrow0$ after taking the limit superior in $n$.
+Then let $\epsilon,\delta\downarrow0$ in \eqref{eq:h-parts}.
+\end{proof}

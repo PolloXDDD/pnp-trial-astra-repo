@@ -1,0 +1,8 @@
+m = 0 partial change sets 2 extendible 2
+m = 1 partial change sets 6 extendible 6
+m = 2 partial change sets 30 extendible 26
+m = 3 partial change sets 510 extendible 180
+m = 4 partial change sets 131070 extendible 1936
+unique-certificate arity examples: 210
+mixed change patterns, affine output adjustments: 28
+all three-variable Boolean functions, by least query arity: {0: 2, 1: 238, 2: 16}

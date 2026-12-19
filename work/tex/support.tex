@@ -1,0 +1,192 @@
+\section{How many certificates can ever succeed?}\label{sec:support}
+A bound on successes per input does not usually limit the total number
+of successful certificates over all inputs of a fixed length. This
+distinction matters in unambiguous verification. At width two the
+transition structure that permitted the count simulation gives a
+global bound.
+
+Write $\mathbb F_2$ for the two-element field. Let the public input
+$x$ range over $\mathbb F_2^n$ and the private string $y$ over
+$\mathbb F_2^m$. We first allow \emph{separate} queries, each a
+function of $x$ alone or an affine bit of $y$ alone. The public functions
+may be arbitrary in the next theorem. The two possible actions at each
+step are arbitrary functions on a two-element state set. For a program
+$P$ write
+\[
+ A_x=\{y:P(x,y)=1\},\qquad
+ \mathcal U=\bigcup_x A_x,\qquad
+ \tau(P)=\min\{|B|:\textstyle\bigcup_{x\in B} A_x=\mathcal U\}.
+\]
+The set $\mathcal U$ consists of the useful private strings. We include
+the values of unused bits and allow the empty union. We write $\log_2$
+for the base-two logarithm.
+
+\begin{theorem}[Global support and a small set of public inputs]
+\label{thm:support}
+Suppose $\max_x|A_x|\le k$, $k\ge1$, in the separate query model.
+Then
+\begin{equation}\label{eq:support}
+ |\mathcal U|\le 2k,\qquad
+ \tau(P)\le\lfloor\log_2 k\rfloor+2 .
+\end{equation}
+Each bound is best possible for every $k$, even for individual bit
+queries. The two optima need not use the same program.
+\end{theorem}
+
+\begin{proof}
+The proof works on an arbitrary nonempty subset of the public domain
+and any affine subspace of the private domain. Every nonreset action
+toggles the state or leaves it unchanged. On a set where only nonresets
+are possible, the contribution of a private query to the final parity
+is an affine bit of $y$. A public query contributes a function of $x$.
+One may assume the accepting state is one, appending a fixed update
+if necessary.
+
+Adjoin the initial reset as layer zero. For $i\ge0$ the set of pairs
+for which no reset occurs after $i$ is a rectangle $X_i\times Y_i$.
+Indeed the requirements are separate, and the conditions on $y$ are
+affine equations, so $Y_i$ is empty or affine. The two factors are
+nested in increasing order of $i$, taking them to be the separate sets
+of admissible public and private answers even when one is empty.
+Assume there is a success, and let $j$ be the largest last-reset index
+of any successful pair. All useful certificates lie in $Y_j$. Among
+pairs in $X_j\times Y_j$ resetting at $j$, the output has the form
+\begin{equation}\label{eq:sep-output}
+                  u(x)+v(y)\quad\text{in }\mathbb F_2
+\end{equation}
+with $v$ affine. This includes the reset value, since it is either
+constant or a function of a single answer.
+
+First we prove the auxiliary bound $\tau(P)\le d+1$ for a private
+domain of dimension $d$, by induction on $d$. For $d=0$ one input
+suffices. If $j=0$ or the reset at $j$ is public, take an input
+witnessing this last reset and success. It exposes all of $Y_j$ or
+one affine half of it by \eqref{eq:sep-output}. In the latter case
+the remaining certificates lie in an affine subspace of dimension
+at most $d-1$. Apply induction there. The same proof works if the
+reset at $j$ is private and forced on all of $Y_j$.
+
+Otherwise the private reset splits $Y_j$ into two affine halves $G$
+and $B=Y_{j-1}$. On $G$ it resets, on $B$ it does not. Every success
+in $B$ uses an input in $X_j$, since a later reset on a successful
+pair was excluded by the choice of $j$. On $X_j\times G$ the sets of
+successes are all or nothing if $v$ is constant on $G$, and otherwise
+are two possible complementary halves. If there is a success in $B$,
+expose all useful certificates in $B$ by induction, using inputs
+in $X_j$. One of these inputs already exposes a half of $G$ in
+the nonconstant case. At most one more input suffices in either case.
+If there is no success in $B$, at most two inputs suffice. This proves
+the auxiliary bound.
+
+We now prove both bounds in \eqref{eq:support} by induction on the
+positive integer $k$, treating zero successes separately. If
+$|Y_j|\le2k$, apply the auxiliary bound after restricting to $Y_j$.
+Otherwise the reset must split the private domain as above. In the
+other cases a witnessing input would expose at least $|Y_j|/2>k$.
+Write $g=|G|=|B|>k$. A constant $v$ on $G$ is impossible since some
+input exposes a member of $G$. Thus every $x\in X_j$ exposes exactly
+$g/2$ members of $G$. On $X_j\times B$ the ambiguity is at most
+$k'=k-g/2<k/2$. By induction the total number of useful certificates
+is at most $g+2k'=2k$. If the restricted problem has a success, its
+exposing inputs together with at most one additional input suffice, as
+above. Since $\lfloor\log_2 k'\rfloor\le\lfloor\log_2 k\rfloor-1$
+when $k'\ge1$, this gives the asserted bound on $\tau$. If there are
+no such successes, the bound follows from two inputs alone.
+
+\paragraph{Sharpness of the support bound.}
+Choose $s$ with $2^s>k$ and write
+$k=\sum_{i=1}^s e_i2^{i-1}$, $e_i\in\{0,1\}$. Use private bits
+$u,y_1,\ldots,y_s$ and a public bit $x$. Reset to zero on $y_i=1$
+in increasing order of $i$. If the last such index is $i$, the
+desired output is $e_i(x+u)$. If no reset occurs it is zero.
+To realize these outputs, put $f_i=e_i(x+u)$, $f_0=f_{s+1}=0$,
+and toggle by $f_i+f_{i+1}$ after test $i$, including $i=0$ for the
+initial state zero. Each block uses individual bit queries. The suffix
+sums telescope. There are $2^i$ private strings with last index $i\ge1$,
+half successful at each $x$ when $e_i=1$, all then useful. This gives
+$k$ successes at each input and $2k$ in the union.
+
+\paragraph{Sharpness of the exposure bound.}
+Let $d=\lfloor\log_2 k\rfloor+1$ and take $d$ private bits. Arrange
+that the possible accepting sets are the $d$ tests $y_i=1$ and the
+test $\sum_i y_i=0$ in $\mathbb F_2$. Use $d$ public bits as reset
+flags and the same telescoping construction, now assigning the desired
+affine private expressions to the last public reset and to the default.
+All tests have $2^{d-1}\le k$ successes. Each unit vector is exposed
+only by its coordinate test, and zero only by the even parity test.
+All $d+1$ inputs representing the different tests are necessary.
+\end{proof}
+
+\begin{corollary}[Listing the useful strings]\label{cor:list}
+For single-bit queries the set $\mathcal U$ can be listed in time
+polynomial in the program size, the two input lengths and $1+|\mathcal U|$,
+without knowing the ambiguity bound.
+\end{corollary}
+\begin{proof}
+Test whether a private prefix extends to a success by fixing that prefix
+and treating all remaining bits, including the original public input, as
+private. Theorem~\ref{thm:reset} applies. Explore the binary tree of
+prefixes, descending only on positive answers. Every positive prefix
+extends to a listed string, so at most $1+2m|\mathcal U|$ tests are needed.
+\end{proof}
+
+\subsection{What changes under mixed affine queries?}\label{sec:matroids}
+Allow a query
+\[
+              u_i\cdot x+v_i\cdot y+b_i
+              \quad\text{over }\mathbb F_2 .
+\]
+The program is still oblivious. With $n=m$, testing $x_i+y_i=0$
+for every $i$ and retaining a failure bit gives $k=1$ and
+$|\mathcal U|=\tau(P)=2^m$. A parameter from linear matroid intersection
+measures how many independent mixed tests can be made.
+
+\begin{theorem}[Joint independence]\label{thm:rank}
+Let $r$ be the maximum size of a set of indices on which the $u_i$
+are linearly independent and the $v_i$ are also linearly independent.
+Then
+\[
+ |\mathcal U|\le2^{r+1}k,\qquad
+ \tau(P)\le2^r(\lfloor\log_2 k\rfloor+2).
+\]
+Both estimates are separately sharp for every $r\ge0$ and $k\ge1$.
+\end{theorem}
+\begin{proof}
+For the index set $E$ use the linear case of Edmonds' matroid
+intersection theorem~\cite{Edmonds},
+\begin{equation}\label{eq:edmonds}
+ r=\min_{J\subseteq E}
+   \big(\operatorname{rank}(u_J)+\operatorname{rank}(v_{E\setminus J})\big).
+\end{equation}
+Here is a proof. Every common independent set gives the inequality
+$\le$ by splitting at $J$. Fix a largest such set $I$. Outside $I$
+call an element a source if its $u$ is outside the span of $u_I$,
+and a sink if its $v$ is outside the span of $v_I$. For $i\in I$,
+$e\notin I$, put an edge $i\to e$ when $I-i+e$ is $u$-independent,
+and $e\to i$ when it is $v$-independent.
+
+A shortest source-to-sink path $e_0,i_1,e_1,\ldots,i_t,e_t$
+would allow replacing all $i_j$ by all $e_j$, increasing the size by
+one. For $u$, the first new vector lies outside the old span, and
+each subsequent $u_{e_j}$ lies inside it. Its coefficient on $u_{i_j}$
+is nonzero, while coefficients on $u_{i_l}$ for $l<j$ are zero,
+since each would give a shortcut. This triangular matrix proves
+independence. Reading the path backwards proves the same for $v$.
+The argument includes $t=0$. Hence no such path exists.
+Let $R$ be the elements reachable from sources. Every outside element
+not in $R$ is spanned in $u$ by $I\setminus R$, and every outside
+element in $R$ is spanned in $v$ by $I\cap R$, by the edge definitions.
+Thus $J=E\setminus R$ gives equality in \eqref{eq:edmonds}.
+
+For such a $J$, fix the values of the linear forms from a basis of
+$u_J$ on the public side and of a basis of $v_{E\setminus J}$ on the
+private side. This partitions the input product into $2^r$ rectangles.
+On each rectangle all queries are separate, with the same upper bound
+$k$ on ambiguity. Apply Theorem~\ref{thm:support} on each and take
+unions of the certificates and of the exposing inputs, respectively.
+For equality append $r$ disjoint fresh tests $x_i'=y_i'$ to either
+extremal example, setting the state to rejection on any failure.
+This makes $2^r$ disjoint copies of the useful strings and forces
+separate exposing inputs for each copy. Only the appended tests have
+both vectors nonzero.
+\end{proof}
