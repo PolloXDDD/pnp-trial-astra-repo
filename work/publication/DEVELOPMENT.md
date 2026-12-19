@@ -16,3 +16,9 @@ These are research directions. Proof status and the exact scope of the numerical
 Section 19 solves the fixed-return correction problem. A coupling makes all first-mismatch bounds tight. The corresponding partition supplies a matching construction. The first return budget at which the coprimality restriction strictly reduces the coefficient for sufficiently small b is 2310. For 30, the earlier upper estimate is too large.
 
 The test enumerated 41,478 cylinder specifications on 1,172 supported pairs and checked 353,218 projected congruence inequalities in rational arithmetic. A full linear program agreed numerically on another comparison across 407 of those pairs. A preliminary test used the wrong extremum over orders. Each order gives an upper bound, so the sharp bound is their minimum. The corrected test and the independent optimization agree. The general proof is analytic, outside the Lean verification.
+
+## Version 14 computations
+
+[Parameter tables](../tests/parameter_tables.py) · [Independent tests](../tests/check_parameter_tables.py) · [Results](../tests/parameter-tables.txt)
+
+Three counts suffice for testing the default region of a parameter table once the change set is extendible. An early candidate for a forbidden triple, (1, 3, 5) at cap 5, is feasible. A balanced private exit contributes one to each count after the first offset. The triple (3, 5, 9) at cap 9 instead forces fourth count at least 13. The tests cover all four-corner profiles for up to six private bits and compare the default-region reduction with all 65,536 truth tables on four parameter bits.
