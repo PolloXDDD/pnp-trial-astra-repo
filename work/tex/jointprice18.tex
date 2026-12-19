@@ -1,0 +1,117 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\section{Three entries and two target positions}\label{sec:three-prices}
+The upper and lower comparisons of Lemma~\ref{lem:repeated}
+coincide for $L=1,2$. At $L=3$ the answer lies strictly between
+them. The difference comes from a nonconvex price as a function
+of the target position.
+
+\begin{theorem}[Three-entry optimum]\label{thm:three-prices}
+As $b\downarrow0$,
+\begin{equation}\label{eq:three-constant}
+ \mathcal J_{\le3}(b)=C_*\sqrt b-K_*b+
+                    A^3\frac{739}{1152}\,b^{3/2}+O(b^2).
+\end{equation}
+The coefficient after division by $A^3$ exceeds $I_3$ by $1/384$
+and falls short of $I_4$ by $1/1152$. Thus allowing three entries
+of different sizes recovers exactly three quarters of the
+third-order benefit of a fourth identical entry.
+\end{theorem}
+
+\subsection{Pricing a list as a whole}
+We give the upper argument for arbitrary fixed $L$. Put
+$D=2^{L-1}$. For an irredundant cover of $a\Z$ write
+\[
+  d_i=\frac{h_i}{\gcd(a,h_i)},\qquad
+  c_i=\frac{a}{\gcd(a,h_i)},\qquad
+  \ell_i=\frac{d_i}{c_i}=\frac{h_i}{a}.
+\]
+Thus $d_i\le D$ and $\gcd(c_i,d_i)=1$. The induced classes
+modulo the $d_i$ cover $\Z$. For a bounded nonnegative measurable
+function $g$ on the positive half-line consider the inequalities
+\begin{equation}\label{eq:profile-dual}
+   \sum_i g(\ell_i t)\ \ge\ (1-t)_+,\qquad t>0.
+\end{equation}
+We require them almost everywhere for every such list, including
+the singleton with $\ell_1=1$. There are only countably many lists.
+If $g$ is nonincreasing, it suffices to check $c_i=1$ for every $i$.
+In general a ratio $\ell_i\le1$ already pays the full right side,
+since $g(s)\ge(1-s)_+$ almost everywhere.
+
+\begin{lemma}[Lifting a target price]\label{lem:lift-price}
+Suppose $g$ satisfies \eqref{eq:profile-dual}, and $g(s)=1-s$
+on some interval $(0,\delta)$. Then
+\begin{align}
+ \mathcal J_{\le L}(b)
+ &\le C_*\sqrt b-K_*b+A^3 I(g)b^{3/2}+O_{L,\delta}(b^2),
+ \label{eq:lift-upper}\\
+ I(g)&=\int_0^\infty\big(g(s)-(1-s)\big)\frac{\dd s}{s^3}.\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+Separate $v<1$ as for Theorem~\ref{thm:third}. On $v\ge1$ a
+cube type has gain
+\[
+ \Gamma_a(v)=\min(1,2\varepsilon v)
+       +\pos{1-\varepsilon\big(av^3+1/(av)\big)}\le1.
+\]
+Its density $r(v)$ with respect to $\dd z$ uses a fraction
+$h_i^2v^4 r(v)$ of the target at $w_i=h_i v$ for each entry.
+Consequently it suffices for the upper estimate to have
+\begin{equation}\label{eq:one-list-price}
+ \Gamma_a(v)\le\psi_\varepsilon(v)+
+                      \sum_i\frac{\Lambda(h_i v)}{h_i}.
+\end{equation}
+Indeed integrate against $r(v)\dd v$ and change variables separately
+in each summand. The available target budget is
+$\int_1^\infty\Lambda(w)w^{-4}\dd w$ as before.
+
+Choose $0<\eta'\le10^{-3}/D$ with $A^2\eta'<\delta$ and use
+\[
+ \Lambda(w)=
+ \begin{cases}
+ p_\varepsilon(w),&w<\eta'/\varepsilon,\\
+ w\big(g(\varepsilon A^2w)/A+2\varepsilon\big),
+                                            &w\ge\eta'/\varepsilon .
+ \end{cases}
+\]
+A square is paid for by one entry by Lemma~\ref{lem:stability-labels}
+or by the term $2\varepsilon w$. We may discard redundant entries.
+Set $t=\varepsilon A^2av$ and $x=v/A$, so $s_i=\ell_it$
+and $\varepsilon av^3=tx^2$. We have
+\begin{equation}\label{eq:whole-bonus}
+ (1-tx^2)_+-\psi_\varepsilon(v)\le x(1-t)_+.
+\end{equation}
+For $x\ge1$ this is immediate. For $x<1$ and $tx^2<1$ use
+$\psi_\varepsilon(v)\ge(1-x)(1+tx)$ by
+\eqref{eq:psi-tight}, since $tx<1/x\le A$. When all entries
+are in the second range, \eqref{eq:profile-dual} and
+\eqref{eq:whole-bonus} prove \eqref{eq:one-list-price}.
+
+It remains to check a list straddling the two ranges or lying
+entirely in the first. Choose an entry $h$ in the first.
+A singleton has $h\mid a$, so $h\le a$ and its price is sufficient
+by Lemma~\ref{lem:stability-labels}, using monotonicity of
+$av^3+1/(av)$ in $a\ge1$. Suppose there is a second entry.
+The proof of that lemma gives both estimates
+\begin{equation}\label{eq:initial-two}
+ \frac{p_\varepsilon(hv)}h
+ \ \ge\ v\left(\frac1{2A}-10\eta'\right),\qquad
+ \frac{p_\varepsilon(hv)}h
+ \ \ge\ 1-\psi_0(v)-10\eta'v .
+\end{equation}
+When $v\ge3$ the first exceeds one. Otherwise the second,
+together with $\psi_\varepsilon(v)$, pays at least $1-0.03/D$.
+If $t\ge 1/(10D)$ then $tx^2\ge1/(10DA^2)$, so this suffices
+for $\Gamma_a(v)$ once $6\varepsilon<0.03/D$.
+If $t<1/(10D)$ every $s_i$ is at most $1/10$. Any second entry
+then pays at least $1/2-0.03/D$ in the first range, since
+$\psi_0\le1/2$, or at least $0.9/A$ in the second.
+This proves \eqref{eq:one-list-price} in all cases.
+
+Finally subtract \eqref{eq:linear-base}. The expansion
+\eqref{eq:tail-price} holds above $\eta'/\varepsilon$ with
+constant depending on $\eta'$. The substitution $s=\varepsilon A^2w$
+gives \eqref{eq:lift-upper} exactly as in the proof of
+Theorem~\ref{thm:third}. We may choose $\eta'$ depending only
+on $L,\delta$.
+\end{proof}

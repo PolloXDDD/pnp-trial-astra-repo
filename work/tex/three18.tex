@@ -1,0 +1,95 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{The exact price for three entries}
+\begin{proof}[Proof of Theorem~\ref{thm:three-prices}]
+An irredundant cover with an induced modulus $4$ must have
+moduli $(2,4,4)$. Indeed the only possible moduli are $1,2,3,4$.
+One residue modulo $1$ ends the problem, two residues modulo $2$
+would suffice or duplicate each other, and $(2,3,4)$ fails because
+the class modulo $3$ meets both parities. More explicitly, on the
+parity missed by the class modulo $2$, the last two classes cover
+at most a fraction $1/3+1/2<1$. All remaining alternatives with
+a $4$ have total density below one. Conversely $(2,4,4)$ works by
+taking the odd integers and both even residues modulo four.
+
+Let $u=12/7$ and define a continuous price
+\begin{equation}\label{eq:three-price}
+ g(s)=\begin{cases}
+ M_3(s),&0\le s\le u,\\
+ Q_4(s),&u\le s\le12/5,\\
+ 1/3-7s/72,&12/5\le s\le 2u,\\
+ 0,&2u\le s .
+ \end{cases}
+\end{equation}
+It is nonincreasing and dominates $M_3$. Lists with all $d_i\le3$
+satisfy \eqref{eq:profile-dual} because
+$g(d_it)\ge (1-t)_+/d_i$ and $\sum_i1/d_i\ge1$.
+For the exceptional list the constraint reads
+$g(s/2)+2g(s)\ge1-s/4$. In fact
+\begin{equation}\label{eq:half-price}
+ g(s)=\max\left(M_3(s),\ \frac{1-s/4-M_3(s/2)}2\right),
+\end{equation}
+and on $u\le s\le2u$ the second expression gives equality and
+$g(s/2)=M_3(s/2)$. To check the formula, for $s\le12/5$ use
+$M_3(s/2)\ge Q_2(s/2)$ with equality for $4/3\le s\le12/5$.
+The resulting bound is $Q_4(s)$, which first reaches $M_3$ at $u$.
+For $12/5\le s\le6$ the competing expression is $1/3-7s/72$.
+It dominates $Q_3(s)$ and vanishes at $2u$. Beyond $6$ the
+competing expression is negative. This proves feasibility, including
+all denominators $c_i$, and Lemma~\ref{lem:lift-price} applies.
+
+For a matching assignment use the initial allocation of
+Lemma~\ref{lem:stability-labels} below $\eta'/\varepsilon$.
+Use the repeated-label construction of Lemma~\ref{lem:tail-L}
+for $M_3$ on the remaining targets with $s<u$.
+Leave $s>2u$ empty. For $u<s<2u$ set
+\[
+  a=\lf{w/(4A)},\qquad v=w/(4a),\qquad
+  (h_1,h_2,h_3)=(2a,4a,4a),\qquad
+  r(v)=\frac{1}{2(4a)^2v^4}.
+\]
+These formulas are read on each interval where $a$ is fixed,
+with one density for each resulting type. They cover $a\Z$.
+Demand is exactly one at $w$ and $1/8$ at $w/2$. At the latter
+position delete one eighth of the old assignment. The two ranges
+$(u,2u)$ and $(u/2,u)$ are disjoint, and $w\mapsto w/2$ is one-to-one,
+so no demand is counted twice. Every new source has $v\ge A$.
+For general lists the source constraint there is still automatic.
+Summing all target loads at $hv$, divided by $h^2v^4$, over
+$h\ge1$ counts each source density at least once and gives at
+most $\zeta(2)/v^4\le1$.
+
+On the upper interval $v=A+O(\varepsilon)$. Its value, in the
+normalization of \eqref{eq:repeat-value} and per $w^{-3}\dd w$,
+is
+\[
+ \frac{\Gamma_a(v)}{2v}=\frac{1-s/4}{2A}+O(\varepsilon).
+\]
+At $w/2$ the removed part has price $M_3(s/2)/(8A)+O(\varepsilon)$
+per $(w/2)^{-3}\dd(w/2)$. This last measure equals
+$4w^{-3}\dd w$. The net contribution at $w$ is consequently
+$g(s)/A+O(\varepsilon)$ by \eqref{eq:half-price}.
+Thus the construction attains the integral bound in
+\eqref{eq:lift-upper} up to $O(b^2)$ in the original units.
+
+For completeness the five slope changes in \eqref{eq:three-price}
+are
+\[
+\begin{array}{c|rrrrr}
+ s&2/3&6/5&12/7&12/5&24/7\\ \hline
+ \Delta&3/4&5/36&7/144&-5/144&7/72 .
+\end{array}
+\]
+The signed sum $\sum\Delta/(2s)$ is $739/1152$ by the integration
+formula following \eqref{eq:tail-price}. The negative jump is
+essential. The value of the resource at $w/2$ changes slope while
+the same mixed cover continues to be used at $w$. Substitution of
+$I_3=23/36$ and $I_4=185/288$ gives the stated differences.
+\end{proof}
+
+\begin{remark}
+A pointwise maximization using only the largest entry of a cover
+would make the class at $w/2$ free. Charging it at the fourth-copy
+price for every $s$ is also incorrect. Its actual alternative use
+switches from two to three copies at $s/2=6/5$. This is the reason
+for the additional interval of \eqref{eq:three-price}.
+\end{remark}

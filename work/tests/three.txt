@@ -1,0 +1,14 @@
+425 residue specifications. Irredundant induced lists [(1,), (2, 2), (2, 4, 4), (3, 3, 3)]
+14 profiles, 140 exact dual endpoint tests
+knot       g      homogeneous(3)      homogeneous(4)
+0 1 1 1
+2/3 1/3 1/3 1/3
+6/5 1/5 1/5 1/5
+12/7 1/7 1/7 1/7
+12/5 1/10 1/15 1/10
+24/7 0 0 1/28
+I3, mixed, I4 23/36 739/1152 185/288
+increase 1/384 shortfall 1/1152
+fraction recovered 3/4
+signed slope change at 12/5 -5/144
+All checks passed.

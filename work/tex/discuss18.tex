@@ -1,0 +1,69 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\section{Limits of the method and open questions}\label{sec:limits}
+The finite simulation and prime-sum estimates do not require any
+assumption on the nontrivial zeros of $\zeta$. The numerical smooth
+bound of Theorem~\ref{thm:optimal} uses the classical zero-location
+theorem as an external input. None of these results decides
+$\Pclass$ versus $\NP$. Three points delimit the argument.
+
+\paragraph{Simultaneous successes.}
+The pumping argument uses a bound independent of word length.
+Even polynomial growth of ambiguity with length permits two cycles
+in sequence. A path may spend $i$ steps on a first self-loop, cross
+one edge, and spend $N-1-i$ steps on a second self-loop. There are
+$N$ accepting paths on length $N\ge1$. The single-cycle description
+of a run already fails in this example.
+
+\paragraph{Density and divisibility.}
+Example~\ref{ex:failure} rules out a direct upper bound by $V^+$,
+and Example~\ref{ex:two} shows that a real-valued capacity can also
+overestimate the true cost. Theorem~\ref{thm:third} shows that covers with
+several entries affect the third term at the small endpoint.
+Lemma~\ref{lem:repeated} reduces all covers to repeated identical
+labels at the expense of a possible increase in length.
+Theorem~\ref{thm:three-prices} determines the exact cost at length
+three by pricing a pair of target positions together.
+\begin{question}
+For a fixed $L\ge4$, does the best feasible price in
+\eqref{eq:profile-dual} always give the exact third term?
+Can this price be chosen piecewise affine with rational data?
+At $L=3$ it is already nonconvex. At larger lengths the lower
+construction must coordinate transfers from several scales.
+\end{question}
+
+\paragraph{Time and certificate consistency.}
+A machine reading fresh choices can merge histories that reach the
+same current state. With repeated queries, two histories at that state
+can prescribe different future answers. For example, test $y=x_1$,
+forget the value on success, and then test $y=x_2$, with absorbing
+failure. Fresh choices would incorrectly accept $(x_1,x_2)=(0,1)$.
+Theorem~\ref{thm:reset} integrates the later private queries into a
+count vector, but its update rule can fail at width three. The path-count restriction leaves this logical issue
+untouched. An affine list has only one continuing branch at each
+test, which is also the key to Theorem~\ref{thm:eliminate}. Already
+the individual-bit disjunction of two independent parities can require
+another state. At width three one can verify $y=x$ using individual
+bit queries alone. Store each $x_i$ in one of two live states, reject
+a disagreement at $y_i$ into a third absorbing state, and repeat.
+Thus $k=1$ permits every private string to succeed somewhere.
+Proposition~\ref{prop:NP} identifies the strength of allowing
+arbitrary reordered second readings. The extra pass of
+Theorem~\ref{thm:return} sees only the public input length, so it has
+no such consistency requirement.
+
+\begin{question}
+With an explicit partial table Theorem~\ref{thm:joint} has polynomial
+cost. What is the corresponding complexity when a nonaffine initial
+bit is given by an affine list, the changes by equations on the joint
+space and $k$ in binary? The fourth-count recursion need only follow
+three numbers, but the list of candidate triples can be exponentially
+large in this description.
+\end{question}
+
+\begin{question}
+For $r$ tending to infinity and $kr/\kappa_n$ converging to a positive
+finite constant, what determines the correction? The compactness
+step in Theorem~\ref{thm:critreturn} fixes the return cycle, and the
+proof of \eqref{eq:separate-small} uses bounds on gaps between integers
+coprime to $r$. Neither estimate is uniform for arbitrary $r$.
+\end{question}
