@@ -1,0 +1,14 @@
+Linked TeX files: 106
+output/versions/analytic-v8.pdf 48 pages, first-page link verified
+output/versions/arity-v12.pdf 67 pages, first-page link verified
+output/versions/change-sets-v10.pdf 61 pages, first-page link verified
+output/versions/comparison-v1.pdf 4 pages, first-page link verified
+output/versions/formal-v11.pdf 62 pages, first-page link verified
+output/versions/prime-powers-v2.pdf 9 pages, first-page link verified
+output/versions/quantifiers-v9.pdf 56 pages, first-page link verified
+output/versions/return-v7.pdf 46 pages, first-page link verified
+output/versions/sharing-v3.pdf 15 pages, first-page link verified
+output/versions/sharp-v6.pdf 42 pages, first-page link verified
+output/versions/state-bounds-v5.pdf 37 pages, first-page link verified
+output/versions/transitions-v4.pdf 24 pages, first-page link verified
+12 published PDF files. All checks passed.

@@ -23,3 +23,7 @@ A complete source is present alongside each PDF in [output/versions](output/vers
 The directory structure follows `/workspace`. Development notes, intermediate builds, old diagnostic logs, verification scripts and previews are retained so changes can be audited. Earlier drafts may be superseded. The reference material and the Lean distribution retain their original authorship and licensing. An archive inventory is maintained with the project.
 
 The repository is at https://github.com/PolloXDDD/pnp-trial-astra-repo
+
+All project papers contain a live first-page link to the repository. Each source fragment also includes the address. The [first revision](https://github.com/PolloXDDD/pnp-trial-astra-repo/tree/f59e6a69c54fe8e174e857559688b7acba0eff6e/output/versions) preserves the original twelve checkpoints before the addition of the footer. Third-party reference PDFs are kept intact.
+
+The three largest Lean distribution files use Git LFS. The public copies of site responses omit cookies, temporary tokens and client identifiers. The [field counts by path](work/publication/redactions.tsv) record the omissions. Empty directories use a marker file. Git's own local administrative database is outside the archive.
