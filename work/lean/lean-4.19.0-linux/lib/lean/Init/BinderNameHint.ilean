@@ -1,0 +1,1 @@
+{"version":3,"references":{"{\"c\":{\"n\":\"binderNameHint\",\"m\":\"Init.BinderNameHint\"}}":{"usages":[],"definition":[41,4,41,18]},"{\"c\":{\"n\":\"Lean.Linter.linter.unusedVariables\",\"m\":\"Init.BinderNameHint\"}}":{"usages":[[10,11,10,33]],"definition":null}},"module":"Init.BinderNameHint"}

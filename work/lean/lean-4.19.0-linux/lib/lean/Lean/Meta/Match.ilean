@@ -1,0 +1,1 @@
+{"version":3,"references":{"{\"c\":{\"n\":\"Lean.registerTraceClass\",\"m\":\"Lean.Util.Trace\"}}":{"usages":[[14,19,14,37,"Lean.initFn._@.Lean.Meta.Match._hyg.3",14,0,14,49,14,0,14,49]],"definition":null}},"module":"Lean.Meta.Match"}

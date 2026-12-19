@@ -1,0 +1,1 @@
+{"version":3,"references":{"{\"c\":{\"n\":\"Not\",\"m\":\"Init.Prelude\"}}":{"usages":[[11,5,11,8,"hint._@.Init.Hints._hyg.3",10,0,11,24,10,0,11,24]],"definition":null},"{\"c\":{\"n\":\"False\",\"m\":\"Init.Prelude\"}}":{"usages":[[11,19,11,24,"hint._@.Init.Hints._hyg.3",10,0,11,24,10,0,11,24]],"definition":null}},"module":"Init.Hints"}

@@ -1,0 +1,1 @@
+{"version":3,"references":{"{\"c\":{\"n\":\"Lean.Parser.Category.tactic\",\"m\":\"Init.Notation\"}}":{"usages":[[17,18,17,24],[24,19,24,25],[36,30,36,36],[46,40,46,46],[55,40,55,46],[75,28,75,34]],"definition":null}},"module":"Init.WFTactics"}

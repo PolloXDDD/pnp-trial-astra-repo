@@ -1,0 +1,1 @@
+{"version":3,"references":{"{\"c\":{\"n\":\"Lake.OpaqueWorkspace\",\"m\":\"Lake.Config.Opaque\"}}":{"usages":[],"definition":[12,20,12,35]},"{\"c\":{\"n\":\"Lake.OpaqueTargetConfig\",\"m\":\"Lake.Config.Opaque\"}}":{"usages":[],"definition":[15,20,15,38]}},"module":"Lake.Config.Opaque"}

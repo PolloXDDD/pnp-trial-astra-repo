@@ -1,0 +1,1 @@
+{"version":3,"references":{"{\"c\":{\"n\":\"Lean.Parser.Category.tactic\",\"m\":\"Init.Notation\"}}":{"usages":[[17,54,17,60]],"definition":null},"{\"c\":{\"n\":\"Lean.Order.monotonicity\",\"m\":\"Init.Internal.Order.Tactic\"}}":{"usages":[],"definition":[17,23,17,35]}},"module":"Init.Internal.Order.Tactic"}
