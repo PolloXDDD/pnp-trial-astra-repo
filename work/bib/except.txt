@@ -1,0 +1,880 @@
+                                             ON THE NUMBER OF EXCEPTIONAL INTERVALS TO THE PRIME
+                                                     NUMBER THEOREM IN SHORT INTERVALS
+
+                                                                              AYLA GAFNI AND TERENCE TAO
+
+                                                   Abstract. For a fixed exponent       0 < θ ≤ 1, it is expected that we have the prime number
+                                                   theorem in short intervals x≤n<x+xθ Λ(n) ∼ xθ as x → ∞. From the recent zero density
+                                                                                 P
+
+                                                   estimates of Guth and Maynard, this result is known for all x for θ > 17 30 and for almost all
+arXiv:2505.24017v1 [math.NT] 29 May 2025
+
+
+
+
+                                                               2
+                                                   x for θ > 15  . Prior to this work, Bazzanella and Perelli obtained some upper bounds on the
+                                                   size of the exceptional set where the prime number theorem in short intervals fails. We give
+                                                   an explicit relation between zero density estimates and exceptional set bounds, allowing for
+                                                   the most recent zero density estimates to be directly applied to give upper bounds on the
+                                                   exceptional set via a small amount of computer assistance.
+
+
+
+
+                                                                          1. Introduction and background
+                                           1.1. Prime number theorem in short intervals. The prime number theorem asserts
+                                           that1                          X
+                                                                             Λ(n) ∼ x
+                                                                                          n≤x
+                                           as x → ∞, where Λ is the von Mangoldt function. Based on this, as well as random models
+                                           such as the Cramér random model [9], it is natural to conjecture that the prime number
+                                           theorem also holds in short intervals in the sense that
+                                                                                   X
+                                           (1.1)                                          Λ(n) ∼ y
+                                                                                       x<n≤x+y
+
+                                           as x → ∞ whenever y = xθ for a fixed 0 < θ ≤ 1; the classical prime number theorem then
+                                           corresponds to the case θ = 1. An easy averaging argument (cf. [6, Corollary 1(i)]) shows
+                                           that the difficulty of this claim increases as θ decreases, or equivalently if (1.1) holds for
+                                           θ = θ0 then it also holds for θ0 ≤ θ ≤ 1. A well-known result of Maier [28] shows that the
+                                           bound (1.1) can break down if y is only of size logA x for any fixed A > 0, but we will not
+                                           work with such small sizes of y here.
+                                             It is well-known that these questions are tied to zero density theorems for the Riemann
+                                           zeta function ζ(s). For 0 ≤ σ < 1 and T > 0, let Z(σ, T ) denote the (multi-)set
+                                           (1.2)                   Z(σ, T ) := {ρ = β + iγ : ζ(ρ) = 0, β ≥ σ, |γ| ≤ T }
+                                           of zeroes of ζ (counted with multiplicity), and let N (σ, T ) = #Z(σ, T ) be the number of
+                                           such zeroes (again counting multiplicity). For any 0 ≤ σ < 1, let A(σ) denote the least
+                                           exponent for which one has the zero density theorem
+                                                                                  N (σ, T ) ≪σ,ε T A(σ)(1−σ)+ε
+
+                                             Date: September 22, 2025.
+                                             1
+                                              See Section 1.4 for our conventions on asymptotic notation.
+                                                                                                 1
+        Figure 1. Current best upper bounds on A(σ) unconditionally; assuming
+        DH; and assuming LH.
+
+for any ε > 0, or equivalently that
+(1.3)                              N (σ, T ) ≤ T A(σ)(1−σ)+o(1)
+as T → ∞ (holding σ fixed). If N (σ, T ) vanishes for all T , then we adopt the convention
+that A(σ) = −∞.
+   For 0 ≤ σ ≤ 1/2, the Riemann–von Mangoldt formula together with the functional equa-
+tion give N (σ, T ) ≍ T log T for all large T , hence
+                                                      1
+(1.4)                                     A(σ) =
+                                                   1−σ
+in this regime. For 1/2 < σ ≤ 1 the situation is not fully resolved; see Table 1 and Figure 1
+for the current best upper bounds on A(σ). The density hypothesis asserts that A(σ) ≤ 2
+for all σ; this is currently only known for 0 ≤ σ ≤ 1/2 and 25/32 < σ ≤ 1 [2], although
+it is also known to follow from the Lindelöf hypothesis (LH) [20]. The Lindelöf hypothesis
+also implies that A(σ) ≤ 0 for 3/4 < σ ≤ 1 [13]. Finally, the Riemann hypothesis of course
+implies that A(σ) = −∞ for all 1/2 < σ < 1. We also make the trivial observation that
+A(σ)(1 − σ) is non-increasing in σ.
+   The following result is standard (see, e.g., [12, §13] or [24, Theorem 10.5, Exercise 10.5.6]),
+and will also be reproven here:
+Theorem 1.1 (Zero density theorems and PNT in short intervals). Let A0 > 0 be such that
+(1.5)                                      A(σ) ≤ A0
+for all 1/2 ≤ σ < 1. Let 0 < θ < 1 be fixed, and set y = xθ .
+    (i) (PNT in all short intervals) If θ > 1 − A10 , then (1.1) holds for all x.
+   (ii) (PNT in almost all short intervals) If θ > 1 − A20 , then (1.1) holds for all x outside
+        of an exceptional set of density zero.
+                                                2
+          A(σ) bound                          Range                           Reference
+               3                        1          7
+                                          ≤σ≤          = 0.7                 Ingham [20]
+             2−σ                        2         10
+               15                      7          19
+                                          ≤σ<          = 0.76             Guth–Maynard [12]
+            3 + 5σ                    10          25
+               9                  19          127
+                                      ≤σ<           = 0.7604 . . .             Ivic [23]
+            8σ − 2                25          167
+               15                 127           13
+                                        ≤σ<         = 0.7647 . . .             Ivic [23]
+            13σ − 3               167           17
+               6                   13          17
+                                       ≤σ<         = 0.7727 . . .              Ivic [23]
+            5σ − 1                 17          22
+               2                   17          41
+                                       ≤σ<         = 0.7735 . . .       Tao–Trudgian–Yang [35]
+            9σ − 6                 22          53
+               9                    41          7
+                                        ≤ σ < = 0.7777 . . .                   Ivic [23]
+            7σ − 1                  53          9
+               9                  7          1867
+                                     ≤σ<            = 0.7954 . . .      Tao–Trudgian–Yang [35]
+           8(2σ − 1)              9          2347
+               3                      1867           4
+                                             ≤ σ < = 0.8                     Bourgain [1]
+              2σ                      2347           5
+               3                       4          7
+                                          ≤ σ < = 0.875                        Ivic [23]
+              2σ                       5          8
+               3                   7          279
+                                      ≤σ<          = 0.8885 . . .         Heath–Brown [16]
+            10σ − 7                8          314
+               24                279           155
+                                       ≤σ<          = 0.8908 . . .             CDV [7]
+           30σ − 11              314           174
+               24                     155            9
+                                           ≤σ≤          = 0.9                  Ivic [23]
+           30σ − 11                   174           10
+               3                    9          31
+                                       <σ≤         = 0.9117 . . .       Tao–Trudgian–Yang [35]
+            10σ − 7                10          34
+               11                  31          14
+                                       <σ<         = 0.9333 . . .       Tao–Trudgian–Yang [35]
+           48σ − 36                34          15
+              391                14           2841
+                                      ≤σ<           = 0.9419 . . .      Tao–Trudgian–Yang [35]
+         2493σ − 2014            15           3016
+             22232               2841           859
+                                        ≤σ<          = 0.9460 . . .     Tao–Trudgian–Yang [35]
+       163248σ − 134765          3016           908
+              356                 859           23
+                                        ≤σ<         = 0.9583 . . .      Tao–Trudgian–Yang [35]
+         2742σ − 2279             908           24
+               3               23           2211487
+                                   ≤σ<                 = 0.9721 . . .         Pintz [31]
+           24σ − 20            24           2274732
+             86152                2211487            39
+                                             ≤σ<         = 0.975        Tao–Trudgian–Yang [35]
+      1447460σ − 1311509          2274732            40
+               2                   39          41
+                                       ≤σ<         = 0.9761 . . .             Pintz [31]
+           15σ − 12                40          42
+               3                   41          59
+                                       ≤σ<         = 0.9833 . . .             Pintz [31]
+           40σ − 35                42          60
+                                       1                        1
+               3              1−              ≤σ <1−
+                                  2n(n − 1)                2n(n + 1)          Pintz [31]
+     n(1 − 2(n − 1)(1 − σ))            (for integer n ≥ 6)
+      Table 1. Current best upper bounds on A(σ), taken from the ANTEDB [34].
+
+
+                                                                      30
+  For instance, from Table 1 one can obtain the upper bound A(σ) ≤ 13    for all 1/2 ≤ σ < 1,
+                                                   17                                       2
+and hence one has the PNT in all intervals for θ > 30 and for almost all intervals for θ > 15 ;
+                                                  3
+see [12, Corollary 1.3, Corollary 1.4]. Assuming the density hypothesis, these ranges can be
+improved to θ > 12 and θ > 0 respectively.
+1.2. Bounding the exceptional set. In this paper we are interested in bounding the size
+of the exceptional set where (1.1) fails. This problem was studied in [3], [6], [4], and we now
+reproduce some notation from these papers.
+Definition 1.1 (Exceptional set exponent). [6], [4] Fix 0 < θ < 1. For any X > 1 and
+δ > 0, let Eδ (X, θ) denote the set of all x ∈ [X, 2X] such that
+                                            X
+                                                    Λ(n) − y ≥ δy
+                                          x<n≤x+y
+               θ
+where y := x , and then let µδ (θ) denote the infimum of all exponents ξ such that
+                                            |Eδ (X, θ)| ≪δ,θ X ξ
+for all sufficiently large X, where |Eδ (X, θ)| denotes the Lebesgue measure of Eδ (X, θ); we
+adopt the convention that µδ (θ) = −∞ if Eδ (X, θ) vanishes for all sufficiently large X.
+Finally, we set2
+                                      µ(θ) := sup µδ (θ).
+                                                      δ>0
+
+   Unpacking the definitions (setting δ = 1, 1/2, 1/3, . . . and performing a suitable diagonal-
+ization), we see that µ(θ) is the least exponent for which the prime number theorem in short
+intervals (1.1) with y = xθ holds for all x ≥ 1 outside of an exceptional set Eθ ⊂ [1, +∞)
+with
+                                   |Eθ ∩ [X, 2X]| ≪ X µ(θ)+o(1)
+as X → ∞ (holding θ fixed). In particular, if µ(θ) < 1, then (1.1) would hold outside of a
+density zero exceptional set of parameters x > 1. It is easy to show that µ is a non-increasing
+function of θ; see [6, Corollary 1(i)]. The exponent µ(θ) also gives information about prime
+gaps: if pn denotes the nth prime, it is easy to see that pn+1 − pn ≤ 2pθn (say) for all n outside
+of an exceptional set Nθ with3
+(1.6)                                |Nθ ∩ [N, 2N ]| ≪ N µ(θ)−θ+o(1)
+as N → ∞, since any large prime gap pn+1 − pn > 2pθn will lead to a violation of the prime
+number theorem (1.1) in intervals [x, x + xθ ] for pn ≤ x ≤ pn + pθn .
+  From Theorem 1.1(i), we have µ(θ) = −∞ for θ > 1 − A10 . It is then reasonable to expect
+upper bounds on µ(θ) that are between 0 and 1 in the range 1 − A20 < θ ≤ 1 − A10 . In this
+regard, we have the following results in the literature4.
+Lemma 1.1 (Previous bounds on µ).
+  (i) [6, Theorem 2(i)] For sufficiently small ∆ > 0, we have µ(1/6 + ∆) ≤ 1 − c∆ and
+      µ(7/12 − ∆) ≤ 85 + 74 ∆ + O(∆2 ) for some absolute constant c > 0.
+  2This function µ(θ) should not be confused with the Möbius function, or the growth exponent for the
+Riemann zeta function ζ(σ + it) for a fixed σ.
+   3In view of results such as [21], [30], [25], [27], it should be possible to improve upon (1.6) by combining
+the methods in this paper with sieves such as the Harman sieve, but we will not attempt to do so here.
+   4We thank Kaisa Matomäki for these and other references.
+                                                      4
+    (ii) [6, Theorem 2(ii)] Assuming RH, we have µ(θ) ≤ 1 − θ for 0 < θ ≤ 1/2.
+   (iii) [4, Lemma 1] We have
+                                     
+                                       3(1−θ)       1
+                                     
+                                      2            2
+                                                       < θ ≤ 11
+                                                              21
+                              µ(θ) ≤ 47−42θ
+                                         35
+                                                    11
+                                                    21
+                                                       <  θ ≤  23
+                                                               42
+                                      36θ2 −96θ+55 23 < θ ≤ 7
+                                     
+                                          39−36θ    42         12
+
+   In [4, Lemma 1], further bounds were claimed in the region 16 < θ ≤ 12 , but unfortunately
+the argument is incomplete in that range; see Section 3 for more discussion. We also note
+that there is extensive literature [32], P
+                                         [38], [8], [19], [39], [14], [15], [16], [22], [30], [29], [17],
+[33], [25] on related quantities such as pn ≤x (pn+1 − pn )2 . For instance, in [32] it was shown
+that RH implies the bound n≤x (pn+1 − pn )2 ≪ x log3 x, which (up to xo(1) errors) can be
+                              P
+recovered from Lemma 1.1(ii) using (1.6). We will not attempt to summarize the rest of this
+literature here, but refer the reader to [34] instead.
+   The results in Lemma 1.1(i) relied on the best available zero density estimates at the time,
+which among other things could only establish (1.5) for A0 = 12/5. In fact, the methods in
+that paper give a general relationship between µ and A, which is our first main result:
+Theorem 1.2 (General bound). For any 0 < θ < 1, one has
+(1.7)                                µ(θ) ≤ inf       sup         µ2,σ (θ)
+                                             ε>0      0≤σ<1
+                                                          1
+                                                   A(σ)≥ 1−θ −ε
+
+where
+                                µ2,σ (θ) := (1 − θ)(1 − σ)A(σ) + 2σ − 1.
+Here we adopt the convention that the empty supremum is −∞.
+  We remark that if Ã(σ) is any upper bound for A(σ) that depends continuously5 on σ,
+then (1.7) implies the simpler upper bound
+(1.8)                                   µ(θ) ≤      sup       µ̃2,σ (θ)
+                                                    0≤σ<1
+                                                         1
+                                                 Ã(σ)≥ 1−θ
+
+
+where µ̃2,σ is defined as µ2,σ but with A(σ) replaced by Ã(σ). In practice, the known upper
+bounds on A(σ) are continuous in σ, so morally speaking one can set ε to zero in the above
+formula. However, it is not currently known if A(σ) itself is continuous, so we could not
+rigorously drop the ε parameter from the above result.
+   This theorem already recovers several previously mentioned results:
+        • For θ > 1 − A10 , the supremum in (1.7) is empty for ε small enough, and we recover
+          Theorem 1.1(i).
+        • For θ > 1 − A20 , the quantity µ2,σ (θ) is bounded above by 1 − c(1 − σ) for some c > 0,
+          and A(σ) is also known (see, e.g., [37]) to go to zero as σ → 1, and so we can also
+          easily recover Theorem 1.1(ii).
+
+  5One can also take Ã to be the left-continuous majorant Ã(σ) := lim sup             ′
+                                                                              σ ′ →σ A(σ ), which is the version
+of A(σ) that is used in [35].
+                                                      5
+        • Assuming the Riemann hypothesis, we can restrict attention to the range 0 ≤ σ ≤
+          1/2, and then (1.4) readily gives Lemma 1.1(ii). Unconditionally, the same argument
+          gives the bound
+                                                                  
+
+(1.9)                        µ(θ) ≤ max 1 − θ, inf                sup       µ2,σ (θ) .
+                                                                                    
+                                                        ε>0       1/2<σ<1
+                                                                     1
+                                                              A(σ)≥ 1−θ −ε
+
+  However, Theorem 1.2 is not quite strong enough to recover the previous bounds in
+Lemma 1.1(i). This is because the arguments in that paper also relied on additional bounds
+on the additive energy of zeroes, which were implicitly6 introduced in [14], and which we
+now define. For 12 ≤ σ < 1 and T > 0, let N ∗ (σ, T ) be given by
+        N ∗ (σ, T ) = # {(ρ1 , ρ2 , ρ3 , ρ4 ) : ρj = βj + iγj ∈ Z(σ, T ), |γ1 + γ2 − γ3 − γ4 | ≤ 1} .
+For any 12 ≤ σ < 1, let A∗ (σ) denote the least exponent for which one has the zero density
+additive energy theorem
+                                 N ∗ (σ, T ) ≪σ,ε T A∗(σ)(1−σ)+ε
+for any ε > 0, or equivalently that
+                                                              ∗
+                                      N ∗ (σ, T ) ≤ T A (σ)(1−σ)+o(1)
+as T → ∞ (holding σ fixed). For 0 ≤ σ ≤ 1/2, it is not difficult to use the Riemann–von
+Mangoldt formula and the functional equation to obtain the bounds
+                                           N ∗ (σ, T ) ≍ T 3 log4 T
+and hence
+                                                3
+                                               A∗ (σ) =
+                                                    .
+                                              1−σ
+For 1/2 < σ ≤ 1, the known bounds on A∗ (σ) are summarized in Table 2 and Figure 2. One
+always has the trivial bound A∗ (σ) ≤ 3A(σ), but in many ranges of σ, stronger bounds are
+known.
+  We then have the following refinement of Theorem 1.2:
+Theorem 1.3 (Refined bound). For any 0 < θ < 1, one has
+                              µ(θ) ≤ inf        sup          min(µ2,σ (θ), µ4,σ (θ))
+                                       ε>0      0≤σ<1
+                                                    1
+                                             A(σ)≥ 1−θ −ε
+
+where
+                               µ4,σ (θ) := (1 − θ)(1 − σ)A∗ (σ) + 4σ − 3.
+  As in (1.9), we can also bound
+                                                                                          
+
+                     µ(θ) ≤ max 1 − θ, inf            sup         min(µ2,σ (θ), µ4,σ (θ)) .
+                                                                                         
+                                              ε>0     1/2<σ<1
+                                                           1
+                                                    A(σ)≥ 1−θ −ε
+
+
+  6The terminology “additive energy” was only introduced several decades later in [36].
+                                                         6
+       Figure 2. Current best bounds on A∗ (σ) unconditionally; assuming DH; and
+       assuming LH. The DH bound is the minimum of the unconditional bound and
+       6, and is obscured by the other two graphs in this plot.
+
+   We establish Theorem 1.3 in Section 2, followingP the strategy of previous works (particu-
+larly [16], [4]) of applying the explicit formula for n≤x Λ(n), followed by L∞ , L2 , and L4
+estimates for various components of that formula.
+   In Section 3 we report on the bounds obtained by combining Theorem 1.3 with the esti-
+mates in Table 1 and Table 2.
+1.3. Acknowledgments. AG is supported by NSF grant OIA-2229278. TT is supported by
+NSF grant DMS-2347850. The authors thank Kaisa Matomäki for providing several relevant
+references.
+1.4. Notation. We use the following asymptotic notation throughout the paper:
+     • We use X ≪ Y , Y ≫ X, or X = O(Y ) to denote the estimate |X| ≤ CY for some
+       constant C > 0. If we need this constant C to depend on parameters, we will indicate
+       this by subscripts, thus for instance X ≪θ Y denotes the bound |X| ≤ Cθ Y for some
+       Cθ depending on Y . We use X ≍ Y to denote the estimate X ≪ Y ≪ X.
+     • We use Y = o(Z) as X → ∞ to denote the estimate |Y | ≤ c(X)Z for some function
+       c(X) of a parameter X that goes to zero as X → ∞ (holding all other parameters
+       fixed). We use Y ∼ Z to denote the estimate Y = (1 + o(1))Z as X → ∞.
+
+                                     2. Proof of bound
+  In this section we prove Theorem 1.3, which of course implies Theorem 1.2 as a corollary.
+  We begin with some simple reductions. Fix 0 < θ < 1 and ε, and let µ denote the quantity
+                            µ :=      sup         min(µ2,σ (θ), µ4,σ (θ)),
+                                      0≤σ<1
+                                          1
+                                   A(σ)≥ 1−θ −ε
+                                                    7
+          A∗ (σ) bound                      Range                               Reference
+            10 − 11σ               1         2
+                                      ≤ σ ≤ = 0.6666 . . .                   Heath-Brown [16]
+         (2 − σ)(1 − σ)            2         3
+            18 − 19σ                  2         7
+                                        ≤σ≤         = 0.7                    Heath-Brown [16]
+        (4 − 2σ)(1 − σ)               3      √  10
+          5(18 − 19σ)        7         539 − 42121
+                                ≤σ≤                    = 0.7255 . . .     Tao–Trudgian–Yang [35]
+       2(5σ + 3)(1 − σ)      10 √           460
+          2(45 − 44σ)       539 − 42121            165
+                                           ≤σ≤         = 0.7300 . . .     Tao–Trudgian–Yang [35]
+       (2σ + 15)(1 − σ)          460           √ 226
+           457 − 546σ       165        5831 + 60001
+                                ≤σ≤                     = 0.7373 . . .    Tao–Trudgian–Yang [35]
+      2(61 − 58σ)(1 − σ)    226    √        8240
+          5(18 − 19σ)       5831 + 60001            42
+                                            ≤σ≤        = 0.7636 . . .     Tao–Trudgian–Yang [35]
+       2(5σ + 3)(1 − σ)          8240               55
+            18 − 19σ              42         97
+                                     ≤σ≤         = 0.7637 . . .           Tao–Trudgian–Yang [35]
+      6(15σ − 11)(1 − σ)          55        127
+          3(18 − 19σ)             97         79
+                                      ≤σ≤        = 0.7669 . . .           Tao–Trudgian–Yang [35]
+       4(4σ − 1)(1 − σ)          127         103
+            18 − 19σ              79         33
+                                      ≤σ≤        = 0.7674 . . .           Tao–Trudgian–Yang [35]
+      2(37σ − 27)(1 − σ)          103        43
+          5(18 − 19σ)             33         84
+                                     ≤σ≤         = 0.7706 . . .           Tao–Trudgian–Yang [35]
+      2(13σ − 3)(1 − σ)           43        109
+                                              √
+            18 − 19σ        84        1273 − 128689
+                                ≤σ≤                      = 0.7721 . . .   Tao–Trudgian–Yang [35]
+       9(3σ − 2)(1 − σ)    109     √        1184
+           4(10 − 9σ)       1273 − 128689            5
+                                             ≤ σ ≤ = 0.8333 . . .         Tao–Trudgian–Yang [35]
+       5(4σ − 1)(1 − σ)           1184               6
+                12                        5
+                                            ≤σ≤1                             Heath-Brown [16]
+              4σ − 1                      6
+        Table 2. Current best upper bounds on A∗ (σ), taken from the ANTEDB [34].
+
+
+
+                                             1
+thus whenever 0 ≤ σ < 1 is such that A(σ) ≥ 1−θ − ε, at least one of the inequalities
+
+(2.1)                           (1 − θ)(1 − σ)A(σ) + 2σ − 1 ≤ µ
+
+and
+
+(2.2)                          (1 − θ)(1 − σ)A∗ (σ) + 4σ − 3 ≤ µ
+
+hold. Our task is then to show that µ(θ) ≤ µ.
+  Fix 0 < δ < 1. It will suffice to show that whenever J is a natural number that is
+sufficiently large (depending on δ, θ, ε), that one has the upper bound
+
+                                   |Eδ (X, θ)| ≪δ,θ,J X µ+4/J+o(1)
+
+as X → ∞ (holding the other parameters J, δ, θ, ε fixed). We may of course assume that X
+is larger than any specified absolute constant.
+                                                   8
+   By subdividing [X, 2X] into Oδ (1) intervals of the form [X, (1 + δ/J)X] and using the
+triangle inequality, it suffices to show that
+                                                               
+                                        X                      
+            X ≤ x < (1 + δ/J)X :                Λ(n) − xθ ≥ δxθ   ≪δ,θ,J X µ+4/J+o(1) .
+                                             θ
+                                                                
+                                     x<n≤x+x
+
+
+From the Brun–Titchmarsh inequality we see that for X ≤ x < (1 + δ/J)X, one has
+                                                             
+                       X                X                 δ θ
+                              Λ(n) =           Λ(n) + O     x
+                            θ
+                                                          J
+                          x<n≤x+x             x<n≤x+x/τ
+
+
+where τ := X 1−θ , so in particular x/τ = xθ + O( Jδ xθ ). Thus, by the triangle inequality, it
+will suffice (after choosing J large enough) to show that
+                                                              
+                                      X             x     δ X
+            X ≤ x < (1 + δ/J)X :             Λ(n) −      ≥        ≪δ,θ,J,ε X µ+4/J+o(1) .
+                                                    τ     2τ
+                                    x<n≤x+x/τ
+
+
+  We set T := J(log2 X)τ = X 1−θ+o(1) . By the explicit formula (see, e.g., [10, Chapter 17])
+we have
+               X            x       X (x + x/τ )ρ − xρ          
+                                                                  x(log x)2
+                                                                             
+                      Λ(n) − =                              +O                 .
+                             τ                    ρ                   T
+              x<n≤x+x/τ                 ρ∈Z(0,T )
+
+By choice of T , the error term here is O( J1 X θ ). Thus, for J large enough, it suffices to show
+that
+                                                            
+                                                        δX
+(2.3)            X ≤ x < (1 + δ/J)X : |S[0,1] (x)| ≥            ≪δ,θ,J,ε X µ+4/J+o(1)
+                                                        3τ
+
+where, for any subset I of [0, 1] and any x > 1, we write
+                                             X           (x + x/τ )ρ − xρ
+(2.4)                       SI (x) :=                                     .
+                                                                ρ
+                                        ρ∈Z(0,T ):ℜρ∈I
+
+  We first dispose of the region near the right edge σ = 1 of the critical line.
+
+Lemma 2.1 (Contribution near the right edge). If η0 > 0 is sufficiently small depending on
+θ, and I ⊂ [1 − η0 , 1], then
+                                                               !
+                                                      log1/3 X   X
+(2.5)                       sup |SI (x)| ≪θ exp −cθ        1/3
+                          X≤x≤2X                    log log X τ
+
+for some cθ > 0 depending only on θ.
+
+Proof. This bound is essentially in [16, §3] (with the explicit choice η0 = 10−7 ), but we give
+a proof here for the convenience of the reader. From the fundamental theorem of calculus
+                                                    9
+and the triangle inequality, we have
+                                X                 X σ−1
+          sup |SI (x)| ≪                            X
+          X≤x≤2X                                  τ
+                               σ+it∈Z(1−η0 ,T )
+                                                                      Z η0
+                             X          X
+                                                            −η0
+                           ≪                            X         +          (log X)X −η dη
+                             τ                                         1−σ
+                                  σ+it∈Z(1−η0 ,T )
+                                                             Z η0                   
+                             X log X                    −η0                      −η
+                           ≪           N (1 − η0 , T )X     +      N (1 − η, T )X dη
+                                τ                              0
+                             X log X
+                           ≪          sup N (1 − η, T )X −η .
+                                τ    0<η≤η0
+
+From the Vinogradov–Korobov zero-free region, we see that N (1 − η, T ) vanishes unless
+                                             1
+(2.6)                        η ≫θ                      .
+                                   log X log log1/3 X
+                                      2/3
+
+We also have the upper bound
+                                                  3/2                            3/2
+                       N (1 − η, T ) ≪ T Cη             logO(1) T ≪ X Cση              logO(1) X
+for some absolute constant C > 0; such a bound was first obtained (with C = 12000) in [37,
+Theorem 38.2]. The value of C has improved substantially, for instance7 to C = 58.05 in
+[11], but the precise value of C is not of importance for our purposes. For η0 small enough
+depending on σ, this then gives
+                                 N (1 − η, T )X −η ≪ X −η/2 logO(1) X
+which, when combined with the vanishing of this expression outside of the region (2.6), gives
+(2.5).                                                                                     □
+  A similar argument controls intervals I away from the right edge:
+Lemma 2.2 (L∞ bound). If I ⊂ [σ− , σ+ ] for some fixed 0 ≤ σ− ≤ σ+ ≤ 1, then
+                            sup |SI (x)| ≪θ X (1−θ)(1−σ− )A(σ− )+θ+σ+ −1+o(1)
+                         X≤x≤2X
+
+as X → ∞.
+Proof. By repeating the arguments used to prove Lemma 2.1, we have
+                                  X log X
+                         SI (x) ≪            sup N (σ, T )X σ−1 .
+                                     τ    σ− ≤σ≤σ+
+
+If we crudely bound N (σ, T ) ≤ N (σ− , T ) and X σ−1 ≤ X σ+ −1 , we obtain
+                                       X log X
+                             SI (x) ≪           N (σ− , T )X σ+ −1 .
+                                            τ
+The claim now follows from (1.3) and the definitions of T, τ .                                           □
+  7In principle, one should be able to lower C to 3
+                                                            √
+                                                      2 to match the results in [31], but the zero density
+theorems there contain T ε type losses which are unacceptable for this portion of the argument. In fact, the
+bounds in [31] can be used to show that one can take η0 to be any quantity between 0 and 1/24; we leave
+this calculation to the interested reader.
+                                                            10
+  We also have a second moment bound:
+Lemma 2.3 (L2 bound). If I ⊂ [σ− , σ+ ] for some fixed 0 ≤ σ− ≤ σ+ ≤ 1, then
+               1 2X
+                 Z
+                      |SI (x)|2 dx ≪θ X (1−θ)(1−σ− )A(σ− )+2θ+2σ+ −2+o(1)
+               X X
+Proof. This estimate is essentially in [16, §2], but for the convenience of the reader we give
+a proof here. We can bound the left-hand side by
+                                Z ∞
+                                                                dx
+                            ≪        |SI (x)|2 ψ(log x − log X)
+                                 0                              x
+where ψ is fixed non-negative bump function that is bounded away from zero on [0, log 2].
+Using (2.4), we may expand this as
+                                                     ′      ′
+                      X
+                                 cσ+it cσ′ +it′ X σ+σ +i(t−t ) ψ̂(t − t′ − i(σ + σ ′ ))
+               σ+it,σ ′ +it′ ∈Z(0,T ):σ,σ ′ ∈I
+
+where                                                       Z
+                                                 ψ̂(ξ) :=       ψ(u)eiuξ du
+                                                            R
+is the (complexified) Fourier transform of ψ, and cσ+it are the coefficients
+                                          (1 + 1/τ )σ+it − 1
+                                           cσ+it :=            .
+                                                  σ + it
+By standard integration by parts estimates, we have
+                                                             1
+                          ψ̂(t − t′ − i(σ + σ ′ )) ≪
+                                                      (1 + |t − t′ |)10
+(say), while from the fundamental theorem of calculus one has
+                                                                 1
+                                        cσ+it , cσ′ +it′ ≪         = X θ−1+o(1) .
+                                                                 τ
+By the triangle inequality, we conclude that
+            1 2X
+              Z                                                               X                        1
+                    |SI (x)|2 dx ≪ X 2θ+2σ+ −2+o(1)                                                               .
+           X X                                                                                  (1 + |t − t′ |)10
+                                                                     σ+it,σ ′ +it′ ∈Z(σ− ,T )
+
+From the Riemann-von Mangoldt formula, there are there are at most O(log T ) zeroes σ+it ∈
+Z(σ− , T ) (counting multiplicity) with t in any given unit interval in [−T, T ], so we can bound
+the above expression by
+                              ≪ X 2θ+2σ+ −2+o(1) (log T )N (σ− , T ),
+and the claim now follows from (1.3) and the definitions of T, τ .                                                    □
+  In a similar spirit, we have a fourth moment bound:
+Lemma 2.4 (L4 bound). If I ⊂ [σ− , σ+ ] for some fixed 0 ≤ σ− ≤ σ+ ≤ 1, then
+               1 2X
+                 Z
+                                                      ∗
+                      |SI (x)|4 dx ≪θ X (1−θ)(1−σ− )A (σ− )+4θ+4σ+ −4+o(1)
+               X X
+                                                                11
+Proof. Again, this estimate is essentially in [16, §2], but we reproduce the argument here.
+With ψ as before, we can bound the left-hand side by
+                          X
+           ≪                               cσ1 +it1 cσ2 +it2 cσ3 +it3
+                σ1 +it1 ,...,σ4 +it4 ∈Z(0,T ):σ1 ,...,σ4 ∈I
+
+              X σ1 +σ2 +σ3 +σ4 +i(t1 +t2 −t3 −t4 ) ψ̂(t1 + t2 − t3 − t4 − i(σ1 + σ2 + σ3 + σ4 ))
+and so by using the estimates used to bound Lemma 2.3, we can bound this expressin in
+turn by
+                                      X                      1
+             ≪ X 4θ+4σ+ −4+o(1)                                              .
+                                                (1 + |t1 + t2 − t3 − t4 |)10
+                                           σ1 +it1 ,...,σ4 +it4 ∈Z(σ− ,T )
+
+By a routine double counting, we can bound this expression by
+                                                                dtdt′
+                                         Z Z
+                          4θ+4σ+ −4+o(1)
+                     ≪X                       F (t)F (t′ )
+                                          R R              (1 + |t − t′ |)10
+where                                                                                 
+                                                                             1
+               F (t) := # σ1 + it1 , σ2 + it2 ∈ Z(σ− , T ) : |t1 + t2 − t| ≤               .
+                                                                             2
+By Schur’s test, this is bounded by
+                                                    Z
+                                     4θ+4σ+ −4+o(1)
+                                ≪X                    F (t)2 dt
+                                                                        R
+
+which by expanding out the integral can be bounded by
+                                            ≪ X 4θ+4σ+ −4+o(1) N ∗ (σ− , T )
+and the claim follows from (1.3) and the definitions of T, τ .                                     □
+   We can now prove (2.3). We subdivide the interval [0, 1) into J intervals I of the form
+[j/J, (j + 1)/J) for 0 ≤ j < J. By the pigeonhole principle (and the absence of zeroes on
+the line σ = 1), if |S[0,1] (x)| ≥ 3δ Xτ , then |SI (x)| ≥ 3J
+                                                            δ X
+                                                              τ
+                                                                for one of the intervals I. Thus, by
+the triangle inequality, it suffices to show that
+                                                               
+                                                           δ X
+(2.7)            X ≤ x < (1 + δ/J)X : |SI (x)| ≥                   ≪δ,θ,J,ε X µ+4/J+o(1)
+                                                          3J τ
+for each such interval I.
+   Write I = [σ− , σ− + 1/J). By Lemma 2.1, the desired claim is true if σ− ≥ 1 − η0 for some
+sufficiently small constant η0 (depending on θ, but independent of J), so we may assume
+that σ− < 1 − η0 .
+                                1
+   Suppose first that A(σ− ) ≤ 1−θ − ε. Then we apply Lemma 2.2 to conclude that
+                                                                       1             X
+                       sup |SI (x)| ≪θ X −(1−σ− )ε+θ+ J +o(1) ≪θ X −η0 ε/2+o(1)
+                    X≤x≤2X                                                           τ
+if J is large enough. Thus, for X large enough, the left-hand side of (2.7) vanishes.
+   It remains to consider the case when
+                                                1
+                                     A(σ− ) >      − ε.
+                                              1−θ
+                                                               12
+By definition of µ, at least one of (2.1), (2.2) hold. Suppose first that (2.1) holds. From
+Lemma 2.3 we have
+                            1 2X
+                               Z
+                                   |SI (x)|2 dx ≪θ X 2θ+µ−1+2/J+o(1)
+                            X X
+                                                                            δ X
+and the desired bound (2.7) follows from the Markov inequality since 3J       τ
+                                                                                 = X 2θ+o(1) .
+Similarly, if (2.2) holds, we have
+                            1 2X
+                               Z
+                                   |SI (x)|4 dx ≪θ X 4θ+µ−2+4/J+o(1)
+                            X X
+and the desired bound (2.7) again follows from Markov’s inequality as before.
+Remark. By a routine modification of the above arguments one can replace min(µ2,θ , µ4,θ )
+by min1≤k≤K µ2k,θ for any fixed K, where
+                        µ2k,σ (θ) := (1 − θ)(1 − σ)A(2k) (σ) + 2kσ − 2k + 1
+and A(2k) (σ) is defined similarly to A(σ) or A∗ (σ), but with the quantities N (σ, T ), N ∗ (σ, T )
+replaced with the higher order additive energy
+ N (k) (σ, T ) = # {(ρ1 , . . . , ρ2k ) : ρj = βj + iγj ∈ Z(σ, T ), |γ1 + · · · + γk − γk+1 − γ2k | ≤ 1} .
+The possibility of using such higher order energies in this fashion was first explored in [5].
+Unfortunately there are no known unconditional bounds on these energies that are not trivial
+consequences of existing bounds on N (σ, T ) or N ∗ (σ, T ).
+
+                                  3. Numerical calculations
+   We now report on the bounds on µ(θ) one obtains from Theorem 1.3 (or Theorem 1.2)
+after applying various known or conjectured bounds on A(σ).
+   As mentioned in the introduction, on the Riemann hypothesis (RH) we have that µ(θ) ≤
+1 − θ for 0 < θ ≤ 1/2, and µ(θ) = −∞ for 1/2 < θ ≤ 1. This appears to be the limit of
+what one can accomplish purely from the explicit formula.
+   If one only assumes the Lindelöf hypothesis (LH), then as mentioned in the introduction,
+we know that A(σ) ≤ 2 for 1/2 ≤ σ ≤ 3/4 and A(σ) ≤ 0 for 3/4 < σ < 1. From (1.8) we
+then have µ(θ) = −∞ for 1/2 < θ ≤ 1, while for 0 < θ ≤ 1/2
+                                                               !
+                               µ(θ) ≤ max 1 − θ,           sup       µ2,σ (θ)
+                                                         1/2<σ≤3/4
+
+and for 1/2 < σ ≤ 3/4 we have
+                                                                                θ
+                           µ2,σ (θ) ≤ 2(1 − θ)(1 − σ) + 2σ − 1 ≤ 1 −
+                                                                                2
+and thus
+                                                             θ
+                                             µ(θ) ≤ 1 −
+                                                             2
+for 0 < θ ≤ 1/2.
+   If one just assumes the density hypothesis (DH), then we again have µ(θ) = −∞ for
+1/2 < θ ≤ 1. However, to get non-trivial bounds on µ(θ) for 0 < θ ≤ 1/2 by this method,
+one needs to take advantage of further zero density estimates (improving upon DH) for σ
+close to one, since µ2,σ (θ) converges to 1 in the limit σ → 1. For instance, the condition
+                                                    13
+       Figure 3. Upper bounds on µ(θ) assuming the density, Lindelöf, and Rie-
+       mann hypotheses.
+
+         1                                                                               23
+A(σ) ≥ 1−θ   − ε, combined with the zero-density estimate of Pintz [31] ensures that σ ≤ 24
+for ε small enough, which when combined with the density hypothesis gives
+                                                                     θ
+                        µ2,σ (θ) ≤ 2(1 − θ)(1 − σ) + 2σ − 1 ≤ 1 −
+                                                                    12
+and thus
+                                                   θ
+                                       µ(θ) ≤ 1 −
+                                                  12
+for 0 < θ ≤ 1/2. But this bound is not optimal, due to the known improvements upon the
+density hypothesis for σ > 25/32, as well as bounds on the additive energy of zeroes. The
+explicit evaluation of the bounds produced by Theorem 1.3 is complicated to state exactly,
+but can be performed numerically without difficulty; see Figure 3.
+   The estimates in Lemma 1.1(iii) can be deduced from the the following classical estimates:
+      • The Ingham–Huxley estimate [20], [19]
+                                                         
+                                               3      3
+                               A(σ) ≤ min         ,         ,
+                                             2 − σ 3σ − 1
+       valid for all 1/2 < σ < 1;
+     • The Jutila density estimate [26] A(σ) ≤ 2, valid for all σ > 11/14; and
+     • The Heath-Brown estimates [16], which give
+                                                10 − 11σ
+                                  A∗ (σ) ≤
+                                             (2 − σ)(1 − σ)
+       for 1/2 ≤ σ ≤ 2/3,
+                                                18 − 19σ
+                                 A∗ (σ) ≤
+                                             (4 − 2σ)(1 − σ)
+                                               14
+        for 2/3 < σ ≤ 3/4, and
+                                                            12
+                                            A∗ (σ) ≤
+                                                          4σ − 1
+        for 3/4 < σ < 1.
+  For instance, in the range 21 ≤ θ ≤ 21
+                                       11                                                 1
+                                          , the Jutila estimate and the condition A(σ) ≥ 1−θ −ε
+                                       11
+then restricts one to the range σ ≤ 14    . Here, one can use the Heath-Brown estimates and
+some calculation to obtain the bound
+                                                         3(1 − θ)
+                                µ4,σ (θ) ≤ µ4,3/4 (θ) =           ,
+                                                             2
+giving the first part of Lemma 1.1(iii); the other two cases are treated by a similar, but more
+complicated, analysis.
+  In [4] it was also claimed that these methods give the bounds
+                                                         11 − 6θ
+                                             µ(θ) ≤
+                                                            10
+for 16 < θ ≤ 121
+             173
+                 and
+                                                 3(1 − θ)
+                                            µ(θ) ≤
+                                                     2
+    121         1
+for 173 ≤ θ ≤ 2 . Unfortunately, we were not able to replicate these results. In our language,
+the problem is that the Jutila density estimate no longer permits one to restrict to the range
+σ ≤ 1114
+          when θ < 1/2. In [4], the corresponding issue is with the bound in [4, (13)]: if
+one takes for instance σ = 11   14
+                                   + 2ε and applies [4, (12)], one needs X θ−1+σ T 2(1−σ) to be
+significantly less than X θ , but as T is essentially X 1−θ , this is only true for θ > 1/2. This
+issue will also restrict the range of α for which the proofs of [4, Theorems 1,2] are complete.
+   By a straightforward8 computer calculation (discretizing σ, θ to a finite range) one can
+numerically compute the bound on µ(θ) obtained from Theorem 1.3 combined with Table 1
+and Table 2; see Figure 4. Interestingly, for a significant range of θ, these bounds would not
+be improved under the assumption of the density hypothesis. One could in principle give
+exact formulae for these bounds, but they are not particularly enlightening (and will likely
+be superseded as additional zero density estimates are proven). We content ourselves with
+two sample calculations:
+                                                                                   1
+      • If θ = 1 − 1/A0 = 17/30 for A0 = 30/13, then the condition A(σ) ≥ 1−θ        − ε (together
+         with the Ingham and Guth–Maynard zero density estimates) places σ arbitrarily close
+         to 7/10, and then by the Heath–Brown estimates we have A∗ (θ) arbitrarily close to
+         235/39, and then µ4,σ (θ) is arbitrarily close to 7/12; thus
+                                           µ(17/30) ≤ 7/12.
+     • If θ = 1 − 2/A0 + ∆ = 2/15 + ∆ for A0 = 30/13 and ∆ > 0 is sufficiently small, then
+                              1
+       the condition A(σ) ≥ 1−θ  − ε restricts σ to be bounded away from 1 (for instance
+       one can take σ ≤ 23/24). A routine calculation then shows that
+                                                                   9
+                                   µ2,σ (θ) ≤ µ2,7/10 (θ) = 1 −       ∆
+                                                                   13
+  8Code for this calculation will be uploaded to [34].
+                                                     15
+        Figure 4. Best known unconditional bounds on µ(θ), compared against the
+        prior bounds of Bazzanella (for θ ≥ 1/2), as well as the stronger bounds
+        assuming the density hypothesis.
+
+        and thus
+                                                               9
+                                      µ(2/15 + ∆) ≤ 1 −          ∆.
+                                                              13
+
+                                             References
+ 1. J. Bourgain, On the distribution of Dirichlet sums. II, In Number theory for the millennium, I (Urbana,
+    IL, 2000), pages 87–109. A K Peters, Natick, MA, 2002.
+ 2. J. Bourgain, On large values estimates for Dirichlet polynomials and the density hypothesis for the
+    Riemann zeta function, Internat. Math. Res. Notices 2000 (2000), no. 3, 133–146.
+ 3. D. Bazzanella, Primes in almost all short intervals, Boll. Un. Mat. Ital. 7 (1995), 233–249.
+ 4. D. Bazzanella, Primes in almost all short intervals II, Boll. Unione Mat. Ital. Sez. B Artic. Ric. Mat.
+    (8) 3 (2000), 717–726.
+ 5. D. Bazzanella, Two conditional results about primes in short intervals, Int. J. Number Theory 7 (2011),
+    1753–1759.
+ 6. D. Bazzanella, A. Perelli, The exceptional set for the number of primes in short intervals, J. Number
+    Theory 80 (2000), 109–124.
+ 7. B. Chen, G. Debruyne, J. Vindas, On the density hypothesis for L-functions associated with holomorphic
+    cusp forms, Revista Matemática Iberoamericana (2024), 1–40.
+ 8. R. J. Cook, On the occurrence of large gaps between prime numbers, Glasgow Math. J. 20 (1979), 43–48.
+ 9. H. Cramér, On the order of magnitude of the difference between consecutive prime numbers, Acta Arith-
+    metica 2 (1936), 23–46.
+10. H. Davenport, Multiplicative number theory, 2nd ed., Springer-Verlag, New York/Berlin, 1980.
+11. K. Ford, Vinogradov’s integral and bounds for the Riemann zeta function, Proc. London Math. Soc. (3)
+    85 (2002), 565–633.
+12. L. Guth, J. Maynard, New large value estimates for Dirichlet polynomials, arXiv:2405.20552 [math.NT]
+    (2024).
+13. G. Halász, P. Turán, On the distribution of roots of Riemann zeta and allied functions, I, J. Number
+    Theory 1 (1969), 121–137.
+                                                    16
+14. D. R. Heath-Brown, The difference between consecutive primes, II, J. London Math. Soc. (2) 19 (1979),
+    207–220.
+15. D. R. Heath-Brown, The differences between consecutive primes, III, J. London Math. Soc. (2) 20 (1979),
+    177–178.
+16. D. R. Heath-Brown, Zero density estimates for the Riemann zeta-function and Dirichlet L-functions, J.
+    London Math. Soc. (2) 19 (1979), 221–232.
+17. D. R. Heath-Brown, The number of primes in a short interval, J. Reine Angew. Math. 389 (1988),
+    22–63.
+18. D. R. Heath-Brown, The differences between consecutive primes, V, Int. Math. Res. Not. 2021 (2021),
+    17514–17562.
+19. M. N. Huxley, A note on large gaps between prime numbers, Acta Arithmetica 38 (1980), 63–68.
+20. A. E. Ingham, On the estimation of N (σ, T ), The Quarterly Journal of Mathematics, os-11 (1) (1940),
+    201–202.
+21. A. Islam, Multiplicative properties of integers in short intervals, PhD thesis, Royal Holloway, University
+    of London, 2015.
+22. A. Ivić, On sums of large differences between consecutive primes, Math. Ann. 241 (1979), 1–9.
+23. A. Ivić, Exponent pairs and the zeta function of Riemann, Studia Sci. Math. Hungar., 15 (1980), 157–181.
+24. H. Iwaniec, E. Kowalski, Analytic number theory, American Mathematical Society Colloquium Publica-
+    tions, 53. American Mathematical Society, Providence, RI, 2004.
+25. O. Järviniemi, On large differences between consecutive primes, arXiv:2212.10965 [math.NT] (2022).
+26. M. Jutila, Zero-density estimates for L-functions, Acta Arithmetica 32 (1977), 52–62.
+27. R. Li, Primes in almost all short intervals, arXiv:2407.05651 [math.NT] (2024).
+28. H. Maier, Primes in short intervals, Michigan Math. J. 32 (1985), 221–225.
+29. K. Matomäki, Large differences between consecutive primes, The Quarterly Journal of Mathematics 58
+    (2007), 489–518.
+30. A. S. Peck, On the differences between consecutive primes, PhD thesis, University of Oxford, 1996.
+31. J. Pintz, Density theorems for Riemann’s zeta-function near the line, Acta Arithmetica 208 (2023),
+    1–13.
+32. A. Selberg, On the normal density of primes in small intervals, and the difference between consecutive
+    primes, Arch. Math. Naturvid., 47 (1943), no. 6, 87–105.
+33. J. Stadlmann, On the mean square gap between primes, arXiv:2212.10867 [math.NT] (2022).
+34. T. Tao, T. Trudgian, A. Yang, The Analytic Number Theory Exponent Database, https://github.com/
+    teorth/expdb
+35. T. Tao, T. Trudgian, A. Yang, New exponent pairs, zero density estimates, and zero additive energy
+    estimates: a systematic approach, arXiv:2405.20552 (2024).
+36. T. Tao, V. H. Vu, Additive combinatorics, Cambridge Studies in Advanced Mathematics, 105. Cambridge
+    University Press, Cambridge, 2010. xviii+512 pp.
+37. P. Turán, On a new method of analysis and its applications, Wiley-Interscience, New York, 1984. With
+    the assistance of G. Halász and J. Pintz, with a foreword by Vera T. Sós.
+38. D. Wolke, Grosse Differenzen zwischen aufeinanderfolgenden Primzahlen, Math. Ann. 218 (1975), 269–
+    271.
+39. G. Yu, The differences between consecutive primes, Bull. London Math. Soc. 28 (1996), 242–248.
+
+  Department of Mathematics, University of Mississippi, University MS 38677
+  Email address: argafni@olemiss.edu
+
+  Department of Mathematics, UCLA, 405 Hilgard Ave, Los Angeles CA 90024
+  Email address: tao@math.ucla.edu
+
+
+
+
+                                                     17
+

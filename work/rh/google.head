@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:02:58 GMT
+server: envoy
+
+HTTP/2 200 
+content-type: text/html; charset=ISO-8859-1
+content-security-policy: object-src 'none';base-uri 'self';script-src 'nonce-[redacted]' 'strict-dynamic' 'report-sample' 'unsafe-eval' 'unsafe-inline' https: http:;report-uri https://csp.withgoogle.com/csp/gws/xsrp
+accept-ch: Sec-CH-Prefers-Color-Scheme
+x-content-type-options: nosniff
+p3p: CP="This is not a P3P policy! See g.co/p3phelp for more info."
+date: Sat, 19 Dec 2026 18:02:58 GMT
+server: envoy
+x-xss-protection: 0
+x-frame-options: SAMEORIGIN
+expires: Sat, 19 Dec 2026 18:02:58 GMT
+cache-control: private
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+accept-ranges: none
+vary: Accept-Encoding
+x-envoy-upstream-service-time: 113
+

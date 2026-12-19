@@ -1,0 +1,326 @@
+Posts matching 'Alpoge Riemann Hypothesis' - MathOverflow
+Skip to main content
+184 communities for the curious
+MathOverflow
+is part of Stack Overflow’s open communities: specialist spaces where curiosity is welcome, knowledge is shared freely, and the best answers rise to the top.
+Find your community
+Search supports filters by tag, author, exact phrase, answer count, score, or accepted status.
+Loading…
+Tour
+Start here for a quick overview of the site
+Help Center
+Detailed answers to any questions you might have
+Meta
+Discuss the workings and policies of this site
+About Us
+Learn more about Stack Overflow the company, and our products
+current community
+MathOverflow
+help
+chat
+MathOverflow Meta
+your communities
+Sign up
+or
+log in
+to customize your list.
+More communities
+company blog
+Log in
+Sign up
+Home
+Questions
+Unanswered
+AI Assist
+Tags
+Chat
+Users
+Search Results
+Advanced Search Tips
+Ask Question
+Search type
+Search syntax
+Tags
+[tag]
+Exact
+"words here"
+Author
+user:1234
+user:me
+(yours)
+Score
+score:3
+(3+)
+score:0
+(none)
+Answers
+answers:3
+(3+)
+answers:0
+(none)
+isaccepted:yes
+hasaccepted:no
+inquestion:1234
+Views
+views:250
+Code
+code:"if (foo != bar)"
+Sections
+title:apples
+body:"apples oranges"
+URL
+url:"*.example.com"
+Saves
+in:saves
+Status
+closed:yes
+duplicate:no
+migrated:no
+wiki:no
+Types
+is:question
+is:answer
+Exclude
+-[tag]
+-apples
+For more details on advanced search
+visit our help page
+Results for alpoge riemann hypothesis
+Search options
+not deleted
+11 results
+Relevance
+Newest
+Score
+Active
+Score of -5
+-5
+votes
+0 answers
+0
+answers
+88 views
+88
+views
+Computational Analysis of the 2026 Riemann Hypothesis Proof: Trivial Axioms and Circular Rea... [duplicate]
+Following the announcement of the 2026
+Riemann
+Hypothesis
+(RH) proof by Levent Alpöge (verified in Lean), I decided to test both the empirical evidence and the logical structure of the proof. …
+riemann-hypothesis
+formalization
+Nouraldeen Azouz
+1
+reputation score 1
+asked
+Dec 6 at 6:53
+Score of 5
+5
+votes
+4 answers
+4
+answers
+3039 views
+3k
+views
+Should AI-assisted landmark results be awarded and recognized in the traditional way? [closed]
+The new proposed proof of the
+Riemann
+hypothesis
+is a bit different from the recent OpenAI dumps in that there was a human expert, Levent Alpöge, at the helm. …
+soft-question
+artificial-intelligence
+Community wiki
+GreatNorth1765
+Score of 1
+1
+vote
+0 answers
+0
+answers
+160 views
+160
+views
+π(x)-li(x)=o(√x logx) is true?
+Alpöge that the
+Riemann
+Hypothesis
+is true, it follows from H. von Koch’s theorem that π(x)-li(x)=O(√x logx). …
+nt.number-theory
+analytic-number-theory
+Ryoichi Saito
+21
+reputation score 21
+asked
+10 hours ago
+Score of 2
+2
+votes
+Where to begin understanding the proof of the Riemann Hypothesis
+On Alvaro Lozano-Robledo's YouTube channel, there is now a talk by Robin Zhang on A preliminary note on Alpöge's proposed proof of the generalized
+Riemann
+hypothesis
+. …
+nt.number-theory
+big-list
+riemann-zeta-function
+riemann-hypothesis
+Community wiki
+Timothy Chow
+Score of 2
+2
+votes
+Estimated length for reasonable presentation of proof of the Riemann hypothesis
+Jimmy Adriazola has just released a 287-page document (in natural language) on the Alpöge-Claude "proof" of the
+Riemann
+Hypothesis
+. … You can find the said document here: https://github.com/jimjamzola/RH-
+Alpoge
+-Reconstruction/blob/main/manuscript/main.pdf …
+nt.number-theory
+riemann-hypothesis
+José Hdz. Stgo.
+9,896
+reputation score 9896
+answered
+Nov 25 at 5:12
+Score of 4
+4
+votes
+Where to begin understanding the proof of the Riemann Hypothesis
+Alpöge's proof of the
+Riemann
+hypothesis
+It has sections on the background, the development, responses, but for this question the section on the proof strategy is relevant. …
+nt.number-theory
+big-list
+riemann-zeta-function
+riemann-hypothesis
+Community wiki
+Martin Brandenburg
+Score of 110
+110
+votes
+5 answers
+5
+answers
+14121 views
+14k
+views
+How to "humanly understand" enormous AI math output?
+On November 20, 2026, Levent Alpöge announced a proof of the (Generalized)
+Riemann
+Hypothesis
+produced by Anthropic's Claude AI system. The proof was presented as 17 million lines of Lean code. …
+soft-question
+artificial-intelligence
+formal-proof
+Community wiki
+Sam Hopkins
+Score of 10
+10
+votes
+Where to begin understanding the proof of the Riemann Hypothesis
+It says: "The purpose of this repository is to provide a human-readable proof of the
+Riemann
+hypothesis
+. …
+nt.number-theory
+big-list
+riemann-zeta-function
+riemann-hypothesis
+Community wiki
+Peter Luschny
+Score of 47
+47
+votes
+Examples for the use of AI and especially LLMs in major mathematical developments
+Anthropic announced a paper which shows that over 2/3rds of the zeros of the
+Riemann
+zeta function lie on the critical line. The preprint is here. A human-compressed version is here. … In particular, in 1973, Montgomery introduced a number of new techniques in this area, though these techniques assumed the
+hypothesis
+was true. …
+big-list
+machine-learning
+experimental-mathematics
+artificial-intelligence
+Community wiki
+JoshuaZ
+Score of 297
+297
+votes
+Accepted
+Consequences of the Riemann hypothesis
+Typically we will need to assume a
+Riemann
+hypothesis
+for infinitely many such functions to say anything. … Some people use the terminology "GRH = Generalized
+Riemann
+Hypothesis
+" to mean RH for all Dirichlet $L$-functions and "ERH = Extended
+Riemann
+Hypothesis
+" to mean RH for all Dedekind zeta-functions. …
+nt.number-theory
+analytic-number-theory
+big-list
+riemann-hypothesis
+Community wiki
+KConrad
+Score of 35
+35
+votes
+After the Lean verification of the Riemann Hypothesis proof, what residual trust assumptions...
+In the specific case of
+Riemann
+hypotesis, the formulation of basic
+Riemann
+hypothesis
+was already provided by Mathlib. …
+computer-science
+riemann-hypothesis
+formal-proof
+Miroslav Olšák
+461
+reputation score 461
+answered
+Nov 23 at 1:13
+Business
+Stack Internal
+MathOverflow
+Questions
+Tour
+Help
+Chat
+Contact
+Feedback
+Company
+Stack Overflow
+Stack Data Licensing
+Stack Ads
+About
+Press
+Legal
+Privacy Policy
+Terms of Service
+Cookie Settings
+Cookie Policy
+Stack Overflow’s open communities
+Technology
+Culture & recreation
+Life & arts
+Science
+Professional
+Business
+API
+Data
+Blog
+Facebook
+Twitter
+LinkedIn
+Instagram
+Site design / logo © 2026 Stack Exchange Inc;
+user contributions licensed under
+CC BY-SA
+.
+rev 2026.12.18.48576

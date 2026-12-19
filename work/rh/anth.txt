@@ -1,0 +1,203 @@
+Research \ Anthropic
+Skip to main content
+News
+Research
+Policy
+Commitments
+Company
+Try Claude
+Our research teams study the inner workings of AI models, stress-test their limits, and track their effects in the real world.
+Alignment
+50
+posts
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
+Economics
+32
+posts
+Studies and monitors the impact of AI systems on individuals, firms, and economies.
+Engineering
+30
+posts
+Builds the infrastructure and systems that make Claude reliable and trustworthy.
+Frontier Red Team
+40
+posts
+Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
+Interpretability
+35
+posts
+Studies how large language models work internally as a foundation for AI safety.
+Societal Impacts
+26
+posts
+Studies how AI affects people, both individually and collectively.
+Science
+23
+posts
+Explores how AI can increase the pace of scientific progress through both research and collaborations.
+Alignment
+50
+posts
+Works to understand the risks of AI models and develops ways to ensure future ones remain helpful, honest, and harmless.
+Economics
+32
+posts
+Studies and monitors the impact of AI systems on individuals, firms, and economies.
+Engineering
+30
+posts
+Builds the infrastructure and systems that make Claude reliable and trustworthy.
+Frontier Red Team
+40
+posts
+Stress-tests AI systems to understand the full extent of their current capabilities and anticipate what comes next.
+Interpretability
+35
+posts
+Studies how large language models work internally as a foundation for AI safety.
+Societal Impacts
+26
+posts
+Studies how AI affects people, both individually and collectively.
+Science
+23
+posts
+Explores how AI can increase the pace of scientific progress through both research and collaborations.
+01
+/
+07
+Science
+Dec 17, 2026
+Introducing Claude Conjectures
+Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.
+Agents
+Dec 15, 2026
+Evidence from scaling agents at Anthropic
+Agents now outnumber employees at Anthropic—and do longer, more open-ended work in larger teams. We test how much sooner larger teams reach results in AI R&D and science.
+Science
+Dec 8, 2026
+A new dwarf planet, hidden in public data
+Nolan Koblischke, a PhD student in astrophysics at the University of Toronto, explains how he used Claude to find a bright new dwarf planet candidate in public telescope archives, in parallel with a team at MIT.
+Economics
+Dec 15, 2026
+Anthropic Economic Index report: Undercurrents
+Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause. So far, AI hasn’t visibly affected unemployment or wages, but career plans and job tasks are changing.
+Societal Impacts
+Dec 10, 2026
+Your thoughts on AI, 2026
+In October 2026, we interviewed nearly 500,000 people about what they wanted from AI.
+01
+/
+05
+226
+ARTICLES
+Filter
+Most recent
+Gallery view
+Science
+Dec 17, 2026
+Introducing Claude Conjectures
+Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them.
+Dec 17, 2026
+Progress on FlashProve: New features and improved efficiency
+FlashProve is our open-source research prototype for proving that an AI provider's replies are consistent with the model it committed to. This release adds a faster prover, longer contexts, architecture hiding, and steps toward floating-point proofs.
+Dec 15, 2026
+Evidence from scaling agents at Anthropic
+Agents now outnumber employees at Anthropic—and do longer, more open-ended work in larger teams. We test how much sooner larger teams reach results in AI R&D and science.
+Economics
+Dec 15, 2026
+Anthropic Economic Index data release: December 2026
+We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time. This release covers data through October 2026.
+Economics
+Dec 15, 2026
+Anthropic Economic Index report: Undercurrents
+Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause. So far, AI hasn’t visibly affected unemployment or wages, but career plans and job tasks are changing.
+Economics
+Dec 10, 2026
+Understanding the acceleration in AI capabilities
+Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?
+Societal Impacts
+Dec 10, 2026
+Your thoughts on AI, 2026
+In October 2026, we interviewed nearly 500,000 people about what they wanted from AI.
+Societal Impacts
+Dec 9, 2026
+The political economy of multi-agent governance
+How well-known problems in political economy map to the problems that arise when large groups of AI agents work together.
+Science
+Dec 8, 2026
+A new dwarf planet, hidden in public data
+Nolan Koblischke, a PhD student in astrophysics at the University of Toronto, explains how he used Claude to find a bright new dwarf planet candidate in public telescope archives, in parallel with a team at MIT.
+Economics
+Dec 7, 2026
+Can coding agents accelerate social science?
+We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.
+Dec 4, 2026
+Measuring model capabilities for pacing the frontier
+Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.
+Dec 3, 2026
+Looking back on the 2026 midterms
+We look at how people used Claude during the 2026 US midterms. On Election Day, about 10% of US Claude.ai conversations touched on politics, and most election conversations involved users seeking information.
+Societal Impacts
+Dec 2, 2026
+Wellbeing and AI use: A study of 2,000 Claude users
+We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude.
+Engineering
+Nov 25, 2026
+Migrating our Messages API to Rust
+How we migrated our Messages API from Python to Rust.
+Economics
+Nov 23, 2026
+Working with AI
+We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.
+Science
+Nov 17, 2026
+Claude solves two open problems in the physics of black holes
+Claude has solved two open problems in theoretical physics. Both concern black holes and the search for a theory of quantum gravity.
+Frontier Red Team
+Nov 16, 2026
+Updating our coordinated vulnerability disclosure policy timelines
+We’re shortening the disclosure window in our coordinated vulnerability disclosure (CVD) policy from 90 days to 30 days for high- and critical-severity issues, and to 45 days for all other issues.
+Engineering
+Nov 13, 2026
+Building strong safety evaluations
+Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
+Science
+Nov 9, 2026
+Testing Claude on real-world electronics design
+We asked Claude Fable 5.2 to design three electronic devices from short prompts: a speakerphone, a voice-assistant hub, and a handheld virtual pet. Diode Computers built working prototypes from its files.
+Science
+Nov 6, 2026
+Teaching AI to build scientific models
+In this guest post, Jakob Macke, Daniel Gedon, and Stefan Wahl discuss how AI is starting to change the scientific modeling process, from construction to interpretation.
+Engineering
+Nov 6, 2026
+The components of agent memory
+For Claude to learn from experience, it has to decide what’s worth remembering before it knows what’s next. Here’s how “dreaming” helps it organize memory and correct mistakes.
+Economics
+Nov 5, 2026
+AI for scientific discovery: How researchers use Claude
+We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could speed up discovery.
+Science
+Nov 4, 2026
+Investigating vault particles with Claude
+We’re sharing another finding from Anthropic’s biology research lab: the first 3D structure of a vault particle found in prokaryotic cells. Here, we describe how Claude helped at each step of this research.
+Nov 2, 2026
+Progress on provable inference for large language models
+We have made progress on a type of cryptographic proof known as a “zkSNARK.” In this post, we share some of that progress, primarily through a system we call FlashProve.
+See more
+Research
+Policy
+Commitments
+Company
+Products
+Models
+Solutions
+Help and security
+Terms and policies
+Our mission
+Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.
+Log in
+Claude.ai
+Claude console
+© 2026 Anthropic PBC

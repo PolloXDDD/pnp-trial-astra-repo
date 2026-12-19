@@ -1,0 +1,235 @@
+OpenAI Research | OpenAI
+Skip to main content
+Research
+Products
+Business
+Developers
+Company
+Foundation
+(opens in a new window)
+Log in
+Try ChatGPT
+(opens in a new window)
+Research
+Products
+Business
+Developers
+Company
+Foundation
+(opens in a new window)
+Try ChatGPT
+(opens in a new window)
+Login
+OpenAI
+Research
+All
+Publication
+Conclusion
+Milestone
+Release
+Filter
+Sort
+Switch cards to show Media
+Switch cards to hide Media
+Research
+Dec 18, 2026
+Staying in the loop: Measuring human oversight of agent-mediated AI research
+OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.
+Release
+Dec 18, 2026
+Introducing GPT-Live-1.2 with full-duplex video
+GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.
+Product
+Dec 11, 2026
+Introducing GPT‑6.3 Astra
+We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.
+Publication
+Dec 11, 2026
+GPT‑6.3 Astra System Card
+Read the GPT‑6.3 Astra System Card on OpenAI’s Deployment Safety Hub.
+(opens in a new window)
+Research
+Dec 10, 2026
+Reconstructing molecular structures with AI
+OpenAI and Ligo Biosciences built CryoAnalysisBench to test AI on 100 cryo-EM tasks. GPT-6.2 Astra matched expert results on some simpler molecular structures.
+Science
+Nov 24, 2026
+GPT-6 models demonstrate intrinsic protein-design capabilities
+GPT-6 models design protein structures and sequences using reasoning and code. Lab tests found evidence of binding across five targets.
+Research
+Nov 20, 2026
+MedChemBench: Benchmarking AI for medicinal chemistry
+MedChemBench evaluates how well AI models interpret molecular structures, reason from experimental evidence, and select compounds in early drug discovery.
+Research
+Nov 18, 2026
+Research acceleration: The jagged frontier
+OpenAI measures how coding agents are accelerating AI research, where their performance remains uneven, and what this signals about recursive self-improvement.
+Research
+Nov 18, 2026
+Advancing chip design with OpenAI models
+OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra.
+Load more
+Research
+Research
+Research Index
+Research Overview
+Economic Research
+Latest Advancements
+Latest Advancements
+GPT-6.3 Astra
+GPT-6.2
+GPT-6.1 Sol
+GPT-6 Astra
+Safety
+Safety
+Deployment Safety
+(opens in a new window)
+Security & Privacy
+Trust & Transparency
+Products
+Products
+ChatGPT
+(opens in a new window)
+ChatGPT Business
+(opens in a new window)
+ChatGPT Enterprise
+(opens in a new window)
+ChatGPT for Education
+(opens in a new window)
+Codex
+Dots
+(opens in a new window)
+Release Notes
+API Platform
+API Platform
+Overview
+API Log In
+(opens in a new window)
+Docs
+(opens in a new window)
+Business
+Business
+Overview
+Solutions
+Resources
+Plugins
+Customer Stories
+Partner Network
+Contact Sales
+Developers
+Developers
+Plugins
+(opens in a new window)
+Models
+(opens in a new window)
+Docs
+(opens in a new window)
+Resources
+(opens in a new window)
+Developer Forum
+(opens in a new window)
+Company
+Company
+About Us
+Our Charter
+Careers
+News
+Support
+Support
+Help Center
+(opens in a new window)
+OpenAI Status
+(opens in a new window)
+More
+More
+Stories
+Academy
+Supply Co.
+Livestreams
+Podcast
+RSS
+Terms & Policies
+Terms & Policies
+Terms of Use
+Privacy Policy
+Other Policies
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+OpenAI © 2015–2026
+Manage Cookies
+shqip
+አማርኛ
+العربية
+հայերեն
+বাংলা
+bosanski
+български
+မြန်မာ
+català
+中文 中国
+中文 中國香港特別行政區
+中文 台灣
+hrvatski
+čeština
+dansk
+Nederlands
+English United States
+eesti
+Filipino
+suomi
+français Canada
+français France
+ქართული
+Deutsch
+Ελληνικά
+ગુજરાતી
+עברית
+हिन्दी
+magyar
+íslenska
+Indonesia
+Gaeilge
+italiano
+日本語
+Jawa
+ಕನ್ನಡ
+қазақ тілі
+한국어
+latviešu
+lietuvių
+македонски
+Melayu
+മലയാളം
+Malti
+मराठी
+монгол
+norsk bokmål
+فارسی
+polski
+português Brasil
+português Portugal
+ਪੰਜਾਬੀ
+română
+русский
+српски
+slovenčina
+slovenščina
+Soomaali
+español España
+español Latinoamérica
+Kiswahili
+svenska
+தமிழ்
+తెలుగు
+ไทย
+Türkçe
+українська
+اردو
+Tiếng Việt
+English
+United States

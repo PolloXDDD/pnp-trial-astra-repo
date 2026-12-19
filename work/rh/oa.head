@@ -1,0 +1,29 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:02:58 GMT
+server: envoy
+
+HTTP/2 200 
+date: Sat, 19 Dec 2026 18:02:59 GMT
+content-type: application/json
+cf-ray: [redacted]
+cf-cache-status: DYNAMIC
+access-control-allow-origin: *
+server: envoy
+via: [redacted]
+x-ratelimit-cost-usd: 0.001
+x-ratelimit-credits-used: 10
+x-ratelimit-limit: 1000
+x-ratelimit-limit-usd: 0.1
+x-ratelimit-onetime-remaining: 0
+x-ratelimit-prepaid-remaining-usd: 0
+x-ratelimit-remaining: 990
+x-ratelimit-remaining-usd: 0.099
+x-ratelimit-reset: 71161
+access-control-allow-headers: Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI, X-Impersonate-User
+access-control-allow-methods: GET, HEAD, POST, PATCH, DELETE, OPTIONS
+access-control-expose-headers: Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining, X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset, X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD, X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location, Content-Disposition, X-OpenAlex-UI-Token
+nel: [redacted]
+report-to: [redacted]
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=V1s4LU1S0X4H1o7zfX6a29x4A1WWRRqZ%2BKQy%2BVf87QQ%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1797703379"
+x-envoy-upstream-service-time: 389
+

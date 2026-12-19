@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:04:00 GMT
+server: envoy
+
+HTTP/2 200 
+content-security-policy: frame-ancestors 'none'
+content-type: text/html; charset=utf-8
+x-frame-options: SAMEORIGIN
+x-cloud-trace-context: [redacted]
+cache-control: max-age=3600
+server: envoy
+via: [redacted]
+last-modified: Thu, 17 Dec 2026 01:19:23 GMT
+accept-ranges: bytes
+age: 217637
+date: Sat, 19 Dec 2026 18:04:01 GMT
+x-served-by: [redacted]
+x-cache: MISS, HIT, HIT
+x-timer: [redacted]
+content-length: 38027
+x-envoy-upstream-service-time: 58
+

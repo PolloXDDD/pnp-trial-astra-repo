@@ -1,0 +1,761 @@
+Search | arXiv e-print repository
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Showing 1–23 of 23 results for author:
+Alpöge
+Search v0.5.6 released 2020-02-24
+Search term or terms
+Field
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Search
+Show abstracts
+Hide abstracts
+Advanced Search
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Show abstracts
+Hide abstracts
+25
+50
+100
+200
+results per page
+.
+Sort results by
+Announcement date (newest first)
+Announcement date (oldest first)
+Submission date (newest first)
+Submission date (oldest first)
+Relevance
+Go
+arXiv:2611.26772
+[
+pdf
+,
+ps
+,
+other
+]
+math.AP
+Finite-Time Singularity Formation for the Three-Dimensional Euler Equations
+Authors:
+Levent Alpöge
+,
+Tristan Buckmaster
+,
+Matei P. Coiculescu
+Abstract
+:
+We construct smooth periodic initial data for the three-dimensional incompressible Euler equations whose solution blows up in finite time. The velocity remains bounded, while the vorticity magnitude at the origin tends to infinity. Away from the origin, the velocity and its time derivative have smooth spatial limits at the singular time. The construction uses localized Craik--Criminale waves as bu…
+▽ More
+We construct smooth periodic initial data for the three-dimensional incompressible Euler equations whose solution blows up in finite time. The velocity remains bounded, while the vorticity magnitude at the origin tends to infinity. Away from the origin, the velocity and its time derivative have smooth spatial limits at the singular time. The construction uses localized Craik--Criminale waves as building blocks of a multi-scale construction.
+△ Less
+Submitted
+19 November, 2026;
+originally announced
+November 2026.
+Comments:
+55 pages, 3 figures, LLM-assisted and Lean formalized
+arXiv:2609.16470
+[
+pdf
+,
+ps
+,
+other
+]
+math.AP
+Extending the Córdoba-Martínez-Zoroa IPM Blow-Up to Uniformly Space-Time Smooth Forcing
+Authors:
+Levent Alpöge
+,
+Tristan Buckmaster
+,
+Matei P. Coiculescu
+Abstract
+:
+By adapting the techniques used in the IPM blowup result of Córdoba-Martínez-Zoroa with spatially smooth force, we prove finite-time blow-up for the IPM equation on $\mathbb T^2$ with a uniformly spacetime smooth force. In particular, we show there exist a smooth odd initial density, a smooth odd force $F\in C^\infty([0,1]\times\mathbb T^2)$, and a classical solution $ρ$ on $[0,1)$ whose density g…
+▽ More
+By adapting the techniques used in the IPM blowup result of Córdoba-Martínez-Zoroa with spatially smooth force, we prove finite-time blow-up for the IPM equation on $\mathbb T^2$ with a uniformly spacetime smooth force. In particular, we show there exist a smooth odd initial density, a smooth odd force $F\in C^\infty([0,1]\times\mathbb T^2)$, and a classical solution $ρ$ on $[0,1)$ whose density gradient and spatial velocity gradient diverge in $L^\infty$ as $t\uparrow 1$. Nevertheless, $ρ(t)$ converges in $C^η$ for every $0\leqη<1$.
+△ Less
+Submitted
+14 September, 2026;
+originally announced
+September 2026.
+Comments:
+57 pages. LLM-assisted and Lean formalized proof
+arXiv:2609.02606
+[
+pdf
+]
+cs.CL
+Predictors of Loneliness in Older Adults Using Multimodal Analysis of Speech and Language
+Authors:
+Vinmay Khandode
+,
+Sai Karthik Kosuri
+,
+Neil K. R. Sehgal
+,
+Adam Greene
+,
+Elif Alpoge
+,
+Elana Duffy
+,
+Matthew Lee Smith
+,
+Thomas K. M. Cudjoe
+,
+Sharath Chandra Guntuku
+Abstract
+:
+Loneliness is a critical public health issue among older adults, linked to higher risks of depression, cognitive decline, and mortality. Scalable, objective methods for its detection remain limited, particularly in natural conversational contexts. We analyzed speech and language markers of loneliness in 310 older adults using semi-structured telephone interviews to help understand how they process…
+▽ More
+Loneliness is a critical public health issue among older adults, linked to higher risks of depression, cognitive decline, and mortality. Scalable, objective methods for its detection remain limited, particularly in natural conversational contexts. We analyzed speech and language markers of loneliness in 310 older adults using semi-structured telephone interviews to help understand how they process feeling lonely and how their language differs at different levels of feeling loneliness. Our multimodal framework combined linguistic features (psycholinguistic dictionaries, n-grams, and topic models) with acoustic features (pitch, tone, loudness) to examine associations with self-reported loneliness scores. Both predefined and data-driven methods captured patterns in verbal content and vocal delivery. Higher loneliness was associated with negations(r = 0.11), negative tone(r = 0.12), and conflict-related language. Lower loneliness was linked to social references(r = -0.18), motivational drives(r = -0.11), and emotional richness in speech(r = -0.12). We also found that the multimodal model (r = 0.298) outperforms the text-only and audio-only models. Findings suggest that loneliness manifests through both linguistic and acoustic cues, supporting the potential of speech-based analysis in psychological assessments and as an early indicator of emotional loneliness when used alongside existing assessments, rather than as standalone diagnostic tools.
+△ Less
+Submitted
+2 September, 2026;
+originally announced
+September 2026.
+arXiv:2608.13637
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+More than two thirds of the zeta zeros are simple and on the critical line
+Authors:
+Levent Alpöge
+,
+Ralph Furman
+Abstract
+:
+We prove unconditionally that at least two thirds of the nontrivial zeros of the Riemann zeta function, counted with multiplicity, are simple and lie on the critical line, and that at least five sixths are distinct; the previous unconditional records are $\frac{5}{12}$ and $0.6603$. With the Montgomery--Taylor window the constants become $0.6725$ and $0.8362$. The argument makes Montgomery's 1973…
+▽ More
+We prove unconditionally that at least two thirds of the nontrivial zeros of the Riemann zeta function, counted with multiplicity, are simple and lie on the critical line, and that at least five sixths are distinct; the previous unconditional records are $\frac{5}{12}$ and $0.6603$. With the Montgomery--Taylor window the constants become $0.6725$ and $0.8362$. The argument makes Montgomery's 1973 deduction unconditional: the Riemann hypothesis, classically needed to read the zero side as a positive sum over real ordinates, is replaced by a rank-trace inequality applied to a finite compression of Weil's Hermitian form, with Sylvester's law of inertia handling off-line pairs. The analytic inputs are those of Aryan and of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh. The results extend to primitive Dirichlet $L$-functions and are formally verified in Lean 4.
+△ Less
+Submitted
+19 August, 2026;
+v1
+submitted 13 August, 2026;
+originally announced
+August 2026.
+Comments:
+21 pages. Proof discovered autonomously by Claude (Anthropic); verified and communicated by the listed authors. See §1 for provenance. Lean formalization available
+MSC Class:
+11M06; 11M26; 15A42
+arXiv:2501.18774
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.LO
+Rank stability in quadratic extensions and Hilbert's tenth problem for the ring of integers of a number field
+Authors:
+Levent Alpöge
+,
+Manjul Bhargava
+,
+Wei Ho
+,
+Ari Shnidman
+Abstract
+:
+We show that for any quadratic extension of number fields $K/F$, there exists an abelian variety $A/F$ of positive rank whose rank does not grow upon base change to $K$. This result implies that Hilbert's tenth problem over the ring of integers of any number field has a negative solution. That is, for the ring $\mathcal{O}_K$ of integers of any number field $K$, there does not exist an algorithm t…
+▽ More
+We show that for any quadratic extension of number fields $K/F$, there exists an abelian variety $A/F$ of positive rank whose rank does not grow upon base change to $K$. This result implies that Hilbert's tenth problem over the ring of integers of any number field has a negative solution. That is, for the ring $\mathcal{O}_K$ of integers of any number field $K$, there does not exist an algorithm that answers the question of whether a polynomial equation in several variables over $\mathcal{O}_K$ has solutions in $\mathcal{O}_K$.
+△ Less
+Submitted
+30 January, 2025;
+originally announced
+January 2025.
+Comments:
+10 pages, comments welcome
+MSC Class:
+11U05; 14H40; 11G10; 11G30
+arXiv:2408.11653
+[
+pdf
+,
+other
+]
+math.NT
+math.AG
+Conditional algorithmic Mordell
+Authors:
+Levent Alpöge
+,
+Brian Lawrence
+Abstract
+:
+We specify a Turing machine $T_{\text{Mordell}}$ with the following properties. 1. On input $(K,C/K)$, with $K/\mathbb{Q}$ a number field and $C/K$ a smooth projective hyperbolic curve, if $T_{\text{Mordell}}$ terminates, then it outputs $C(K)$. 2. The Hodge, Tate, and Fontaine-Mazur conjectures imply that $T_{\text{Mordell}}$ always terminates. Similarly we specify a Turing machine…
+▽ More
+We specify a Turing machine $T_{\text{Mordell}}$ with the following properties. 1. On input $(K,C/K)$, with $K/\mathbb{Q}$ a number field and $C/K$ a smooth projective hyperbolic curve, if $T_{\text{Mordell}}$ terminates, then it outputs $C(K)$. 2. The Hodge, Tate, and Fontaine-Mazur conjectures imply that $T_{\text{Mordell}}$ always terminates. Similarly we specify a Turing machine $T_{\text{Shafarevich}}$ with the following properties. 1. On input $(g, K,S, d)$, with $g, d \in \mathbb{Z}^+$, $K/\mathbb{Q}$ a number field, and $S$ a finite set of places of $K$, if $T_{\text{Shafarevich}}$ terminates, then it outputs the finitely many polarized $g$-dimensional abelian varieties $A/K$, with polarization of degree $d$, having good reduction outside $S$. 2. The Hodge, Tate, and Fontaine-Mazur conjectures imply that $T_{\text{Shafarevich}}$ always terminates.
+△ Less
+Submitted
+21 August, 2024;
+originally announced
+August 2024.
+arXiv:2305.03168
+[
+pdf
+,
+ps
+,
+other
+]
+math.AG
+math.NT
+Local systems and Suzuki groups
+Authors:
+L. Alpoge
+,
+N. M. Katz
+,
+G. Navarro
+,
+E. A. O'Brien
+,
+P. H. Tiep
+Abstract
+:
+We study geometric monodromy groups $G_{\geo,\sF_q}$ of the local systems $\sF_q$ on the affine line over $\F_2$ of rank $D=\sqrt{q}(q-1)$, $q=2^{2n+1}$, constructed in \cite{Ka-ERS}. The main result of the paper shows that $G_{\geo,\sF_q}$ is either the Suzuki simple group $\tw2 B_2(q)$, or the special linear group $\SL_D$. We also show that $\sF_8$ has geometric monodromy group $\tw2B_2(8)$, and…
+▽ More
+We study geometric monodromy groups $G_{\geo,\sF_q}$ of the local systems $\sF_q$ on the affine line over $\F_2$ of rank $D=\sqrt{q}(q-1)$, $q=2^{2n+1}$, constructed in \cite{Ka-ERS}. The main result of the paper shows that $G_{\geo,\sF_q}$ is either the Suzuki simple group $\tw2 B_2(q)$, or the special linear group $\SL_D$. We also show that $\sF_8$ has geometric monodromy group $\tw2B_2(8)$, and arithmetic monodromy group $\Aut(\tw2 B_2(8))$ over $\F_2$, thus establishing \cite[Conjecture 2.2]{Ka-ERS} in full in the case $q=8$.
+△ Less
+Submitted
+11 May, 2023;
+v1
+submitted 4 May, 2023;
+originally announced
+May 2023.
+MSC Class:
+Primary 11T23; Secondary 20C15; 20C33; 20D06; 20G05
+arXiv:2210.10730
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+Integers expressible as the sum of two rational cubes
+Authors:
+Levent Alpöge
+,
+Manjul Bhargava
+,
+Ari Shnidman
+Abstract
+:
+We prove that a positive proportion of integers are expressible as the sum of two rational cubes, and a positive proportion are not so expressible, thus proving a conjecture of Davenport. More generally, we prove that a positive proportion (in fact, at least one sixth) of elliptic curves in any cubic twist family have rank 0, and a positive proportion (in fact, at least one sixth) of elliptic curv…
+▽ More
+We prove that a positive proportion of integers are expressible as the sum of two rational cubes, and a positive proportion are not so expressible, thus proving a conjecture of Davenport. More generally, we prove that a positive proportion (in fact, at least one sixth) of elliptic curves in any cubic twist family have rank 0, and a positive proportion (in fact, at least one sixth) of elliptic curves with good reduction at 2 in any cubic twist family have rank 1. Our method involves proving that the average size of the 2-Selmer group of elliptic curves in any cubic twist family, having any given root number, is 3. We accomplish this by generalizing a parametrization, due to the second author and Ho, of elliptic curves with extra structure by pairs of binary cubic forms. We then use a novel combination of geometry-of-numbers methods and the circle method that builds on earlier work of Ruth and the first author. In particular, we make use of a new interpretation of the singular integral and series arising in the circle method in terms of real and $p$-adic Haar measures on the relevant group. We prove a uniformity estimate for integral points on the relevant quadric, which along with a sieve allows us to prove that the average size of the 2-Selmer group over the cubic twist family is 3. By suitably partitioning the subset of curves in the family with given root number, we effect a further sieve to show that the root number is equidistributed and that the same average, now taken over only those curves of given root number, is again 3. Finally, we apply the $p$-parity theorem of Dokchitser-Dokchitser and a $p$-converse theorem of Burungale-Skinner to conclude. We also prove the analogue of the above results for the sequence of square numbers: namely, we prove that a positive proportion of square integers are expressible as the sum of two rational cubes, and a positive proportion are not.
+△ Less
+Submitted
+19 October, 2024;
+v1
+submitted 19 October, 2022;
+originally announced
+October 2022.
+Comments:
+54 pages; a number of details and additional results have been added in this version
+MSC Class:
+11G05; 14G05; 11D25
+arXiv:2111.12466
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+Un peu d'effectivité pour les variétés modulaires de Hilbert-Blumenthal
+Authors:
+Levent Alpöge
+Abstract
+:
+We prove a "height-free" effective isogeny estimate for abelian varieties of $\mathrm{GL}_2$-type. More precisely, let $g\in \mathbb{Z}^+$, $K$ a number field, $S$ a finite set of places of $K$, and $A,B/K$ $g$-dimensional abelian varieties with good reduction outside $S$ which are $K$-isogenous and of $\mathrm{GL}_2$-type over $\overline{\mathbb{Q}}$. We show that there is a $K$-isogeny…
+▽ More
+We prove a "height-free" effective isogeny estimate for abelian varieties of $\mathrm{GL}_2$-type. More precisely, let $g\in \mathbb{Z}^+$, $K$ a number field, $S$ a finite set of places of $K$, and $A,B/K$ $g$-dimensional abelian varieties with good reduction outside $S$ which are $K$-isogenous and of $\mathrm{GL}_2$-type over $\overline{\mathbb{Q}}$. We show that there is a $K$-isogeny $A\to B$ of degree effectively bounded in terms of $g$, $K$, and $S$ only. We deduce among other things an effective upper bound on the number of $S$-integral $K$-points on a Hilbert modular variety.
+△ Less
+Submitted
+24 November, 2021;
+originally announced
+November 2021.
+Comments:
+39 pages, title's in French (because I like Szpiro's modest phrase) but the paper's in English
+arXiv:2110.03947
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+Quadrics in arithmetic statistics
+Authors:
+Levent Alpöge
+Abstract
+:
+We (re)introduce the circle method into arithmetic statistics. More specifically, we combine the circle method with Bhargava's counting technique in order to give a general method that allows one to treat arithmetic statistical problems in which one is trying to count orbits on a subvariety of affine space defined by the vanishing of a quadratic invariant. We explain this method by way of exam…
+▽ More
+We (re)introduce the circle method into arithmetic statistics. More specifically, we combine the circle method with Bhargava's counting technique in order to give a general method that allows one to treat arithmetic statistical problems in which one is trying to count orbits on a subvariety of affine space defined by the vanishing of a quadratic invariant. We explain this method by way of example by computing the average size of $2$-Selmer groups in the families $y^2 = x^3 + B$ and $y^2 = x^3 + B^2$. In the course of the argument we introduce a smoothed form of Bhargava's aforementioned method, as well as a trick with which we formally deduce that the above averages are $3$ from knowledge of the averages over "unconstrained" families.
+△ Less
+Submitted
+14 October, 2024;
+v1
+submitted 8 October, 2021;
+originally announced
+October 2021.
+Comments:
+25 pages, comments welcome as usual! v2: added dedication to Chrysi Notskas and a requested clarification that, as usual, no journal will receive this paper (due to my ideology and their rot and obsolescence). Enjoy
+arXiv:2109.14328
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+Note on a theorem of Professor X
+Authors:
+Levent Alpöge
+Abstract
+:
+Between his arrival in Frankfurt in $1922$ and and his proof of his famous finiteness theorem for integral points in $1929$, Siegel had no publications. He did, however, write a letter to Mordell in $1926$ in which he explained a proof of the finiteness of integral points on hyperelliptic curves. Recognizing the importance of this argument (and Siegel's views on publication), Mordell sent the rele…
+▽ More
+Between his arrival in Frankfurt in $1922$ and and his proof of his famous finiteness theorem for integral points in $1929$, Siegel had no publications. He did, however, write a letter to Mordell in $1926$ in which he explained a proof of the finiteness of integral points on hyperelliptic curves. Recognizing the importance of this argument (and Siegel's views on publication), Mordell sent the relevant extract to be published under the pseudonym "X". The purpose of this note is to explain how to optimize Siegel's $1926$ technique to obtain the following bound. Let $K$ be a number field, $S$ a finite set of places of $K$, and $f\in \mathfrak{o}_{K,S}[t]$ monic of degree $d\geq 5$ with discriminant $Δ_f\in \mathfrak{o}_{K,S}^\times$. Then: $$\#|\{(x,y) : x,y\in \mathfrak{o}_{K,S}, y^2 = f(x)\}|\leq 2^{\mathrm{rank}\,\mathrm{Jac}(C_f)(K)}\cdot O(1)^{d^3\cdot ([K:\mathbb{Q}] + \#|S|)}.$$ This improves bounds of Evertse-Silverman and Bombieri-Gubler from $1986$ and $2006$, respectively. The main point underlying our improvement is that, informally speaking, we insist on "executing the descents in the presence of only one root (and not three) until the last possible moment".
+△ Less
+Submitted
+29 September, 2021;
+originally announced
+September 2021.
+Comments:
+6 pages, argument takes ~2.5
+arXiv:2109.07917
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+Modularity and effective Mordell I
+Authors:
+Levent Alpöge
+Abstract
+:
+We give an effective proof of Faltings' theorem for curves mapping to Hilbert modular stacks over odd-degree totally real fields. We do this by giving an effective proof of the Shafarevich conjecture for abelian varieties of $\mathrm{GL}_2$-type over an odd-degree totally real field. We deduce for example an effective height bound for $K$-points on the curves $C_a : x^6 + 4y^3 = a^2$ (…
+▽ More
+We give an effective proof of Faltings' theorem for curves mapping to Hilbert modular stacks over odd-degree totally real fields. We do this by giving an effective proof of the Shafarevich conjecture for abelian varieties of $\mathrm{GL}_2$-type over an odd-degree totally real field. We deduce for example an effective height bound for $K$-points on the curves $C_a : x^6 + 4y^3 = a^2$ ($a\in K^\times$) when $K$ is odd-degree totally real. (Over $\overline{\mathbb{Q}}$ all hyperbolic hyperelliptic curves admit an étale cover dominating $C_1$.)
+△ Less
+Submitted
+24 November, 2021;
+v1
+submitted 16 September, 2021;
+originally announced
+September 2021.
+Comments:
+~20 page main body, ~5 page (superfluous) appendix. Comments (and especially complaints) always welcome! Enjoy. [v2: added a citation and fixed some typos.]
+arXiv:2107.05514
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+A positive proportion of quartic fields are not monogenic yet have no local obstruction to being so
+Authors:
+Levent Alpöge
+,
+Manjul Bhargava
+,
+Ari Shnidman
+Abstract
+:
+We show that a positive proportion of quartic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof builds on the corresponding result for cubic fields that we obtained in a previous work. Along the way, we also prove that a positive proportion of quartic rings of integers do not arise as the invariant order of an integral binary quartic form despite having no…
+▽ More
+We show that a positive proportion of quartic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof builds on the corresponding result for cubic fields that we obtained in a previous work. Along the way, we also prove that a positive proportion of quartic rings of integers do not arise as the invariant order of an integral binary quartic form despite having no local obstruction.
+△ Less
+Submitted
+12 July, 2021;
+originally announced
+July 2021.
+Comments:
+14 pages, comments welcome
+MSC Class:
+11R16; 11R45
+arXiv:2011.01186
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A positive proportion of cubic fields are not monogenic yet have no local obstruction to being so
+Authors:
+Levent Alpöge
+,
+Manjul Bhargava
+,
+Ari Shnidman
+Abstract
+:
+We show that a positive proportion of cubic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof involves the comparison of $2$-descent and $3$-descent in a certain family of Mordell curves $E_k \colon y^2 = x^3 + k$. As a by-product of our methods, we show that, for every $r \geq 0$, a positive proportion of curves $E_k$ have Tate--Shafarevich group with…
+▽ More
+We show that a positive proportion of cubic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof involves the comparison of $2$-descent and $3$-descent in a certain family of Mordell curves $E_k \colon y^2 = x^3 + k$. As a by-product of our methods, we show that, for every $r \geq 0$, a positive proportion of curves $E_k$ have Tate--Shafarevich group with $3$-rank at least $r$.
+△ Less
+Submitted
+23 June, 2021;
+v1
+submitted 2 November, 2020;
+originally announced
+November 2020.
+Comments:
+Tweaked Definition 3, other minor changes
+MSC Class:
+11R16 (Primary); 11R45; 11G05 (Secondary)
+arXiv:1807.03761
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+The second moment of the number of integral points on elliptic curves is bounded
+Authors:
+Levent Alpöge
+,
+Wei Ho
+Abstract
+:
+Let $K$ be a number field and $S$ a finite set of places of $K$ containing all archimedean places. In this paper, we show that the second moment of the number of $S$-integral points on elliptic curves over $K$ is bounded. In particular, we prove that, for any positive real number $r\leq \log_2 5 = 2.3219 \ldots$, the $r$-th moment of the number of $S$-integral points is bounded for the family of a…
+▽ More
+Let $K$ be a number field and $S$ a finite set of places of $K$ containing all archimedean places. In this paper, we show that the second moment of the number of $S$-integral points on elliptic curves over $K$ is bounded. In particular, we prove that, for any positive real number $r\leq \log_2 5 = 2.3219 \ldots$, the $r$-th moment of the number of $S$-integral points is bounded for the family of all integral short Weierstrass curves ordered by height, or for any positive density subfamily thereof. For certain other families of elliptic curves over $\mathbb{Q}$, such as those with one or two marked points, we prove that the average of the number of integral points is bounded; in fact, for the family with one marked point, the $r$-th moment is also bounded for all positive $r\leq \log_2 3$. The essential new ingredient in our proof is an upper bound on the number of $S$-integral points on an affine integral Weierstrass model $\mathcal{E}$ of an elliptic curve $E$ over $K$ depending on the rank of the curve, the class group and degree of $K$, and the number of primes of $K$ whose square divides the discriminant of $\mathcal{E}$. For example, over $\mathbb{Q}$, the bound for integral points on $\mathcal{E}$ is $2^{\mathrm{rank}{E(\mathbb{Q})}} O(1)^s$, where $s$ is the number of prime squares dividing the discriminant of $\mathcal{E}$. The theorems on moments then follow from averaging this new upper bound; crucially, we can bound the average of the $2^{\mathrm{rank}}$ term by using results on the average sizes of Selmer groups in the families. In order to prove the bounds for the $r$-th moment when $r= \log_2 5$ (and the analogous equality cases for the other families), we introduce a method to count orbits of coregular representations with possibly unbounded weights.
+△ Less
+Submitted
+2 November, 2022;
+v1
+submitted 10 July, 2018;
+originally announced
+July 2018.
+Comments:
+Generalized to $S$-integral points (from integral points) and to elliptic curves defined over any number field (from $\mathbb{Q}$). Added arguments (Section 5) to treat new equality cases. 23 pages. Comments welcome!
+arXiv:1804.05859
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+The average number of rational points on genus two curves is bounded
+Authors:
+Levent Alpoge
+Abstract
+:
+We prove that, when genus two curves $C/\mathbb{Q}$ with a marked Weierstass point are ordered by height, the average number of rational points $\#|C(\mathbb{Q})|$ is bounded. The argument follows the same ideas as the sphere-packing proof of boundedness of the average number of integral points on (quasiminimal Weierstrass models of) elliptic curves. That is, we bound the number of small-height po…
+▽ More
+We prove that, when genus two curves $C/\mathbb{Q}$ with a marked Weierstass point are ordered by height, the average number of rational points $\#|C(\mathbb{Q})|$ is bounded. The argument follows the same ideas as the sphere-packing proof of boundedness of the average number of integral points on (quasiminimal Weierstrass models of) elliptic curves. That is, we bound the number of small-height points by hand, the number of medium-height points by establishing an explicit Mumford gap principle and using the theorem of Kabatiansky-Levenshtein on spherical codes (this technique goes back to work of Silverman, Helfgott, and Helfgott-Venkatesh), and the number of large-height points by using Bombieri-Vojta's proof of Faltings' theorem. Explicitly, in dealing with non-small-height points we prove that the number of rational points $(x,y)$ on $C_f: y^2 = f(x)$ satisfying $h(x) > 8 h(f)$ is $\ll 1.872^{\mathrm{rank}(\mathrm{Jac}(C)(\mathbb{Q}))}$, which has finite average by the theorem of Bhargava-Gross on the average size of $2$-Selmer groups of Jacobians over this family. We note that our arguments in the small-height and large-height cases extend to general genera $g\geq 2$, though for medium points we need to use Stoll's bounds on the non-Archimedean local height differences in genus $2$. For example, we prove that the number of rational points $P\in C(\mathbb{Q})$ with $h(P)\gg_g h(C)$ on $C/\mathbb{Q}$ smooth projective and of genus $g\geq 2$ is $\ll 1.872^{\mathrm{rank}(\mathrm{Jac}(C)(\mathbb{Q}))}$, and that in fact the base of the exponent can be reduced to $1.311$ once $g\gg 1$, though this is surely known to experts (the difference is the use of the Kabatiansky-Levenshtein bound in lieu of more elementary techniques).
+△ Less
+Submitted
+16 April, 2018;
+originally announced
+April 2018.
+Comments:
+37 pages. Comments and criticisms welcome!
+arXiv:1412.7574
+[
+pdf
+,
+ps
+,
+other
+]
+math.CO
+Square-root cancellation for the signs of Latin squares
+Authors:
+Levent Alpoge
+Abstract
+:
+Let $L(n)$ be the number of Latin squares of order $n$, and let $L^{\textrm{even}}(n)$ and $L^{\textrm{odd}}(n)$ be the number of even and odd such squares, so that $L(n) = L^{\textrm{even}}(n) + L^{\textrm{odd}}(n)$. The Alon-Tarsi conjecture states that $L^{\textrm{even}}(n)\neq L^{\textrm{odd}}(n)$ when $n$ is even (when $n$ is odd the two are equal for very simple reasons). In this short note…
+▽ More
+Let $L(n)$ be the number of Latin squares of order $n$, and let $L^{\textrm{even}}(n)$ and $L^{\textrm{odd}}(n)$ be the number of even and odd such squares, so that $L(n) = L^{\textrm{even}}(n) + L^{\textrm{odd}}(n)$. The Alon-Tarsi conjecture states that $L^{\textrm{even}}(n)\neq L^{\textrm{odd}}(n)$ when $n$ is even (when $n$ is odd the two are equal for very simple reasons). In this short note we prove that $|L^{\textrm{even}}(n) - L^{\textrm{odd}}(n)|\leq L(n)^{\frac{1}{2} + o(1)},$ thus establishing the conjecture that the number of even and odd Latin squares, while conjecturally not equal in even dimensions, are equal to leading order asymptotically. Two proofs are given: both proceed by applying a differential operator to an exponential integral over $\mathrm{SU}(n)$. The method is inspired by a recent result of Kumar-Landsberg.
+△ Less
+Submitted
+23 December, 2014;
+originally announced
+December 2014.
+Comments:
+4 pages
+MSC Class:
+05B15; 05A16
+arXiv:1412.1047
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+The average number of integral points on elliptic curves is bounded
+Authors:
+Levent Alpoge
+Abstract
+:
+We prove that, when elliptic curves $E/\mathbb{Q}$ are ordered by height, the average number of integral points $\#|E(\mathbb{Z})|$ is bounded, and in fact is less than $66$ (and at most $\frac{8}{9}$ on the minimalist conjecture). By "$E(\mathbb{Z})$" we mean the integral points on the corresponding quasiminimal Weierstrass model $E_{A,B}: y^2 = x^3 + Ax + B$ with which one computes the naïve hei…
+▽ More
+We prove that, when elliptic curves $E/\mathbb{Q}$ are ordered by height, the average number of integral points $\#|E(\mathbb{Z})|$ is bounded, and in fact is less than $66$ (and at most $\frac{8}{9}$ on the minimalist conjecture). By "$E(\mathbb{Z})$" we mean the integral points on the corresponding quasiminimal Weierstrass model $E_{A,B}: y^2 = x^3 + Ax + B$ with which one computes the naïve height. The methods combine ideas from work of Silverman, Helfgott, and Helfgott-Venkatesh with work of Bhargava-Shankar and a careful analysis of local heights for "most" elliptic curves. The same methods work to bound integral points on average over the families $y^2 = x^3 + B$, $y^2 = x^3 + Ax$, and $y^2 = x^3 - D^2 x$.
+△ Less
+Submitted
+9 February, 2015;
+v1
+submitted 2 December, 2014;
+originally announced
+December 2014.
+Comments:
+45 pages, Mathematica file included. [v2: fixed a misattribution and a minus sign, added some citations. v3: improved result for rank 1 curves, fixed an error in the optimization, added some citations.]
+MSC Class:
+11G05 (primary); 11D45; 14G05 (secondary)
+arXiv:1308.2358
+[
+pdf
+,
+ps
+,
+other
+]
+math.CO
+math.NT
+Proof of a conjecture of Stanley-Zanello
+Authors:
+Levent Alpoge
+Abstract
+:
+We prove that the number of partitions of an integer into at most b distinct parts of size at most n forms a unimodal sequence for n sufficiently large with respect to b. This resolves a recent conjecture of Stanley and Zanello.
+We prove that the number of partitions of an integer into at most b distinct parts of size at most n forms a unimodal sequence for n sufficiently large with respect to b. This resolves a recent conjecture of Stanley and Zanello.
+△ Less
+Submitted
+4 March, 2014;
+v1
+submitted 10 August, 2013;
+originally announced
+August 2013.
+Comments:
+7 pages. To appear in Journal of Combinatorial Theory, Series A
+arXiv:1307.0158
+[
+pdf
+,
+ps
+,
+other
+]
+math.CO
+math.NT
+Self-conjugate core partitions and modular forms
+Authors:
+Levent Alpoge
+Abstract
+:
+A recent paper by Hanusa and Nath states many conjectures in the study of self-conjugate core partitions. We prove all but two of these conjectures asymptotically by number-theoretic means. We also obtain exact formulas for the number of self-conjugate t-core partitions for "small" t via explicit computations with modular forms. For instance, self-conjugate 9-core partitions are related to countin…
+▽ More
+A recent paper by Hanusa and Nath states many conjectures in the study of self-conjugate core partitions. We prove all but two of these conjectures asymptotically by number-theoretic means. We also obtain exact formulas for the number of self-conjugate t-core partitions for "small" t via explicit computations with modular forms. For instance, self-conjugate 9-core partitions are related to counting points on elliptic curves over \Q with conductor dividing 108, and self-conjugate 6-core partitions are related to the representations of integers congruent to 11 mod 24 by 3X^2 + 32Y^2 + 96Z^2, a form with finitely many (conjecturally five) exceptional integers in this arithmetic progression, by an ineffective result of Duke--Schulze-Pillot.
+△ Less
+Submitted
+4 March, 2014;
+v1
+submitted 29 June, 2013;
+originally announced
+July 2013.
+Comments:
+25 pages. To appear in Journal of Number Theory
+arXiv:1306.5886
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math-ph
+Maass waveforms and low-lying zeros
+Authors:
+Levent Alpoge
+,
+Nadine Amersi
+,
+Geoffrey Iyer
+,
+Oleg Lazarev
+,
+Steven J. Miller
+,
+Liyang Zhang
+Abstract
+:
+The Katz-Sarnak Density Conjecture states that the behavior of zeros of a family of $L$-functions near the central point (as the conductors tend to zero) agrees with the behavior of eigenvalues near 1 of a classical compact group (as the matrix size tends to infinity). Using the Petersson formula, Iwaniec, Luo and Sarnak proved that the behavior of zeros near the central point of holomorphic cusp…
+▽ More
+The Katz-Sarnak Density Conjecture states that the behavior of zeros of a family of $L$-functions near the central point (as the conductors tend to zero) agrees with the behavior of eigenvalues near 1 of a classical compact group (as the matrix size tends to infinity). Using the Petersson formula, Iwaniec, Luo and Sarnak proved that the behavior of zeros near the central point of holomorphic cusp forms agrees with the behavior of eigenvalues of orthogonal matrices for suitably restricted test functions $φ$. We prove similar results for families of cuspidal Maass forms, the other natural family of ${\rm GL}_2/\mathbb{Q}$ $L$-functions. For suitable weight functions on the space of Maass forms, the limiting behavior agrees with the expected orthogonal group. We prove this for $\Supp(\widehatφ)\subseteq (-3/2, 3/2)$ when the level $N$ tends to infinity through the square-free numbers; if the level is fixed the support decreases to being contained in $(-1,1)$, though we still uniquely specify the symmetry type by computing the 2-level density.
+△ Less
+Submitted
+20 January, 2014;
+v1
+submitted 25 June, 2013;
+originally announced
+June 2013.
+Comments:
+Version 2.1, 33 pages, expanded introduction on low-lying zeros and the Katz-Sarnak density conjecture, fixed some typos
+MSC Class:
+11M26 (primary); 11M41; 15A52 (secondary)
+arXiv:1301.5702
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+doi
+10.1093/imrn/rnu012
+Low-lying zeroes of Maass form $L$-functions
+Authors:
+Levent Alpoge
+,
+Steven J. Miller
+Abstract
+:
+The Katz-Sarnak density conjecture states that the scaling limits of the distributions of zeros of families of automorphic $L$-functions agree with the scaling limits of eigenvalue distributions of classical subgroups of the unitary groups $U(N)$. This conjecture is often tested by way of computing particular statistics, such as the one-level density, which evaluates a test function with compactly…
+▽ More
+The Katz-Sarnak density conjecture states that the scaling limits of the distributions of zeros of families of automorphic $L$-functions agree with the scaling limits of eigenvalue distributions of classical subgroups of the unitary groups $U(N)$. This conjecture is often tested by way of computing particular statistics, such as the one-level density, which evaluates a test function with compactly supported Fourier transform at normalized zeros near the central point. Iwaniec, Luo, and Sarnak studied the one-level densities of cuspidal newforms of weight $k$ and level $N$. They showed in the limit as $kN \to\infty$ that these families have one-level densities agreeing with orthogonal type for test functions with Fourier transform supported in $(-2,2)$. Exceeding $(-1,1)$ is important as the three orthogonal groups are indistinguishable for support up to $(-1,1)$ but are distinguishable for any larger support. We study the other family of ${\rm GL}_2$ automorphic forms over $\mathbb{Q}$: Maass forms. To facilitate the analysis, we use smooth weight functions in the Kuznetsov formula which, among other restrictions, vanish to order $M$ at the origin. For test functions with Fourier transform supported inside $\left(-2 + \frac{2}{2M+1}, 2 - \frac{2}{2M+1}\right)$, we unconditionally prove the one-level density of the low-lying zeros of level 1 Maass forms, as the eigenvalues tend to infinity, agrees only with that of the scaling limit of orthogonal matrices.
+△ Less
+Submitted
+20 January, 2014;
+v1
+submitted 24 January, 2013;
+originally announced
+January 2013.
+Comments:
+version 2.1, 19 pages, fixed some typos. To appear in IMRN
+MSC Class:
+11M26 (Primary) 11M41; 15A52 (Secondary)
+arXiv:1103.1622
+[
+pdf
+,
+ps
+,
+other
+]
+cs.FL
+Decidability and Shortest Strings in Formal Languages
+Authors:
+Levent Alpoge
+,
+Thomas Ang
+,
+Luke Schaeffer
+,
+Jeffrey Shallit
+Abstract
+:
+Given a formal language L specified in various ways, we consider the problem of determining if L is nonempty. If L is indeed nonempty, we find upper and lower bounds on the length of the shortest string in L.
+Given a formal language L specified in various ways, we consider the problem of determining if L is nonempty. If L is indeed nonempty, we find upper and lower bounds on the length of the shortest string in L.
+△ Less
+Submitted
+19 March, 2011;
+v1
+submitted 8 March, 2011;
+originally announced
+March 2011.
+Search v0.5.6 released 2020-02-24
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

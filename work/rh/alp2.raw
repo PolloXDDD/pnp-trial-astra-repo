@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- new favicon config and versions by realfavicongenerator.net -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-16x16.png">
+<link rel="manifest" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/site.webmanifest">
+<link rel="mask-icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/safari-pinned-tab.svg" color="#b31b1b">
+<link rel="shortcut icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon.ico">
+<meta name="msapplication-TileColor" content="#b31b1b">
+<meta name="msapplication-config" content="images/icons/browserconfig.xml">
+<meta name="theme-color" content="#b31b1b">
+<!-- end favicon config -->
+<title>Search | arXiv e-print repository</title>
+<script defer src="https://static.arxiv.org/static/base/1.0.0a5/fontawesome-free-5.11.2-web/js/all.js"></script>
+<link rel="stylesheet" href="https://static.arxiv.org/static/base/1.0.0a5/css/arxivstyle.css" />
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      processEscapes: true,
+      ignoreClass: '.*',
+      processClass: 'mathjax.*'
+    },
+    TeX: {
+        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js"],
+        noErrors: {
+          inlineDelimiters: ["$","$"],
+          multiLine: false,
+          style: {
+            "font-size": "normal",
+            "border": ""
+          }
+        }
+    },
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+<script src='//static.arxiv.org/MathJax-2.7.3/MathJax.js'></script>
+<script src="https://static.arxiv.org/static/base/1.0.0a5/js/notification.js"></script>
+
+    
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/bulma-tooltip.min.css" />
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/search.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
+    crossorigin="anonymous"></script>
+
+  <script src="https://static.arxiv.org/static/search/0.5.6/js/fieldset.js"></script>
+  <style>
+  radio#cf-customfield_11400 {
+    display: none;
+  }
+  /* Render the spinout .ds-site-footer standalone / full-bleed. search extends the
+     legacy base, whose bare wrapping <footer> (in base/base.html, outside any
+     overridable block — so it can't be removed from here) is styled by
+     arxivstyle.css with a grey background (hsl(0,0%,95%)) + 1em 2em padding,
+     boxing our warm-wash footer inside a second grey band. display:contents drops
+     the wrapper's box entirely (cleaner than zeroing individual properties) so
+     .ds-site-footer renders in its place; it inherits flex-shrink:0 from the same
+     legacy `footer` rule, so the sticky footer still works. Search-specific
+     legacy-base integration; the shared chrome CSS stays byte-identical to the SSOT. */
+  body > footer {
+    display: contents;
+  }
+  </style>
+
+  </head>
+  <body>
+  
+  
+  <header><a href="#main-container" class="is-sr-only">Skip to main content</a>
+    
+
+<div id="ds-announcement"></div>
+
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+    
+    <a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>
+  </nav>
+  
+  
+</header>
+
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+
+  </header>
+  <main class="container" id="main-container">
+    
+
+
+    
+  <div class="level is-marginless">
+    <div class="level-left">
+      <h1 class="title is-clearfix">
+    
+        Showing 1&ndash;23 of 23 results for author: <span class="mathjax">Alpöge</span>
+    
+</h1>
+    </div>
+    <div class="level-right is-hidden-mobile">
+      <!-- feedback for mobile is moved to footer -->
+      <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+    </div>
+  </div>
+    <div class="content">
+      
+  <form method="GET" action="/search/"  aria-role="search">
+    
+
+    
+    <div class="field has-addons-tablet">
+      <div class="control is-expanded">
+        <label for="query" class="hidden-label">Search term or terms</label>
+        
+          <input class="input is-medium" id="query" name="query" placeholder="Search term..." type="text" value="Alpöge">
+        
+        
+      </div>
+      <div class="select control is-medium">
+        <label class="is-hidden" for="searchtype">Field</label>
+        <select class="is-medium" id="searchtype" name="searchtype"><option value="all">All fields</option><option value="title">Title</option><option selected value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+      </div>
+      <div class="control">
+          <button class="button is-link is-medium">Search</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="control is-size-7">
+        
+        <label class="radio">
+          <input checked id="abstracts-0" name="abstracts" type="radio" value="show"> Show abstracts
+        </label>
+        
+        <label class="radio">
+          <input id="abstracts-1" name="abstracts" type="radio" value="hide"> Hide abstracts
+        </label>
+        
+      </div>
+    </div>
+    <div class="is-clearfix" style="height: 2.5em"> 
+      <div class="is-pulled-right">
+        
+        <a href="/search/advanced?terms-0-term=Alp%C3%B6ge&amp;terms-0-field=author&amp;size=50&amp;order=-announced_date_first">Advanced Search</a>
+        
+      </div>
+    </div>
+    <input type="hidden" name="order" value="-announced_date_first">
+    <input type="hidden" name="size" value="50">
+  </form>
+
+  
+
+  
+      
+<div class="level breathe-horizontal">
+  <div class="level-left">
+    <form method="GET" action="/search/">
+      <div style="display: none;">
+        
+          
+            <select id="searchtype" name="searchtype"><option value="all">All fields</option><option value="title">Title</option><option selected value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+          
+        
+          
+            <input id="query" name="query" type="text" value="Alpöge">
+          
+        
+          
+        
+          
+        
+          
+            <ul id="abstracts"><li><input checked id="abstracts-0" name="abstracts" type="radio" value="show"> <label for="abstracts-0">Show abstracts</label></li><li><input id="abstracts-1" name="abstracts" type="radio" value="hide"> <label for="abstracts-1">Hide abstracts</label></li></ul>
+          
+        
+      </div>
+      <div class="box field is-grouped is-grouped-multiline level-item">
+        <div class="control">
+          <span class="select is-small">
+            <select id="size" name="size"><option value="25">25</option><option selected value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+          </span>
+          <label for="size">results per page</label>.
+        </div>
+        <div class="control">
+          <label for="order">Sort results by</label>
+          <span class="select is-small">
+            <select id="order" name="order"><option selected value="-announced_date_first">Announcement date (newest first)</option><option value="announced_date_first">Announcement date (oldest first)</option><option value="-submitted_date">Submission date (newest first)</option><option value="submitted_date">Submission date (oldest first)</option><option value="">Relevance</option></select>
+          </span>
+        </div>
+        <div class="control">
+          <button class="button is-small is-link">Go</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+      
+
+
+
+
+<ol class="breathe-horizontal" start="1"> 
+
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2611.26772">arXiv:2611.26772</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2611.26772">pdf</a>, <a href="https://arxiv.org/ps/2611.26772">ps</a>, <a href="https://arxiv.org/format/2611.26772">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Analysis of PDEs">math.AP</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Finite-Time Singularity Formation for the Three-Dimensional Euler Equations
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Buckmaster%2C+T">Tristan Buckmaster</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Coiculescu%2C+M+P">Matei P. Coiculescu</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2611.26772v1-abstract-short" style="display: inline;">
+        We construct smooth periodic initial data for the three-dimensional incompressible Euler equations whose solution blows up in finite time. The velocity remains bounded, while the vorticity magnitude at the origin tends to infinity. Away from the origin, the velocity and its time derivative have smooth spatial limits at the singular time. The construction uses localized Craik--Criminale waves as bu&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2611.26772v1-abstract-full').style.display = 'inline'; document.getElementById('2611.26772v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2611.26772v1-abstract-full" style="display: none;">
+        We construct smooth periodic initial data for the three-dimensional incompressible Euler equations whose solution blows up in finite time. The velocity remains bounded, while the vorticity magnitude at the origin tends to infinity. Away from the origin, the velocity and its time derivative have smooth spatial limits at the singular time. The construction uses localized Craik--Criminale waves as building blocks of a multi-scale construction.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2611.26772v1-abstract-full').style.display = 'none'; document.getElementById('2611.26772v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 19 November, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">55 pages, 3 figures, LLM-assisted and Lean formalized</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2609.16470">arXiv:2609.16470</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2609.16470">pdf</a>, <a href="https://arxiv.org/ps/2609.16470">ps</a>, <a href="https://arxiv.org/format/2609.16470">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Analysis of PDEs">math.AP</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Extending the Córdoba-Martínez-Zoroa IPM Blow-Up to Uniformly Space-Time Smooth Forcing
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Buckmaster%2C+T">Tristan Buckmaster</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Coiculescu%2C+M+P">Matei P. Coiculescu</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2609.16470v1-abstract-short" style="display: inline;">
+        By adapting the techniques used in the IPM blowup result of Córdoba-Martínez-Zoroa with spatially smooth force, we prove finite-time blow-up for the IPM equation on $\mathbb T^2$ with a uniformly spacetime smooth force. In particular, we show there exist a smooth odd initial density, a smooth odd force $F\in C^\infty([0,1]\times\mathbb T^2)$, and a classical solution $ρ$ on $[0,1)$ whose density g&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.16470v1-abstract-full').style.display = 'inline'; document.getElementById('2609.16470v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2609.16470v1-abstract-full" style="display: none;">
+        By adapting the techniques used in the IPM blowup result of Córdoba-Martínez-Zoroa with spatially smooth force, we prove finite-time blow-up for the IPM equation on $\mathbb T^2$ with a uniformly spacetime smooth force. In particular, we show there exist a smooth odd initial density, a smooth odd force $F\in C^\infty([0,1]\times\mathbb T^2)$, and a classical solution $ρ$ on $[0,1)$ whose density gradient and spatial velocity gradient diverge in $L^\infty$ as $t\uparrow 1$. Nevertheless, $ρ(t)$ converges in $C^η$ for every $0\leqη&lt;1$.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.16470v1-abstract-full').style.display = 'none'; document.getElementById('2609.16470v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 14 September, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">57 pages. LLM-assisted and Lean formalized proof</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2609.02606">arXiv:2609.02606</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2609.02606">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Computation and Language">cs.CL</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Predictors of Loneliness in Older Adults Using Multimodal Analysis of Speech and Language
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Khandode%2C+V">Vinmay Khandode</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Kosuri%2C+S+K">Sai Karthik Kosuri</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Sehgal%2C+N+K+R">Neil K. R. Sehgal</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Greene%2C+A">Adam Greene</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+E">Elif Alpoge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Duffy%2C+E">Elana Duffy</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Smith%2C+M+L">Matthew Lee Smith</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Cudjoe%2C+T+K+M">Thomas K. M. Cudjoe</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Guntuku%2C+S+C">Sharath Chandra Guntuku</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2609.02606v1-abstract-short" style="display: inline;">
+        Loneliness is a critical public health issue among older adults, linked to higher risks of depression, cognitive decline, and mortality. Scalable, objective methods for its detection remain limited, particularly in natural conversational contexts. We analyzed speech and language markers of loneliness in 310 older adults using semi-structured telephone interviews to help understand how they process&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.02606v1-abstract-full').style.display = 'inline'; document.getElementById('2609.02606v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2609.02606v1-abstract-full" style="display: none;">
+        Loneliness is a critical public health issue among older adults, linked to higher risks of depression, cognitive decline, and mortality. Scalable, objective methods for its detection remain limited, particularly in natural conversational contexts. We analyzed speech and language markers of loneliness in 310 older adults using semi-structured telephone interviews to help understand how they process feeling lonely and how their language differs at different levels of feeling loneliness. Our multimodal framework combined linguistic features (psycholinguistic dictionaries, n-grams, and topic models) with acoustic features (pitch, tone, loudness) to examine associations with self-reported loneliness scores. Both predefined and data-driven methods captured patterns in verbal content and vocal delivery. Higher loneliness was associated with negations(r = 0.11), negative tone(r = 0.12), and conflict-related language. Lower loneliness was linked to social references(r = -0.18), motivational drives(r = -0.11), and emotional richness in speech(r = -0.12). We also found that the multimodal model (r = 0.298) outperforms the text-only and audio-only models. Findings suggest that loneliness manifests through both linguistic and acoustic cues, supporting the potential of speech-based analysis in psychological assessments and as an early indicator of emotional loneliness when used alongside existing assessments, rather than as standalone diagnostic tools.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.02606v1-abstract-full').style.display = 'none'; document.getElementById('2609.02606v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 2 September, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2026.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2608.13637">arXiv:2608.13637</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2608.13637">pdf</a>, <a href="https://arxiv.org/ps/2608.13637">ps</a>, <a href="https://arxiv.org/format/2608.13637">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        More than two thirds of the zeta zeros are simple and on the critical line
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Furman%2C+R">Ralph Furman</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2608.13637v2-abstract-short" style="display: inline;">
+        We prove unconditionally that at least two thirds of the nontrivial zeros of the Riemann zeta function, counted with multiplicity, are simple and lie on the critical line, and that at least five sixths are distinct; the previous unconditional records are $\frac{5}{12}$ and $0.6603$. With the Montgomery--Taylor window the constants become $0.6725$ and $0.8362$. The argument makes Montgomery&#39;s 1973&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2608.13637v2-abstract-full').style.display = 'inline'; document.getElementById('2608.13637v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2608.13637v2-abstract-full" style="display: none;">
+        We prove unconditionally that at least two thirds of the nontrivial zeros of the Riemann zeta function, counted with multiplicity, are simple and lie on the critical line, and that at least five sixths are distinct; the previous unconditional records are $\frac{5}{12}$ and $0.6603$. With the Montgomery--Taylor window the constants become $0.6725$ and $0.8362$. The argument makes Montgomery&#39;s 1973 deduction unconditional: the Riemann hypothesis, classically needed to read the zero side as a positive sum over real ordinates, is replaced by a rank-trace inequality applied to a finite compression of Weil&#39;s Hermitian form, with Sylvester&#39;s law of inertia handling off-line pairs. The analytic inputs are those of Aryan and of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh. The results extend to primitive Dirichlet $L$-functions and are formally verified in Lean 4.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2608.13637v2-abstract-full').style.display = 'none'; document.getElementById('2608.13637v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 19 August, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 13 August, 2026;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">21 pages. Proof discovered autonomously by Claude (Anthropic); verified and communicated by the listed authors. See §1 for provenance. Lean formalization available</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06; 11M26; 15A42
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2501.18774">arXiv:2501.18774</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2501.18774">pdf</a>, <a href="https://arxiv.org/ps/2501.18774">ps</a>, <a href="https://arxiv.org/format/2501.18774">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Logic">math.LO</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Rank stability in quadratic extensions and Hilbert&#39;s tenth problem for the ring of integers of a number field
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Bhargava%2C+M">Manjul Bhargava</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ho%2C+W">Wei Ho</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Shnidman%2C+A">Ari Shnidman</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2501.18774v1-abstract-short" style="display: inline;">
+        We show that for any quadratic extension of number fields $K/F$, there exists an abelian variety $A/F$ of positive rank whose rank does not grow upon base change to $K$. This result implies that Hilbert&#39;s tenth problem over the ring of integers of any number field has a negative solution. That is, for the ring $\mathcal{O}_K$ of integers of any number field $K$, there does not exist an algorithm t&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2501.18774v1-abstract-full').style.display = 'inline'; document.getElementById('2501.18774v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2501.18774v1-abstract-full" style="display: none;">
+        We show that for any quadratic extension of number fields $K/F$, there exists an abelian variety $A/F$ of positive rank whose rank does not grow upon base change to $K$. This result implies that Hilbert&#39;s tenth problem over the ring of integers of any number field has a negative solution. That is, for the ring $\mathcal{O}_K$ of integers of any number field $K$, there does not exist an algorithm that answers the question of whether a polynomial equation in several variables over $\mathcal{O}_K$ has solutions in $\mathcal{O}_K$.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2501.18774v1-abstract-full').style.display = 'none'; document.getElementById('2501.18774v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 30 January, 2025; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> January 2025.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">10 pages, comments welcome</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11U05; 14H40; 11G10; 11G30
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2408.11653">arXiv:2408.11653</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2408.11653">pdf</a>, <a href="https://arxiv.org/format/2408.11653">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Conditional algorithmic Mordell
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Lawrence%2C+B">Brian Lawrence</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2408.11653v1-abstract-short" style="display: inline;">
+        We specify a Turing machine $T_{\text{Mordell}}$ with the following properties.
+  1. On input $(K,C/K)$, with $K/\mathbb{Q}$ a number field and $C/K$ a smooth projective hyperbolic curve, if $T_{\text{Mordell}}$ terminates, then it outputs $C(K)$.
+  2. The Hodge, Tate, and Fontaine-Mazur conjectures imply that $T_{\text{Mordell}}$ always terminates.
+  Similarly we specify a Turing machine&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2408.11653v1-abstract-full').style.display = 'inline'; document.getElementById('2408.11653v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2408.11653v1-abstract-full" style="display: none;">
+        We specify a Turing machine $T_{\text{Mordell}}$ with the following properties.
+  1. On input $(K,C/K)$, with $K/\mathbb{Q}$ a number field and $C/K$ a smooth projective hyperbolic curve, if $T_{\text{Mordell}}$ terminates, then it outputs $C(K)$.
+  2. The Hodge, Tate, and Fontaine-Mazur conjectures imply that $T_{\text{Mordell}}$ always terminates.
+  Similarly we specify a Turing machine $T_{\text{Shafarevich}}$ with the following properties.
+  1. On input $(g, K,S, d)$, with $g, d \in \mathbb{Z}^+$, $K/\mathbb{Q}$ a number field, and $S$ a finite set of places of $K$, if $T_{\text{Shafarevich}}$ terminates, then it outputs the finitely many polarized $g$-dimensional abelian varieties $A/K$, with polarization of degree $d$, having good reduction outside $S$.
+  2. The Hodge, Tate, and Fontaine-Mazur conjectures imply that $T_{\text{Shafarevich}}$ always terminates.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2408.11653v1-abstract-full').style.display = 'none'; document.getElementById('2408.11653v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 21 August, 2024; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2024.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2305.03168">arXiv:2305.03168</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2305.03168">pdf</a>, <a href="https://arxiv.org/ps/2305.03168">ps</a>, <a href="https://arxiv.org/format/2305.03168">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Local systems and Suzuki groups
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">L. Alpoge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Katz%2C+N+M">N. M. Katz</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Navarro%2C+G">G. Navarro</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=O%27Brien%2C+E+A">E. A. O&#39;Brien</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Tiep%2C+P+H">P. H. Tiep</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2305.03168v2-abstract-short" style="display: inline;">
+        We study geometric monodromy groups $G_{\geo,\sF_q}$ of the local systems $\sF_q$ on the affine line over $\F_2$ of rank $D=\sqrt{q}(q-1)$, $q=2^{2n+1}$, constructed in \cite{Ka-ERS}. The main result of the paper shows that $G_{\geo,\sF_q}$ is either the Suzuki simple group $\tw2 B_2(q)$, or the special linear group $\SL_D$. We also show that $\sF_8$ has geometric monodromy group $\tw2B_2(8)$, and&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2305.03168v2-abstract-full').style.display = 'inline'; document.getElementById('2305.03168v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2305.03168v2-abstract-full" style="display: none;">
+        We study geometric monodromy groups $G_{\geo,\sF_q}$ of the local systems $\sF_q$ on the affine line over $\F_2$ of rank $D=\sqrt{q}(q-1)$, $q=2^{2n+1}$, constructed in \cite{Ka-ERS}. The main result of the paper shows that $G_{\geo,\sF_q}$ is either the Suzuki simple group $\tw2 B_2(q)$, or the special linear group $\SL_D$. We also show that $\sF_8$ has geometric monodromy group $\tw2B_2(8)$, and arithmetic monodromy group $\Aut(\tw2 B_2(8))$ over $\F_2$, thus establishing \cite[Conjecture 2.2]{Ka-ERS} in full in the case $q=8$.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2305.03168v2-abstract-full').style.display = 'none'; document.getElementById('2305.03168v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 11 May, 2023; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 4 May, 2023;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> May 2023.
+      
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          Primary 11T23; Secondary 20C15; 20C33; 20D06; 20G05
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2210.10730">arXiv:2210.10730</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2210.10730">pdf</a>, <a href="https://arxiv.org/ps/2210.10730">ps</a>, <a href="https://arxiv.org/format/2210.10730">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Integers expressible as the sum of two rational cubes
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Bhargava%2C+M">Manjul Bhargava</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Shnidman%2C+A">Ari Shnidman</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2210.10730v3-abstract-short" style="display: inline;">
+        We prove that a positive proportion of integers are expressible as the sum of two rational cubes, and a positive proportion are not so expressible, thus proving a conjecture of Davenport. More generally, we prove that a positive proportion (in fact, at least one sixth) of elliptic curves in any cubic twist family have rank 0, and a positive proportion (in fact, at least one sixth) of elliptic curv&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2210.10730v3-abstract-full').style.display = 'inline'; document.getElementById('2210.10730v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2210.10730v3-abstract-full" style="display: none;">
+        We prove that a positive proportion of integers are expressible as the sum of two rational cubes, and a positive proportion are not so expressible, thus proving a conjecture of Davenport. More generally, we prove that a positive proportion (in fact, at least one sixth) of elliptic curves in any cubic twist family have rank 0, and a positive proportion (in fact, at least one sixth) of elliptic curves with good reduction at 2 in any cubic twist family have rank 1.
+  Our method involves proving that the average size of the 2-Selmer group of elliptic curves in any cubic twist family, having any given root number, is 3. We accomplish this by generalizing a parametrization, due to the second author and Ho, of elliptic curves with extra structure by pairs of binary cubic forms. We then use a novel combination of geometry-of-numbers methods and the circle method that builds on earlier work of Ruth and the first author. In particular, we make use of a new interpretation of the singular integral and series arising in the circle method in terms of real and $p$-adic Haar measures on the relevant group. We prove a uniformity estimate for integral points on the relevant quadric, which along with a sieve allows us to prove that the average size of the 2-Selmer group over the cubic twist family is 3. By suitably partitioning the subset of curves in the family with given root number, we effect a further sieve to show that the root number is equidistributed and that the same average, now taken over only those curves of given root number, is again 3. Finally, we apply the $p$-parity theorem of Dokchitser-Dokchitser and a $p$-converse theorem of Burungale-Skinner to conclude.
+  We also prove the analogue of the above results for the sequence of square numbers: namely, we prove that a positive proportion of square integers are expressible as the sum of two rational cubes, and a positive proportion are not.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2210.10730v3-abstract-full').style.display = 'none'; document.getElementById('2210.10730v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 19 October, 2024; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 19 October, 2022;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> October 2022.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">54 pages; a number of details and additional results have been added in this version</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11G05; 14G05; 11D25
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2111.12466">arXiv:2111.12466</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2111.12466">pdf</a>, <a href="https://arxiv.org/ps/2111.12466">ps</a>, <a href="https://arxiv.org/format/2111.12466">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Un peu d&#39;effectivité pour les variétés modulaires de Hilbert-Blumenthal
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2111.12466v1-abstract-short" style="display: inline;">
+        We prove a &#34;height-free&#34; effective isogeny estimate for abelian varieties of $\mathrm{GL}_2$-type.
+  More precisely, let $g\in \mathbb{Z}^+$, $K$ a number field, $S$ a finite set of places of $K$, and $A,B/K$ $g$-dimensional abelian varieties with good reduction outside $S$ which are $K$-isogenous and of $\mathrm{GL}_2$-type over $\overline{\mathbb{Q}}$. We show that there is a $K$-isogeny&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2111.12466v1-abstract-full').style.display = 'inline'; document.getElementById('2111.12466v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2111.12466v1-abstract-full" style="display: none;">
+        We prove a &#34;height-free&#34; effective isogeny estimate for abelian varieties of $\mathrm{GL}_2$-type.
+  More precisely, let $g\in \mathbb{Z}^+$, $K$ a number field, $S$ a finite set of places of $K$, and $A,B/K$ $g$-dimensional abelian varieties with good reduction outside $S$ which are $K$-isogenous and of $\mathrm{GL}_2$-type over $\overline{\mathbb{Q}}$. We show that there is a $K$-isogeny $A\to B$ of degree effectively bounded in terms of $g$, $K$, and $S$ only.
+  We deduce among other things an effective upper bound on the number of $S$-integral $K$-points on a Hilbert modular variety.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2111.12466v1-abstract-full').style.display = 'none'; document.getElementById('2111.12466v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 24 November, 2021; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">39 pages, title&#39;s in French (because I like Szpiro&#39;s modest phrase) but the paper&#39;s in English</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2110.03947">arXiv:2110.03947</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2110.03947">pdf</a>, <a href="https://arxiv.org/ps/2110.03947">ps</a>, <a href="https://arxiv.org/format/2110.03947">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Quadrics in arithmetic statistics
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2110.03947v2-abstract-short" style="display: inline;">
+        We (re)introduce the circle method into arithmetic statistics.
+  More specifically, we combine the circle method with Bhargava&#39;s counting technique in order to give a general method that allows one to treat arithmetic statistical problems in which one is trying to count orbits on a subvariety of affine space defined by the vanishing of a quadratic invariant.
+  We explain this method by way of exam&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2110.03947v2-abstract-full').style.display = 'inline'; document.getElementById('2110.03947v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2110.03947v2-abstract-full" style="display: none;">
+        We (re)introduce the circle method into arithmetic statistics.
+  More specifically, we combine the circle method with Bhargava&#39;s counting technique in order to give a general method that allows one to treat arithmetic statistical problems in which one is trying to count orbits on a subvariety of affine space defined by the vanishing of a quadratic invariant.
+  We explain this method by way of example by computing the average size of $2$-Selmer groups in the families $y^2 = x^3 + B$ and $y^2 = x^3 + B^2$.
+  In the course of the argument we introduce a smoothed form of Bhargava&#39;s aforementioned method, as well as a trick with which we formally deduce that the above averages are $3$ from knowledge of the averages over &#34;unconstrained&#34; families.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2110.03947v2-abstract-full').style.display = 'none'; document.getElementById('2110.03947v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 14 October, 2024; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 8 October, 2021;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> October 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">25 pages, comments welcome as usual! v2: added dedication to Chrysi Notskas and a requested clarification that, as usual, no journal will receive this paper (due to my ideology and their rot and obsolescence). Enjoy</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2109.14328">arXiv:2109.14328</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2109.14328">pdf</a>, <a href="https://arxiv.org/ps/2109.14328">ps</a>, <a href="https://arxiv.org/format/2109.14328">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Note on a theorem of Professor X
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2109.14328v1-abstract-short" style="display: inline;">
+        Between his arrival in Frankfurt in $1922$ and and his proof of his famous finiteness theorem for integral points in $1929$, Siegel had no publications. He did, however, write a letter to Mordell in $1926$ in which he explained a proof of the finiteness of integral points on hyperelliptic curves. Recognizing the importance of this argument (and Siegel&#39;s views on publication), Mordell sent the rele&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2109.14328v1-abstract-full').style.display = 'inline'; document.getElementById('2109.14328v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2109.14328v1-abstract-full" style="display: none;">
+        Between his arrival in Frankfurt in $1922$ and and his proof of his famous finiteness theorem for integral points in $1929$, Siegel had no publications. He did, however, write a letter to Mordell in $1926$ in which he explained a proof of the finiteness of integral points on hyperelliptic curves. Recognizing the importance of this argument (and Siegel&#39;s views on publication), Mordell sent the relevant extract to be published under the pseudonym &#34;X&#34;.
+  The purpose of this note is to explain how to optimize Siegel&#39;s $1926$ technique to obtain the following bound. Let $K$ be a number field, $S$ a finite set of places of $K$, and $f\in \mathfrak{o}_{K,S}[t]$ monic of degree $d\geq 5$ with discriminant $Δ_f\in \mathfrak{o}_{K,S}^\times$. Then: $$\#|\{(x,y) : x,y\in \mathfrak{o}_{K,S}, y^2 = f(x)\}|\leq 2^{\mathrm{rank}\,\mathrm{Jac}(C_f)(K)}\cdot O(1)^{d^3\cdot ([K:\mathbb{Q}] + \#|S|)}.$$
+  This improves bounds of Evertse-Silverman and Bombieri-Gubler from $1986$ and $2006$, respectively.
+  The main point underlying our improvement is that, informally speaking, we insist on &#34;executing the descents in the presence of only one root (and not three) until the last possible moment&#34;.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2109.14328v1-abstract-full').style.display = 'none'; document.getElementById('2109.14328v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 29 September, 2021; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">6 pages, argument takes ~2.5</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2109.07917">arXiv:2109.07917</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2109.07917">pdf</a>, <a href="https://arxiv.org/ps/2109.07917">ps</a>, <a href="https://arxiv.org/format/2109.07917">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Modularity and effective Mordell I
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2109.07917v2-abstract-short" style="display: inline;">
+        We give an effective proof of Faltings&#39; theorem for curves mapping to Hilbert modular stacks over odd-degree totally real fields. We do this by giving an effective proof of the Shafarevich conjecture for abelian varieties of $\mathrm{GL}_2$-type over an odd-degree totally real field. We deduce for example an effective height bound for $K$-points on the curves $C_a : x^6 + 4y^3 = a^2$ (&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2109.07917v2-abstract-full').style.display = 'inline'; document.getElementById('2109.07917v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2109.07917v2-abstract-full" style="display: none;">
+        We give an effective proof of Faltings&#39; theorem for curves mapping to Hilbert modular stacks over odd-degree totally real fields. We do this by giving an effective proof of the Shafarevich conjecture for abelian varieties of $\mathrm{GL}_2$-type over an odd-degree totally real field. We deduce for example an effective height bound for $K$-points on the curves $C_a : x^6 + 4y^3 = a^2$ ($a\in K^\times$) when $K$ is odd-degree totally real. (Over $\overline{\mathbb{Q}}$ all hyperbolic hyperelliptic curves admit an étale cover dominating $C_1$.)
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2109.07917v2-abstract-full').style.display = 'none'; document.getElementById('2109.07917v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 24 November, 2021; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 16 September, 2021;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">~20 page main body, ~5 page (superfluous) appendix. Comments (and especially complaints) always welcome! Enjoy. [v2: added a citation and fixed some typos.]</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2107.05514">arXiv:2107.05514</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2107.05514">pdf</a>, <a href="https://arxiv.org/ps/2107.05514">ps</a>, <a href="https://arxiv.org/format/2107.05514">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A positive proportion of quartic fields are not monogenic yet have no local obstruction to being so
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Bhargava%2C+M">Manjul Bhargava</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Shnidman%2C+A">Ari Shnidman</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2107.05514v1-abstract-short" style="display: inline;">
+        We show that a positive proportion of quartic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof builds on the corresponding result for cubic fields that we obtained in a previous work. Along the way, we also prove that a positive proportion of quartic rings of integers do not arise as the invariant order of an integral binary quartic form despite having no&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2107.05514v1-abstract-full').style.display = 'inline'; document.getElementById('2107.05514v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2107.05514v1-abstract-full" style="display: none;">
+        We show that a positive proportion of quartic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof builds on the corresponding result for cubic fields that we obtained in a previous work. Along the way, we also prove that a positive proportion of quartic rings of integers do not arise as the invariant order of an integral binary quartic form despite having no local obstruction.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2107.05514v1-abstract-full').style.display = 'none'; document.getElementById('2107.05514v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 12 July, 2021; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> July 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">14 pages, comments welcome</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11R16; 11R45
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2011.01186">arXiv:2011.01186</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2011.01186">pdf</a>, <a href="https://arxiv.org/ps/2011.01186">ps</a>, <a href="https://arxiv.org/format/2011.01186">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A positive proportion of cubic fields are not monogenic yet have no local obstruction to being so
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Bhargava%2C+M">Manjul Bhargava</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Shnidman%2C+A">Ari Shnidman</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2011.01186v2-abstract-short" style="display: inline;">
+        We show that a positive proportion of cubic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof involves the comparison of $2$-descent and $3$-descent in a certain family of Mordell curves $E_k \colon y^2 = x^3 + k$. As a by-product of our methods, we show that, for every $r \geq 0$, a positive proportion of curves $E_k$ have Tate--Shafarevich group with&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2011.01186v2-abstract-full').style.display = 'inline'; document.getElementById('2011.01186v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2011.01186v2-abstract-full" style="display: none;">
+        We show that a positive proportion of cubic fields are not monogenic, despite having no local obstruction to being monogenic. Our proof involves the comparison of $2$-descent and $3$-descent in a certain family of Mordell curves $E_k \colon y^2 = x^3 + k$. As a by-product of our methods, we show that, for every $r \geq 0$, a positive proportion of curves $E_k$ have Tate--Shafarevich group with $3$-rank at least $r$.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2011.01186v2-abstract-full').style.display = 'none'; document.getElementById('2011.01186v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 23 June, 2021; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 2 November, 2020;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2020.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">Tweaked Definition 3, other minor changes</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11R16 (Primary); 11R45; 11G05 (Secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1807.03761">arXiv:1807.03761</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1807.03761">pdf</a>, <a href="https://arxiv.org/ps/1807.03761">ps</a>, <a href="https://arxiv.org/format/1807.03761">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The second moment of the number of integral points on elliptic curves is bounded
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alp%C3%B6ge%2C+L">Levent Alpöge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ho%2C+W">Wei Ho</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1807.03761v3-abstract-short" style="display: inline;">
+        Let $K$ be a number field and $S$ a finite set of places of $K$ containing all archimedean places. In this paper, we show that the second moment of the number of $S$-integral points on elliptic curves over $K$ is bounded. In particular, we prove that, for any positive real number $r\leq \log_2 5 = 2.3219 \ldots$, the $r$-th moment of the number of $S$-integral points is bounded for the family of a&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1807.03761v3-abstract-full').style.display = 'inline'; document.getElementById('1807.03761v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1807.03761v3-abstract-full" style="display: none;">
+        Let $K$ be a number field and $S$ a finite set of places of $K$ containing all archimedean places. In this paper, we show that the second moment of the number of $S$-integral points on elliptic curves over $K$ is bounded. In particular, we prove that, for any positive real number $r\leq \log_2 5 = 2.3219 \ldots$, the $r$-th moment of the number of $S$-integral points is bounded for the family of all integral short Weierstrass curves ordered by height, or for any positive density subfamily thereof. For certain other families of elliptic curves over $\mathbb{Q}$, such as those with one or two marked points, we prove that the average of the number of integral points is bounded; in fact, for the family with one marked point, the $r$-th moment is also bounded for all positive $r\leq \log_2 3$.
+  The essential new ingredient in our proof is an upper bound on the number of $S$-integral points on an affine integral Weierstrass model $\mathcal{E}$ of an elliptic curve $E$ over $K$ depending on the rank of the curve, the class group and degree of $K$, and the number of primes of $K$ whose square divides the discriminant of $\mathcal{E}$. For example, over $\mathbb{Q}$, the bound for integral points on $\mathcal{E}$ is $2^{\mathrm{rank}{E(\mathbb{Q})}} O(1)^s$, where $s$ is the number of prime squares dividing the discriminant of $\mathcal{E}$.
+  The theorems on moments then follow from averaging this new upper bound; crucially, we can bound the average of the $2^{\mathrm{rank}}$ term by using results on the average sizes of Selmer groups in the families. In order to prove the bounds for the $r$-th moment when $r= \log_2 5$ (and the analogous equality cases for the other families), we introduce a method to count orbits of coregular representations with possibly unbounded weights.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1807.03761v3-abstract-full').style.display = 'none'; document.getElementById('1807.03761v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 2 November, 2022; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 10 July, 2018;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> July 2018.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">Generalized to $S$-integral points (from integral points) and to elliptic curves defined over any number field (from $\mathbb{Q}$). Added arguments (Section 5) to treat new equality cases. 23 pages. Comments welcome!</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1804.05859">arXiv:1804.05859</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1804.05859">pdf</a>, <a href="https://arxiv.org/ps/1804.05859">ps</a>, <a href="https://arxiv.org/format/1804.05859">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The average number of rational points on genus two curves is bounded
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1804.05859v1-abstract-short" style="display: inline;">
+        We prove that, when genus two curves $C/\mathbb{Q}$ with a marked Weierstass point are ordered by height, the average number of rational points $\#|C(\mathbb{Q})|$ is bounded. The argument follows the same ideas as the sphere-packing proof of boundedness of the average number of integral points on (quasiminimal Weierstrass models of) elliptic curves. That is, we bound the number of small-height po&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1804.05859v1-abstract-full').style.display = 'inline'; document.getElementById('1804.05859v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1804.05859v1-abstract-full" style="display: none;">
+        We prove that, when genus two curves $C/\mathbb{Q}$ with a marked Weierstass point are ordered by height, the average number of rational points $\#|C(\mathbb{Q})|$ is bounded. The argument follows the same ideas as the sphere-packing proof of boundedness of the average number of integral points on (quasiminimal Weierstrass models of) elliptic curves. That is, we bound the number of small-height points by hand, the number of medium-height points by establishing an explicit Mumford gap principle and using the theorem of Kabatiansky-Levenshtein on spherical codes (this technique goes back to work of Silverman, Helfgott, and Helfgott-Venkatesh), and the number of large-height points by using Bombieri-Vojta&#39;s proof of Faltings&#39; theorem.
+  Explicitly, in dealing with non-small-height points we prove that the number of rational points $(x,y)$ on $C_f: y^2 = f(x)$ satisfying $h(x) &gt; 8 h(f)$ is $\ll 1.872^{\mathrm{rank}(\mathrm{Jac}(C)(\mathbb{Q}))}$, which has finite average by the theorem of Bhargava-Gross on the average size of $2$-Selmer groups of Jacobians over this family. We note that our arguments in the small-height and large-height cases extend to general genera $g\geq 2$, though for medium points we need to use Stoll&#39;s bounds on the non-Archimedean local height differences in genus $2$. For example, we prove that the number of rational points $P\in C(\mathbb{Q})$ with $h(P)\gg_g h(C)$ on $C/\mathbb{Q}$ smooth projective and of genus $g\geq 2$ is $\ll 1.872^{\mathrm{rank}(\mathrm{Jac}(C)(\mathbb{Q}))}$, and that in fact the base of the exponent can be reduced to $1.311$ once $g\gg 1$, though this is surely known to experts (the difference is the use of the Kabatiansky-Levenshtein bound in lieu of more elementary techniques).
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1804.05859v1-abstract-full').style.display = 'none'; document.getElementById('1804.05859v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 16 April, 2018; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> April 2018.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">37 pages. Comments and criticisms welcome!</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1412.7574">arXiv:1412.7574</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1412.7574">pdf</a>, <a href="https://arxiv.org/ps/1412.7574">ps</a>, <a href="https://arxiv.org/format/1412.7574">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Combinatorics">math.CO</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Square-root cancellation for the signs of Latin squares
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1412.7574v1-abstract-short" style="display: inline;">
+        Let $L(n)$ be the number of Latin squares of order $n$, and let $L^{\textrm{even}}(n)$ and $L^{\textrm{odd}}(n)$ be the number of even and odd such squares, so that $L(n) = L^{\textrm{even}}(n) + L^{\textrm{odd}}(n)$. The Alon-Tarsi conjecture states that $L^{\textrm{even}}(n)\neq L^{\textrm{odd}}(n)$ when $n$ is even (when $n$ is odd the two are equal for very simple reasons). In this short note&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1412.7574v1-abstract-full').style.display = 'inline'; document.getElementById('1412.7574v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1412.7574v1-abstract-full" style="display: none;">
+        Let $L(n)$ be the number of Latin squares of order $n$, and let $L^{\textrm{even}}(n)$ and $L^{\textrm{odd}}(n)$ be the number of even and odd such squares, so that $L(n) = L^{\textrm{even}}(n) + L^{\textrm{odd}}(n)$. The Alon-Tarsi conjecture states that $L^{\textrm{even}}(n)\neq L^{\textrm{odd}}(n)$ when $n$ is even (when $n$ is odd the two are equal for very simple reasons). In this short note we prove that $|L^{\textrm{even}}(n) - L^{\textrm{odd}}(n)|\leq L(n)^{\frac{1}{2} + o(1)},$ thus establishing the conjecture that the number of even and odd Latin squares, while conjecturally not equal in even dimensions, are equal to leading order asymptotically. Two proofs are given: both proceed by applying a differential operator to an exponential integral over $\mathrm{SU}(n)$. The method is inspired by a recent result of Kumar-Landsberg.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1412.7574v1-abstract-full').style.display = 'none'; document.getElementById('1412.7574v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 23 December, 2014; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> December 2014.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">4 pages</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          05B15; 05A16
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1412.1047">arXiv:1412.1047</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1412.1047">pdf</a>, <a href="https://arxiv.org/ps/1412.1047">ps</a>, <a href="https://arxiv.org/format/1412.1047">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The average number of integral points on elliptic curves is bounded
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1412.1047v3-abstract-short" style="display: inline;">
+        We prove that, when elliptic curves $E/\mathbb{Q}$ are ordered by height, the average number of integral points $\#|E(\mathbb{Z})|$ is bounded, and in fact is less than $66$ (and at most $\frac{8}{9}$ on the minimalist conjecture). By &#34;$E(\mathbb{Z})$&#34; we mean the integral points on the corresponding quasiminimal Weierstrass model $E_{A,B}: y^2 = x^3 + Ax + B$ with which one computes the naïve hei&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1412.1047v3-abstract-full').style.display = 'inline'; document.getElementById('1412.1047v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1412.1047v3-abstract-full" style="display: none;">
+        We prove that, when elliptic curves $E/\mathbb{Q}$ are ordered by height, the average number of integral points $\#|E(\mathbb{Z})|$ is bounded, and in fact is less than $66$ (and at most $\frac{8}{9}$ on the minimalist conjecture). By &#34;$E(\mathbb{Z})$&#34; we mean the integral points on the corresponding quasiminimal Weierstrass model $E_{A,B}: y^2 = x^3 + Ax + B$ with which one computes the naïve height. The methods combine ideas from work of Silverman, Helfgott, and Helfgott-Venkatesh with work of Bhargava-Shankar and a careful analysis of local heights for &#34;most&#34; elliptic curves. The same methods work to bound integral points on average over the families $y^2 = x^3 + B$, $y^2 = x^3 + Ax$, and $y^2 = x^3 - D^2 x$.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1412.1047v3-abstract-full').style.display = 'none'; document.getElementById('1412.1047v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 9 February, 2015; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 2 December, 2014;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> December 2014.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">45 pages, Mathematica file included. [v2: fixed a misattribution and a minus sign, added some citations. v3: improved result for rank 1 curves, fixed an error in the optimization, added some citations.]</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11G05 (primary); 11D45; 14G05 (secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1308.2358">arXiv:1308.2358</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1308.2358">pdf</a>, <a href="https://arxiv.org/ps/1308.2358">ps</a>, <a href="https://arxiv.org/format/1308.2358">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Combinatorics">math.CO</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Proof of a conjecture of Stanley-Zanello
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1308.2358v2-abstract-short" style="display: inline;">
+        We prove that the number of partitions of an integer into at most b distinct parts of size at most n forms a unimodal sequence for n sufficiently large with respect to b. This resolves a recent conjecture of Stanley and Zanello.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1308.2358v2-abstract-full" style="display: none;">
+        We prove that the number of partitions of an integer into at most b distinct parts of size at most n forms a unimodal sequence for n sufficiently large with respect to b. This resolves a recent conjecture of Stanley and Zanello.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1308.2358v2-abstract-full').style.display = 'none'; document.getElementById('1308.2358v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 4 March, 2014; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 10 August, 2013;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">7 pages. To appear in Journal of Combinatorial Theory, Series A</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1307.0158">arXiv:1307.0158</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1307.0158">pdf</a>, <a href="https://arxiv.org/ps/1307.0158">ps</a>, <a href="https://arxiv.org/format/1307.0158">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Combinatorics">math.CO</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Self-conjugate core partitions and modular forms
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1307.0158v3-abstract-short" style="display: inline;">
+        A recent paper by Hanusa and Nath states many conjectures in the study of self-conjugate core partitions. We prove all but two of these conjectures asymptotically by number-theoretic means. We also obtain exact formulas for the number of self-conjugate t-core partitions for &#34;small&#34; t via explicit computations with modular forms. For instance, self-conjugate 9-core partitions are related to countin&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1307.0158v3-abstract-full').style.display = 'inline'; document.getElementById('1307.0158v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1307.0158v3-abstract-full" style="display: none;">
+        A recent paper by Hanusa and Nath states many conjectures in the study of self-conjugate core partitions. We prove all but two of these conjectures asymptotically by number-theoretic means. We also obtain exact formulas for the number of self-conjugate t-core partitions for &#34;small&#34; t via explicit computations with modular forms. For instance, self-conjugate 9-core partitions are related to counting points on elliptic curves over \Q with conductor dividing 108, and self-conjugate 6-core partitions are related to the representations of integers congruent to 11 mod 24 by 3X^2 + 32Y^2 + 96Z^2, a form with finitely many (conjecturally five) exceptional integers in this arithmetic progression, by an ineffective result of Duke--Schulze-Pillot.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1307.0158v3-abstract-full').style.display = 'none'; document.getElementById('1307.0158v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 4 March, 2014; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 29 June, 2013;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> July 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">25 pages. To appear in Journal of Number Theory</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1306.5886">arXiv:1306.5886</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1306.5886">pdf</a>, <a href="https://arxiv.org/ps/1306.5886">ps</a>, <a href="https://arxiv.org/format/1306.5886">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Mathematical Physics">math-ph</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Maass waveforms and low-lying zeros
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Amersi%2C+N">Nadine Amersi</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Iyer%2C+G">Geoffrey Iyer</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Lazarev%2C+O">Oleg Lazarev</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Miller%2C+S+J">Steven J. Miller</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Zhang%2C+L">Liyang Zhang</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1306.5886v2-abstract-short" style="display: inline;">
+        The Katz-Sarnak Density Conjecture states that the behavior of zeros of a family of $L$-functions near the central point (as the conductors tend to zero) agrees with the behavior of eigenvalues near 1 of a classical compact group (as the matrix size tends to infinity). Using the Petersson formula, Iwaniec, Luo and Sarnak proved that the behavior of zeros near the central point of holomorphic cusp&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1306.5886v2-abstract-full').style.display = 'inline'; document.getElementById('1306.5886v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1306.5886v2-abstract-full" style="display: none;">
+        The Katz-Sarnak Density Conjecture states that the behavior of zeros of a family of $L$-functions near the central point (as the conductors tend to zero) agrees with the behavior of eigenvalues near 1 of a classical compact group (as the matrix size tends to infinity). Using the Petersson formula, Iwaniec, Luo and Sarnak proved that the behavior of zeros near the central point of holomorphic cusp forms agrees with the behavior of eigenvalues of orthogonal matrices for suitably restricted test functions $φ$. We prove similar results for families of cuspidal Maass forms, the other natural family of ${\rm GL}_2/\mathbb{Q}$ $L$-functions. For suitable weight functions on the space of Maass forms, the limiting behavior agrees with the expected orthogonal group. We prove this for $\Supp(\widehatφ)\subseteq (-3/2, 3/2)$ when the level $N$ tends to infinity through the square-free numbers; if the level is fixed the support decreases to being contained in $(-1,1)$, though we still uniquely specify the symmetry type by computing the 2-level density.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1306.5886v2-abstract-full').style.display = 'none'; document.getElementById('1306.5886v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 20 January, 2014; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 25 June, 2013;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> June 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">Version 2.1, 33 pages, expanded introduction on low-lying zeros and the Katz-Sarnak density conjecture, fixed some typos</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M26 (primary); 11M41; 15A52 (secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1301.5702">arXiv:1301.5702</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1301.5702">pdf</a>, <a href="https://arxiv.org/ps/1301.5702">ps</a>, <a href="https://arxiv.org/format/1301.5702">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1093/imrn/rnu012">10.1093/imrn/rnu012 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Low-lying zeroes of Maass form $L$-functions
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Miller%2C+S+J">Steven J. Miller</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1301.5702v2-abstract-short" style="display: inline;">
+        The Katz-Sarnak density conjecture states that the scaling limits of the distributions of zeros of families of automorphic $L$-functions agree with the scaling limits of eigenvalue distributions of classical subgroups of the unitary groups $U(N)$. This conjecture is often tested by way of computing particular statistics, such as the one-level density, which evaluates a test function with compactly&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1301.5702v2-abstract-full').style.display = 'inline'; document.getElementById('1301.5702v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1301.5702v2-abstract-full" style="display: none;">
+        The Katz-Sarnak density conjecture states that the scaling limits of the distributions of zeros of families of automorphic $L$-functions agree with the scaling limits of eigenvalue distributions of classical subgroups of the unitary groups $U(N)$. This conjecture is often tested by way of computing particular statistics, such as the one-level density, which evaluates a test function with compactly supported Fourier transform at normalized zeros near the central point. Iwaniec, Luo, and Sarnak studied the one-level densities of cuspidal newforms of weight $k$ and level $N$. They showed in the limit as $kN \to\infty$ that these families have one-level densities agreeing with orthogonal type for test functions with Fourier transform supported in $(-2,2)$. Exceeding $(-1,1)$ is important as the three orthogonal groups are indistinguishable for support up to $(-1,1)$ but are distinguishable for any larger support. We study the other family of ${\rm GL}_2$ automorphic forms over $\mathbb{Q}$: Maass forms. To facilitate the analysis, we use smooth weight functions in the Kuznetsov formula which, among other restrictions, vanish to order $M$ at the origin. For test functions with Fourier transform supported inside $\left(-2 + \frac{2}{2M+1}, 2 - \frac{2}{2M+1}\right)$, we unconditionally prove the one-level density of the low-lying zeros of level 1 Maass forms, as the eigenvalues tend to infinity, agrees only with that of the scaling limit of orthogonal matrices.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1301.5702v2-abstract-full').style.display = 'none'; document.getElementById('1301.5702v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 20 January, 2014; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 24 January, 2013;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> January 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">version 2.1, 19 pages, fixed some typos. To appear in IMRN</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M26 (Primary) 11M41; 15A52 (Secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1103.1622">arXiv:1103.1622</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1103.1622">pdf</a>, <a href="https://arxiv.org/ps/1103.1622">ps</a>, <a href="https://arxiv.org/format/1103.1622">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Formal Languages and Automata Theory">cs.FL</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Decidability and Shortest Strings in Formal Languages
+      
+    </p>
+    <p class="authors">
+      <span class="search-hit">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alpoge%2C+L">Levent Alpoge</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ang%2C+T">Thomas Ang</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Schaeffer%2C+L">Luke Schaeffer</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Shallit%2C+J">Jeffrey Shallit</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1103.1622v2-abstract-short" style="display: inline;">
+        Given a formal language L specified in various ways, we consider the problem of determining if L is nonempty. If L is indeed nonempty, we find upper and lower bounds on the length of the shortest string in L.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1103.1622v2-abstract-full" style="display: none;">
+        Given a formal language L specified in various ways, we consider the problem of determining if L is nonempty. If L is indeed nonempty, we find upper and lower bounds on the length of the shortest string in L.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1103.1622v2-abstract-full').style.display = 'none'; document.getElementById('1103.1622v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 19 March, 2011; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 8 March, 2011;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2011.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+</ol>
+
+
+  
+
+
+      <div class="is-hidden-tablet">
+        <!-- feedback for mobile only -->
+        <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </footer>
+  <script src="https://static.arxiv.org/static/base/1.0.0a5/js/member_acknowledgement.js"></script>
+  </body>
+</html>

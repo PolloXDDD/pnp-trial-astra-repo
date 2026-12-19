@@ -1,0 +1,204 @@
+[2612.17783] Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Computer Science > Logic in Computer Science
+arXiv:2612.17783
+(cs)
+[Submitted on 10 Dec 2026]
+Title:
+Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy
+Authors:
+Vaibhav Bajpai
+,
+Oliver Rheinbach
+View a PDF of the paper titled Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy, by Vaibhav Bajpai and Oliver Rheinbach
+View PDF
+HTML (experimental)
+Abstract:
+The Lean 4 kernel checks the proof of a theorem, given definitions and axioms. It does not ensure that the theorem states what was originally intended, nor does it check further verification requirements. Since building a candidate proof may run arbitrary code, a malicious candidate can even alter the statement it is checked against. Recently, Lean 4.35.0 added an outer validation layer (lake check, lake comparator). We present QED_LEAF, a tool that adds further checks on top. It protects the theorem statements, uses fixed tool versions, and allows only approved logical axioms as well as approved compiled code. Its Gate exports the specification before running any candidate code and re-verifies its build outputs afterwards. A decision function, written in Lean, then returns passed, failed or inconclusive; we prove 20 theorems about its decisions. We compared the Gate with lake comparator on 23 test cases (20 attacks, three legitimate candidates); all 69 preregistered predictions held. The Gate rejected or refused every attack and passed all legitimate candidates, one after a profile adjustment. In five cases with valid proofs using compiled code the release profile forbids, all three comparator modes accepted and the Gate rejected. At larger scale, two editions of a Lean formalization of the generalized Riemann Hypothesis for Dirichlet L-functions passed in two and four hours on one node. The Lean formalization of the Riemann Hypothesis (70,418 modules including its imports) passed in 8h39min, without two checks that do not finish at this size (lean4lean and a paranoid replay of all modules). Seven modules were judged only against the exported view of their imports, the view the compiler uses. On 279 variants of 24 core-Lean theorems, a logic-only equivalence check recognized all 96 rewordings and accepted none of the 93 Lean-refuted variants. These pilot counts are descriptive.
+Subjects:
+Logic in Computer Science (cs.LO)
+; Cryptography and Security (cs.CR)
+MSC
+classes:
+68V15 (Primary) 68V20, 03B35 (Secondary)
+ACM
+classes:
+F.4.1; D.2.4; I.2.3
+Cite as:
+arXiv:2612.17783
+[cs.LO]
+(or
+arXiv:2612.17783v1
+[cs.LO]
+for this version)
+https://doi.org/10.48550/arXiv.2612.17783
+Focus to learn more
+arXiv-issued DOI via DataCite (pending registration)
+Submission history
+From: Oliver Rheinbach [
+view email
+]
+[v1]
+Thu, 10 Dec 2026 23:46:20 UTC (35 KB)
+Full-text links:
+Access Paper:
+View a PDF of the paper titled Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy, by Vaibhav Bajpai and Oliver Rheinbach
+View PDF
+HTML (experimental)
+TeX Source
+view license
+Additional Features
+Audio Summary
+Current browse context:
+cs.LO
+< prev
+|
+next >
+new
+|
+recent
+|
+2026-12
+Change to browse by:
+cs
+cs.CR
+References & Citations
+SciX
+Google Scholar
+Semantic Scholar
+export BibTeX citation
+Loading...
+BibTeX formatted citation
+×
+loading...
+Data provided by:
+Bookmark
+Bibliographic Tools
+Bibliographic and Citation Tools
+Bibliographic Explorer Toggle
+Bibliographic Explorer
+(
+What is the Explorer?
+)
+Connected Papers Toggle
+Connected Papers
+(
+What is Connected Papers?
+)
+Litmaps Toggle
+Litmaps
+(
+What is Litmaps?
+)
+scite.ai Toggle
+scite Smart Citations
+(
+What are Smart Citations?
+)
+Code, Data, Media
+Code, Data and Media Associated with this Article
+alphaXiv Toggle
+alphaXiv
+(
+What is alphaXiv?
+)
+Links to Code Toggle
+CatalyzeX Code Finder for Papers
+(
+What is CatalyzeX?
+)
+DagsHub Toggle
+DagsHub
+(
+What is DagsHub?
+)
+GotitPub Toggle
+Gotit.pub
+(
+What is GotitPub?
+)
+Huggingface Toggle
+Hugging Face
+(
+What is Huggingface?
+)
+ScienceCast Toggle
+ScienceCast
+(
+What is ScienceCast?
+)
+Demos
+Demos
+Replicate Toggle
+Replicate
+(
+What is Replicate?
+)
+Spaces Toggle
+Hugging Face Spaces
+(
+What is Spaces?
+)
+Spaces Toggle
+TXYZ.AI
+(
+What is TXYZ.AI?
+)
+Related Papers
+Recommenders and Search Tools
+Link to Influence Flower
+Influence Flower
+(
+What are Influence Flowers?
+)
+Core recommender toggle
+CORE Recommender
+(
+What is CORE?
+)
+Author
+Venue
+Institution
+Topic
+About arXivLabs
+arXivLabs: experimental projects with community collaborators
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+Have an idea for a project that will add value for arXiv's community?
+Learn more about arXivLabs
+.
+Which authors of this paper are endorsers?
+|
+Disable MathJax
+(
+What is MathJax?
+)
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

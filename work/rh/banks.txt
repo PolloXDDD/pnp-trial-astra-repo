@@ -1,0 +1,2147 @@
+                                           THE ALPÖGE–CLAUDE PROOF OF THE RIEMANN HYPOTHESIS
+
+                                                                                WILLIAM D. BANKS
+
+                                                               To my friends at the Max-Planck-Institut für Mathematik
+
+                                                 Abstract. This paper is an expository account of the Alpöge–Claude proof, formalized
+                                                 in Lean, of the Riemann hypothesis for Dirichlet L-functions.
+arXiv:2612.09198v1 [math.NT] 5 Dec 2026
+
+
+
+
+                                                                                    Contents
+                                            1. Introduction and statement of results                                                      1
+                                            2. The shape of the argument                                                                  6
+                                            3. The analytic reduction                                                                     9
+                                            4. Heights and twisted lattices                                                              12
+                                            5. The data                                                                                  17
+                                            6. Where the primes enter                                                                    19
+                                            7. The three theorems                                                                        23
+                                            8. Conclusion
+                                                     √    of the proof                                                                   31
+                                            9. Why x ?                                                                                   33
+                                            10. What the formal proof certifies                                                          35
+                                            Acknowledgments                                                                              37
+                                            References                                                                                   38
+
+
+
+                                                        1. Introduction and statement of results
+                                          1.1. Background. In his 1859 memoir on the number of primes below a given bound,
+                                          Riemann [30] wrote
+                                                 Man findet nun in der That etwa so viel reelle Wurzeln innerhalb dieser
+                                                 Grenzen, und es ist sehr wahrscheinlich, dass alle Wurzeln reell sind.
+                                                 Hiervon wäre allerdings ein strenger Beweis zu wünschen; ich habe indess die
+                                                 Aufsuchung desselben nach einigen flüchtigen vergeblichen Versuchen vorläufig
+                                                 bei Seite gelassen, da er für den nächsten Zweck meiner Untersuchung
+                                                 entbehrlich schien.
+                                          which, in translation, says
+                                                 In fact, one finds approximately this number of real roots within these limits,
+                                                 and it is highly probable that all the roots are real. A rigorous proof of this would
+                                                 certainly be desirable; however, after a few brief and unsuccessful attempts, I
+                                                 have for the time being set aside the search for such a proof, as it appeared
+                                                 unnecessary for the immediate purpose of my investigation.
+
+                                          Date: December 5, 2026.
+                                          2020 Mathematics Subject Classification. Primary 11M26; Secondary 11N13, 11F27, 11G15, 68V20.
+                                          Key words and phrases. Riemann hypothesis, Dirichlet L-functions, theta correspondence, complex
+                                          multiplication, product formula, Lean.
+                                                                                          1
+2                                   WILLIAM D. BANKS
+
+The roots in question belong to a function of a variable t that Riemann builds from the
+zeta function ζ(s) at the point s = 12 + it. A root t is real exactly when the corresponding
+zero of ζ(s) lies on the line Re s = 12 . The Riemann hypothesis is thus the assertion
+that every zero of ζ(s) in the strip 0 < Re s < 1 lies on the critical line Re s = 12 .
+   The same memoir explains why the location of the zeros matters. In Riemann’s explicit
+formula, each zero ρ = β+iγ contributes to the count of primes up to x an oscillating term
+of order xβ , so the zeros farthest to the right cause the largest irregularities among the
+primes. The Riemann hypothesis holds if and only if, for every ε > 0 and all sufficiently
+large x, the number of primes up to x differs from
+                                           Z x
+                                                du
+                                            2 log u
+
+by at most x1/2+ε . The error is then barely larger than the square root of x, and no
+exponent smaller than 21 is possible, since ζ(s) does have zeros on the critical line.
+    The Riemann hypothesis for Dirichlet L-functions asserts that, for every
+Dirichlet character χ, every zero of the L-function L(s, χ) in the strip 0 < Re s < 1
+lies on the critical line. This statement is called the generalized Riemann hypothesis
+in [1] and in much of the literature, and the extended Riemann hypothesis elsewhere; we
+use neither name. The hypothesis plays the same role for the primes in an arithmetic
+progression that the Riemann hypothesis plays for the primes as a whole; see [9, Ch. 8
+and Ch. 12].
+
+   On November 20, 2026, Alpöge [1] released a library for the Lean proof assistant,
+written with the large language model Claude (Anthropic), in which both statements are
+derived from Lean’s three standard axioms. The original release comprises 175,187 files
+and about 17.4 million lines [2]. Within days it was rewritten in a far shorter form by
+Sernau, with colleagues at Anthropic and with Claude [32], and since November 25 the
+main branch of the repository [20] maintained by the Lean community has been built
+on that rewriting. The statements of the final theorems are those of the original release.
+Throughout this paper, the Lean source, or simply the source, means the main branch
+of [20], and the organization of the proof that we describe is that of the rewriting.
+   The Lean kernel certifies that the argument is correct. However, it does not reveal the
+ideas, which lie buried under a mass of detail. The aim of the present paper is to describe
+how the proof is organized, namely what is compared with what, where the primes enter,
+and why the exponent 12 emerges.
+1.2. Results. This paper is an expository account of the proof of the Riemann hypothesis
+for Dirichlet L-functions due to Alpöge, with Claude [1].
+    Several accounts of the proof already exist. The rewriting [32] is accompanied by
+a reading guide. For the zeta function, Liu [22] gives a complete written proof that
+follows the rewriting and is independent of the formalization, Wang [37] gives another,
+and the working guide [12] prepared at the “behest of Rubinstein” explains the original
+release. Askianakis [2] traces 58 steps of the original release to the earlier literature.
+Naskręcki [25] maps the architecture of the original release, and Sutherland [35] records
+independent checks of the original release and of the rewriting.
+    These accounts are aimed at completeness or at provenance, and the written proofs run
+to several hundred pages each. The aim here is different. We treat all Dirichlet characters
+at once, as the formal proof does, and we ask only how the proof is organized. The
+argument rests on three theorems about a lattice of automorphic forms, which are stated
+precisely in Section 7, where their proofs are outlined. Everything that connects those
+                              THE ALPÖGE–CLAUDE PROOF                                   3
+
+theorems to Theorem 1.1 is classical or elementary, and we give these deductions in full
+(Lemma 6.1 and Sections 3, 4, and 8), apart from the one-sided criterion, Proposition 3.2,
+which we state and only sketch. For everything else we state what is proved and refer
+to [20], statement by statement.
+   The theorem established in [20] is the following.
+
+Theorem 1.1 (Alpöge, with Claude [1, 20]). The Riemann hypothesis for Dirichlet
+L-functions is true. That is, for every Dirichlet character χ, every zero of L(s, χ) in
+the strip 0 < Re s < 1 lies on the critical line Re s = 12 .
+
+   This is LFunction_eq_zero_re. The case of the trivial character is the Riemann
+hypothesis, which the Lean source records as riemannHypothesis, a theorem whose
+statement is Mathlib’s own RiemannHypothesis. Both are derived there from the
+half-plane form LFunction_ne_zero_of_half_lt_re, which asserts that L(s, χ) has
+no zeros in the half-plane Re s > 21 . The half-plane form is also what the argument
+described in this paper produces; the theorem follows from it by the functional equation.
+The formal statements, which must also provide for the conventional value that a function
+in Lean has at its pole, are examined in Section 10.
+
+    Theorem 1.1 is deduced from an estimate for primes of a kind that goes back to
+Mertens. Let q0 be a positive multiple of 18480 = 24 · 3 · 5 · 7 · 11, and let d be a
+prime such that d ≡ q0 /2 − 1 mod q0 . Since 16 divides q0 , we have −d ≡ 1 mod 8,
+and −d ≡ 1 mod p for every odd prime p dividing q0 . Hence −d is a square in Qp for
+every prime
+         √ p dividing q0 , so all of these primes split in the imaginary quadratic field
+K := Q( −d). Let χd be the Legendre symbol (·/d). A prime p ̸= d splits in K if
+χd (p) = 1, and it is inert if χd (p) = −1. For an integer q ⩾ 1 put
+                                 (                
+                                   Λ(n) 1 − χd (n)      if n ≡ 1 mod q,
+                       λq (n) :=                                                  (1.1)
+                                   0                    otherwise,
+
+where Λ is the von Mangoldt function. Thus λq ⩾ 0. In the residue class of 1 modulo q,
+the function λq equals 2Λ(n) at the odd powers of the inert primes, it equals log d at the
+powers of d, and it vanishes at every other integer. In effect, the function λq counts the
+inert primes in one residue class.
+    By the theorem of Mertens for arithmetic progressions, the sum of λq (n)/n over n ⩽ x
+is log x/φ(q) plus a constant, up to a quantity that tends to zero. We work with a
+smoothed form of that quantity, namely
+                            X          1   1  log x
+                  Rq (x) :=     λq (n)    −    −       − cq      (x ⩾ 1),            (1.2)
+                            n⩽x
+                                        n   x    φ(q)
+
+where cq is the constant, depending on q and d, for which Rq (x) → 0 as x → ∞. How
+fast it tends to zero is governed by zeros. A zero ρ of one of the L-functions involved
+makes Rq (x) oscillate with an amplitude of order xRe ρ−1 , so the Riemann hypothesis for
+Dirichlet L-functions predicts a remainder of size x−1/2+ε .
+
+Theorem 1.2 (One-sided bound [20]). Let q0 and d be as above. For every ε > 0 and
+all sufficiently large x, we have
+
+                             Rq0 (x) ⩽ 128 φ(q0 ) + 32 x−1/2+ε .
+                                                      
+4                                   WILLIAM D. BANKS
+
+   This is eventually_primeRemainder_le_mul_rpow. Two features of the statement
+deserve comment. First, it is an upper bound only. No lower bound for Rq0 (x) is proved,
+and none is needed, as we explain in Section 3. Second, the exponent − 12 cannot be
+lowered in any bound for |Rq0 (x)|, since the twists L(s, ψχd ) of the functions L(s, ψ),
+ψ modulo q0 , have more zeros on the critical line than these functions have, and it
+cannot be lowered in the upper bound alone unless one of the twists vanishes at s = 12
+                                                                                  √
+(Section 9). In the proof, the factor x−1/2 is the reciprocal of the number m ≍ x of
+theta lifts in a chain.
+   The choice of m is the one step that Alpöge singles out in the note that accompanied
+the release [1]; see §2.2.
+
+1.3. Outline of the proof. The proof bounds the covolume of one lattice from above
+and from below. We organize the outline around three questions, and we add a word on
+the passage from primes to zeros.
+
+What is compared with what? A lattice cannot contain a full set of independent vectors
+that are shorter than its covolume allows (§2.1). The lattice in question lies in a space
+of automorphic forms on a unitary group over the field E := K(ζ), where ζ is a root of
+unity of large order, and a form is declared to be integral if its image under a chain of m
+theta lifts is integral (Section 5). Theorem A produces target forms whose lifts are short
+and bounds their index, Theorem B shows that these forms span almost all of the space,
+and Theorem C bounds the covolume of any such family from below (Section 7). The
+upper and lower bounds share a main term, which cancels (Section 8). The lower bound
+is an instance of the product formula, in a form that allows the auxiliary data to change
+from prime to prime (Section 4).
+
+Where do the primes enter? They enter as divisibility. The entries of the matrix of a
+theta lift are derivatives at the origin of theta functions with complex multiplication.
+At a prime p that is inert in K, a derivative of order j is divisible by a power of p
+whose exponentPis j(p−1 + p−3 + · · · ) to leading order. Weighted by 2 log p and summed
+over p, this is j n Λ(n)(1−χd (n))/n, suitably truncated. The product formula says that
+divisibility cannot exceed size, and this is an upper bound for a sum over inert primes
+(§2.3, Section 6).
+
+Why is the exponent 12 ? After the main term cancels, what remains is m times the
+remainder of the prime sum on one side, and an error that does not depend
+                                                                      √ on m on the
+other (Proposition 8.1). Dividing by m gives Theorem 1.2, since m ≍ x. The step at
+which a longer chain fails is located in Section 9.
+
+From the primes to the zeros. A classical argument of Landau shows that a one-sided
+bound of the form Rq0 (x) ⩽ Axβ−1 excludes zeros of the functions L(s, ψ), ψ modulo q0 ,
+in the half-plane Re s > β, provided that certain quadratic twists have no zeros there.
+The proviso is removed by varying the prime d (Proposition 3.2) in Section 3.
+
+Plan of the paper. The complete deductions are in Sections 3, 4, and 8, together with
+the proof of Lemma 6.1 in Section 6, apart from Proposition 3.2, which is only sketched.
+Section 5 fixes the data, and Section 6 describes, in part heuristically, how the prime sum
+arises. The three main theorems are stated in Section 7, where their proofs are outlined.
+Section 2 and Sections 9 and 10 are commentary, and nothing in the deductions depends
+on them.
+                                       THE ALPÖGE–CLAUDE PROOF                                                   5
+
+1.4. Conventions. Throughout, q0 is a√positive multiple of 18480 and d is a prime with
+d ≡ q0 /2 − 1 mod q0 . We put K := Q( −d), and χd is the Legendre symbol modulo d.
+The functions λq and Rq are defined by (1.1) and (1.2), respectively.
+    The letter p always denotes a prime number, Λ is the von Mangoldt function, and φ
+is the Euler function. We write |A| for the cardinality of a finite set A, and
+                                      u+ := max{u, 0}             (u ∈ R).
+We use the symbols ≪, ≫, ≍, and O with their usual meanings; any implied constants
+may depend on q0 and d but are otherwise absolute.
+   Names set in typewriter type, such as star_inequality, are the names of declarations
+or files in the Lean source [20]. For the automorphic and Galois-theoretic notions of
+Sections 5–7 we follow the vocabulary of the reading guide in [20], which is the authority
+on all definitions.
+1.5. Dependency diagram. Figure 1 shows how the results of the paper depend on
+one another. An arrow points from what is used to what uses it. The boxes with dashed
+borders stand for bodies of known theory, which the Lean source proves in the form that
+it needs, and the three boxes with double borders stand for the three long arguments of
+the proof. The data of Section 5 enter the three long arguments, the three theorems,
+Lemma 6.1, Proposition 8.1, and Theorem 1.2, and those arrows are omitted.
+
+   CM theta functions            Theta correspondence         Poincaré series           Galois representations
+    divisibility at inert            seesaw pairs,          unfolding, a simple          p-adic Hodge theory,
+   primes, the period Ω           Siegel–Weil, Rallis         trace formula                 Selmer groups
+
+
+              Upper bound                          Spanning                           Lower bound
+            the composite lift                 a second moment                    determinants, one lift,
+             (Section 6, §7.1)                       (§7.2)                         congruences (§7.3)
+
+
+              Theorem A
+                                                  Theorem B                             Theorem C
+              short forms,
+                                                 enough forms                     integral forms are long
+              small index
+
+                                                                                            Proposition 4.1
+       Lemma 6.1                                Proposition 8.1
+                                                                                            a twist for each
+    remainder identity                          main inequality
+                                                                                           prime (Section 4)
+    Classical theory
+        of primes
+                                                  Theorem 1.2                                 Lemma 3.1
+    zero-free region,
+                                                one-sided bound                             polar structure
+    Landau’s lemma,
+     character sums
+                                                 Theorem 1.1
+                                                  L(s, χ) ̸= 0                              Proposition 3.2
+                                                 for Re s > 21                             one-sided criterion
+
+
+        Figure 1. The dependency diagram of the proof. Dashed borders mark known theory,
+        double borders the three long arguments, and heavy borders the main line.
+
+  The diagram is best read from the bottom. Theorem 1.1 needs only the one-sided
+bound and the criterion that converts it into a statement about zeros (Section 3). The
+one-sided bound has three inputs, namely the main inequality, the remainder identity,
+which brings Rq0 into the main inequality, and the prime number theorem, which shows
+6                                   WILLIAM D. BANKS
+
+that the other terms of the identity are negligible (Section 8). The main inequality
+is a comparison of two bounds for one covolume, and nothing enters its proof except
+Theorems A, B, and C.
+    The three theorems use arguments that are nearly independent of one another, and
+each draws on a different part of the theory of automorphic forms. The upper bound
+is explicit. The problem is moved to a tower of definite unitary groups, where a form
+is a function on a finite set and a theta lift is a matrix of derivatives of theta functions
+with complex multiplication, and there the argument bounds sizes and counts powers
+of primes. The spanning argument is analytic, and it computes a second moment of
+Poincaré series, with a main term that must be exact to within a factor very close to
+one (§7.2). The lower bound is arithmetic. Here the determinant of a chain of theta
+lifts is computed as a product of critical values of Hecke L-functions and of congruence
+numbers, and the latter are controlled by Galois cohomology. The abstract statement
+that receives this information is Proposition 4.1. The upper bound and the lower bound
+are tied together by one number, the main amount Hmain of (7.1). This number is the
+leading term of the bound in Theorem A and of the bound in Theorem C. In the main
+inequality the two occurrences cancel, and what is left is the remainder of the prime sum
+on one side and the errors on the other.
+
+
+                       2. The shape of the argument
+   This section contains no proof on which the rest of the paper depends, and a reader
+who wants only the deductions may pass directly to Section 3. The section offers three
+aids to reading. The first is a model, a statement about lattices in a Euclidean space
+of which the central comparison is an elaboration; the second is an analogy with the
+argument of Stepanov for curves over finite fields; the third is a toy, a single derivative
+of a single function on an elliptic curve with complex multiplication, in which one can
+watch the primes enter and see what the actual proof must add.
+
+2.1. The lattice model. Let Λ be a lattice in a Euclidean space of dimension n, and
+let y1 , . . . , yn be linearly independent vectors of Λ. The Gram determinant of y is at
+least that of a basis of Λ, and by Hadamard’s inequality it is at most the product of
+the numbers ∥yj ∥2 . Thus, if the Gram determinant of a basis of Λ is at least enh , and if
+∥yj ∥2 ⩽ eh−ϱ for every j, then
+                                          nh ⩽ n(h − ϱ),
+and therefore ϱ ⩽ 0. A lattice cannot contain a full set of independent vectors that are
+shorter than its covolume allows. In rank one, this is the statement that a nonzero integer
+has absolute value at least one.
+   We refer to the argument of the preceding paragraph as the model. The proof of
+Theorem 1.2 is the model, applied to a particular lattice, and the following dictionary
+connects the two. The lattice Λ stands for the integral target forms, a lattice in a space
+of automorphic forms that is described in Section 5. The dimension n stands for the
+dimension dT of that space. The number h stands for the main amount Hmain of (7.1),
+which is assembled from sizes and prime sums at auxiliary scales and which matters only
+because it occurs on both sides. The number ϱ stands for m · rem, where m is the number
+of theta lifts in a chain and rem is the total remainder of Lemma 6.1. By that lemma and
+the prime number theorem, rem is a positive multiple of Rq0 (x) up to negligible terms.
+The conclusion ϱ ⩽ 0 is thus an upper bound for Rq0 (x).
+                               THE ALPÖGE–CLAUDE PROOF                                    7
+
+    The three theorems of Section 7 supply the hypotheses of the model, and three features
+of those theorems have no counterpart in it. First, each bound carries an error, a multiple
+of f aL 4 or of f aL 3 . The quantities f , a, b, and L = log b are scales that are fixed in
+Section 5 (Table 1). For the present purpose one needs to know only that L is about
+xε with a small ε > 0, so that a power of L costs a small power of x. Second, the short
+vectors are integral only up to a finite index, which Theorem A (b) bounds, and the index
+enters Theorem C twice because a Gram determinant is quadratic. Third, the vectors of
+Theorem B span a subspace of dimension at least (1 − 4/b2 )dT and not the whole space,
+and Theorem C is stated for families of that size.
+    The proof of Proposition 8.1 is the model with the errors and the index restored. The
+inequality ϱ ⩽ 0 becomes m · rem ⩽ f aL 5 , in which the right side does not depend on m,
+and the exponent 21 comes from dividing by m.
+
+2.2. Stepanov’s argument and a dictionary. This subsection is heuristic. We set
+the present proof beside the elementary proof of the Riemann hypothesis for curves over
+finite fields, and every correspondence asserted here is an analogy and not a statement
+of the Lean source.
+    In this subsection only, q denotes the cardinality of a finite field. Let C be a smooth
+projective curve of genus g over a field with q elements, where q is a square number and
+q > (g + 1)4 . The argument of Stepanov [34], in the form that Bombieri [7] gave it, runs
+as follows. One builds a nonzero rational function on C , with a pole at one rational point
+only, as a combination of products of a function raised to a power of the characteristic of
+the field and a function composed with the Frobenius map. The Frobenius map fixes the
+rational points, and for this reason such a combination can be made to vanish to high
+order at every other rational point while its degree remains small. A nonzero function
+has no more zeros than poles, counted with multiplicity, so the number of rational points
+times the order of vanishing is at most the degree. With an order of vanishing of about
+√                                                                 √
+   q, the count of rational points is at most q + 1 + (2g + 1) q. The argument yields
+this upper bound and nothing else. The matching lower bound is deduced afterward, by
+applying the upper bound to other curves.
+    The present proof has the same parts, as the table below records.
+    The analogy is Alpöge’s own. The note that accompanied the release [1] calls the
+argument a descendant of Stepanov’s. According to the note, the integers offer no evident
+notion of multiplicity, which would amount to differentiating whole numbers, and a theta
+lift between definite unitary groups plays the part of one order of multiplicity, so that a
+chain of lifts imitates vanishing to high order. For a sum
+                                                         √ over the von Mangoldt function
+of length X, the suggestion to take a chain of about X lifts came from Claude. The
+note presents that suggestion as the one line that should astonish fellow mathematicians.
+
+                              And yet, what else could it be?
+                                                            — Alpöge [1]
+
+   The analogy ends at the Frobenius map. A curve over a finite field has one Frobenius
+map, and the auxiliary function is built with it one time. Over Q every prime has its
+own Frobenius element. The present proof meets this difficulty
+                                                             √ in two ways. First, all
+of the Frobenius elements act on one finite set. Since E = Q( −d, ζ) is abelian over Q,
+the odd powers of the Frobenius element at a prime p that is inert in K and unramified
+in E, composed with complex conjugation, permute the infinite places of E, and these
+permutations are the passage from a place to its partner in Section 6. Second, the
+8                                        WILLIAM D. BANKS
+
+
+    Stepanov and Bombieri                     The present proof
+    The auxiliary function                    The lattice of target forms, with integrality
+                                              tested after a chain of theta lifts (Section 5)
+    The order of vanishing at a rational      The number m of theta lifts in a chain
+    point
+    The Frobenius map, which fixes the        The Frobenius elements at the inert primes,
+    rational points                           which permute the infinite places of E
+                                              (Section 6)
+    One auxiliary function for the one        A twist ξ ȷ for each pair ȷ (Proposition 4.1)
+    Frobenius map
+    The degree of a divisor; zeros            The covolume of a family of forms; size against
+    against poles                             divisibility, by the product formula (Section 4)
+    The auxiliary function is not zero        The lifts of integral forms are long, and the
+                                              short forms span (Theorem C and Theorem B)
+    An upper bound for the number of          An upper bound for Rq0 (x), and no lower bound
+    points, and no lower bound                (Theorem 1.2)
+                                   √          √          √
+    The order of vanishing is about q           x ⩽ m ⩽ 2 x (Table 1)
+
+
+auxiliary data are allowed to depend on the prime. In Definition 1 the multiplier H is a
+single number, whereas yȷ may vary with the pair ȷ, and in Proposition 4.1 the twist ξ ȷ
+is chosen for each pair ȷ separately. The Lean source supplies its twists in the same way,
+as a family (ξ ȷ )ȷ∈J in which the modulus of ξ ȷ is prime to the prime of ȷ (§7.3). We do
+not know whether the twist must vary.
+
+2.3. Rank one: a single derivative. This subsection is heuristic. The mechanism is
+shown with one elliptic curve, one function, and one derivative, and the toy fails in three
+ways, each of which accounts for a part of the actual argument.
+    Let C be an elliptic curve with complex multiplication by the ring of integers of K,
+given by a Weierstrass equation y 2 = 4x3 − g2 x − g3 with integral coefficients in a number
+field, and let
+                                          2℘(z)
+                                u(z) := − ′       = z + ···
+                                          ℘ (z)
+be the inverse of the formal logarithm of C , as a function of the analytic variable z. For
+an integer j ⩾ 1 put αj := u(j) (0). This is the derivative and not the Taylor coefficient.
+The number αj is a polynomial in g2 and g3 with rational coefficients, and two things
+can be said about it. The first concerns its size. The function u is meromorphic and
+has poles, so its Taylor series has a finite radius of convergence, and Cauchy’s inequality
+gives
+                                 2 log |αj | ⩽ 2 log j! + O(j).                       (2.1)
+The conjugates of αj are the corresponding derivatives for the finitely many conjugate
+curves, and they satisfy the same bound.
+   The second concerns its divisibility. At a prime p ⩾ 5 the number αj is integral, and
+at a prime that splits in K no more can be said in general. At a prime p ⩾ 5 of good
+reduction that is inert in K the curve is supersingular, its formal group is a Lubin–Tate
+group of height two, and the coefficient of z j in u has valuation at least −(j − 1)/(p2 − 1).
+                                THE ALPÖGE–CLAUDE PROOF                                      9
+
+Multiplication by j! then shows that αj is divisible by a power of p whose exponent is
+                       j p−1 + p−3 + p−5 + · · · − O(log j/ log p);
+                                                
+
+see [12, §I.3].       Divisibility of this kind was discovered by Katz [15] for the
+Bernoulli–Hurwitz numbers, which come from the expansion of ℘.
+   Suppose that αj ̸= 0. The product formula, in the form proved after Definition 1,
+sets the divisibility of a nonzero algebraic number against its size. If αj is divisible by
+pep at every place above p, for every prime p, then the sum of the numbers 2ep log p is
+at most the largest of the numbers 2 log |σ(αj )| with σ ∈ Aut(C). By (2.1) the latter
+is at most 2 log j! + O(j). On the other side, an inert prime p contributes 2 log p times
+j(p−1 + p−3 + · · · ) to leading order, which is j times the sum of 2 log p/n over the odd
+powers n of p. Since Λ(n)(1 − χd (n)) equals 2 log p at the odd powers of an inert prime p
+and vanishes at its even powers and at powers of the split primes, the comparison reads
+                                                          
+                                        X Λ(n) 1 − χd (n)
+                 if αj ̸= 0, then     j                     ⩽ 2 log j! + Ej .         (2.2)
+                                        n⩽j
+                                                   n
+Here, Ej collects what the leading terms omit, namely the term O(j) of (2.1), the shortfall
+of each exponent from its leading term, and the primes 2, 3, and d, at which neither
+statement on divisibility applies. The shortfall at each inert prime p ⩽ j is O(log j/ log p).
+Suppose further that the primes 2 and 3 cost at most O(j). Then Ej = O(j), and since
+log j! = j log j + O(j), division of (2.2) by j gives
+                                                
+                           X Λ(n) 1 − χd (n)
+                                                  ⩽ 2 log j + O(1).
+                           n⩽j
+                                        n
+This is an upper bound for a sum over inert primes, obtained from two facts about a
+single number.
+    The toy fails in three ways. First, the bound is too large by a factor of two, since by
+the theorem of Mertens the sum is in fact log j + O(1). The divisibility of αj accounts
+for half of its size. A reduced theta function F , as in [4, Example 1.9], grows like a
+Gaussian, so that |F (j) (0)|2 has the size of j! and not of (j!)2 , but in one variable such a
+function loses the divisibility. According to [4, §4], the radius of convergence of its Taylor
+series at an inert prime corresponds to the exponent j(p−2 + p−4 + · · · ) only. According
+to [12, §I.3–I.4], the theta functions of several variables in the proof have the small size
+and the full divisibility at once (Section 6).
+    Second, nothing is known about the vanishing of αj , and the product formula says
+nothing about the number zero. The proof replaces the number by a lattice and
+nonvanishing by a covolume (§2.1, Section 4), and the place of the hypothesis αj ̸= 0 is
+taken by a theorem, namely Theorem C.
+    Third, even with the two sides matched the bound would save nothing, since the
+remainder of the prime sum enters (2.2) multiplied by j and the error Ej is of the same
+order. The proof removes the loss in the exponents by weights. A derivative of order j
+is set against a weight κ at a partner place, and the exponent j/pe becomes (j/pe − κ)+
+(Section 6). A saving then requires a quantity that multiplies the remainder and not the
+errors, and in the proof that quantity is the number m of theta lifts in a chain (Section 9).
+
+                           3. The analytic reduction
+  We begin with the passage from Theorem 1.2 to Theorem 1.1. In this section q is a
+positive integer and d is an odd prime not dividing q.
+10                                   WILLIAM D. BANKS
+
+3.1. The transform of the remainder. For a Dirichlet character ψ modulo q, let
+L∗ (s, ψ) denote the function L(s, ψ), multiplied by s − 1 if ψ is principal, so that
+L∗ (s, ψ) is entire in all cases. Since d ∤ q, no character ψχd is principal. By the
+orthogonality of characters, the indicator of the class n ≡ 1 mod q is the mean of ψ(n)
+over the characters ψ modulo q, and −L′ /L(s, ψ) is the Dirichlet series attached to Λψ.
+Consequently
+                     X λq (n)          s
+                                =             + Gq (s)    (Re s > 1),               (3.1)
+                      n⩾1
+                           ns     φ(q)(s − 1)
+where                              X  ′
+                                                                L′∗
+                                                                           
+                            1          L           ∗
+                                                                       
+                 Gq (s) :=                           (s, ψχd ) − (s, ψ) − 1 .
+                           φ(q)     ψ mod q
+                                                  L∗            L∗
+By Perron’s formula, the sum in (1.2) is obtained by integrating the series (3.1) at s + 1
+against the kernel xs /(s(s + 1)). With the polar term written as s/(s − 1), the residue
+at s = 0 is exactly log x/φ(q) + Gq (1), and therefore
+                                         cq = Gq (1).
+   For a complex number ρ, let n(ρ) be the sum over ψ modulo q of the orders of vanishing
+of L∗ (s, ψ) at ρ, and let ñ(ρ) be the corresponding sum for the twists L∗ (s, ψχd ).
+
+Lemma 3.1. Suppose that d ≡ 7 mod 8. Then the function
+                                     Z ∞
+                           Fq (s) :=     Rq (ev ) e(1−s)v dv
+                                              0
+
+has a meromorphic continuation to the half-plane Re s > 0 with at most simple poles.
+The continuation is regular at s = 1, and at every point ρ ̸= 1 its residue is
+                                         n(ρ) − ñ(ρ)
+                                                       .
+                                        φ(q) ρ (1 − ρ)
+
+   This is isPolar_primeRemainder. The proof is a partial summation applied to (3.1),
+as in [9, Ch. 17–19]. At a point ρ ̸= 1 the function Gq has at most a simple pole, with
+residue (ñ(ρ) − n(ρ))/φ(q), and the transform turns this residue into that of Fq . The
+point of the lemma is the sign. The zeros of the functions L(s, ψ) contribute to the
+residues of Fq with one sign, and the zeros of the quadratic twists L(s, ψχd )
+contribute with the other.
+
+3.2. The one-sided criterion.
+
+Proposition 3.2 (One-sided criterion). Let q0 be a positive multiple of 8, let d0 be an
+integer coprime to q0 and congruent to 7 modulo 8, and let β > 21 . Suppose that for each
+prime d ≡ d0 mod q0 there is a number A, which may depend on d, such that
+                     Rq0 (x) ⩽ A xβ−1             for all sufficiently large x.
+Then, for every character ψ modulo q0 ,
+                     L(ρ, ψ) ̸= 0       whenever ρ ̸= 1 and Re ρ > β.
+
+   This is LFunction_ne_zero_of_primeRemainder_le. Statements of this kind go
+back to Landau [18]; see also [24, §15.1] and [36]. In the literature they carry the
+hypothesis that the relevant L-functions have no real zeros in (β, 1). Here there is no
+                                   THE ALPÖGE–CLAUDE PROOF                                           11
+
+such hypothesis, and the bound is required instead for every prime d in a residue class.
+The configuration used in the Lean proof is shown in Figure 2.
+
+
+                                                    ρ
+
+                                                                 no zeros of
+                                                                 L∗ (s, ψχd )
+                                                                                 Re s
+                      0                                      1
+                                                                 residue ⩾ 0
+
+
+
+
+                               Re s = 12       Re s = β
+
+       Figure 2. The configuration in the proof of Proposition 3.2, for a point ρ with Re ρ > β.
+       The prime d is chosen so that no twist L∗ (s, ψχd ) vanishes in the shaded region, in which
+       Re s ⩾ β and the imaginary part of s is at most that of ρ in absolute value. In the
+       interior of that region the residue of Fq0 at s is n(s)/(φ(q0 )s(1−s)), which is nonnegative
+       at every real s > β. Landau’s lemma then gives n(ρ) = 0.
+
+
+Sketch of proof. Let ρ ̸= 1 with Re ρ > β. The zeros of the functions L(s, ψ) do
+not depend on d, but those of the twists L(s, ψχd ) do. The Lean source proves
+a weak zero-density estimate for quadratic twists, by means of theta series and the
+Pólya–Vinogradov inequality (compare Jutila [14] and Heath-Brown [13]), and deduces
+from it and Dirichlet’s theorem a prime d ≡ d0 mod q0 for which no twist L(s, ψχd )
+vanishes in the shaded region of Figure 2. For this prime, Lemma 3.1 shows that the
+residue of Fq0 at every real s > β is n(s)/(φ(q0 )s(1 − s)), which is nonnegative, since
+n(s) = 0 for s ⩾ 1. Now consider
+                                    Z ∞
+                    A
+                                        A e(β−1)v − Rq0 (ev ) e(1−s)v dv.
+                                                             
+                        − Fq0 (s) =
+                   s−β               0
+The integrand is nonnegative for large v, so by Landau’s lemma [24, Lemma 15.1] the
+abscissa of convergence of the integral is a singularity of the left side, and a pole of
+Fq0 there would have a negative residue. Hence the integral converges for Re s > β,
+the function Fq0 is regular in that half-plane, and Lemma 3.1 gives n(ρ) = ñ(ρ). Since
+ñ(ρ) = 0 by the choice of d, we conclude that n(ρ) = 0.                              □
+Proof of Theorem 1.1 from Theorem 1.2. Let χ be a Dirichlet character modulo N . We
+show first that L(s, χ) ̸= 0 whenever Re s > 21 and s ̸= 1. Let q0 be a common multiple
+of N and 18480, and let ψ be the character modulo q0 induced by χ. Then
+                                              Y
+                                                 1 − χ(p)p−s ,
+                                                             
+                            L(s, ψ) = L(s, χ)
+                                                    p | q0
+
+and the finite product does not vanish for Re s > 0, so it suffices to treat ψ. Put
+d0 := q0 /2 − 1. As 16 divides q0 , we have gcd(d0 , q0 ) = 1 and d0 ≡ 7 mod 8. For each
+prime d ≡ d0 mod q0 , Theorem 1.2 gives the hypothesis of Proposition 3.2 with β := 12 +ε,
+for fixed ε > 0. Hence L(s, ψ) ̸= 0 whenever Re s > 12 + ε and s ̸= 1, with ε arbitrary.
+   To finish, let ρ be a zero of L(s, χ) in the strip 0 < Re s < 1, and let χ∗ be the primitive
+character that induces χ. Then ρ is a zero of L(s, χ∗ ), and 1 − ρ is a zero of L(s, χ∗ )
+12                                     WILLIAM D. BANKS
+
+by the functional equation. By the first step, neither has real part greater than 12 , and
+therefore Re ρ = 12 .                                                                    □
+
+                      4. Heights and twisted lattices
+   The comparison at the heart of the proof is an instance of a familiar principle, namely,
+a nonzero algebraic number cannot be small at the infinite places and highly
+divisible at the finite ones. The OpenAI proof of the nonexistence of Landau–Siegel
+zeros uses a similar idea; see [3]. Determinants are bounded in this way in transcendence
+theory [19] and in Arakelov geometry [8], and the argument of Stepanov and Bombieri [7]
+for curves over finite fields has the same shape (§2.2). The Lean source sets up a small
+formalism for this purpose, which we now describe. The one unusual feature of this
+formalism is that the auxiliary data may change from prime to prime.
+4.1. Heights. Fix once and for all, for every prime p, an algebraic closure Qp of the
+field Qp of p-adic numbers. Let vp be the valuation of Qp normalized by vp (p) = 1, and
+let                                 
+                             Op := x ∈ Qp vp (x) ⩾ 0
+be the ring of integers of Qp . Note that vp takes its values in Q and not in Z.
+   Let J be the set of pairs ȷ = (p, ȷp ) consisting of a prime p and a field isomorphism
+                                               ∼
+                                               =
+                                       ȷp : C −−−−→ Qp .                                (4.1)
+The prime p is called the prime of ȷ, and we write ȷ | p. Isomorphisms (4.1) exist, since C
+and Qp are algebraically closed fields of characteristic zero with the same cardinality [33],
+but their existence relies on the Axiom of Choice, and none of them is canonical. They
+serve one purpose, which is to reach, for every number field at once, all of the places
+above p.
+   To make this precise, let F ⊂ C be a number field, and let ȷ | p. The restriction of ȷp
+to F is an embedding of F in Qp , hence it determines a place of F above p. The completion
+of F at that place is the subfield Fȷ of Qp generated by Qp and ȷp (F). Since the restriction
+of vp to the finite extension Fȷ of Qp is the unique extension of the valuation of Qp , the
+ring of integers Oȷ of Fȷ is
+                                         Oȷ = Fȷ ∩ Op .                                 (4.2)
+Every place of F above p arises in this manner, since every embedding of F in Qp is
+the restriction of some ȷp . Similarly, every embedding of F in C is the restriction of
+an automorphism of C, hence every archimedean place of F is determined by some σ ∈
+Aut(C). The situation is summarized by the diagrams
+                         ȷp                                      σ
+                C         ∼           Qp               C         ∼         C
+                          =                                      =
+
+
+                              ȷp |F                                  σ|F
+                 F                                     F
+in which the vertical arrows are inclusions and each diagonal arrow is the restriction to F
+of the isomorphism above it. Thus, for an algebraic number z, a condition imposed at
+every ȷ | p is a condition at every place of Q(z) above p, and a condition imposed at
+every automorphism of C is a condition at every archimedean place of Q(z).
+                                 THE ALPÖGE–CLAUDE PROOF                                      13
+
+Definition 1. Let y = (yȷ )ȷ∈J be a family of complex numbers, and let c ∈ R. The
+family y is said to have height at most c if there exist a complex number H ̸= 0, a real
+number h∞ , and a real number hp ⩾ 0 for each prime p, such that
+                              log |σ(H)| ⩽ h∞         (σ ∈ Aut(C)),                         (4.3)
+                            vp (ȷp (Hyȷ )) ⩾ −hp      (ȷ | p),                              (4.4)
+and for every finite set S of primes, we have
+                                        X
+                                  h∞ +     hp log p ⩽ c.
+                                            p∈S
+
+   The multiplier H does not depend on ȷ, whereas yȷ might. Heights add under products,
+and they may be negative. A basic fact is that if the constant family (1)ȷ∈J has height at
+most c, then c ⩾ 0. This is HeightLe.nonneg_of_one. To see why, let H, h∞ , and hp
+be as in Definition 1. The bound (4.4) at a single prime forces H to be algebraic, since
+the images of a transcendental number under the isomorphisms ȷp are unbounded. Let
+D be the degree of H, and let N be the norm of H from Q(H) to Q. Then N is a nonzero
+rational number, and it is the product of the D conjugates of H, each of which is σ(H) for
+some σ ∈ Aut(C). Hence (4.3) gives log |N | ⩽ Dh∞ . Moreover, if ȷ | p and σ ∈ Aut(C),
+then the pair (p, ȷp ◦ σ) again lies in J , so (4.4) (with yȷ = 1) applies to every conjugate
+of H. Since N is rational, this gives vp (N ) ⩾ −Dhp for every prime p. Let P S be the finite
+set of primes p for which vp (N ) ̸= 0. By the product formula, log |N | = p∈S vp (N ) log p,
+and we obtain
+                              X                            X          
+               0 = log |N | −      vp (N ) log p ⩽ D h∞ +      hp log p ⩽ Dc,
+                               p∈S                           p∈S
+
+and therefore c ⩾ 0.
+
+4.2. Twisted lattices. A complex number z is said to be integral at ȷ if ȷp (z) ∈ Op ,
+that is, if vp (ȷp (z)) ⩾ 0. We write
+                                      C◦ȷ := ȷ−1
+                                                    
+                                              p  Op
+for the ring of complex numbers that are integral at ȷ. Here and below, the mark ◦ with a
+subscript ȷ denotes a set of elements that are integral at ȷ. By (4.2), if z lies in a number
+field F ⊂ C, then z is integral at ȷ if and only if ȷp (z) lies in the ring of integers Oȷ of Fȷ .
+More generally, a matrix over C is said to be integral at ȷ if all of its entries have this
+property.
+    Let V be a finite-dimensional complex vector space. A twisted lattice on V consists
+of the following data:
+     (i) a set T , whose elements are called twists, together with a distinguished element
+         1 ∈ T called the trivial twist;
+    (ii) for every ξ ∈ T , an inner product space Wξ and a linear map Θξ : V → Wξ ;
+   (iii) for every ξ ∈ T and ȷ ∈ J , a C◦ȷ -submodule Wξ,ȷ   ◦
+                                                                of Wξ , whose elements are said
+         to be integral at ȷ;
+    (iv) for every prime p, a subset Tp ⊂ T , whose elements are the twists allowed at p;
+     (v) a linear map w 7→ (w1 , . . . , wN ) from W1 to CN , whose entries are called
+         coordinates, together with a positive definite matrix (gij ) over Q such that
+                                      X
+                           ⟨w, w′ ⟩ =    wi gij wj′     (w, w′ ∈ W1 ).                      (4.5)
+                                      i,j
+14                                   WILLIAM D. BANKS
+
+These data are subject to one condition. For ȷ = (p, ȷp ), let the conjugate pair ȷ be
+the pair consisting of p together with the isomorphism z 7→ ȷp (z). If ξ ∈ Tp and ȷ | p,
+then the condition is
+                         ⟨w, w′ ⟩ ∈ C◦ȷ          ◦
+                                                   , w′ ∈ Wξ,ȷ
+                                                             ◦
+                                                               
+                                          w ∈ Wξ,ȷ              .
+     For ȷ | p, we put
+                                            \
+                                   Vȷ◦ :=          Θ−1  ◦
+                                                            
+                                                    ξ  Wξ,ȷ  .
+                                            ξ∈Tp
+
+A vector v ∈ V is said to be integral at ȷ if it lies in Vȷ◦ , that is, if Θξ (v) is integral
+at ȷ for every twist ξ ∈ Tp . Thus integrality at ȷ is tested with all of the twists
+allowed at the prime of ȷ. Sizes, by contrast, are always measured with the
+trivial twist, that is, by means of the map Θ1 .
+
+   For vectors w1 , . . . , wn in an inner product space, the Gram determinant is the
+determinant of the matrix (⟨wi , wj ⟩)i,j ; it is a nonnegative real number, the squared
+volume of the parallelepiped spanned by the wi , and it vanishes if and only if the wi
+are linearly dependent. We equip CN with the inner product whose matrix is (gij )
+as in (4.5). For w ∈ W1 and σ ∈ Aut(C), the conjugate of w by σ is the vector
+σw := (σ(w1 ), . . . , σ(wN )) of CN .
+   Let y = (y1 , . . . , yn ) be a family of vectors in V .
+    (i) The family y has covolume at most c if, for every σ ∈ Aut(C), the Gram
+        determinant of the conjugates σΘ1 (y1 ), . . . , σΘ1 (yn ) is at most ec .
+   (ii) P
+        The family y has index at most δ if there are real numbers δp ⩾ 0 with
+          p δp log p ⩽ δ such that, for every ȷ | p, some matrix u that is integral at ȷ
+        and satisfies vp (ȷp (det u)) ⩽ δp takes y to a family of vectors integral at ȷ.
+From this point on, V carries an inner product, and we put
+                                    Z(ξ) := det(Θ∗ξ Θξ ).
+This is the Gram determinant of the images under Θξ of an orthonormal basis of V .
+
+   The proposition below is a lower bound for covolumes, and its content is clearest in
+a special case. Suppose that y is a basis of V of covolume at most c whose members
+are integral at every ȷ, and let A be its matrix in an orthonormal basis of V . For every
+twist ξ, the Gram determinant of Θξ (y) is Z(ξ) | det A|2 , in which the second factor
+belongs to the family and the first to the map. Every twist allowed at the prime of ȷ is
+a witness to integrality, since for such a twist the number Z(ξ) | det A|2 is integral at ȷ.
+Sizes, however, are measured with the trivial twist, and
+                                              Z(1)
+                           Z(1) | det A|2 =        · Z(ξ) | det A|2 .
+                                              Z(ξ)
+If the trivial twist is allowed at every prime and one takes ξ = 1 for every ȷ, then the
+ratio is one, and the product formula gives only c ⩾ 0, as in the model of §2.1. Suppose
+instead that log |σ(Z(1))| ⩾ µ for every σ ∈ Aut(C), and that each ȷ | p has an allowed
+twist ξ ȷ with
+                                                   
+                                    vp ȷp (Z(ξ ȷ )) ⩽ hp ,
+                                                                                   −1
+                                                     P
+where the numbers hp ⩾ 0 have a finite sum             p hp log p. Taking H = Z(1)    in
+Definition 1, one sees that the ratios Z(1)/Z(ξ ȷ ) form a family of height at most
+                                     THE ALPÖGE–CLAUDE PROOF                                                   15
+       P
+b3 =     p hp log p − µ, and the bound becomes
+                                                     X
+                                          c⩾µ−              hp log p.
+                                                      p
+
+Figure 3 displays this bound as a ledger. The inequality is useful when b3 is negative,
+that is, when the untwisted determinant is larger than the twisted ones are divisible.
+The covolume is at least the size of the untwisted determinant minus the
+divisibility of the twisted ones. The ratios vary with ȷ and are not the images of
+a single number, which is the reason that Definition 1 admits families. The general
+statement of Proposition 4.1 carries two corrections. A family that is integral only up to
+index δ is charged 2δ, since a Gram determinant is quadratic, and a family that is not a
+basis is completed by auxiliary vectors zj at a cost of b1 + b2 each.
+
+                    µ, the size of the untwisted determinant Z(1) at every conjugate
+                          P
+     ∞        c ⩾ µ−         p hp log p           h2 log 2         h3 log 3    h5 log 5    h7 log 7       ···
+
+   With ξ ȷ = 1 for every ȷ, the blocks cover      2 ξȷ            3 ξȷ         5 ξȷ       7 ξȷ           ···
+   the whole bar, by the product formula.                 divisibility, with a twist ξ ȷ for each ȷ | p
+                                          P
+         Figure 3. The bound c ⩾ µ − p hp log p as a ledger (schematic). The infinite places
+         pay in the size of the untwisted determinant, each prime withdraws the divisibility of a
+         determinant twisted for that prime, and the covolume is at least what remains.
+
+
+Proposition 4.1 (A twist for each prime). Let y1 , . . . , yn , z1 , . . . , zñ be a basis of V , and
+suppose that Θ1 is injective. For each ȷ ∈ J , let ξ ȷ be a twist allowed at the prime of ȷ
+with Z(ξ ȷ ) ̸= 0, and let γȷ be a nonzero complex number. Suppose that:
+    (i) the family y has covolume at most c and index at most δ;
+   (ii) each vector γȷ Θξȷ (zj ) is integral at ȷ and at the conjugate pair ȷ;
+  (iii) the squared norm of every conjugate of each vector Θ1 (zj ) is at most eb1 ;
+   (iv) the families (|γȷ |−2 )ȷ∈J and (Z(1)/Z(ξ ȷ ))ȷ∈J have heights at most b2 and b3 ,
+        respectively.
+Then
+                                  c + 2δ + ñ(b1 + b2 ) + b3 ⩾ 0.
+
+   This is TwistedLattice.covolume_add_index_nonneg.
+Proof. Write x = (y1 , . . . , yn , z1 , . . . , zñ ) and z = (z1 , . . . , zñ ), and let G(ξ) be the Gram
+determinant of the images of x under Θξ . If A is the matrix of x in an orthonormal basis
+of V , then
+                                                                        Z(ξ ȷ )       G(ξ ȷ )
+                   G(ξ) = Z(ξ) | det A|2 ,                 hence                   =                     (4.6)
+                                                                         Z(1)         G(1)
+for every ȷ. Here G(1) ̸= 0, since Θ1 is injective.
+   The rest of the argument is the model of §2.1, applied to the number G(1). In the
+model, Hadamard’s inequality bounds a Gram determinant from above, and membership
+in a lattice bounds it from below. Here Hadamard’s inequality bounds G(1) at the infinite
+places, integrality bounds the twisted determinants G(ξ ȷ ) at the finite places, and the
+two are compared through (4.6). The fact that a nonzero integer has absolute value at
+least one is replaced by the fact proved after Definition 1.
+16                                    WILLIAM D. BANKS
+
+The infinite places. By Hadamard’s inequality and hypothesis (iii), the Gram
+determinant of every conjugate of Θ1 (z) is at most eñb1 , that is, the family z has covolume
+at most ñb1 . By Fischer’s inequality, the Gram determinant of a union of two families is
+at most the product of their Gram determinants, so x has covolume at most c + ñb1 .
+   Let σ ∈ Aut(C). An automorphism of C need not commute with complex conjugation,
+so we let σ ♮ be the automorphism a 7→ σ(a), for which we also have σ(a) = σ ♮ (a). Since
+the numbers gij are rational, (4.5) gives
+                        σ ⟨w, w′ ⟩ = ⟨σ ♮ w, σw′ ⟩    (w, w′ ∈ W1 ).
+                                  
+
+Thus σ(G(1)) is the determinant of the pairings of the family σ ♮ Θ1 (x) with the family
+σΘ1 (x). By the Cauchy–Schwarz inequality in the exterior power, its absolute value is
+at most the geometric mean of the Gram determinants of these two families. Hence
+                        log |σ(G(1))| ⩽ c + ñb1       (σ ∈ Aut(C)).                    (4.7)
+
+The finite places. The vectors of a lattice have integral inner products, so their Gram
+determinant is integral, and a family that is brought into the lattice by a matrix of
+determinant D has a Gram determinant with denominator at most |D|2 . The present
+step is this observation, with three changes. Integrality is tested at one pair ȷ at a
+time and after the lift Θξȷ , so the determinant in question is G(ξ ȷ ). The inner product
+conjugates its first argument, so the vectors in that argument must be integral at ȷ, and
+they are brought into the lattice by a second matrix. Finally, the vectors zj become
+integral only after multiplication by γȷ .
+   Let ȷ | p, and put ξ = ξ ȷ P
+                              and γ = γȷ . Since ȷ also lies above p, hypothesis (i) supplies
+real numbers δp ⩾ 0 with p δp log p ⩽ δ, a matrix u integral at ȷ, and a matrix u′
+integral at ȷ, such that
+                                                               
+                        vp ȷp (det u) ⩽ δp ,     vp ȷp (det u′ ) ⩽ δp ,
+and such that u takes y into Vȷ◦ and u′ takes y into Vȷ◦ . As ξ is allowed at p, the map Θξ
+carries Vȷ◦ into Wξ,ȷ
+                   ◦
+                       and Vȷ◦ into Wξ,ȷ
+                                       ◦
+                                         . Let U and U ′ be the block diagonal matrices with
+                       ′
+blocks u, γIñ and u , γIñ , respectively. By hypothesis (ii), the matrix U takes Θξ (x)
+                  ◦
+to a family in Wξ,ȷ  , and U ′ takes it to a family in Wξ,ȷ
+                                                          ◦
+                                                            . By the condition imposed on a
+twisted lattice, the pairings ⟨w, w ⟩ with w in the second family and w′ in the first are
+                                     ′
+
+integral at ȷ, and therefore so is their determinant, which is
+                         det U ′ G(ξ) det U = det u′ det u |γ|2ñ G(ξ).
+Consequently
+                          vp ȷp |γȷ |2ñ G(ξ ȷ ) ⩾ −2δp
+                                                
+                                                              (ȷ | p).                  (4.8)
+Conclusion. By (4.7), the constant family (G(1)−1 )ȷ∈J has height at most c + ñb1 , as
+one sees by taking H = G(1), h∞ = c + ñb1 , and hp = 0 in Definition 1. By (4.8),
+the family (|γȷ |2ñ G(ξ ȷ ))ȷ∈J has height at most 2δ, using Definition 1 again with H = 1,
+h∞ = 0, and hp = 2δp . By hypothesis (iv), the family (|γȷ |−2ñ )ȷ∈J has height at most
+ñb2 , and the family (Z(1)/Z(ξ ȷ ))ȷ∈J has height at most b3 . By (4.6), the product of these
+four families is the constant family 1, since
+                                                          Z(1)      G(ξ ȷ ) Z(1)
+                  G(1)−1 · |γȷ |2ñ G(ξ ȷ ) · |γȷ |−2ñ ·         =        ·     = 1.
+                                                          Z(ξ ȷ )   G(1) Z(ξ ȷ )
+Heights add under products, since the multipliers multiply and the bounds at each place
+add. Hence the constant family (1)ȷ∈J has height at most c + 2δ + ñ(b1 + b2 ) + b3 , and
+this number is nonnegative by the fact proved after Definition 1.                       □
+                                 THE ALPÖGE–CLAUDE PROOF                                        17
+
+   In §7.3 the proposition is applied to the lattice of target forms, with a twist ξ ȷ chosen
+for each pair ȷ. By (7.8), the number −b3 is then the main term of the lower bound in
+Theorem C, up to an error, and this main term is what remains of the bar in Figure 3.
+
+                                       5. The data
+   We now describe the objects to which Proposition 4.1 is applied. Everything is built
+from the parameters q0 and d together with a large integer x, the point at which Rq0 is
+to be bounded. The scales that occur are collected in Table 1.
+
+  Symbol       Role                                       Size
+  x            length of the prime sum                    tends to infinity
+  L := log b   unit of the errors                         xε ⩽ L ⩽ x ε + 1
+  b            weight at the b-places                     eL
+  x1           second cut-off                             ⌊exp(xε/6 )⌋
+                                                          √            √
+  m            number of lifts, a power of 2                x⩽m⩽2 x
+  r, k, t      ranks                                      x5 ⩽ r ⩽ 3x5 , k = r + 1 − m, t = 5r
+  T            number of a-places                         about x11
+  a            order of the derivative at the a-places    xb
+  M            product of the level primes p0 , p1        b20 ⩽ M ⩽ b22
+  N            level, a prime                             mL ⩽ log N ⩽ 30 mL
+                                                                 6             6
+               Table 1. The scales. They satisfy L 100 ⩽ x, x10 ⩽ x1 , and x10
+                                                                            1  ⩽ b.
+
+
+
+5.1. The field and its places. Let E := K(ζ), where ζ is a primitive root of unity of
+order q1 := q0 T , and T is the integer in Table 1. This integer is a power of 3 times a
+power of 2, so that q1 and q0 have the same prime divisors. In particular φ(q1 ) = T φ(q0 ),
+and every prime that divides q1 splits in K. The cyclotomic polynomial of order q1 is
+irreducible over K, so that Gal(E/K) ∼  = (Z/q1 Z)× , and E is a CM field that is abelian
+over Q. A fixed CM type identifies the set Φ of infinite places of E with the group
+(Z/q1 Z)× , and we put f := |Φ| = T φ(q0 ).
+   Two subsets of Φ are distinguished. The set Φa of a-places consists of the T places
+that are congruent to 1 modulo q0 . The set Φb of b-places is a certain subset of the
+places congruent to −1 modulo q0 for which
+                                       |Φa | ⩽ |Φb | log b.                                 (5.1)
+Each place τ carries a weight given by
+                                     (
+                                      b               if τ ∈ Φb ,
+                            κ(τ ) :=
+                                      a/x1            otherwise,
+where a := xb, and b and x1 are the scales in Table 1.
+   The set Φb is required to be sparse in the following sense. Recall that the places are
+elements of (Z/q1 Z)× . Let p ⩽ kt be a prime, let q˜1 be the largest divisor of q1 that is
+prime to p, and let 0 < i < j be exponents below a fixed bound. Then Φb contains no
+places σ, τ , ρ, distinct or not, such that
+                      τ ≡ ±pi σ mod q˜1       and        ρ ≡ ±pj σ mod q˜1 ,
+where the two signs are independent. Thus no b-place has two multiples by powers of
+one prime, with different exponents, among the b-places. This is Parameters.IsSparse.
+18                                      WILLIAM D. BANKS
+
+A sparse set can still be large enough for (5.1) to hold. According to the source, one is
+obtained by adapting the construction of Behrend [5], which yields large sets of integers
+with no three terms in an arithmetic progression.
+
+
+5.2. Spaces, forms, and lifts. All spaces are hermitian spaces over E.
+      (i) For 0 ⩽ j ⩽ m there is a definite space Xj of rank k + j(t + 1). The source
+          forms are algebraic modular forms, in the sense of Gross [11], on the unitary
+          group of X0 ; they have weight (a, 0, . . . , 0) at the a-places and weight (0, . . . , 0)
+          elsewhere.
+             We fix an integer π of E with ππ = N . At each prime of E dividing π, a cyclic
+          group of N − 1 scalings acts on the source forms, and a source form is ramified if
+          its mean under each of these groups is zero. This is Data.ramifiedSourceForms.
+     (ii) For 0 ⩽ j ⩽ m there is a space Yj of rank r + jt. For j < m the space Yj is the
+          sum of Xj and a space of rank m − 1 − j, which consists of hyperbolic planes and,
+          when j is even, a line of norm −N . In particular Ym−1 = Xm−1 , whereas Ym is
+          definite and lies in Xm . This is Data.gradingY.
+             The target forms are the automorphic forms on the unitary group of Y0 , of a
+          prescribed discrete series type, that have principal level at a set of chosen places
+          and are good in the following sense. The chosen places are half of the primes of E
+          above p0 and p1 . At a chosen place w with residue field Fw , Green’s characters
+          of GLr (Fw ) are named by labels, the monic squarefree polynomials of degree r
+          over Fw with nonzero constant term, and a family of labels, one at each chosen
+          place, has an idempotent that acts on the forms of principal level. We consider
+          the families in which no label has a root in its residue field whose order divides q2
+          (a fixed power of q0 d) and in which above each of p0 and p1 at least one label is
+          irreducible with a root that generates the multiplicative group of the extension
+          of degree r of its residue field. A form is good if it lies in the image of the sum
+          of the idempotents of these families. This is Data.goodForms. We call the space
+          of target forms the target, and we write dT for its dimension.
+   A twist is an automorphic character ξ of the unitary group of rank one, of weight 0,
+that is tamely ramified at every place of a finite set, its modulus, and unramified
+elsewhere. The modulus is disjoint from its complex conjugate, its places are prime
+to M N , and for the trivial twist it is empty. A twist is thus an anticyclotomic character
+of finite order. A twist is m-fold if each of its first m powers is ramified at every place
+of its modulus, and it is allowed at p if the norm of its modulus is prime to p.
+   Three maps connect these objects, and Figure 4 displays them.
+       (i) A Poincaré series map carries source forms to forms on Y0 . Composed with the
+           projection onto the good forms and suitably normalized, it gives a linear map p
+           from the
+                  Q space of ramified source forms to the space of target forms. We put
+           G := w GLr (Fw ), the product over the chosen places w. This finite group acts
+           on the forms on Y0 of principal level, and p comes with its translates sp by the
+           elements s of G.
+      (ii) For each m-fold twist ξ, a chain Θξ of m theta lifts Y0 → Y1 → · · · → Ym carries
+           target forms to algebraic modular forms on Ym .
+     (iii) Independently, a chain X0 → · · · → Xm of m theta lifts between definite spaces,
+           followed by restriction to Ym , carries source forms to forms on Ym . A composite
+           lift is a combination of such chains, which §7.1 makes precise.
+                                  THE ALPÖGE–CLAUDE PROOF                                         19
+
+
+                       rank k                                            rank k + m(t + 1)
+                                                m theta lifts
+        source forms    X0                 X1                   ···             Xm
+
+                       P                                                           restriction
+
+        target forms     Y0                Y1                   ···             Ym
+                       rank r                        Θξ                     rank r + mt
+
+       Figure 4. The two towers. An arrow denotes a map between spaces of forms on the
+       unitary groups of the hermitian spaces shown. The upper path, a chain of m theta lifts
+       between definite spaces followed by restriction, is the composite lift. The lower path is
+       the chain Θξ of m theta lifts, applied after the Poincaré series map P. By the seesaw
+       identity (7.2), the two paths agree on ramified source forms up to a nonzero constant.
+
+   For a pair of unitary groups the metaplectic cover splits, and the source
+fixes a splitting character as part of its data, so that every theta lift in this
+paper is a map between spaces of forms on the unitary groups themselves.
+   The target forms carry no evident integral structure of their own, and for this reason
+a target form is declared to be integral if its lifts are. Precisely, the target forms make
+up a twisted lattice in the sense of Section 4. The space V is the space of target forms
+on Y0 , and the set T consists of the m-fold twists, of which the trivial twist is one. For
+a twist ξ, the space Wξ is a space of algebraic modular forms on Ym whose level and
+character depend on ξ, and Θξ is the chain of m theta lifts. A form in Wξ is determined
+                                                                                         ◦
+by finitely many values, which lie in a Weyl module with integral coordinates, and Wξ,ȷ
+consists of the forms whose values are integral at ȷ. The coordinates of a form in W1 are
+those of its values, and (gij ) is the Gram matrix of the Weyl module. Thus Vȷ◦ is the set
+of target forms v such that Θξ (v) is integral at ȷ for every m-fold twist ξ allowed at the
+prime of ȷ. This is Data.targetLattice.
+
+                              6. Where the primes enter
+   This section explains where the function λq of (1.1) comes from. The toy of §2.3 had
+the right divisibility at the primes that are inert in K, but its derivatives were too large
+by a factor of two. The theta functions of the proof have the same divisibility and the
+right size. Their size is governed by a period, and it matches the divisibility down to the
+constant term.
+6.1. The size of a derivative. The size of a derivative of order j is measured in the
+Lean source by
+                                                             L′        2π
+       S∞ (j) := log j! + j log(M/Ω),       Ω := exp C0 − Re (1, χd ) ·        ,     (6.1)
+                                                               L           rdE
+where C0 is Euler’s constant and rdE is the root discriminant of E. This is Data.jetSize.
+The constant Ω is a period, evaluated by the formula of Chowla and Selberg [31]. Its
+shape is explained by a comparison with the constant c1 of (1.2). Since c1 = G1 (1) (see
+Section 3), we have
+                                       L′
+                                  c1 = (1, χd ) − C0 − 1,
+                                        L
+and Stirling’s formula gives
+                                                   M rdE
+                      S∞ (j) = j log j + c1 + j log       + O(log j).
+                                                      2π
+20                                   WILLIAM D. BANKS
+
+On the other side, (1.2) with q = 1 and x = j, multiplied by j, reads
+                       X          j                  
+                           λ1 (n)    − 1 = j log j + c1 + j R1 (j).
+                       n⩽j
+                                   n
+The sum on the left has the shape of the divisibility of a derivative of order j, as the
+next subsection shows. Size and divisibility therefore agree in the main term and in
+the constant, which is exactly where the toy of §2.3 fell short. What survives of the
+comparison is a remainder of the shape (1.2), and the product formula bounds that
+remainder from one side.
+6.2. Partners and couplings. The toy of §2.3 used one function of one variable. The
+forms of the proof are built from theta functions of several variables z(τ,i) , with one block
+of variables for each infinite place τ of E, and a theta lift differentiates such a function
+to a prescribed extent at each place. In the source the block at τ is a matrix, the extent
+is recorded by a Young diagram, and the derivative is taken along a product of minors.
+For orientation, the reader may think of an order of differentiation at each place. The
+statements below are from the source; the explanations of why they hold are ours, and
+they are heuristic.
+The partner of a place. Let p be a prime that is inert in K, and let e ⩾ 1 be odd.
+Recall that the places are the elements of (Z/q1 Z)× . The partner of a place τ at pe is
+the place −pe τ . A place and its partner are tied together by a congruence. For every
+integer α of E, we have
+                                     e
+                               τ (α)p ≡ (−pe τ )(α) mod p.
+In words, raising a number to the power pe at the place τ has the same effect modulo p
+                                                                          e
+as taking its complex conjugate at the partner. Indeed, both sides are ζ p τ when√α = ζ,
+and the Frobenius element of an inert prime, raised to an odd power, acts on −d as
+complex conjugation
+          √          does. The prime d is treated in the same way, with every exponent e
+and with −d in the role of p, and we leave it aside.
+The normal form. Let F be one of the theta functions of the proof, suitably normalized,
+and read its Taylor coefficients at the origin in an extension of Qp . The source proves
+that, for a suitable element ϖ of this extension with vp (ϖ) = 1/(p2 − 1), one has
+                                           p+1 X X                 
+                                            ϖ                    pℓ
+                       F (ϖz) = W (z) exp                  βe,ℓ Γe ,               (6.2)
+                                              p e odd ℓ⩾0
+where the series W and the numbers βe,ℓ are integral, and
+                                    X pe
+                              Γe :=      z(τ,i) z(−pe τ, i)
+                                          τ, i
+
+is the coupling of the places with their partners at pe . This is Parameters.exists_
+hasNormalForm_jetSeries. The normal form separates a gain from a loss. The factor
+W carries the gain, which is the full divisibility of the toy, and the exponential carries the
+loss. Two computations make this precise. For the first, suppose that the exponential
+were absent, so that F (ϖz) = W (z). A coefficient of F of degree B is then ϖ−B times
+a coefficient of W , which is integral, and a derivative of order B at the origin is such a
+coefficient times a product of factorials. By Legendre’s formula, vp (n!) equals n/(p − 1)
+up to a term of logarithmic size, and up to such a term the valuation of the derivative is
+therefore at least
+                        1          1 
+                                          = B p−1 + p−3 + p−5 + · · · .
+                                                                        
+                     B         − 2
+                        p−1 p −1
+                                THE ALPÖGE–CLAUDE PROOF                                     21
+
+This is the divisibility of the toy. For the second computation, which measures the loss,
+the coefficient of un in exp(νu) is ν n /n!. By Legendre’s formula again, its valuation is
+                      1                                                            1
+at least n(vp (ν) − p−1  ), so the series has integral coefficients when vp (ν) ⩾ p−1 . The
+                                        1
+constant ν = ϖp+1 /p has valuation p−1 − 1, which is one unit short, and then ν n /n! has
+valuation at least −n. Each occurrence of a coupling in a Taylor coefficient therefore
+costs at most one power of p.
+The cap. Consider a place τ and its partner τ̃ = −pe τ , with one variable at each,
+say z at τ and w at τ̃ , and take j derivatives in z and ȷ̃ derivatives in w. The coupling
+                               e
+contributes the monomial z p w, and the monomial z j wȷ̃ contains it at most min{j/pe , ȷ̃}
+times. In this sense a coupling ties pe derivatives at a place to a single derivative at its
+partner. Of the amount j/pe that the exponent e contributes to the divisibility above,
+at most min{j/pe , ȷ̃} is lost, and since u − min{u, u′ } = (u − u′ )+ , what survives is
+                                          j        
+                                                − ȷ̃ .                                    (6.3)
+                                            pe        +
+
+The loss from pe at a place is capped by the number of derivatives at its partner. If few
+derivatives are taken at the partner, then almost all of the gain survives, and if many are
+taken, then none does. The same count accounts for the failure of one variable in §2.3.
+A place that is its own partner is coupled to itself through the monomial z p+1 , which z j
+contains j/(p + 1) times. The rate that survives is the rate quoted there from [4], namely
+                           p        1           1
+                                 −       =            = p−2 + p−4 + · · · .
+                        p2 − 1 p + 1         p2 − 1
+   To a family of diagrams and a prime p, the source attaches a number, the predicted
+divisibility. For a series with the normal form (6.2), every derivative along a product of
+minors has valuation at least this number, up to an error that is logarithmic in the order
+of the derivative. This is Parameters.norm_jet_minorProd_le_of_hasNormalForm.
+A place τ whose diagram has j columns of height one adds to this number the sum
+                                        X j             
+                                                 e
+                                                   − ȷ̃e     ,
+                                       e odd
+                                               p           +
+
+where ȷ̃e is the number of columns at the partner −pe τ . Each term is a number of the
+form (6.3). According to the source, the proof does not count monomials. A linear change
+of the directions of differentiation makes every coupling divisible by p; the price is paid
+at the place or at its partner, whichever is cheaper, and the minimum arises in this way.
+6.3. The prime sum and its two cut-offs. According to the source, the number of
+columns of height greater than one at a place τ , in the forms of the proof, is the weight
+κ(τ ) of Section 5, up to a small error, and an a-place has a further columns of height
+one. The cap at a partner is the number of all of its columns. When the partner −pe τ is
+not an a-place, the term that one expects from pe in a derivative of order j at the place τ
+is therefore (j/pe − κ(−pe τ ))+ . When the partner is an a-place the cap is larger. If τ is
+an a-place as well, then the pair (τ, e) is a collision in the sense of §7.1. The sum below
+is defined with the weight in every term. Sizes are logarithms of squared norms, so an
+exponent of p is weighted by 2 log p, as in (2.2). Since Λ(n)(1 − χd (n)) equals 2 log p at
+the odd powers of an inert prime p and equals log d at the powers of d, the sum over all
+primes is the prime sum
+                                    X                    j          
+                    Sfin (j, τ ) :=     Λ(n) 1 − χd (n)      − κ(−nτ ) .               (6.4)
+                                    n⩽a
+                                                           n            +
+22                                                        WILLIAM D. BANKS
+
+Here −nτ is the product of τ with the class of −n modulo q1 . Every prime that divides q1
+splits in K, so an integer n that is not prime to q1 has coefficient zero, and for such n we
+read −nτ as τ . The prime sum is a definition. The divisibility that the source proves for
+the composite lift falls short of it by the losses described in §7.1.
+
+      1    the partner of a place                                  2   subtracting the cap κ(−nτ ) truncates the sum
+                                        −nτ ∈ Φb
+                                        weight κ = b                       a/n
+                                                                                      partner in Φb , cut off at x
+                                                                                      (a/n − b)+ = b (x/n − 1)+
+                                     dq
+                                        0
+                                 o
+                         1m                                                                any other partner, cut off at x1
+          τ         n≡
+                                                                                           (a/n − a/x1 )+ = a (1/n − 1/x1 )+
+     in Φa          an                                         b
+                       o   the
+                              rn
+                                                          a/x1
+                                            −nτ ∈
+                                                / Φb                                                                      n
+          Φa   Φb
+                                            weight κ = a/x1                       x                                  x1
+
+           Figure 5. The two cut-offs of the prime sum (6.4) with j = a and τ ∈ Φa (schematic,
+           not to scale). Left, a place τ and two of its partners −nτ with their weights. Right,
+           the factor (a/n − κ)+ is the height of the curve a/n above the weight κ of the partner,
+           so that subtracting the cap truncates the sum. Summed over the a-places, the region
+           above the level b yields Rq0 (x).
+
+
+   The subtracted weight is the essential feature of (6.4), and Figure 5 shows its effect.
+Take j = a and τ ∈ Φa . If −nτ is a b-place, then n ≡ 1 mod q0 , since the a-places are
+congruent to 1 and the b-places to −1 modulo q0 , and the last factor of the summand is
+                               a            x      
+                                   −b =b          −1 ,
+                                 n      +      n        +
+
+which vanishes for n ⩾ x. Otherwise that factor is a(1/n − 1/x1 )+ , which vanishes only
+for n ⩾ x1 . In the other direction, for each n ≡ 1 mod q0 that is prime to q1 , exactly
+|Φb | of the a-places τ have a b-place for partner, since multiplication by −n permutes
+the places. Thus, the weights are a device for truncating the prime sum at the
+point x in the residue class 1 modulo q0 , and the smoothing factor 1/n − 1/x
+in (1.2) is this cap. Lemma 6.1 records the outcome.
+
+Lemma 6.1 (Remainder identity). Let
+                                                                               
+                                                       Smain := a log(a/κ) + c1 ,
+where log κ is the mean of log κ(τ ) over all τ ∈ Φ and c1 is the constant in (1.2) for the
+parameter q = 1. Then the total remainder
+                                      X                         
+                             rem :=        Sfin (a, τ ) − Smain
+                                                              τ ∈Φa
+
+satisfies
+                                                                                      
+                                      rem = a |Φb | Rq0 (x) − Rq0 (x1 ) + |Φa | R1 (x1 ) .
+
+     This is Data.totalRemainder_eq.
+                                THE ALPÖGE–CLAUDE PROOF                                     23
+
+Proof. For a cut-off y with 1 ⩽ y ⩽ a, and for n ⩾ 1, write ∆y (n) := (a/n − a/y)+ . Since
+the weight is b = a/x on Φb and a/x1 elsewhere, every place σ satisfies
+                   a          
+                        − κ(σ) = ∆x1 (n) + 1σ∈Φb ∆x (n) − ∆x1 (n) .
+                                                                       
+                      n          +
+
+We take σ = −nτ and sum over τ ∈ Φa . If n is prime to q1 , then multiplication by −n
+permutes the places and carries Φa onto the set of places congruent to −n modulo q0 .
+As the b-places are congruent to −1, the number of τ ∈ Φa with −nτ ∈ Φb is |Φb | if
+n ≡ 1 mod q0 , and it is zero otherwise. If n is not prime to q1 , then λ1 (n) = 0. In either
+case, we have
+      X         a                                                                   
+          λ1 (n)   − κ(−nτ ) = |Φa | λ1 (n) ∆x1 (n) + |Φb | λq0 (n) ∆x (n) − ∆x1 (n) .
+     τ ∈Φ
+                 n              +
+        a
+
+
+By (1.2), for q ⩾ 1 and every cut-off y,
+                        X                             log y     
+                            λq (n) ∆y (n) = a Rq (y) +       + cq .
+                        n⩽a
+                                                       φ(q)
+
+Summing over n ⩽ a and applying this relation to the pairs (1, x1 ), (q0 , x), and (q0 , x1 ),
+we find that the sum of Sfin (a, τ ) over τ ∈ Φa is
+                                                                     |Φb |      x
+     a |Φb | Rq0 (x) − Rq0 (x1 ) + |Φa | R1 (x1 ) + a |Φa | log x1 + c1 +        log    .
+                                                                          φ(q0 )     x1
+On the other hand, the definition of the weights gives
+                                              a    |Φb |    x
+                                log κ = log      −       log ,
+                                              x1    f       x1
+and since f = φ(q0 )|Φa |, the number |Φa | Smain is the second term of the preceding display.
+The lemma follows.                                                                          □
+
+
+                             7. The three theorems
+   The main amount is the nonnegative real number
+                              X                          
+                 Hmain := mk       S∞ κ(τ ) − Sfin κ(τ ), τ ,                            (7.1)
+                                     τ ∈Φ
+
+where S∞ and Sfin are given by (6.1) and (6.4). The summand at a place τ is the size
+of a derivative of order κ(τ ) of a theta function less the divisibility of that derivative, as
+measured in Section 6. The factor m counts the lifts of a chain, and the factor k counts
+the rows of such derivatives that one lift meets. In the model of §2.1, the main amount
+is the number h.
+    The main amount is the one quantity that Theorem A and Theorem C share. The
+first bounds the lifts of certain target forms from above by Hmain , and the second bounds
+the Gram determinant of every integral family from below by Hmain for each dimension.
+The agreement is not an identity between two computations of one number. As we read
+the proofs, and the reading is heuristic, both theorems meet the derivatives of order κ(τ )
+of the theta functions of Section 6, and they need them from opposite sides. Theorem A
+needs an upper bound for the size and a lower bound for the divisibility. Theorem C needs
+the two reverse inequalities, and obtains them for critical values of Hecke L-functions.
+That both hold expresses that the bounds of Section 6 are sharp in both directions.
+24                                   WILLIAM D. BANKS
+
+Forms and lifts, concretely. The unitary group of a definite hermitian space is
+compact at every infinite place, and on such a group an automorphic form requires no
+analysis [11]. A source form is a function ϕ on the finite adelic points of the unitary group
+of X0 , with values in a Weyl module, that is equivariant on the left under the rational
+points and invariant on the right under the level. The classes are finite in number, and
+the level is small enough that ϕ may take any value at each class. Thus a source form
+is a finite table of vectors. The Weyl module has integral coordinates and a rational
+Gram matrix. A source form is integral at ȷ if the entries of its table are integral at ȷ, in
+coordinates that depend on the class, and its squared norm at a conjugate is a sum over
+the table. We say that a form in the space S of ramified source forms is integral if it is
+integral at every ȷ ∈ J .
+    A theta lift between definite spaces is in the same sense a matrix. Its value at a class
+is a finite sum, over the classes of the smaller group, of linear maps between the two Weyl
+modules applied to the entries of the table. The entries of these maps are derivatives
+at the origin of the theta functions of Section 6, and the Young diagram of the weight
+prescribes which derivatives. At each a-place the diagram of every lift has one long row
+of length a, and at every place τ it has about k rows of length about κ(τ ); the columns
+of Section 6 are the columns of the same diagram.
+    A target form has no table. The space Y0 is indefinite, and a target form is a scalar
+function on a quotient that is not compact, cut out at the infinite places by a discrete
+series. A target form acquires coordinates, norms, and integrality only through the chain
+Θξ , which ends on the definite space Ym . The number ∥Θ1 (v)∥2σ of a target form v at
+σ ∈ Aut(C) is the squared norm of the conjugate by σ of the lift at the trivial twist, and
+integrality at ȷ is tested with every allowed twist, as in Section 5. The jth lift of the
+chain is twisted by ξ j .
+    Recall that the target forms have principal level at the chosen places, and that the
+finite group
+                                            Y
+                                       G=       GLr (Fw )
+                                           w
+acts on the forms on Y0 of that level. The good forms are the image of a central idempotent
+e0 of the group algebra of G, which selects representations of G by means of Green’s
+characters. According to the source, the selection is what makes a simple trace formula
+available in Theorem B. Finally, the source defines Pϕ as the form on Y0 whose inner
+product with every form is a Bessel period of ϕ, and proves that Pϕ is a Poincaré series.
+The map p is e0 P times a constant, which (7.3) makes explicit.
+   Figure 6 sets the three theorems side by side.
+
+Theorem 7.1 (Theorem A; short forms). (a) The space S is spanned by the integral
+forms ϕ such that
+                            2
+                  Θ1 (sp ϕ) σ ⩽ exp Hmain − m · rem +f aL 4
+                                                            
+
+for all s ∈ G and all σ ∈ Aut(C).
+   (b) Let G be a subset of G. Every finite family of target forms of the shape sp ϕ, with
+s ∈ G and ϕ ∈ S integral, has index at most |G| · dim S · 2f aL 3 .
+
+  Part (a) is Data.span_short_integralRamified_eq_top, and part (b) is Data.
+indexLe_normalizedPoincare. The exponent in part (a) has three terms. The main
+amount Hmain is the baseline. The term m · rem, in which rem is the total remainder of
+Lemma 6.1, measures the excess of the prime sums over their expected value, and when
+                                       THE ALPÖGE–CLAUDE PROOF                                                 25
+
+
+    A   short vectors                   B   enough vectors                  C   lower bound
+                                                        dT
+                           eh                           s1 p(S)
+                                            s2 p(S)
+                                                   s3 p(S)
+                                                             ···
+
+                          eh−ϱ                                                                    det ⩾ enh
+                                                                   2
+                                                at most 4dT /b missed
+
+   (a) integral ϕ that span S have          for some set G ⊂ G,             if n ⩾ (1 − 4/b2 ) dT independent
+             ∥Θ1 (sp ϕ)∥2σ              dim s∈G sp(S) ⩾ (1 − 4/b2 ) dT         target forms have covolume
+                                           P
+   ⩽ exp(Hmain − m · rem +f aL 4 )                                           at most c and index at most δ,
+                                                       and
+   (b) the index of the sp ϕ, s ∈ G,                                                      then
+                                         |G| · dim S ⩽ 5 dT log(1 + 2b2 )
+                                                                              c + 2δ ⩾ dT Hmain − 3f aL 4
+                                                                                                          
+    is at most |G| · dim S · 2f aL 3
+
+
+        Figure 6. The three theorems against the model of §2.1 (schematic). The dots stand
+        for the lattice Λ of integral target forms, with n = dT , h = Hmain , and ϱ = m · rem. Left,
+        the circles are the vectors of squared norm eh and eh−ϱ , with rem > 0. The vectors of
+        Theorem A lie inside the smaller one, and their open tips recall that they belong to Λ
+        only up to an index. Middle, a bar stands for a subspace of the target and its length for
+        a dimension, and the dark part of a bar is what that translate adds. Right, the squared
+        area of the shaded cell is a Gram determinant. The errors are multiples of f aL 4 and
+        of f aL 3 , and none of them grows with m.
+
+it is positive the lifts are shorter than the baseline. The term f aL 4 , in which L = log b,
+is an error term. One form ϕ serves for every translate s and every conjugate σ. Its
+image sp ϕ need not be an integral target form, and part (b) bounds the failure, at a cost
+of 2f aL 3 for each translate and each dimension of S.
+
+Theorem 7.2 (Theorem B; enough forms). We have dT ⩾ 1, and there is a subset G
+of G such that
+                                                 X              4
+        |G| · dim S ⩽ 5 dT log(1 + 2b2 ) and dim     sp(S) ⩾ 1 − 2 dT .
+                                                 s∈G
+                                                                b
+
+    This is Data.enough_forms. The two inequalities pull in opposite directions. The
+first says that the translates are few, which keeps the index of Theorem A (b) small. The
+index is counted twice in the comparison of Section 8, so that with the first inequality
+its cost for each dimension of the target is at most 20 log(1 + 2b2 )f aL 3 . The second says
+that the translates are enough. Their images span all of the target but a proportion 4/b2 ,
+which is the hypothesis of Theorem C.
+
+Theorem 7.3 (Theorem C; integral forms are long). Let y1 , . . . , yn be linearly
+independent target forms with n ⩾ (1 − 4/b2 )dT . If the family y has covolume at most c
+and index at most δ, then
+                            c + 2δ ⩾ dT Hmain − 3f aL 4 .
+                                                           
+
+   This is Data.integral_forms_long. The theorem makes no reference to source forms
+or to the map p. For an integral family one may take δ = 0, and the theorem then says
+that the supremum over the conjugates of the Gram determinant of the lifts is at least
+exp(dT (Hmain − 3f aL 4 )). A family that is integral only up to index δ is charged 2δ.
+26                                   WILLIAM D. BANKS
+
+   In the remainder of this section we outline how the three theorems are proved. A
+statement that is followed by a Lean name is a statement of the source. The rest of each
+outline is our reading of how the proofs go, and it is heuristic.
+
+7.1. Theorem A. The argument draws on the divisibility of derivatives of theta
+functions with complex multiplication at the primes that do not split in K [4,15] and on
+the theta correspondence with its seesaw pairs [17]. There are four moves.
+Short source forms. The Lean source proves first that S is spanned by integral forms
+that are short, in that every conjugate of each of their values has squared norm at most
+exp(f aL 3 ). This is Data.span_isShort_ramifiedSourceForms_eq_top. A source
+form is a table, and short integral tables span the space of all source forms. An operator
+with integral coefficients, the product over the primes w of E dividing π of the identity
+minus a scaling at w, carries them onto S at the cost of a factor 4f .
+The seesaw. Neither size nor integrality can be read on the tower Y0 → · · · → Ym , whose
+first members are indefinite. Both can be read on the definite tower X0 → · · · → Xm of
+Figure 4, where every lift is a matrix of derivatives of theta functions. A chain datum for
+a twist ξ is a finitely supported function Ψ on tuples of translations of one fixed integral
+Schwartz function. The datum determines a composite lift ΘX         ξ,Ψ from source forms to
+forms on Ym , namely a combination of chains of lifts on the definite tower followed by
+restriction. The source proves that there is a constant c0 ̸= 0 such that every twist ξ has
+a chain datum Ψξ with
+                             Θξ (Pϕ) = c0 ΘX
+                                           ξ,Ψξ ϕ          (ϕ ∈ S).                     (7.2)
+This is Data.seesaw_identity. The constant depends on neither ξ nor ϕ. The values
+of a chain datum are integral away from the modulus of ξ, and at the trivial twist
+their conjugates are bounded. Part (a) concerns sizes and needs the identity at 1 alone,
+whereas part (b) concerns integrality and needs it at every allowed twist.
+One rational number. By (7.2) the lift of Pϕ is a composite of matrices of derivatives,
+and the difficulty is that such a composite is far too long. For a prime p that is inert in
+K, a real number j, and a place τ , let Sp (j, τ ) be the sum of (j/pe − κ(−pe τ ))+ over the
+odd e ⩾ 1. The P   prime d has a similar term, and Sp := 0 if p splits. By (6.4) we then
+have Sfin (j, τ ) = p 2 Sp (j, τ ) log p for j ⩽ a. The gain at p is
+                                    X                    X            
+                         gp := m           Sp (a, τ ) + k   Sp κ(τ ), τ ,
+                                 τ ∈Φa              τ ∈Φ
+
+the exponent of p that Section 6 leads one to expect in a chain of m lifts, summed over
+the rows. A derivative of order j costs S∞ (j) at every conjugate, and by (7.1) and the
+definition of rem in Lemma 6.1, the cost of the m lifts of a short source form, summed
+over the same rows, is identically
+                                    X                                  
+                 Hmain − m · rem +2    gp log p + m|Φa | S∞ (a) − Smain .
+                                         p
+                                         P
+The composite is thus too long by 2 p gp log p, the very amount by which it is expected
+to be divisible, and by a last term that comes from the long rows. The last term is
+canceled, up to a factor that the source tracks, by the powers of N in the normalization
+of the restriction from Xm to Ym ; the level N is chosen in the window of Table 1 for this
+purpose. The remedy for the first is to divide. Let ℓp ⩾ 0 be the loss allowed at p below,
+                               THE ALPÖGE–CLAUDE PROOF                                    27
+
+and put                        Y
+                       cB :=       p−⌊gp −ℓp ⌋ ,   p := cB c−1
+                                                            0 |G| e0 P.                 (7.3)
+                               p
+Since cB is a positive rational number, every automorphism of C fixes it, and the quantity
+multiplies the squared norm at every conjugate by c2B . The gains cancel, what remains is
+Hmain − m · rem and errors, and this is part (a). That part uses the gains only as numbers.
+Whether division by them leaves the lifts integral is the subject of part (b).
+Divisibility and the index. Let DX be the dimension of the space of all source forms.
+The Lean source proves that, for every ȷ | p, there is a module of source forms, the same
+for all twists, of colength at most ℓp DX in the integral source forms, with the following
+property. For every twist ξ allowed at p, every chain datum Ψ of ξ, and every ϕ in the
+                                              gp −ℓp
+module, the form ΘX   ξ,Ψ ϕ is divisible by p        at ȷ. This is Data.exists_colengthDvd_
+gaugeLe_compositeLift. Here a module has colength at most c in a second one if
+every finite family in the second is carried into the first by a square matrix that is
+integral at ȷ and whose determinant has valuation at most c. The proof has cases. At
+most inert primes p < x1 the count of Section 6 applies to every integral source form, the
+valuations of the m lifts being added, and the module is everything. The loss pays for the
+collisions, the pairs (τ, e) for which τ and its partner −pe τ are both a-places, so that the
+cap at the partner exceeds its weight. An inert prime p is exceptional if p ̸≡ ±1 mod m
+and the order of −p modulo q0 is odd and at most the least ν with m ⩽ pν . According to
+the source, at an exceptional prime the divisibility holds on the image of suitably scaled
+Hecke operators, and their elementary divisors bound the colength. The level N carries
+no gain and only a loss, ℓN = 2mf b, and this case is the only one besides (7.2) that
+requires ramified forms. The losses satisfy
+                                       X
+                                          ℓp log p ⩽ f aL 3 .                           (7.4)
+                                       p
+
+By (7.3) and (7.2), the map sp carries a module of small colength into the target forms
+integral at ȷ. By the definition of the colength, and with DX ⩽ 2 dim S, which accounts
+for the factor 2, the bound (7.4) gives part (b).
+   We single out two devices, and the emphasis is ours. First, a single positive rational
+number, invisible to the automorphisms of C, converts divisibility at the finite places
+into shortness at the infinite places. Second, a prime at which the count fails costs in
+colength what any other prime costs in valuation, which is the reason that the formalism
+of Section 4 carries an index alongside the covolume.
+7.2. Theorem B. Short vectors bound the covolume only if they span, and Theorem B
+states that the short vectors of Theorem A do. The image of p alone cannot suffice, since
+its dimension is at most that of the source forms, and the target is larger. The translates
+by G make up the difference, and the content of the theorem is that a few of them suffice.
+The proof is a second moment argument in the tradition of Petersson [26], with a formal
+move and an analytic one.
+    Let Se be the space of all source forms, of dimension DX , and let P be the Poincaré
+series map on S,e scaled by a positive constant. The group G acts unitarily on the forms
+on Y0 , and the projection e0 onto the target commutes with it. We write ∥ · ∥ for the
+Hilbert–Schmidt norm and prU for the orthogonal projection onto a subspace U .
+                             1
+The formal move. Let 0 < ε < 16 , and suppose that
+               ∥e0 P prU ∥2 ⩾ dim U − ε DX          for every subspace U of Se          (7.5)
+28                                      WILLIAM D. BANKS
+
+and that                         X
+                            dT         ∥P ∗ sP ∥2 ⩽ |G| (1 + ε) DX
+                                                                 2
+                                                                   .                    (7.6)
+                                 s∈G
+The first says that e0 P is nearly an isometry. To read the second, we put
+                    X                                         X
+               A :=     sP P ∗ s−1 ,    so that   ∥A∥2 = |G|     ∥P ∗ sP ∥2 .
+                    s∈G                                                s∈G
+                                             2
+By the Cauchy–Schwarz inequality, ∥A∥ is at least the square of the trace of A on the
+target divided by dT , and by (7.5) that trace is at least |G|(1 − ε)DX . Thus (7.6) asserts
+that the second moment is as small as it can be, to within a factor 1 + O(ε). Equality
+would make A a scalar on the target, so that the translates would cover every direction
+equally and form a tight frame [6].
+    Near equality forces the translates to be spread nearly evenly. Let W be a subspace
+of the target of dimension αdT . Pairing A with prW , one finds an element s ∈ G for
+which the preimage of W under e0 sP has dimension at most ( 21 (1 + α) + 23 ε)DX . This is
+isSpread_of_second_moment. That translate of the image adds about 12 (1 − α)DX new
+dimensions to W . Translates are now chosen one at a time. As long as the span of those
+already chosen misses more than 16ε dT dimensions, there is a translate that multiplies
+its codimension by at most 1 − 2DX /(5dT ), and the process stops after a number of steps
+of order (dT /DX ) log(1/ε). This is IsSpread.exists_few_le_finrank_iSup_range.
+With ε = 1/(8b2 ) we obtain a set G with |G| · DX ⩽ 5 dT log(1 + 2b2 ) whose translates
+span at least (1 − 2/b2 )dT dimensions. The ramified forms have codimension at most
+b−8 DX in S,
+           e so the passage from Se to S loses at most 2dT /b2 dimensions more. Finally,
+dT ⩾ 1, since DX ⩾ 1 and (7.5) shows that e0 P ̸= 0.
+The analytic move. What remains is to establish (7.5) and (7.6) with a tolerance
+below 1/(8b2 ). Let d∞ be the product of the formal degrees of the discrete series at the
+infinite places, and let mass be the mass of the genus of the standard lattice of rank r.
+The source proves that
+                           X                          DX 2
+                               ∥P ∗ sP ∥2 ⩽ 1 + 9b−4          ,
+                                                      d∞ mass
+                           s∈G
+
+                  ∥P P − 1∥2 ⩽ b−12 DX ,
+                     ∗
+                                                   ∥(1 − e0 )P ∥2 ⩽ 4b−4 DX ,
+
+                                        dT ⩽ |G| d∞ mass.
+The first bound is Filling.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le,
+and the last is Data.targetDim_le_card_mul_besselDegree_mul_mass. The two
+bounds in the middle give (7.5) with 5b−4 in place of ε. The product of the first and the
+last is (7.6) with 9b−4 in place of ε, and the factors d∞ mass cancel.
+   The last bound is a dimension formula read as an inequality. On a definite space
+the forms of a given weight and level are counted by classes, and their number is the
+dimension of the weight, times the mass, times the index of the level. According to the
+source, a comparison of trace formulas carries the good forms on Y0 to such a space,
+with d∞ in the place of the dimension of the weight and |G| as the index. The other
+bounds come from unfolding. A Poincaré series is a sum over rational points, and its
+inner product with a second one unfolds to a sum, over the integral rational points γ
+of the unitary group of Y0 that reduce to s, of the integral of a Bessel function of the
+discrete series against its translate by γ. In our reading, this sum is the geometric side of
+a relative trace formula, as in Petersson’s formula for the Fourier coefficients of Poincaré
+                                           THE ALPÖGE–CLAUDE PROOF                                                 29
+
+series, with the finite group G in the role of the Hecke operators. According to the source,
+the terms are sorted by the position of γ, and the main term comes from the open cell,
+where the sums are Kloosterman sums. In the same account, the terms that are not open
+are handled by positivity, which is the origin of the constant 9, and Green’s characters
+enter through the bound for ∥(1 − e0 )P ∥2 .
+   We single out one feature, and the emphasis is ours. The second moment must be
+bounded from above with the exact constant, to within a factor 1 + O(b−4 ), by the same
+product d∞ mass that bounds the dimension of the target. An upper bound of the right
+order of magnitude would yield nothing, since the whole argument sits at the case of
+equality in the Cauchy–Schwarz inequality.
+7.3. Theorem C. Theorem C is the lower bound for the Gram determinant in the model,
+and its proof has the shape of Figure 7. The proof rests on the Siegel–Weil formula and
+the inner product formula of Rallis [10, 21, 28], on the expression of a critical value of a
+Hecke L-function as the squared norm of a theta lift from the unitary group of rank one,
+and on the method of Ribet [29], in the quantitative form of [27], with Selmer groups
+and integral p-adic Hodge theory [16].
+    Hecke values as norms.                      One main ratio     |L(z, νξ)| / |L(z, ν)|   at the twist ξ = ξ ȷj
+    A critical value of a Hecke
+    L-function is the squared norm               size, at every conjugate             divisibility, at ȷ
+    of a theta lift from the unitary             the untwisted value is as      the twisted value is no more
+    group of rank one, a form made                  large as S∞ allows           divisible than Sfin requires
+    of derivatives of order about                the family of inverse ratios has height at most 6η − Hdir ,
+    κ(τ ) of the theta functions of                              P                                  
+                                                          Hdir = τ ∈Φ S∞ (κ(τ )) − Sfin (κ(τ ), τ )
+    Section 6.
+                                                                               k/2 main ratios, squared
+    Ribet’s method. A lift that is
+    congruent modulo p to a form                                                  
+    that is not a lift yields a class in              One lift    Zj (1)/Zj (ξ ȷ ) ȷ has height at most
+    a Selmer group. Along a regular                     dT k L η − Hdir = dT f aL 4 /m − k Hdir
+                                                                                                   
+    family the denominators cost at
+    most η for each lift.
+                                                                               m lifts, and mk Hdir = Hmain
+    Siegel–Weil and Rallis. The                                                                m
+                                                                   Z(1)                  −dT Y   Zj (1)
+    operator Θ∗ξ Θξ is a scalar times               The chain           =     ∥ξ∥e/2 ω(ξ)
+    a product of m operators, one                                  Z(ξ)                       j=1
+                                                                                                  Zj (ξ)
+    for each single lift from rank r to         Z(1)/Z(ξ ȷ ) ȷ has height at most b3 = dT b + f aL 4 − Hmain
+                                                                                                            
+    rank r + t.
+                                                                               Proposition 4.1, with this b3
+    Auxiliary forms. At most
+    4dT /b2 are needed, at a cost of                                 c + 2δ ⩾ dT Hmain − 3f aL 4
+                                                                                                         
+                                                     Theorem C
+    2x21 b2 + b each.
+
+        Figure 7. The proof of Theorem C as a flow (schematic). An arrow points from what
+        is used to what uses it, and dashed borders mark known theory, as in Figure 1. The
+        amount Hdir of (7.7) is produced in a single ratio of L-values, from a size read at the
+        trivial twist and a divisibility read at a twist chosen for the prime. The factor k comes
+        from the main ratios of one lift and the factor m from the lifts of the chain.
+
+From the covolume to a determinant. Proposition 4.1, applied to the twisted lattice
+of target forms, turns bounds for the covolume and the index of a basis into a lower bound,
+provided that for some choice of a twist ξ ȷ for each pair ȷ, the family (Z(1)/Z(ξ ȷ ))ȷ∈J
+has height at most a number b3 . Here Z(ξ) is the Gram determinant of the chain Θξ on
+the target. The theorem is the bound (7.8) for b3 below.
+30                                   WILLIAM D. BANKS
+
+The chain. The inner product formula of Rallis computes the norm of a theta lift as
+the norm of the form times a special value of an L-function, by means of the Siegel–Weil
+formula, in a range of ranks. The single steps of the chain, which raise the rank by t, lie
+mostly outside that range. According to the source, an exchange identity of Siegel–Weil
+type nevertheless shows that every chain Θξ is injective on the target forms and that
+Θ∗ξ Θξ is a scalar times a product of m operators, each of which belongs to a lift from
+rank r to rank r + t, where the formula applies. Let Zj (ξ) be the Gram determinant of
+the jth of these single lifts on the good forms, in the chain with twist ξ. There is an
+integer e such that, for every m-fold twist ξ,
+                                                      m
+                            Z(1)        e/2
+                                               −dT Y   Zj (1)
+                                  = ∥ξ∥ ω(ξ)                   ,
+                            Z(ξ)                        Z (ξ)
+                                                     j=1 j
+
+where ∥ξ∥ is the norm of the modulus of ξ and ω(ξ) is a product of fewer than m2 t ratios
+of twisted to untwisted Hecke L-values. This is Data.exists_chainDeterminant_one_
+div_eq. The characters of the successive lifts form a geometric progression, so the jth
+lift sees the power ξ j , and for this reason a twist must be m-fold.
+Denominators and twists. We put
+                    X                                               f aL 3
+            Hdir :=    S∞ κ(τ ) − Sfin κ(τ ), τ ,                η :=          ,        (7.7)
+                         τ ∈Φ
+                                                                          mk
+so that Hmain = mk Hdir by (7.1). The number η is a budget for denominators. An
+orthogonal projection onto the lifts enters the next move, and its denominators must
+be bounded. The method is Ribet’s. If the projection has p in its denominator, then a
+lift is congruent modulo p to a form that is not a lift. The Galois representation of a
+lift is reducible, and according to the source the congruence yields a class in a Selmer
+group, so that a bound for the Selmer group is a bound for the denominator. That bound
+contains, besides the length of the Selmer group, a local loss above p from integral p-adic
+Hodge theory, and the local losses, summed with the weights log p, amount to a constant
+times f (m/k)bL . The source proves no bound for the Selmer group at the trivial twist.
+Its twisting theorem supplies, for each ȷ | p, an anticyclotomic character whose first m
+powers have short Selmer groups at p and ratios of L-values of small valuation at ȷ, in the
+spirit of [23]. A regular family is a family (ξ ȷ )ȷ∈J of m-fold twists, with ξ ȷ allowed at
+the prime of ȷ, for which the denominators have logarithms that sum over the primes to
+at most η for each j, and for which the inverses of the ratios of L-values that occur form
+families of height at most x1 . Regular families exist. This is exists_isRegularFamily.
+The comparison of √   the local losses with the budget η is the principal place where the
+upper bound m ⩽ 2 x is used, as Section 9 explains.
+One lift. The lifts for different twists have different images, and the source compares
+them through an operator Uξ built for each twist, for which Θ∗j,ξ Uξ Θj,ξ is a fixed positive
+operator times a number ρξ , a product of ratios of critical values |L(z, νξ j )|/|L(z, ν)|.
+Here Θj,ξ is the jth single lift. Consequently Zj (ξ) det(pr Uξ ) = Cρdξ T with pr the
+projection onto the lifts and C ̸= 0 independent of ξ, and according to the source the
+determinant of the compression is controlled by the denominators of the last move. Of
+the ratios, k/2 are main, a condition of the source on the point z and on the weight of ν
+that we do not reproduce. For a main ratio the source uses the identity
+                                             ⟨Ξ, ϑ⟩⟨ϑ, Ξ′ ⟩
+                                   ∥ϑ∥2 =                    ,
+                                            ⟨prϑ Ξ, prϑ Ξ′ ⟩
+                               THE ALPÖGE–CLAUDE PROOF                                     31
+
+valid for a vector ϑ and two test vectors Ξ, Ξ′ not orthogonal to it, where prϑ is the
+projection onto the line of ϑ. Here ϑ is a theta lift from the unitary group of rank one,
+a form made of derivatives of order about κ(τ ) of the theta functions of Section 6, and
+its squared norm is the critical value up to explicit factors. In the inverse of a ratio the
+numerator is read at the trivial twist, where every conjugate of the norm is at least as large
+as the sizes S∞ (κ(τ )) allow, up to the budget η. The denominator is read at the twist.
+According to the source, at each prime that does not divide the modulus of the twist
+some integral test vector has a pairing with ϑ that is no more divisible than the prime
+sum Sfin requires. Accordingly, along a regular family, the inverses of each main ratio of
+the jth lift form a family of height at most 6η −Hdir . This is Data.heightLe_inv_ratio.
+The norm at the trivial twist contributes η less the sizes, the pairing of the projections η,
+the square of an auxiliary ratio of L-values at most 2x1 , and the pairings at the twist
+2η plus the prime sums. Squaring the product of the k/2 main ratios gives k copies of
+−Hdir , and for each j we have
+         Z (1)                                                    f aL 4         
+             j
+                        has height at most dT k L η − Hdir = dT
+                                                           
+                                                                            − k Hdir .
+          Zj (ξ ȷ ) ȷ∈J                                                 m
+This is Data.heightLe_liftDeterminant_ratio. Here the error term kL η covers the
+comparison operator, the denominators, and the remaining ratios.
+Assembly. For a regular family the scalar in the factorization of the chain costs at most
+dT b, and the bounds for the m single lifts add up to
+                 Z(1) 
+                              has height at most dT b + f aL 4 − Hmain .
+                                                                       
+                                                                                     (7.8)
+                  Z(ξ ȷ ) ȷ∈J
+This is Data.heightLe_chainDeterminant_one_div. The given family is completed to
+a basis by at most 4dT /b2 auxiliary forms, which the source constructs at a cost of at
+most 2x21 b2 + b each, hence at most dT b in all. Proposition 4.1 then gives Theorem C,
+since b ⩽ f aL 4 .
+   We single out one feature, and the emphasis is ours. Sizes are under control at the
+trivial twist only, and divisibility at a prime only after a twist chosen for it. Definition 1
+is built for this, since its multiplier is read without a twist whereas the family may vary
+with ȷ.
+
+
+                         8. Conclusion of the proof
+   In this section we deduce Theorem 1.2 from Theorems A, B, and C. The arguments
+are those of the Lean files New/Reduction/MainInequality and New/Reduction/
+OneSidedBound, and we follow them step for step.
+
+Proposition 8.1 (Main inequality). For data as in Section 5, we have
+                                     m · rem ⩽ f aL 5 .
+
+   This is star_inequality.
+Proof. Put E := f aL 4 and I := 10 log(1 + 2b2 ) f aL P
+                                                      3
+                                                        . Let G be the set of translates
+provided by Theorem B. By Theorem A (a), the space s∈G sp(S) is spanned by vectors
+sp ϕ with s ∈ G and ϕ integral, for which
+                          2                          
+                Θ1 (sp ϕ) σ ⩽ exp Hmain − m · rem +E       (σ ∈ Aut(C)).           (8.1)
+32                                       WILLIAM D. BANKS
+
+Among these vectors we choose a basis y1 , . . . , yn of that space. Then
+                                      4
+                                   1 − 2 dT ⩽ n ⩽ dT ,                          (8.2)
+                                      b
+where the lower bound is the second inequality of Theorem B and the upper bound holds
+since the yj are independent target forms. By Hadamard’s inequality and (8.1), the
+family y has covolume at most n(Hmain − m · rem +E). By Theorem A (b) and the first
+inequality of Theorem B, it has index at most
+                                  |G| · dim S · 2f aL 3 ⩽ dT I.
+Applying Theorem C, we get
+                                                        
+                     dT Hmain − 3E ⩽ n Hmain − m · rem +E + 2dT I.
+Since Hmain ⩾ 0 and n ⩽ dT , we have n(Hmain + E) ⩽ dT (Hmain + E). Hence the main
+amount cancels, and                                     
+                                 n m · rem ⩽ dT 4E + 2I .
+The scales of Table 1 give b2 ⩾ 8, so the lower bound in (8.2) gives dT ⩽ 2n, and
+n ⩾ 1 since dT ⩾ 1 by Theorem B. The right side of the last display is nonnegative, and
+therefore
+                    m · rem ⩽ 8E + 4I = 8f aL 4 + 40 log(1 + 2b2 ) f aL 3 .
+Since log(1 + 2b2 ) ⩽ 3L and L ⩾ 128, again by the scales, the right side does not exceed
+f aL 5 , and the proposition is proved.                                                □
+    The proof has three error terms, namely E from Theorem A, I (counted twice) from
+the index, and 3E from Theorem C, and none of them grows with the number m of
+lifts, whereas the remainder is multiplied by m. Figure 8 displays the comparison.
+                                                           n
+                                                          dT m · rem
+              Theorem C     Theorems A and B
+
+               Hmain − 3E        Hmain                                 Hmain + E + 2I
+
+                                     room 4E + 2I, free of m
+
+       Figure 8. The comparison in the proof of Proposition 8.1, per dimension of the target
+       (schematic, for rem > 0). With c and δ the bounds for the covolume and the index of
+       y, the number (c + 2δ)/dT lies in the shaded window. Theorem C fixes its left end,
+       and Theorems A and B put its right end dnT m · rem to the left of Hmain + E + 2I. The
+       window is not empty, and Hmain drops out.
+
+                                           1
+8.1. Proof of Theorem 1.2. Let ε ∈ (0, 100    ). For every large integer x there are data
+as in Section 5, built on x, such that
+                              √
+                        m ⩾ x,        L ⩽ 2xε ,     log x1 ⩾ xε/12 .
+This is eventually_exists_data_scales. For such data, Lemma 6.1 together with
+Proposition 8.1 gives
+                                                                  fL 5
+                      |Φb | Rq0 (x) − Rq0 (x1 ) + |Φa | R1 (x1 ) ⩽      .
+                                                                    m
+We divide by |Φb | and use the relation f = φ(q0 )|Φa | together with (5.1). This yields
+                                    φ(q0 )L 6
+                        Rq0 (x) ⩽             + |Rq0 (x1 )| + L |R1 (x1 )|,                    (8.3)
+                                       m
+                                THE ALPÖGE–CLAUDE PROOF                                  33
+
+which is Data.primeRemainder_le. The first term on the right side is at most
+64 φ(q0 ) x−1/2+6ε . For the other two terms we appeal to the prime number theorem
+for arithmetic progressions with the classical error term [24, Cor. 11.19], in the form
+                            |Rq (y)| ⩽ (log y)−B       (q ∈ {1, q0 })
+for every fixed B and all large y. This is eventually_abs_primeRemainder_le. With
+y = x1 and B ⩾ 24/ε we get |Rq (x1 )| ⩽ x−2 , so the last two terms of (8.3) are together
+at most x−2 + 2xε−2 ⩽ 3x−1/2+6ε . Consequently
+                             Rq0 (x) ⩽ 64 φ(q0 ) + 3 x−1/2+6ε
+                                                    
+
+for all large integers x.
+   What remains is the passage to real arguments. The remainder varies slowly, in that
+|Rq (z) − Rq (y)| ⩽ 13(z − y)/y for 1 ⩽ y ⩽ z, and therefore Rq0 (y) ⩽ Rq0 (⌊y⌋) + 26/y for
+real y ⩾ 2. Moreover ⌊y⌋θ ⩽ 2y θ for −1 ⩽ θ ⩽ 0. With θ = − 21 + 6ε, the bound at the
+integer ⌊y⌋ gives
+               Rq0 (y) ⩽ 2 64 φ(q0 ) + 3 y θ + 26y −1 ⩽ 128 φ(q0 ) + 32 y −1/2+6ε
+                                                                      
+
+                                     1
+for all large real y. Since ε ∈ (0, 100 ) is arbitrary, this is Theorem 1.2.
+
+Remark 8.2 (Unconditional input). Every input from the theory of prime numbers is
+classical, and none is a hypothesis. The prime number theorem for arithmetic progressions
+is used at the very large cut-off x1 , and according to the source it is used once more to
+find the primes p0 , p1 , and N of the data in short windows. The estimates for character
+sums underlie the choice of d in Proposition 3.2. The weights a/x1 are what anchor the
+argument, since they make every prime sum, apart from the one of interest, long enough
+to be evaluated by the prime number theorem.
+
+                                                   √
+                                      9. Why           x?
+   The exponent in Theorem 1.2 is decided by one parameter, the number m of theta lifts
+in a chain. The leading term of (8.3) is φ(q0 )L 6 /m, so every factor
+                                                                 √     gained in m is gained
+in the bound. This section records where the proof stops m at x, and what an exponent
+below − 12 would require. The first subsection rests on statements and definitions of the
+Lean source that were read. The second is a classical argument, given in full.
+                                                                     √             √
+9.1. Where a longer chain fails. The data of Section 5 require x ⩽ m ⩽ 2 x. The
+upper bound is used through the automatic comparison of orders of magnitude in the
+source, so its uses do not appear by name. The source invokes that comparison about
+350 times. Among the inequalities proved there, we found four that require m2 to be at
+most x times a power of L or of log x1 . Three are described below, and the fourth, in
+the bound for the main ratios of §7.3, has the same shape. Several more, in Theorem B,
+bound a fixed power of m by k, the ninth power at most. In every other one that we
+read, the two sides differ by at least a power of x or of b.
+   The principal one occurs in Theorem C, in the cost of one lift. Each single lift has,
+for each unit of rank, the budget η = f aL 3 /(mk) of (7.7) for the denominators of the
+projection onto the lifts. The divisor m is forced, since m single lifts must fit under one
+error f aL 4 in (7.8). Against this budget the source sets the local loss above the residue
+characteristic, the term from integral p-adic Hodge theory in §7.3. Summed over the
+34                                                      WILLIAM D. BANKS
+
+primes with the weights log p, that loss is at most
+                                                m
+                                  4 · 106 e180 f b L .                       (9.1)
+                                                k
+This is Selmer.sum_localDefectBound_mul_log_le.             The lemma Selmer.sum_
+clearingBound_add_padicValNat_le then places (9.1), together with terms that are
+powers of x, under η. Since a = xb, the inequality between (9.1) and η is
+                              4 · 106 e180 m2 ⩽ x L 2 .                      (9.2)
+                               √
+     inequality holds for m ⩽ 2 x and large x, because L ⩾ xε , and it fails once
+This √
+m ⩾ x L . Figure 9 sets the budget against the loss.
+                                                             √        √
+                                             the data,           x⩽m⩽2 x
+          budget
+                     η = fa
+                              L 3/(m
+                                         k ) of o
+                                                   ne lift
+
+                        loss ⩽ budget                                                  loss > budget
+
+                                                    m
+                                         lift, ∝
+                        (9.1)   of one
+          lo   cal loss                                                                                        m
+                                                        √          √       √                             x
+     1                                                       x    2 x          xL
+
+     the term φ(q0 )L 6 /m exceeds φ(q0 )L 6 x−1/2                         (9.2) fails, no room in Theorem C
+
+                                          √
+         Figure 9. Why m is about x (schematic, logarithmic axes). In Theorem C the
+         budget η of one lift falls like 1/m, and the local loss (9.1) set against that budget
+                                                                                           √ rises
+         like m. The two lines cross where (9.2) is an equality, which is to the right of 2 x and
+                       √                      √
+         to the left of x L . To the left of x the first term of (8.3) exceeds φ(q0 )L 6 x−1/2 .
+
+    The factor m in (9.1) has a plain origin. In the source the loss at a prime p, for each
+unit of rank, is f m/k times a constant times the exponent of p in (2b)!, up to smaller
+terms, and that exponent is about 2b/p. The Galois representation attached to a single
+lift has rank at most r. In the source, each of its Hodge–Tate weights at an embedding
+is large or small, and at most rm/k of them are small. The integer part of that number
+is m, since m2 < k. The bound from integral p-adic Hodge theory charges for the small
+weights. At a place above p, one of its two terms is 33µv, where µ bounds the number
+of small weights and 2b < p(v + 1), and the source applies it with µ = m.
+    The other two comparisons have the same shape. In the cost of one lift, the comparison
+operator of §7.3 has a size of order f mbL 2 for each dimension, which is placed under
+kL η = f aL 4 /m, and this requires 3m2 ⩽ xL 2 up to terms of lower order. In
+Theorem A, the loss ℓN = 2mf b at the level enters (7.4) with the weight log N ⩾ mL of
+Table 1, and the source places it under 4f aL 2 log x1 , which requires m2 ⩽ 2xL log x1 .
+Elsewhere in Theorem A the chain costs far less. The archimedean cost of the mf pairs
+of a lift and a place (Data.sum_rowSizeSum_le) needs only that m be smaller than x,
+up to a power of L , and the factor m that the loss carries at a prime p ≡ ±1 mod m is
+absorbed, since such a prime is at least m − 1.
+    Thus a loss that is proportional to m is paid in each of m lifts. The total is of order m2 ,
+and the proof has room for it only while m2 does not exceed x by more than a power
+of L . These are bounds that the source proves and uses. We do not know whether the
+losses are in fact that large.
+                                THE ALPÖGE–CLAUDE PROOF                                     35
+
+Remark 9.1 (Heuristic). If the loss (9.1) were carried as an error and not absorbed
+into η, the bound of §8.1 would take the shape φ(q0 )L 2 (L 4 /m + Cm/x) with a constant
+C. The first term is a cost paid once and
+                                       √ divided by m, and the second is a cost paid in
+every lift. The two balance when m is x up to a power of L . This is the account given
+for the zeta function in [12, §I.8]. We have not verified that the argument of the source
+survives with m free, and the expression above is not a statement of the source.
+
+9.2. What an exponent below − 12 would require. For a point ρ of the critical line,
+we put
+                                  n(ρ) − ñ(ρ)
+                            rρ :=              ,
+                                   φ(q0 ) |ρ|2
+which is the residue of Fq0 at ρ by Lemma 3.1, since ρ(1 − ρ) = |ρ|2 on the line. By
+Theorem 1.1 and the classical nonvanishing for Re s ⩾ 1, the function Fq0 has no other
+poles in the half-plane Re s > 0. Infinitely many of the numbers rρ are nonzero, since
+the conductor of ψχd is d times that of ψ, so that the twists have about φ(q0 )(T /π) log d
+more zeros 21 + iγ with |γ| ⩽ T than the functions L(s, ψ) [9, Ch. 16]. We put
+                                      S := sup |rρ | > 0.
+                                           ρ̸=1/2
+
+Suppose that Rq0 (x) ⩽ Ax−1/2 for all large x, with a real number A. The function
+                                       Z ∞
+                     A                        −v/2          v
+                                                                (1−s)v
+                          − F q  (s) =     A e     − R q  (e  ) e       dv
+                   s − 21      0
+                                        0
+                                                        0
+
+
+
+is regular at every real s > 21 , and the integrand is nonnegative for large v. By Landau’s
+lemma [24, Lemma 15.1], the integral converges for Re s > 21 , and its modulus at σ + it is
+at most its value at σ plus a constant that depends on neither σ ∈ ( 12 , 1] nor t. Multiplying
+by σ − 12 and letting σ → 21 , we find that |rρ | ⩽ A − r1/2 for every ρ ̸= 21 on the line.
+Hence A ⩾ r1/2 + S, and therefore
+
+                               lim sup x1/2 Rq0 (x) ⩾ r1/2 + S.                          (9.3)
+                                x→∞
+
+In the same way, the lower limit of x1/2 Rq0 (x) is at most r1/2 − S. Thus x1/2 Rq0 (x) does
+not tend to zero, and no bound for |Rq0 (x)| has an exponent below − 21 .
+   For the upper bound alone the conclusion is weaker. If the right side of (9.3) is
+positive, then the exponent of Theorem 1.2 cannot be lowered. The right side is positive
+unless r1/2 ⩽ −S, that is, unless some twist L(s, ψχd ) vanishes at s = 12 and
+                            |n(ρ) − ñ(ρ)| ⩽ 4|ρ|2 ñ( 21 ) − n( 12 )
+                                                                      
+
+for every ρ ̸= 12 on the line. No such central zero is expected, but we do not know how
+                                                                                     √
+to exclude one for all ψ modulo q0 at once. Apart from that possibility, the chain of x
+lifts gives the best exponent that any argument can give.
+
+
+                  10. What the formal proof certifies
+  A reader who does not use Lean is entitled to ask what, exactly, has been checked.
+This section answers from the repository [20] in the snapshot of November 27, 2026.
+None of it is a description of how a proof proceeds.
+36                                      WILLIAM D. BANKS
+
+10.1. The statements. The file src/Statements.lean has twenty lines, imports
+Mathlib and nothing else, and defines four propositions. The file src/Main.lean
+proves five theorems, namely those four together with Mathlib’s own proposition
+RiemannHypothesis. Table 2 gives the five theorems in the notation of this paper.
+Statement (iii) is Theorem 1.1.
+
+       Theorem of src/Main.lean                    Hypotheses                            Conclusion
+ (i)   riemannHypothesis                           ζ(s) = 0, s ̸= 1, s ∈/ {−2, −4, . . .} Re s = 21
+       riemannZeta_eq_zero_re                      the same, spelled out                  Re s = 12
+ (ii) LFunction_ne_zero_of_half_lt_re              Re s > 12 , χ not principal or s ̸= 1 L(s, χ) ̸= 0
+ (iii) LFunction_eq_zero_re                        L(s, χ) = 0, 0 < Re s < 1              Re s = 21
+ (iv) LFunction_eq_zero_re_of_isPrimitive          the same, χ primitive                  Re s = 12
+       Table 2. The five theorems of src/Main.lean. Here s is any complex number and χ is
+       any Dirichlet character modulo any N ⩾ 1. The first statement of (i) uses the definition
+       of Mathlib. The source obtains (i) and (iii) from (ii), the second statement of (i) from
+       the first, and (iv) from (iii).
+
+
+   Two features separate these statements from their counterparts in a textbook. First,
+a function in Lean is defined everywhere, so Mathlib’s ζ and its L(s, χ) for principal χ
+have values at the pole s = 1. The value of ζ there is not zero, and the source uses this
+fact. Thus the hypothesis s ̸= 1 in (i) is inherited from Mathlib’s definition and excludes
+nothing, whereas the alternative in (ii) is needed, and (ii) asserts nothing at the pole
+of a principal character. Second, the characters in (ii) and (iii) are arbitrary, and the
+modulus N is a level, not a conductor. The zeros that an imprimitive character has on
+the line Re s = 0 lie outside the strip.
+10.2. The axioms and the check. Lean’s kernel accepts a proof only if every step
+reduces to its primitive rules together with the axioms that the proof invokes. The five
+theorems depend on exactly three axioms, which are propext (equivalent propositions
+are equal), Quot.sound (the defining property of quotients), and Classical.choice
+(the axiom of choice). The continuous integration of the repository builds every file, fails
+if any declaration is reported as incomplete, prints the axioms of the five theorems with
+the script scripts/PrintAxioms.lean, and fails unless the output is exactly this list.
+For an independent check, the file Challenge.lean restates the five theorems without
+proofs, importing only src/Statements.lean. The file comparator.json configures the
+tool Comparator to confirm that src/Main.lean proves those very statements from the
+three axioms, and that a second kernel, nanoda, also accepts the proof. The workflows
+of the snapshot do not run Comparator, and we ran neither the build nor Comparator
+ourselves. Sutherland [35] records independent checks, with Comparator and with several
+kernels, of the original release and of the rewriting [32] at the commit on which the main
+branch is based. We know of no such record for the main branch itself. We found no
+sorry, no declared axiom, and no native decide in the 802 files under src.
+    Such a check establishes that the propositions (i) to (iv) follow from the three
+axioms. That those propositions are the intended ones is a judgment that belongs to
+the reader, and the reading guide in the repository says where it is exercised. One
+reads the twenty lines of src/Statements.lean, the five statements of src/Main.
+lean, and the list of axioms. Every other definition of the development occurs only
+inside the proof. The definitions on which the statements do depend, namely the
+complex numbers, riemannZeta, DirichletCharacter, its predicate IsPrimitive,
+                              THE ALPÖGE–CLAUDE PROOF                                  37
+
+and DirichletCharacter.LFunction, belong to Mathlib. The proof, but none of the
+statements, also draws on a second library, Tau Ceti. Both libraries are pinned at fixed
+commits.
+10.3. The editions. The original release [1] is preserved on the branch original. The
+main branch, which this paper describes, is by its own account based on a copy of the
+readable edition of the rewriting [32], and src/Statements.lean and the names and
+types of the five theorems are those of the original release. By our count the snapshot
+has 802 files under src and about 479,000 lines, with 495 files in Lib (known results that
+Mathlib lacks) and 305 in New (the argument).
+10.4. What this paper adds. Nothing in the present paper is certified by Lean. The
+checks described above cover the five final theorems and no others. Theorem 1.2,
+Proposition 8.1, and Theorems A, B, and C are declarations inside the proof, and for a
+statement of that kind our transcription is the only warrant that the statement printed
+here is the statement formalized. Where we say why a step works, the explanation is
+ours unless the text says otherwise. A reader who wishes to go further should begin with
+GUIDE.md, which gives a reading order and a glossary, and with INDEX.md, which lists
+the results with their files and their relation to the literature.
+
+                               Acknowledgments
+   The author thanks the Max Planck Institute for Mathematics in Bonn for its support
+and excellent working conditions in the fall of 2026. This paper was prepared after the
+author’s visit ended, and it is dedicated to his friends and colleagues there.
+   The argument presented in this paper is due to Alpöge, with Claude [1], and
+the statements quoted here are taken from the Lean source maintained by the Lean
+community [20]. The large language model Claude (Anthropic) was used extensively in
+the preparation of this paper. The model read the Lean source, drafted and revised most
+of the text, prepared the figures and tables, and supplied the last argument of Section 9.
+The author directed the model with questions, checked and improved the exposition,
+and pressed each point as far as his background allowed. In contrast with [3], where the
+author understood every part of the argument completely, there are points in the present
+paper at which the argument goes beyond that background. The author is confident in
+the deductions that are given in full (Lemma 6.1 and Sections 3, 4, and 8, apart from
+the sketch of Proposition 3.2), which he has studied line by line. For the three theorems
+of Section 7 and the outlines of their proofs, he relies on the Lean source and on the
+model’s reading of that source. The model is not an author, and the author takes full
+responsibility for the content of the paper.
+
+   The aim throughout has been to make the approach to the Riemann hypothesis for
+Dirichlet L-functions as transparent as possible, while leaving aside the mass of detail
+that a rigorous proof requires. The author hopes that this account may serve as a path
+to a better understanding of the proof, which in turn may lead to simpler approaches.
+38                                        WILLIAM D. BANKS
+
+                                           References
+ [1] L. Alpöge, Remark. Note, released November 20, 2026. Available at https://alpo.ge/remark.pdf.
+     (pp. 2, 3, 4, 7, and 37)
+ [2] L. Askianakis, Recombining earlier mathematics in an AI-assisted proof: the Alpöge–Claude Lean
+     proof of the Riemann hypothesis. Preprint, arXiv:2612.00887, 2026. (p. 2)
+ [3] W. D. Banks, On the OpenAI proof that Landau–Siegel zeros do not exist. Preprint,
+     arXiv:2610.15483, 2026. (pp. 12 and 37)
+ [4] K. Bannai and S. Kobayashi, Algebraic theta functions and the p-adic interpolation of
+     Eisenstein–Kronecker numbers. Duke Math. J. 153 (2010), no. 2, 229–295. (pp. 9, 21, and 26)
+ [5] F. A. Behrend, On sets of integers which contain no three terms in arithmetical progression. Proc.
+     Nat. Acad. Sci. U.S.A. 32 (1946), no. 12, 331–332. (p. 18)
+ [6] J. J. Benedetto and M. Fickus, Finite normalized tight frames. Adv. Comput. Math. 18 (2003),
+     no. 2–4, 357–385. (p. 28)
+ [7] E. Bombieri, Counting points on curves over finite fields (d’après S. A. Stepanov). Séminaire
+     Bourbaki, 25ème année (1972/1973), Exp. No. 430, pp. 234–241. Lecture Notes in Math., vol. 383,
+     Springer-Verlag, Berlin–New York, 1974. (pp. 7 and 12)
+ [8] J.-B. Bost, Algebraic leaves of algebraic foliations over number fields. Publ. Math. Inst. Hautes
+     Études Sci. 93 (2001), 161–221. (p. 12)
+ [9] H. Davenport, Multiplicative number theory, 2nd ed., revised by H. L. Montgomery. Graduate Texts
+     in Mathematics, vol. 74, Springer-Verlag, New York, 1980. (pp. 2, 10, and 35)
+[10] W. T. Gan, Y. Qiu, and S. Takeda, The regularized Siegel–Weil formula (the second term identity)
+     and the Rallis inner product formula. Invent. Math. 198 (2014), no. 3, 739–831. (p. 29)
+[11] B. H. Gross, Algebraic modular forms. Israel J. Math. 113 (1999), 61–93. (pp. 18 and 24)
+[12] Claude Fable 5.2, Codex Astra 6.2, and Gemini Carbon, at the behest of M. O. Rubinstein, The
+     Alpöge–Claude proof of the Riemann hypothesis explained for the Riemann zeta function. Working
+     draft, November 21, 2026. Available at https://www.math.uwaterloo.ca/~mrubinst/alpoge_
+     claude_grh/zeta-paper.pdf. (pp. 2, 9, and 35)
+[13] D. R. Heath-Brown, A mean value estimate for real character sums. Acta Arith. 72 (1995), no. 3,
+     235–275. (p. 11)
+[14] M. Jutila, On mean values of Dirichlet polynomials with real characters. Acta Arith. 27 (1975),
+     191–198. (p. 11)
+[15] N. M. Katz, Divisibilities, congruences, and Cartier duality. J. Fac. Sci. Univ. Tokyo Sect. IA Math.
+     28 (1981), no. 3, 667–678 (1982). (pp. 9 and 26)
+[16] M. Kisin, Crystalline representations and F -crystals. Algebraic geometry and number theory,
+     pp. 459–496. Progr. Math., vol. 253, Birkhäuser, Boston, MA, 2006. (p. 29)
+[17] S. S. Kudla, Seesaw dual reductive pairs. Automorphic forms of several variables (Katata, 1983),
+     pp. 244–268. Progr. Math., vol. 46, Birkhäuser, Boston, MA, 1984. (p. 26)
+[18] E. Landau, Über einen Satz von Tschebyschef. Math. Ann. 61 (1906), no. 4, 527–550. (p. 10)
+[19] M. Laurent, Linear forms in two logarithms and interpolation determinants. Acta Arith. 66 (1994),
+     no. 2, 181–199. (p. 12)
+[20] Lean      community,      riemann-hypothesis.    Software      repository,     https://github.com/
+     leanprover-community/riemann-hypothesis, snapshot of the main branch of November 27,
+     2026. (pp. 2, 3, 5, 35, and 37)
+[21] J.-S. Li, Non-vanishing theorems for the cohomology of certain arithmetic quotients. J. Reine Angew.
+     Math. 428 (1992), 177–217. (p. 29)
+[22] B. Liu, On a complete written proof of the Riemann Hypothesis. Preprint, arXiv:2611.38136, 2026.
+     (p. 2)
+[23] B. Mazur and K. Rubin, Ranks of twists of elliptic curves and Hilbert’s tenth problem. Invent.
+     Math. 181 (2010), no. 3, 541–575. (p. 30)
+[24] H. L. Montgomery and R. C. Vaughan, Multiplicative number theory. I. Classical theory. Cambridge
+     Stud. Adv. Math., vol. 97, Cambridge Univ. Press, Cambridge, 2007. (pp. 10, 11, 33, and 35)
+[25] B. Naskręcki, The architecture of the announced proof of the Riemann hypothesis: an
+     illustrated atlas. Web page, updated December 3, 2026. Available at https://nasqret.github.
+     io/riemann-rev/atlas/. (p. 2)
+[26] H. Petersson, Über die Entwicklungskoeffizienten der automorphen Formen. Acta Math. 58 (1932),
+     169–215. (p. 27)
+                                   THE ALPÖGE–CLAUDE PROOF                                           39
+
+[27] K. Prasanna, Integrality of a ratio of Petersson norms and level-lowering congruences. Ann. of Math.
+     (2) 163 (2006), no. 3, 901–967. (p. 29)
+[28] S. Rallis, L-functions and the oscillator representation. Lecture Notes in Math., vol. 1245,
+     Springer-Verlag, Berlin, 1987. (p. 29)
+[29] K. A. Ribet, A modular construction of unramified p-extensions of Q(µp ). Invent. Math. 34 (1976),
+     no. 3, 151–162. (p. 29)
+[30] B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse. Monatsberichte der
+     Berliner Akademie, November 1859. (p. 1)
+[31] A. Selberg and S. Chowla, On Epstein’s zeta-function. J. Reine Angew. Math. 227 (1967), 86–110.
+     (p. 19)
+[32] L. Sernau, with colleagues at Anthropic and with Claude, GRH for Dirichlet L-functions, in Lean 4.
+     Software repository, November 25, 2026. Available at https://github.com/lsernau/grh-lean,
+     commit 72fead102f66. (pp. 2, 36, and 37)
+[33] E. Steinitz, Algebraische Theorie der Körper. J. Reine Angew. Math. 137 (1910), 167–309. (p. 12)
+[34] S. A. Stepanov, On the number of points of a hyperelliptic curve over a finite prime field. Izv.
+     Akad. Nauk SSSR Ser. Mat. 33 (1969), no. 5, 1171–1181 (Russian); English translation in Math.
+     USSR-Izv. 3 (1969), no. 5, 1103–1114. (p. 7)
+[35] A. V. Sutherland, RH Lean proof: verification files, and Shorter Lean proof of RH and GRH for
+     Dirichlet L-functions: verification files. Web pages, MIT, updated November 27, 2026. Available at
+     https://math.mit.edu/~drew/grh and https://math.mit.edu/~drew/shortgrh. (pp. 2 and 36)
+[36] M. Suzuki, On variants of Chebyshev’s conjecture. Ramanujan J. 68 (2025), no. 4, Paper No. 95.
+     (p. 10)
+[37] J. Wang, From Lean to a natural-language proof of the Riemann hypothesis: a multi-agent AI
+     approach using a proof dependency graph. Preprint, HexagonMath 2611.01238v1, November 28,
+     2026. (p. 2)
+
+   Department of Mathematics, University of Missouri, Columbia, MO 65211, USA
+   Email address: bankswd@missouri.edu
+

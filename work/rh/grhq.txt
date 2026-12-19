@@ -1,0 +1,222 @@
+Search | arXiv e-print repository
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Showing 1–4 of 4 results for abstract:
+Alpoge
+Search v0.5.6 released 2020-02-24
+Search term or terms
+Field
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Search
+Show abstracts
+Hide abstracts
+Advanced Search
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Show abstracts
+Hide abstracts
+25
+50
+100
+200
+results per page
+.
+Sort results by
+Announcement date (newest first)
+Announcement date (oldest first)
+Submission date (newest first)
+Submission date (oldest first)
+Relevance
+Go
+arXiv:2612.13303
+[
+pdf
+,
+ps
+,
+other
+]
+cs.AI
+Preserving Human Understanding by Compressing for the Reader: A Case Study on the Lean Proof of the Riemann Hypothesis
+Authors:
+Zhou Ziheng
+,
+Demetri Terzopoulos
+,
+Ying Nian Wu
+Abstract
+:
+Levent
+Alpoge's
+Lean proof of the Riemann Hypothesis, written with Claude, has been checked by a computer, yet no person can read it: about 71k lines of code and 30k declarations. To preserve human understanding of such a result, we want mathematicians to grasp its key ideas and how they fit together, while still being able to check any step. Starting fr…
+▽ More
+Levent
+Alpoge's
+Lean proof of the Riemann Hypothesis, written with Claude, has been checked by a computer, yet no person can read it: about 71k lines of code and 30k declarations. To preserve human understanding of such a result, we want mathematicians to grasp its key ideas and how they fit together, while still being able to check any step. Starting from the view that understanding is compression for a particular reader, we write explanation as a rate-distortion problem and identify four choices it must make: in what language, for which reader, at what level of detail, and how much at a time. Answering them for this proof, we take human mathematical language and a mathematics graduate student as the reader, simulated by AI models in testing, and compress the proof at two levels of detail, giving two deliverables. The first, the Proof Breakdown, loses nothing: it splits the proof into 113 theorems, each summed up in one paragraph from which a model can rebuild its proof, and each written out in full and rebuilt in Lean, which also exposed 32 issues in the original's names and documentation, none a logical error. The second, the Proof Roadmap, deliberately drops detail: built on the first, it walks through the whole argument in seven boxes, explains the steps no one would guess, and links each box to the theorems behind it. The method is not specific to mathematics: it is a general way of preserving human understanding of machine-produced results that go beyond what people can read, turning them into something people can understand and check.
+△ Less
+Submitted
+16 December, 2026;
+v1
+submitted 8 December, 2026;
+originally announced
+December 2026.
+arXiv:2505.18712
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Low-lying zeros in families of Maass form L-functions: an extended density theorem
+Authors:
+Martin Čech
+,
+Lucile Devin
+,
+Daniel Fiorilli
+,
+Kaisa Matomäki
+,
+Anders Södergren
+Abstract
+:
+…tending to infinity. Generalizing the influential work of Iwaniec, Luo and Sarnak to this context,
+Alpoge
+et al. have proven the Katz-Sarnak prediction for test functions whose Fourier transform is supported in $(-\frac32,\frac32)$. In this paper, we extend the unconditional admissible support to $(-\frac{15}8,\frac{15}8)$. The key tools in our approach are…
+▽ More
+We study the one-level density of low-lying zeros in the family of Maass form $L$-functions of prime level $N$ tending to infinity. Generalizing the influential work of Iwaniec, Luo and Sarnak to this context,
+Alpoge
+et al. have proven the Katz-Sarnak prediction for test functions whose Fourier transform is supported in $(-\frac32,\frac32)$. In this paper, we extend the unconditional admissible support to $(-\frac{15}8,\frac{15}8)$. The key tools in our approach are analytic estimates for integrals appearing in the Kutznetsov trace formula, as well as a reduction to bounds on Dirichlet polynomials, which eventually are obtained from the large sieve and the fourth moment bound for Dirichlet $L$-functions. Assuming the Grand Density Conjecture, we extend the admissible support to $(-2,2)$. In addition, we show that the same techniques also allow for an unconditional improvement of the admissible support in the corresponding family of $L$-functions attached to holomorphic forms.
+△ Less
+Submitted
+24 May, 2025;
+originally announced
+May 2025.
+Comments:
+22 pages
+MSC Class:
+11F11; 11F12; 11M41 (primary); 11M50 (secondary)
+arXiv:2302.04755
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+doi
+10.1016/j.disc.2023.113336
+Fermat's Last Theorem, Schur's Theorem (in Ramsey Theory), and the Infinitude of the Primes
+Authors:
+William Gasarch
+Abstract
+:
+Alpoge
+and Granville (separately) gave novel proofs that the primes are infinite that use Ramsey Theory. In particular, they use Van der Waerden's Theorem and some number theory. We prove the primes are infinite using an easier theorem from Ramsey Theory, namely Schur's Theorem, and some number theory (Elsholtz independently obtained the same proof t…
+▽ More
+Alpoge
+and Granville (separately) gave novel proofs that the primes are infinite that use Ramsey Theory. In particular, they use Van der Waerden's Theorem and some number theory. We prove the primes are infinite using an easier theorem from Ramsey Theory, namely Schur's Theorem, and some number theory (Elsholtz independently obtained the same proof that the primes were infinite). In particular, we use the n=3 case of Fermat's last theorem. We also apply our method to show other domains have an infinite number of irreducibles.
+△ Less
+Submitted
+19 March, 2023;
+v1
+submitted 9 February, 2023;
+originally announced
+February 2023.
+MSC Class:
+11A41; 05D10
+arXiv:2211.00738
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Self-conjugate 6-cores and quadratic forms
+Authors:
+Michael Hanson
+,
+Marie Jameson
+Abstract
+:
+…. This inspires a theorem of
+Alpoge
+, which uses deep results from Duke and Schulze-Pillot to show that $sc_{6}(n) > 0$ for $n \gg 1$ using representation numbers of a particular ternary quadratic form $Q$. Approximating such representation numbers involves class numbers of imaginary quadratic fields, which are directly related to values of Dirichlet…
+▽ More
+In this work, we analyze the behavior of the self-conjugate 6-core partition numbers $sc_{6}(n)$ by utilizing the theory of quadratic and modular forms. In particular, we explore when $sc_{6}(n) > 0$. Positivity of $sc_{t}(n)$ has been studied in the past, with some affirmative results when $t > 7$. The case $t = 6$ was analyzed by Hanusa and Nath, who conjectured that $sc_{6}(n) > 0$ except when $n \in \{2, 12, 13, 73\}$. This inspires a theorem of
+Alpoge
+, which uses deep results from Duke and Schulze-Pillot to show that $sc_{6}(n) > 0$ for $n \gg 1$ using representation numbers of a particular ternary quadratic form $Q$. Approximating such representation numbers involves class numbers of imaginary quadratic fields, which are directly related to values of Dirichlet $L$-functions. At present, we can only ineffectively bound these from below. This is currently the main hurdle in obtaining more explicit approximations for representation numbers of ternary quadratic forms, and in particular in showing explicit positivity results for $sc_{6}(n)$. However, by assuming the Generalized Riemann Hypothesis we are able to settle Hanusa and Nath's conjecture.
+△ Less
+Submitted
+7 November, 2022;
+v1
+submitted 1 November, 2022;
+originally announced
+November 2022.
+Comments:
+10 pages, comments welcome
+MSC Class:
+11E20; 11F37; 11F67; 11M20; 11P82
+Search v0.5.6 released 2020-02-24
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

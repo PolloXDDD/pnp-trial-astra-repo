@@ -1,0 +1,201 @@
+                                               Asymptotics of Landau–Okhotin function
+                                                                              F. Petrov
+arXiv:2209.07362v1 [math.NT] 15 Sep 2022
+
+
+
+
+                                                                        September 16, 2022
+
+                                                                                Abstract
+                                                     Landau function g(n) [1] is the maximal possible least common
+                                                 multiple of several positive integers with sum not exceeding n. Un-
+                                                 der additional assumptions that these numbers are the differences of
+                                                 disjoint arithmetic progressions the maximum is denoted g̃(n), it was
+                                                 introduced by Okhotin [2]. We find a sharp logarithmic asymptotics
+                                                 of g̃(n).
+
+                                                First of all, we introduce some notations:
+                                                X ∼ Y means X/Y → 1;
+                                                X 4 Y means X ⩽ (1 + o(1))Y ;
+                                                X < Y means X ⩾ (1 + o(1))Y .
+                                                νp (m) denotes the exponent of a prime p in the prime factorization of m.
+                                                Let n be a positive integer. Consider the arrays (π1 , . . . , πk ) of positive
+                                           integers such that
+                                                (i) π1 + . . . + πk ⩽ n;
+                                                (ii) there exist disjoint arithmetic progressions of the form fi +πi Z, fi ∈ Z,
+                                           i = 1, . . . , k.
+                                                The maximal possible value of lcm(π1 , . . . , πk ) under conditions (i-ii) is
+                                           called Landau–Okhotin function g̃(n).
+                                                Landau function g(n) [1] is defined analogously but without condition
+                                           (ii). g(n) attracts a lot of interest as it is the maximal order of an element
+                                           of the symmetric group Sn .
+                                                Function g̃ was studied by A. Okhotin [2] in relation with finite automata
+                                           theory.
+                                                In [2] it is proved that
+                                                                2
+                                                                  n log2 n 4 log3 g̃(n) 4 2n log2 n                (1)
+                                                                9
+                                                                     √
+                                              Note that log g(n) ∼ n log n [1, 3, 4], i.e. the condition (ii) changes
+                                           asymptotics dramatically. On the informal level the explanation is that for
+
+                                                                                    1
+satisfying (ii), the numbers πi must have large common divisors, which de-
+creases their least common multiple.
+    Our goal is to improve (1) by proving the sharp logarithmic asymptotics
+of g̃:
+Theorem 1.
+                                            1
+                                log3 g̃(n) ∼ n log2 n.                               (2)
+                                            4
+    Theorem 1 answers a question posed in [2].
+    We use many times the following simple
+Lemma 1. If X, Y go to +∞ and X ∼ cY α logθ Y for x, α > 0 and θ ∈ R,
+then Y α ∼ c−1 αθ X/ logθ X.
+Proof. If X ∼ Z, then log Z = log X + o(1), and in particular log Z ∼ log X.
+Thus
+              log X ∼ log c + α log Y + θ log log Y ∼ α log Y,
+and
+                    Y α ∼ c−1 X log−θ Y ∼ c−1 αθ · X · log−θ X.
+
+
+    Also the following equivalent forms of Prime Numbers Theorem are used.
+If p1 < p2 < . . . is a sequence of primes, then
+    (A) pk ∼ k log k;
+                              1
+    (B) pθ1 + . . . + pθk ∼ θ+1  k θ+1 logθ k for all θ > −1;
+    (C) log p1 + . . . + log pk ∼ k log k;
+    (D) log lcm(1, 2, . . . , k) ∼ k.
+Proof of Theorem 1. We start with a lower bound             √ of g̃(n).
+                                                                   √            √
+      Fix a large positive integer s. Denote   P    M    := P 1√+    2 + . . . + s, ri :=
+⌈Mi−1/2 ⌉ for i = 1, 2, . . . , s. Then           1/ri ⩽         i/M ⩽ 1. Let N be
+a positive integer divisible by lcm(r1 , . . . , rs ). Consider k := sN numbers
+θ1 , . . . , θsN : θ1 = . . . = θN = r1 N, θN +1 = . . . = θ2N = r2 N and so on.
+      Our current goal is to build sN disjoint arithmetic progressions with
+differences θ1 , . . . , θsN . For that, choose s disjoint sets of residues modulo
+N, where the i-th set (i = 1, . . . , s) contains N/ri residues. This is possible
+since N/ri are positive integers whose sum does not exceed N. Every residue
+modulo N naturally corresponds to an infinite progression with difference N.
+For every residue of the i-th set partition this progression onto ri progressions
+with difference ri N. Totally we get ri · (N/ri ) = N arithmetic progressions
+with difference ri N for every i = 1, . . . , s, and these progressions are disjoint.
+This is what we need.
+
+                                           2
+   Let now p1 , . . . , pk be the first k = sN prime numbers in the increasing
+order. Let the number N divisible by lcm(r1 , . . . , rs ) be maximal possible for
+which θ1 p1 + . . . + θk pk ⩽ n.
+   Denote πi = θi pi . Conditions (i) and (ii) are enjoyed, and for the least
+common multiple we have
+
+                   log lcm(π1 , . . . , πk ) ⩾ log p1 . . . pk ∼ k log k,
+
+thus the lower bound of g̃(n) reduces to a lower bound of k. Denoting
+Pm = p1 + . . . + pm ∼ 21 m2 log m, we have
+        X                                                                          
+            θi pi ∼ N r1 PN + r2 (P2N − PN ) + . . . + rs (PsN − P(s−1)N )
+                                 1
+                                ∼ N 3 log N (r1 + 3r2 + . . . + (2s − 1)rs ) .
+                                 2
+    From maximality of N we get N 3+o(1) = n, log N ∼ 31 log n, and
+
+                                                                            6n
+                                                      N3 ∼                                       ,
+                                                             log n(r1 + 3r2 + . . . (2s − 1)rs )
+               1 3 3 3       2                                                 s3
+(k log k)3 ∼      s N log n ∼ κ(s)n log2 n,              κ(s) :=                                 .
+               27            9                                    r1 + 3r2 + . . . + (2s − 1)rs
+
+    Thus for proving the required bound log3 g̃(n) < 14 n log2 n it remains to
+prove that the constant κ(s) may be arbitrarily close to 9/8. For large s we
+have
+                                 s3          s3
+                   κ(s) ∼ Ps             ∼        → 9/8,
+                            i=1 2iMi
+                                    −1/2   2M 2
+           Rs√
+since M ∼ 0 xdx = 23 s3/2 . The lower bound is proved.
+     Now the upper bound. Let π1 , . . . , πk and f1 , . . . , fk satisfy conditions
+(i-ii). Put πi = qi wi , where wi = gcd(πi , lcm{πj : j 6= i}). If qi = 1, we
+may simply remove the element πi (conditions (i-ii) are still satisfied and the
+least common multiple is not changed), so let us suppose that this does not
+happen.
+     Note that
+
+                    lcm(π1 , . . . , πk ) = q1 . . . qk lcm(w1 , . . . wk ).             (3)
+
+     Indeed, take an arbitrary prime p, denote νp (πi ) = αi . Without loss of
+generality we have α1 ⩾ . . . ⩾ αk . Then νp (lcm(π1 , . . . , πk )) = α1 , νp (q1 ) =
+α1 − α2 , νp (qi ) = 0 for i > 1, νp (wi ) = min(α2 , αi ) for i = 1, . . . , k, therefore
+νp (lcm(w1 , . . . wk )) = α2 . Thus νp of both sides of (3) equals α1 .
+
+                                              3
+   We proceed with bounding q1 . . . qk .
+   The numbers fi and fj are different modulo gcd(πi , πj ) = gcd(wi , wj ),
+thus the arithmetic progressions fi + wi Z are disjoint, and the sum of their
+densities (in the set of integers) does not exceed 1: 1/w1 + . . . + 1/wk ⩽ 1.
+   Since qi ’s are coprime, they are not less than k first prime numbers.
+Applying, like in [2], the Cauchy–Bunyakovskiy–Schwarz inequality and the
+inequality between arithmetic and geometric means, we get
+            X           X          X √ 2  2                             2
+                                                                   3/2   1/2
+       n⩾         qi wi       1/wi ⩾                 qi <         k log k ,
+                                                                3
+                                                                        27 n
+                                                                   k3 4           ,
+                                                                         4 log n
+                                          √                  √ 
+                                                q1 + . . . + qk 2k  n k
+                            q1 . . . qk ⩽                              ⩽          ,
+                                                        k                   k2
+                                                                   n    1
+                                      log3 q1 . . . qk ⩽ k 3 log3 2 4 n log2 n
+                                                                  k     4
+(we used that the function k log(nk −2 ) is increasing on the segment [1, n1/3 ]).
+    Now we bound the factor lcm(w1 , . . . , wk ) in (3).
+    Let w1 , . . . , wl exceed n1/3 , and wl+1 , . . . , wk be at most n1/3 . the log-
+arithm of the least common multiple of wl+1 , . . . , wk does not exceed the
+logarithm of the least common multiple of all numbers from 1 to n1/3 , which
+by (D) is O(n1/3 ) = o(n1/3 log2/3 n).
+    For bounding the least common multiple of w1 , . . . , wl we start with
+bounding l:
+
+           n ⩾ q1 w1 + . . . + ql wl ⩾ n1/3 (q1 + . . . + ql ) ⩾ c0 n1/3 l2 log l
+
+for certain universal constant c0 > 0.
+    Thus
+
+log lcm(w1 , . . . , wl ) ⩽ log(w1 . . . wl ) ⩽ l log n = O(n1/3 log1/2 n) = o(n1/3 log2/3 n).
+
+    Therefore
+
+log lcm(w1 , . . . , wk ) ⩽ log lcm(w1 , . . . , wl )+log lcm(wl+1 , . . . , wk ) = o(n1/3 log2/3 n),
+
+as needed.
+    I am grateful to A. Okhotin for attention to the work.
+
+
+
+
+                                              4
+References
+[1] E. Landau. Über die Maximalordnung der Permutationen gegebenen
+    Grades (On the maximal order of permutations of a given degree),
+    Archiv der Mathematik und Physik, Ser. 3. 5 (1903), pp. 92–103.
+
+[2] A. Okhotin. Unambiguous finite automata over a unary alphabet. Infor-
+    mation and Computation 212 (2012), pp. 15–36.
+
+[3] W. Miller. The maximum order of an element of a finite symmetric
+    group. Amer. Math. Monthly 94 (1987), no. 6, pp. 497–506.
+
+[4] M. Szalay. On the maximal order in Sn and Sn∗ . Acta Arith. 37 (1980),
+    pp. 321–331.
+
+
+
+
+                                   5
+

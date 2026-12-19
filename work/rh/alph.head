@@ -1,0 +1,36 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:03:36 GMT
+server: envoy
+
+HTTP/2 301 
+server: envoy
+date: Sat, 19 Dec 2026 18:03:37 GMT
+content-type: text/html
+content-length: 178
+location: https://www.math.columbia.edu//~alpoge/
+x-envoy-upstream-service-time: 242
+
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:03:36 GMT
+server: envoy
+
+HTTP/2 301 
+date: Sat, 19 Dec 2026 18:03:37 GMT
+server: envoy
+expires: Sat, 19 Dec 2026 19:03:37 GMT
+cache-control: max-age=3600
+x-redirect-by: WordPress
+location: https://www.math.columbia.edu/~alpoge/
+content-length: 0
+content-type: text/html; charset=UTF-8
+x-envoy-upstream-service-time: 310
+
+HTTP/2 404 
+date: Sat, 19 Dec 2026 18:03:37 GMT
+server: envoy
+expires: Wed, 11 Jan 1984 05:00:00 GMT
+cache-control: no-cache, must-revalidate, max-age=0, no-store, private
+link: <https://www.math.columbia.edu/wp-json/>; rel="https://api.w.org/"
+content-type: text/html; charset=UTF-8
+x-envoy-upstream-service-time: 181
+

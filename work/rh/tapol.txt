@@ -1,0 +1,1256 @@
+G.R.H. Polymath | What's new
+What's new
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics. By Terence Tao
+Home
+About
+Career advice
+On writing
+Books
+Mastodon+
+Applets
+Subscribe to feed
+G.R.H. Polymath
+24 November, 2026 in
+advertising
+,
+math.NT
+,
+polymath
+| Tags:
+Anurag Sahay
+,
+Lior Silberman
+,
+Riemann hypothesis
+,
+Will Sawin
+| by
+Terence Tao
+[This is a guest post by
+Anurag Sahay
+,
+Will Sawin
+, and
+Lior Silberman
+– T.]
+Last Friday Levent Alpöge announced a Lean certificate containing a proof of the Generalized Riemann hypothesis. Since then there has been a flurry of activity in validating the certificate, and toward extracting a human-understandable proof and simplifying the Lean certificate itself.
+It seems that this naturally suggests a Polymath-style project with several interrelated goals. These will naturally split into many
+sub-projects since the proof appears to touch on a range of mathematical fields within and without number theory.
+Bringing together the different efforts around the world under one roof, so that we can share our progress instead of duplicating effort.
+Obtaining a human-readable and understandable proof of RH and GRH.
+Understanding and clarifying any related literature.
+Exploring further the mathematical advances embedded in the computer proof, and looking toward more general versions of the argument.
+We hope that enough results be obtained to justify publishing one or more review or research articles (which, traditionally, would be published under a pseudonym), but it is premature to discuss any details at this early stage of the process.
+If you wish to contribute, please join the public forum
+https://rh-polymath.zulipchat.com
+. This will be public, with all discussions preserved and viewable without logging in.
+Share this:
+Print (Opens in new window)
+Print
+Email a link to a friend (Opens in new window)
+Email
+More
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Bluesky (Opens in new window)
+Bluesky
+Share on Nextdoor (Opens in new window)
+Nextdoor
+Share on Threads (Opens in new window)
+Threads
+Share on Tumblr (Opens in new window)
+Tumblr
+Share on Telegram (Opens in new window)
+Telegram
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on X (Opens in new window)
+X
+Share on Facebook (Opens in new window)
+Facebook
+Share on Reddit (Opens in new window)
+Reddit
+Share on Mastodon (Opens in new window)
+Mastodon
+Share on Pinterest (Opens in new window)
+Pinterest
+Like
+Loading...
+Recent Comments
+Anonymous on
+A motivated explanation of the…
+Weixing Shao
+on
+Introducing MathHelm: A Place…
+requestse
+on
+My CSS
+requestse
+on
+My CSS
+Himadri on
+A motivated explanation of the…
+J.W. Tanner on
+The Riemann hypothesis in vari…
+Anonymous on
+A motivated explanation of the…
+Anonymous on
+A motivated explanation of the…
+Tom on
+A motivated explanation of the…
+Celeste on
+More posts, repositories,…
+Anonymous on
+More posts, repositories,…
+twinheterodox on
+More posts, repositories,…
+Anonymous on
+More posts, repositories,…
+Anonymous on
+More posts, repositories,…
+Sebastian Welk on
+Gilbreath’s conjecture:…
+Top Posts
+A motivated explanation of the negative solution to the invariant subspace problem
+Analysis II
+Analysis I
+A Severe Misalignment of AI in Mathematics
+More posts, repositories, interviews
+Books
+Career advice
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+Does one have to be a genius to do maths?
+Archives
+December 2026
+(7)
+November 2026
+(19)
+October 2026
+(43)
+September 2026
+(39)
+August 2026
+(6)
+July 2026
+(9)
+June 2026
+(3)
+May 2026
+(1)
+March 2026
+(4)
+February 2026
+(3)
+January 2026
+(4)
+December 2025
+(5)
+November 2025
+(5)
+September 2025
+(1)
+August 2025
+(3)
+July 2025
+(1)
+June 2025
+(2)
+May 2025
+(5)
+April 2025
+(2)
+March 2025
+(1)
+February 2025
+(3)
+January 2025
+(1)
+December 2024
+(3)
+November 2024
+(4)
+October 2024
+(1)
+September 2024
+(4)
+August 2024
+(3)
+July 2024
+(3)
+June 2024
+(1)
+May 2024
+(1)
+April 2024
+(5)
+March 2024
+(1)
+December 2023
+(2)
+November 2023
+(2)
+October 2023
+(1)
+September 2023
+(3)
+August 2023
+(3)
+June 2023
+(8)
+May 2023
+(1)
+April 2023
+(1)
+March 2023
+(2)
+February 2023
+(1)
+January 2023
+(2)
+December 2022
+(3)
+November 2022
+(3)
+October 2022
+(3)
+September 2022
+(1)
+July 2022
+(3)
+June 2022
+(1)
+May 2022
+(2)
+April 2022
+(2)
+March 2022
+(5)
+February 2022
+(3)
+January 2022
+(1)
+December 2021
+(2)
+November 2021
+(2)
+October 2021
+(1)
+September 2021
+(2)
+August 2021
+(1)
+July 2021
+(3)
+June 2021
+(1)
+May 2021
+(2)
+February 2021
+(6)
+January 2021
+(2)
+December 2020
+(4)
+November 2020
+(2)
+October 2020
+(4)
+September 2020
+(5)
+August 2020
+(2)
+July 2020
+(2)
+June 2020
+(1)
+May 2020
+(2)
+April 2020
+(3)
+March 2020
+(9)
+February 2020
+(1)
+January 2020
+(3)
+December 2019
+(4)
+November 2019
+(2)
+September 2019
+(2)
+August 2019
+(3)
+July 2019
+(2)
+June 2019
+(4)
+May 2019
+(6)
+April 2019
+(4)
+March 2019
+(2)
+February 2019
+(5)
+January 2019
+(1)
+December 2018
+(6)
+November 2018
+(2)
+October 2018
+(2)
+September 2018
+(5)
+August 2018
+(3)
+July 2018
+(3)
+June 2018
+(1)
+May 2018
+(4)
+April 2018
+(4)
+March 2018
+(5)
+February 2018
+(4)
+January 2018
+(5)
+December 2017
+(5)
+November 2017
+(3)
+October 2017
+(4)
+September 2017
+(4)
+August 2017
+(5)
+July 2017
+(5)
+June 2017
+(1)
+May 2017
+(3)
+April 2017
+(2)
+March 2017
+(3)
+February 2017
+(1)
+January 2017
+(2)
+December 2016
+(2)
+November 2016
+(2)
+October 2016
+(5)
+September 2016
+(4)
+August 2016
+(4)
+July 2016
+(1)
+June 2016
+(3)
+May 2016
+(5)
+April 2016
+(2)
+March 2016
+(6)
+February 2016
+(2)
+January 2016
+(1)
+December 2015
+(4)
+November 2015
+(6)
+October 2015
+(5)
+September 2015
+(5)
+August 2015
+(4)
+July 2015
+(7)
+June 2015
+(1)
+May 2015
+(5)
+April 2015
+(4)
+March 2015
+(3)
+February 2015
+(4)
+January 2015
+(4)
+December 2014
+(6)
+November 2014
+(5)
+October 2014
+(4)
+September 2014
+(3)
+August 2014
+(4)
+July 2014
+(5)
+June 2014
+(5)
+May 2014
+(5)
+April 2014
+(2)
+March 2014
+(4)
+February 2014
+(5)
+January 2014
+(4)
+December 2013
+(4)
+November 2013
+(5)
+October 2013
+(4)
+September 2013
+(5)
+August 2013
+(1)
+July 2013
+(7)
+June 2013
+(12)
+May 2013
+(4)
+April 2013
+(2)
+March 2013
+(2)
+February 2013
+(6)
+January 2013
+(1)
+December 2012
+(4)
+November 2012
+(7)
+October 2012
+(6)
+September 2012
+(4)
+August 2012
+(3)
+July 2012
+(4)
+June 2012
+(3)
+May 2012
+(3)
+April 2012
+(4)
+March 2012
+(5)
+February 2012
+(5)
+January 2012
+(4)
+December 2011
+(8)
+November 2011
+(8)
+October 2011
+(7)
+September 2011
+(6)
+August 2011
+(8)
+July 2011
+(9)
+June 2011
+(8)
+May 2011
+(11)
+April 2011
+(3)
+March 2011
+(10)
+February 2011
+(3)
+January 2011
+(5)
+December 2010
+(5)
+November 2010
+(6)
+October 2010
+(9)
+September 2010
+(9)
+August 2010
+(3)
+July 2010
+(4)
+June 2010
+(8)
+May 2010
+(8)
+April 2010
+(8)
+March 2010
+(8)
+February 2010
+(10)
+January 2010
+(12)
+December 2009
+(11)
+November 2009
+(8)
+October 2009
+(15)
+September 2009
+(6)
+August 2009
+(13)
+July 2009
+(10)
+June 2009
+(11)
+May 2009
+(9)
+April 2009
+(11)
+March 2009
+(14)
+February 2009
+(13)
+January 2009
+(18)
+December 2008
+(8)
+November 2008
+(9)
+October 2008
+(10)
+September 2008
+(5)
+August 2008
+(6)
+July 2008
+(7)
+June 2008
+(8)
+May 2008
+(11)
+April 2008
+(12)
+March 2008
+(12)
+February 2008
+(13)
+January 2008
+(17)
+December 2007
+(10)
+November 2007
+(9)
+October 2007
+(9)
+September 2007
+(7)
+August 2007
+(9)
+July 2007
+(9)
+June 2007
+(6)
+May 2007
+(10)
+April 2007
+(11)
+March 2007
+(9)
+February 2007
+(4)
+Categories
+expository
+(335)
+tricks
+(13)
+guest blog
+(72)
+Mathematics
+(990)
+math.AC
+(9)
+math.AG
+(45)
+math.AP
+(123)
+math.AT
+(17)
+math.CA
+(203)
+math.CO
+(208)
+math.CT
+(9)
+math.CV
+(40)
+math.DG
+(37)
+math.DS
+(90)
+math.FA
+(25)
+math.GM
+(53)
+math.GN
+(21)
+math.GR
+(92)
+math.GT
+(17)
+math.HO
+(17)
+math.IT
+(13)
+math.LO
+(55)
+math.MG
+(48)
+math.MP
+(32)
+math.NA
+(27)
+math.NT
+(220)
+math.OA
+(22)
+math.PR
+(114)
+math.QA
+(6)
+math.RA
+(49)
+math.RT
+(21)
+math.SG
+(4)
+math.SP
+(48)
+math.ST
+(11)
+non-technical
+(254)
+admin
+(49)
+advertising
+(111)
+diversions
+(8)
+media
+(27)
+journals
+(5)
+obituary
+(15)
+opinion
+(77)
+paper
+(279)
+book
+(24)
+Companion
+(13)
+update
+(27)
+question
+(130)
+polymath
+(89)
+talk
+(73)
+DLS
+(20)
+teaching
+(194)
+245A – Real analysis
+(11)
+245B – Real analysis
+(22)
+245C – Real analysis
+(6)
+246A – complex analysis
+(11)
+246B – complex analysis
+(5)
+246C – complex analysis
+(5)
+247A – Classical Fourier Analysis
+(4)
+247B – Classical Fourier Analysis
+(5)
+254A – analytic prime number theory
+(19)
+254A – ergodic theory
+(18)
+254A – Hilbert's fifth problem
+(12)
+254A – Incompressible fluid equations
+(5)
+254A – random matrices
+(14)
+254B – expansion in groups
+(8)
+254B – Higher order Fourier analysis
+(9)
+255B – incompressible Euler equations
+(2)
+275A – probability theory
+(6)
+285G – poincare conjecture
+(20)
+Logic reading seminar
+(8)
+The sciences
+(1)
+travel
+(26)
+additive combinatorics
+AI
+approximate groups
+arithmetic progressions
+Artificial Intelligence
+Ben Green
+Cauchy-Schwarz
+central limit theorem
+Chowla conjecture
+compressed sensing
+correspondence principle
+distributions
+divisor function
+eigenvalues
+Elias Stein
+Emmanuel Breuillard
+entropy
+equidistribution
+Erdos
+ergodic theory
+Euler equations
+exponential sums
+finite fields
+Fourier transform
+Freiman's theorem
+Gowers uniformity norm
+Gowers uniformity norms
+graph theory
+Gromov's theorem
+GUE
+Hilbert's fifth problem
+ICM
+incompressible Euler equations
+inverse conjecture
+Joni Teravainen
+Kaisa Matomaki
+Kakeya conjecture
+Lie algebras
+Lie groups
+Liouville function
+Littlewood-Offord problem
+Maksym Radziwill
+Mobius function
+Navier-Stokes equations
+nilpotent groups
+nilsequences
+nonstandard analysis
+Paul Erdos
+politics
+polymath1
+polymath8
+Polymath15
+polynomial method
+polynomials
+prime gaps
+prime numbers
+prime number theorem
+random matrices
+randomness
+Ratner's theorem
+regularity lemma
+Ricci flow
+Riemann zeta function
+SAIR
+Schrodinger equation
+Shannon entropy
+sieve theory
+structure
+Szemeredi's theorem
+Tamar Ziegler
+UCLA
+ultrafilters
+universality
+Van Vu
+Yitang Zhang
+The Polymath Blog
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+72 comments
+Comments feed for this article
+24 November, 2026 at 10:20 pm
+jmdpark
+Interested in seeing visually how things are inter-connected.
+Reply
+24 November, 2026 at 10:56 pm
+Lior Silberman
+There are several such diagrams; most on the Lean project Zulip.
+Reply
+26 November, 2026 at 4:44 pm
+jmdpark
+Thank you.
+Reply
+24 November, 2026 at 11:57 pm
+Sophie
+This is actually exciting! I’ve been vacillating between leaving maths and just doing some maths to regain composure, and now I think maybe a new way of ‘mathing’ is just starting to emerge. Hm …
+Reply
+25 November, 2026 at 10:12 am
+Kęstutis
+What’s discouraging me from doing mathematics is cultural, not technological. I am baffled why institutions like Harvard and essentially every school seem eager to leave their students out to dry rushing to present and “digest” AI results, I was dismayed to see the rushed Navier Stokes presentations “we used AI to read this for us quickly I don’t really know anything about this” why the rush then why couldn’t the time have been taken to understand first then present? It’s a rat race to the bottom, I cannot imagine being in Levant Alpöge’s position and wanting to put out something you could not at all explain in a lecture or talk, is it that exciting to check a box on do list? I actually care about the structure
+Both alleged strategies inspired me to furiously take some notes from Donaldson-Kronheimer and Elements de Geometrie Algebrique and I felt a lot of clarity doing so.
+The antics of the AI firms is only such a massive issue because of how totally suicidal the publish or perish culture is, and this is not a new problem academia has stubbornly been like a long while, so much relevant subject matter including academic pressure driving people to committ suicide is covered here
+https://github.com/Lapin0t/grothendieck-cern
+focusing on that human toll is really what we should do as we are already discussing much this mode of knowledge production hyper focused on the esoteric frontier isn’t very productive either.
+Claude and OpenAI are flagship products of the Maven Project, the images of what happened in the spring of 2024 in the USA look like they are from the late 1960s it is uncanny and worrisome that we appear to have learned nothing. I cannot stay silent anymore that it’s exactly the same beast taking away career opportunities here that has suppressed my silence of speech. I am not surprised but still baffled people would sign
+https://sites.google.com/view/statement-by-scientists-gaza
+and turn around and publish papers using the software of “frictionless occupation” and domestic mass surveillance…
+I am torn, I want to learn this stuff because I think it’s innately beautiful (“there is no God and Dirac is his prophet”), but I am aware this spiritual depravity I see in the institutions is exactly why Grothendieck abandoned EGA.
+It’s worth noting Alpöge seems to have admitted the obvious now that he’s been intentionally trying to undermine academic publishing. I’m sure his reasons for that overlap with my sentiment, that he seems to have sold his soul to the devil to get his wish however…
+*insert that mark twain quote about truth and fiction here*
+Reply
+25 November, 2026 at 4:30 pm
+Paul Dietz
+Do uou think it would be responsible for these schools to insulate their students from the use of AI?
+Reply
+27 November, 2026 at 6:31 am
+Anonymous
+If somebody asked me, “Is now a good time to go into math?” I would echo Grant Sanderson from 3Blue1Brown and say: “Now is the best time to go into math!”
+But I would also add: You have to be very humble. You will not be seen as an eccentric genius like Paul Erdős. Instead, you will be most successful as someone who translates the cutting-edge results from frontier models for other human beings to understand and benefit from.
+2 December, 2026 at 4:11 am
+Anonymous
+Yes, I would encourage anybody who has left the field to try getting into it again. Math is still beautiful!
+Reply
+25 November, 2026 at 7:05 am
+twinheterodox
+There’s some really cool work being done already
+.
+Reply
+25 November, 2026 at 7:08 am
+twinheterodox
+And this.
+Reply
+25 November, 2026 at 7:09 am
+twinheterodox
+Also this.
+Reply
+26 November, 2026 at 1:28 pm
+jmdpark
+That looks like paperscape sort of. I think NASA ADS is out of the picture now recently with arXiv. Seems they still are maintaining
+https://paperscape.org/
+.
+Reply
+24 November, 2026 at 11:45 pm
+Alex P
+I’ve been waiting for this announcement. I have seen far too many fragmented attempts to abbreviate, recreate, restate the results without any public attempts at digestion.
+I know that mathematicians are learning along the way as they adapt to this new world, but the lack of coordination has been concerning.
+Polymath style is likely the best way forward for these large AI Lean releases moving forward, at the very least until AI also gets good at summarizing its own results.
+Reply
+25 November, 2026 at 12:17 am
+Anonymous
+I saw that the Harder-Narasimhan filtration was mentioned, which I find surprising. Is it obvious why this is relevant?
+Reply
+25 November, 2026 at 12:45 pm
+polonaiso
+One possible way to understand the role of the Harder–Narasimhan filtration is through Bost’s Arakelov slope method. This is closely related to how evaluation maps arise in effective Diophantine approximation, particularly in the work of Calegari–Dimitrov–Tang.
+There is a short note developing this perspective, which might be helpful:
+https://hexagonmath.org/2611.00833v1
+Reply
+25 November, 2026 at 1:03 am
+Anonymous
+Joined. Thank you, this is a great idea.
+Reply
+25 November, 2026 at 1:08 am
+hypatiaa
+I can get behind this.
+Reply
+25 November, 2026 at 1:46 am
+Christian Bagshaw
+Interested to see how digestible it really is.
+After the big dump in October, David Harvey released a note a few weeks later about the integer multiplication result, and he seemed to only just be grasping the details, despite being (perhaps) the leading expert in the area.
+I am wondering at what point AI will just start doing things that are beyond our ability to comprehend…
+Reply
+25 November, 2026 at 7:20 am
+Daniel Kodsi
+Work on compressing the Lean proof itself is being done here:
+https://riemann.verifytask.cn
+Reply
+25 November, 2026 at 7:26 am
+Anonymous
+Hopefully this polymath project can get the Millennium Prize for the Riemann hypothesis.
+Reply
+27 November, 2026 at 6:07 pm
+Kęstutis
+The millenium prize now has a three on a row streak of the who not caring at all about the millenium prize, extra layer the PR stunt style of the later two is exactly why the first guy went full hermit he even told us he wasn’t going to preach and had zero interest in politics. Indeed we should lament the style of math and culture sought by these companies design filter out Grisha Perelman types…
+I smell fertile ground for a 21st century Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme, Gödel was absolutely as was everyone why do we kid and play pretend as if we don’t know history influences by the rise of the
+NSDAP
+as he questioned the assumptions of his peers
+Reply
+25 November, 2026 at 10:30 am
+Cesar Esparza
+Perhaps the time has come to update our standard of what constitutes a “solved problem” to that of a “solved and humanly understood problem.”
+The distinction between obtaining a mathematical result and understanding its underlying mechanisms is not entirely new. The history of mathematics and physics already offers important precedents.
+The development of general relativity, particularly the interaction between Einstein and Hilbert, illustrates the distinction between arriving at mathematical equations and developing the conceptual framework that gives them physical meaning.
+Similarly, Hamilton’s Ricci flow provided the fundamental machinery for approaching the Poincaré conjecture, but it took Perelman’s extraordinary mathematical insight to understand and overcome the obstacles that prevented this machinery from yielding a complete proof.
+Artificial intelligence now makes this distinction more explicit and potentially more consequential than ever before.
+A formally verified proof may settle a conjecture in the logical sense while leaving it open in the epistemological sense. Establishing that something is true and understanding why it is true are two distinct intellectual achievements.
+Perhaps our system of mathematical prizes, academic recognition, and scientific attribution should evolve accordingly. Those who transform machine-generated proofs into human mathematical understanding, uncover their fundamental ideas, and develop new theories from them should be recognized not merely as expositors, but as contributors to the resolution of the problem itself.
+From this perspective, the GRH Polymath project should not be regarded merely as a post-proof effort, but as an essential stage in the full resolution of the problem.
+The frontier of formally established mathematical truths is no longer necessarily the frontier of human mathematical understanding.
+Our standards of mathematical progress should reflect this distinction.
+Reply
+25 November, 2026 at 12:08 pm
+Anonymous
+The status of certain mathematical conjectures need to be revised as well in light of this. For example the four colour theorem or the Kepler conjecture, since to this day nobody understands those computer generated proofs of said conjectures.
+Reply
+1 December, 2026 at 10:13 am
+Anonymous
+People need to find a better example than the four color theorem today. The four color theorem is easily proven in a dozen lines from the snark conjecture, which was proven in August 2026. No need for the original computer generated proof here.
+Reply
+1 December, 2026 at 7:42 pm
+Terence Tao
+The August 2026 proof of the snark conjecture in
+https://arxiv.org/pdf/2608.22870
+uses the four color theorem at one step in the proof (see the proof of Claim 3.14), and also relies on additional computer assistance on top of this (e.g., to prove Lemmas 6.5 and 6.6), so this does not give an independent, non-computer assisted, proof of the four color theorem.
+Reply
+26 November, 2026 at 11:10 am
+tchow8
+Since you mentioned Perelman, do you think that the process of “human understanding” was completed at the moment when Perelman posted his arXiv preprints? Or did the work of Kleiner and Lott and Morgan and Tian and others count for something as well? I personally think that “human understanding” would have been incomplete without the latter, and at the time, I wished that they would have received more credit than they did. But the mathematical community did not update its views on the matter. One hundred percent of the prize money was offered to Perelman.
+If we now, finally, update our view of “human understading,” will we retroactively revise our interpretation of the role of Kleiner, Lott, et al.?
+Reply
+26 November, 2026 at 11:38 am
+Anonymous
+“Perhaps the time has come to update our standard of what constitutes a solved problem to that of a solved and humanly understood problem.”
+What does that really mean—how many, and which, people have to understand it? Is it enough if Mochizuki himself thinks it’s sound? Moving forward, we may need to think more modularly and treat certain theorems as black boxes. A mechanic knows how to work with an engine without understanding the grueling engineering behind it. At some point, we will simply no longer be able to follow. We have to accept that.
+Reply
+26 November, 2026 at 2:56 pm
+Anonymous
+Mochizuki doesn’t have a proof since he can’t get his papers formalized in a proof assistant like Lean. There’s a gap in corollary 3.12.
+This is different from GRH which does have a successfully formalized proof in Lean.
+Reply
+25 November, 2026 at 12:17 pm
+Anonymous
+Within two years more people will understand the proof of the generalized Riemann hypothesis than will understand the proofs of the four color theorem or the classification of finite simple groups.
+Reply
+26 November, 2026 at 5:19 am
+Anonymous
+Time to stop speaking about “the proof” of the generalized Riemann hypothesis. There are now multiple proofs of the generalized Riemann hypothesis circulating around. People will understand Sernau’s proof perfectly well in the next few years. Nobody will understand Alpoge’s proof, nor will anybody care about Alpoge’s proof because it’s just incomprehensible slop.
+Reply
+25 November, 2026 at 2:06 pm
+Anonymous
+He gave the lean certificate, not merely “announced” it.
+Reply
+25 November, 2026 at 8:05 pm
+Anonymous
+The current Lean certificate being used by the polymath project is not Alpoge’s proof. It’s Luke Sernau’s proof, which only has 300,000 lines instead of 17 million lines. Sernau’s proof also uses different mathematics to prove the GRH from Alpoge’s proof.
+Reply
+25 November, 2026 at 2:50 pm
+Worley
+Once Masullo’s proof is out, comparing and contrasting the two proofs should be added to the project. There is surly something to be learned that way!
+Reply
+25 November, 2026 at 8:01 pm
+Anonymous
+If Masullo’s proof comes out five or ten years in the future, the polymath project would have surely disbanded by then.
+Reply
+14 December, 2026 at 11:18 pm
+toufuer
+masullo proof is getting a LEAN formalization
+https://github.com/mccorvie/riemann-masullo
+Reply
+25 November, 2026 at 8:02 pm
+Anonymous
+Masullo’s proof is about the Hecke Riemann hypothesis. No point in comparing the two proofs since they prove different things.
+Reply
+14 December, 2026 at 11:36 pm
+toufuer
+Supposedly Massulo is attempting a more general theorem than AI’s proof. As Hecke L-function is more general than Dirchlet L-function.
+Reply
+26 November, 2026 at 12:44 pm
+Anonymous
+Masullo doesn’t have a proof. One of his theorems in the paper has been shown to simply be false. So Masullo’s “proof” of GRH is worse than Mochizuki’s proof of abc, since Mochizuki only has a gap, while Msaullo has false statements in addition to gaps.
+Reply
+27 November, 2026 at 6:40 pm
+Kęstutis
+What nonsense. Mochizuki claimed the problem at the expense of bullying anyone else who dared question it’s perfection in what appears to have been a delusion of grandeur (
+Mochizuki himself has left a “I’m okay nothing had has happened to me” note on his webpage…
+) he discovered some sort of
+universal geometry
+(he does have some quite impression results about Anabelian geometry though it is a very difficult and subtle obtuse area, it took the caliber of Scholze to be confident to put their name behind saying he was wrong, maybe we should learn from this and pause to let ourselves understand what the machines have done the rush to judgment as a societal illness in itself promoted by these algorithms the same way they fan the flames of racial hatred needs to be called out, truth can be nuanced and not strictly binary and are we mathematicians going to really stumble upon that now?)
+Masullo was instructed by the president of the American Mathematical Society themself to present to the community his valiant human effort to try and tackle the RH, it being an unfinished work in progress is clearly acknowledged in the document itself.
+I really feel people are starting to get a bit too bold about asking their llms to explain things to them and then acting like they know things. Programming and computer languages
+creating unintended weird artifacts
+happens, press about “AI alignment” and an immense litany of given reasons to not blindly trust LLMs are out there. Masullo’s gaps are in a language you understand and thus can nitpick, the computers is alien, is that really all it takes for you to have full certainty there’s no bugs at all? I’m not declaring their are, I just am reaffirming we should hold a claim to a proof of the Riemann Hypothesis to the brutal scrutiny you are and withhold our judgment until someone can actually present with confidence that all the steps are correct, I’m not passing the gatekeeper torch from Scholze to Anthropic and Google about mathematics just yet, how incredibly it is that anyone from any societal background would want to…
+Reply
+25 November, 2026 at 3:51 pm
+jpolak
+My feeling is that mathematics is becoming like social media. There’s far more interest in watching the drama unfold and the reactions of mathematicians suffering over the fate of their future than actually doing math. Anthropic released a bunch of half-finished stuff and the math community just pretty much jumped on the bandwagon because it was newsworthy, even though it violated the standards of being careful and checking one’s work.
+I find the involvement of AI in mathematics reprehensible. And even if AI is able to prove new results, who would want to enter a field where we’ve been reduced to sifters and clarifiers of machine output? It would be like asking Thomas Hardy to sift through AI-generated novels instead of letting him write Tess of the d’Ubvervilles.
+Even if there is some work to be done in explaining all this new AI-generated math, it will become a constant addiction to the output of the machine, as any person knows that we’re wired to seek out new information. So the more pleasant aspects of the field, of sitting in solitude to think, and more importantly, of that being appreciated by anybody, will be mostly eradicated.
+I am truly disappointed in anyone who gives any attention whatsoever to AI results in mathematics.
+Reply
+25 November, 2026 at 7:04 pm
+Nomen
+I would want to enter the field, indeed I am in the field and have more resolution to continue than before AI. What is wrong about being “sifters and clarifiers”? Do you also find writing textbooks “reprehensible”? I do not find “sitting in solitude” pleasant at all, I prefer to understand works of other people and communicate with them (now it just merely changes from “other people” to “other entities”), and I don’t think Leray and Weil found their imprisonment enjoyable even though they made breakthroughs there.
+Reply
+26 November, 2026 at 11:28 am
+jpolak
+It’s a bit of a stretch to make an analogy with Weil sitting in prison, wouldn’t you say? Maybe not every mathematician likes to sit in solitude. But plenty do, and even if you don’t, you can sit in the company of other mathematicians trying to figure things out together.
+Personally, my favourite conversations were the ones where I collaborated with others to figure out an idea. Plenty of that will be lost to AI. Of course it can happen but it will be reduced to highly technical questions.
+I don’t find textbooks reprehensible and I have nothing against clarifying *if* the clarification is looking at the work of another *person* and trying to make it simpler. Because by doing so you get to walk with them in a manner of speaking, and should you meet that person in the future, you can make a good relationship with them.
+That’s over with AI. Your use of the word *mere* in “merely changes from” is an undervaluaing of the change you refer to. It’s not a mere change and it will ultimately change the structure of math.
+Reply
+25 November, 2026 at 7:47 pm
+Kyle Pratt
+There are certainly downsides to the influence of AI in math. But, since we are ultimately interested in mathematical truth, we should not turn from the truths AI is revealing.
+Reply
+26 November, 2026 at 11:24 am
+jpolak
+Who is “we”. Plenty of graduate students surveyed in [1] seem to care much more about truth. They also care about having a place to express themselves and their interest.
+Let me pose a question to all mathematicians: did you get excited about math as a child or teenager because math offered a space to explore your own curiosity? Or did you get into it so you could go work for a math factory, an industrial complex churning out results and having to keep a minimum pace lest you be ousted as a below-average performing factory worker?
+If you mean by “we” as the mathematical community, then it’s *far* from clear that everyone prioritizes the generation of truth over the appreciation of beauty through learning, which comes most naturally at a *human* pace.
+No doubt there are people who *are* only concerned with generating proofs. But it will be a poorer community when the only people left are such types.
+https://arxiv.org/abs/2610.40584
+Reply
+1 December, 2026 at 3:19 pm
+Anonymous
+It is the nature of collaborative work to require engagement with the means by which we collectively determine “truth”. Retreating from the formal generation of “truth” will merely alienate those writing grants and hurt math research in general
+Reply
+26 November, 2026 at 4:47 am
+Percy
+about 6 weeks ago Terence Tao said we could have have meaningful progress with AI’s help by 2050, a leading expert who has been involved with AI far longer than others. and this was shattered. Fully solved within 6 weeks.
+Allot of what you said implies AI won’t evolve. It’s evolving every month. What makes you think AI won’t be better at explaining results than even Mathematicians in due time.
+AI has two parts, hardware and software, we already have massive compute waiting to be online, only slowed down by feeding it power. And we already have companies like Cerebras who create bigger chips and have upgrades like adding 3d Dram which reduce the floor footprint of hardware holding frontier models by order of a magnitude. So in terms of hardware in the next 3 years, expect the speed to increase order of magnitude, which allows models to be bigger and more time in thinking phase. Basically what it took anthropic with $2m worth of computing will be done for $200k say.
+I’m really astonished you can’t see the forest and only see the tree. don’t look at what it’s spitting out now, look where it was a year ago , and where it’ll be in a year. You can’t hold back innovation, it’s like trying to say everything should be done in machine code and everyone else is lazy. we’ll have Mathematicians, that can do in half a year that would have taken them a decades worth of work. Pace of innovation and mathematical discovery will accelerate unimaginably
+Reply
+26 November, 2026 at 11:20 am
+jpolak
+Astonished? Let me put it another way. I think it’s likely to evolve. I think the pace of mathematical results is likely to accelerate in many ways.
+But no matter how much AI solves, no matter how much AI figures out, no matter how much we can do with it – I don’t find it to be interesting because now it’s just about production rather than a human journey.
+I think it’s irrelevant if AI can solve every question put to it. The cost of having its existence in society will always outweight the benefits, at least to those who care about being sustainable and who care about community over knowledge.
+Reply
+27 November, 2026 at 8:29 am
+Percy
+how are we loosing community? this polymath project is proof we are building a community. before we had the internet allot of works were left unnoticed, because we put them in one place and catalogued and indexed them mathematicians have been able to make use of them. This was a shift in how Mathematics was done, not as a big shift as to whats to come, but very similar. Everything will be digested and put in Mathlib, we now have a complier in Lean, you can test your theory if it’s correct , AI is great at lean formalisation. So you don’t have to waste your life on a problem AI can tell you in a day why it won’t work.
+You don’t think this is betterment of human knowledge and of a persons career? You also limit the scope of Mathematics, it’s not as finite that we need to worry about all problems being solved, ideas are infinite.
+Lets take the example of Chess, because of Chess engines , the level of professional chess players has increased, even if you are unable to afford the best tuition you can have an equivalent grandmaster teach you, same with AI, it will help educate the brightest minds to a level where they can push Mathematical knowledge.
+“The cost of having its existence in society will always outweight the benefits”
+you don’t think AI helping sciences is going to improve humanity? if AI helped build fusion we have unlimited clean energy. If AI helped build quantum computers and quantum algorithms we’ll have a powerful system that can better map the universe. If AI helped find a room temperature super conductor etc etc. even just one of these things solved would have helped the planet and human civilisation. So I reject your claim, it’s evident that AI will carry on what humans have been doing and that is advancing.
+Reply
+27 November, 2026 at 2:51 pm
+Anonymous
+“before we had the internet allot of works were left unnoticed” — This was still true after the internet, and appears to be growing more true in the current era. The primary audience for most papers now consists of AI agents.
+28 November, 2026 at 5:50 am
+jpolak
+you don’t think AI helping sciences is going to improve humanity? if AI helped build fusion we have unlimited clean energy.
+No, I don’t. If we had unlimited clean energy, it would mean unlimited power and thus the complete domination of everyone else by those who would be quickest to use it. If we had unlimited energy, we would expand even further and carve up all the wild areas and destroy them for our own further gains.
+Unlimited energy would mean an end to fossil fuels but it would also mean weapons of unlimited power. Countries at war would use it to fight bigger wars and there would be no peace.
+Only naive academics think this way. In the real world, people are only at peace because of their limited power not to dominate. Have you seen how happy hackers are to have AI to level up their cyberattacks?
+Your vision of the future is but a daydream of the meek and socially adjusted, which is not where the majority of power lies.
+Has science helped humanity in the past twenty years? Without science, we wouldn’t have global warming. Without science, we wouldn’t have been able to make holes in the ozone layer. And the greenhouse gas levels are still rising. Without science, we could never have caused the damage we’ve done to our home.
+So no, more advanced science will not improve the world no matter how much you crave it to.
+25 November, 2026 at 6:48 pm
+tchow8
+For those who haven’t already heard the news (via Zulip or otherwise): Anthropic has released a much shorter Lean proof, around 300K lines, which bypasses quite a lot of stuff in the original proof, such as resolution of singularities, Vandiver, local Langlands, … The new proof has been given the thumbs-up by con-leche, according to Kim Morrison.
+Reply
+25 November, 2026 at 8:44 pm
+ZX
+Do we have to accept this “proof manufacturing first and human understanding later” workflow?
+Reply
+26 November, 2026 at 5:16 am
+Anonymous
+Proof manufacturing first and human understanding later has always been the way mathematics has worked. Other mathematicians cannot understand a proof if the proof does not exist.
+Reply
+27 November, 2026 at 8:54 am
+Anonymous
+One would hope that historically at least the author of a proof understood it. Now no one understands it and people reverse engineer Lean slop.
+Reply
+27 November, 2026 at 6:40 am
+Anonymous
+Is it not the math research is slowly shifting towards converting the AI produced proof to human readable and understanding the proof ?
+Is it possible one day AI itself will produce human readable proofs so that mathematicians job will become more or less to understand or decipher the proofs produced by AI without converting it to human readable form?
+Is it possible that one day AI itself will ask more questions and create new mathematics as humans did in the past ?
+No mathematicians expected that AI will shake the mathematics research inside out and shake it’s very foundation. I think the way how we do mathematics research is already changing and it will take time to adopt.
+AI is touching all the possible fields that humans have ever invented.
+Reply
+28 November, 2026 at 5:52 am
+jpolak
+I think it’s rather obvious that with hoardes of mathematicians training it, AI could be trained to find elegance, write elegant proofs, etc. It’s silly to think that it could not be done like that: train AI on elegance. And someone probably has already started to work on it. Then AI apologists like the secure tenured faculty will write more drivel about how we should then be like janitors, occasionally monitoring the output because that’s important for “science as a universal good”.
+Reply
+27 November, 2026 at 8:58 am
+ir
+Human readable pdfs of the proof:
+–
+https://github.com/mjtb49/GRH/blob/main/manuscript.pdf
+–
+https://bfmave.github.io/shared-documents/dirichlet-grh.pdf
+–
+https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/canonical/main.pdf
+–
+https://github.com/yuiyuiui/Natural-Language-Proof-Generalized-Riemann-Hypothesis/blob/main/proof-of-GRH.pdf
+–
+https://github.com/nasqret/riemann-rev/blob/main/writeup/handout.pdf
+Reply
+27 November, 2026 at 2:54 pm
+Anonymous
+These are natural language documents, but to call most of them human readable is a stretch. It would be hard to argue this, as I doubt that any of them have been human read.
+Reply
+27 November, 2026 at 3:31 pm
+Anonymous
+This is a very welcome project.
+Overall, I also wonder whether the trends might eventually shift beyond the current, somewhat “adolescent” open-problem-solving stage of AI in mathematics towards a more mature one, in which AI itself may be used primarily to co-discover the shortest and most human-interpretable proofs of established theorems, thereby better revealing the essence of mathematical objects and their interrelationships. The question of how short a proof could become, while maintaining a similar level of human-perceived conceptual complexity, may thus turn out to be at least as interesting as solving open problems.
+Do we have any sense of where the limits might lie? Whatever the answer, mathematicians will need to be deeply involved, given that human understanding is ultimately at stake.
+Perhaps this transition towards prioritizing understanding is also inevitable as the pool of mathematical problems that are both famous and solvable by AI within a reasonable time frame gradually shrinks, at least once progress in AI capabilities begins to plateau.
+Reply
+27 November, 2026 at 7:07 pm
+Luca Donà
+What struck me about Alpöge’s proof is that it runs in the opposite direction from a classical motivation for proving the Riemann Hypothesis.
+The idea was to locate the zeta zeros so we could sharply bound the error in counting primes.
+Alpöge’s proof goes the other way. He bounds a weighted sum over primes and prime powers, then uses that bound to force the zeros onto the critical line.
+RH and the classical sharp bound on the prime-counting error are equivalent, so proving the classical bound would also prove RH. What I find interesting is that control over the distribution of primes, once a reason to seek a proof of RH, supplies the means of proving it.
+Reply
+30 November, 2026 at 12:01 pm
+twinheterodox
+I was struck by the same thing. However, I don’t know if the actual route taken is still considered to be within the “expected” proof directions by the people in the know. The first talks by subject-matter experts will be very interesting.
+Reply
+27 November, 2026 at 9:18 pm
+Thomas Y T LI
+A detailed exposition of Alpöge’s proof:
+https://github.com/yutianlee/dirichlet-grh-exposition/blob/main/dirichlet_grh_exposition.pdf
+Reply
+29 November, 2026 at 7:50 pm
+Guanyuming He
+I think there’s a typo: Lean certicate -> certificate
+[Corrected, thanks – T.]
+Reply
+30 November, 2026 at 6:49 am
+Joowon Seo
+Dear Professor Tao and members of the Polymath community,
+I would like to share a contribution to the ongoing effort to reconstruct the Alpöge–Claude proof in human-readable mathematical form.
+I have prepared and publicly released a five-paper monograph spanning 661 pages, based on the original Lean 4 formalization.
+The monograph includes:
+Detailed mathematical arguments and derivations.
+Explicit theorem and lemma dependency maps.
+Statement-by-statement cross-references to the original Lean formalization.
+Complete LaTeX sources and compiled PDFs.
+GitHub:
+https://github.com/gww1261/grh-monograph
+Zenodo DOI:
+https://doi.org/10.5281/zenodo.24687143
+This is an AI-assisted working draft, and its mathematical correctness has not yet been independently verified by human mathematicians. I do not claim an independent discovery of the original proof.
+I would greatly appreciate critical feedback, corrections, and opportunities to contribute to the collaborative verification and reconstruction effort.
+Thank you for your time and consideration.
+Best regards,
+Joowon Seo
+Reply
+30 November, 2026 at 7:52 am
+drunningw
+Someone is probably doing this, but it seems like there would be an opportunity to train an LLM to take long and complex AI proofs and make them more compact and elegant. This would be straight forward, perhaps? Find existing proofs that are considered by the math community to be elegant. Prompt an LLM to create is own, no doubt, more complicated proof. Then prompt it to “refine it’s proof” to be more like the existing elegant proof.
+Reply
+1 December, 2026 at 4:27 pm
+Anonymous
+The problem with the Alpoge proof isn’t that it is LLM generated, but that it was written entirely in Lean code with no accompanying natural language proof text. The same problems would have occurred if the 17 million lines of code were entirely written by a human. People don’t communicate and understand in Lean code, they communicate and understand in natural language.
+Reply
+3 December, 2026 at 1:44 am
+simsim314
+I have completed a human-readable prose exposition of Luke Sernau’s shorter, readable Lean proof of GRH. It follows that Lean development closely, rather than Alpöge’s. The exposition consists of five volumes totaling 2,692 pages:
+https://github.com/simsim314/GRH-Prose-Sernau
+Reply
+8 December, 2026 at 11:53 am
+Anonymous
+YouTube channel
+Proof by Construction
+has started a series chipping away at an explanation of the proof:
+The Key to Proving the Riemann Hypothesis: How Do You Differentiate a Whole Number?
+Riemann Proof: What We Understand Today (Finding the Right “Integer”)
+Reply
+11 December, 2026 at 8:58 pm
+Anonymous
+Wish there were a more technical video on the dictionary.
+Reply
+10 December, 2026 at 11:42 am
+Jacob Wakem
+Can we verify the proof doesn’t rely on large cardinal assumptions?
+Reply
+10 December, 2026 at 2:37 pm
+Anonymous
+Wiles’s proof of Fermat’s Last Theorem relies on large cardinal assumptions.
+Reply
+11 December, 2026 at 11:12 am
+Anonymous
+On November 29, 2026, building on the work of Alpöge/Claude, Axiom Math has published a proof of the Extended Riemann Hypothesis for all totally real number fields and CM fields. The section 2.1 of their
+preprint
+provides an overview of Alpöge/Claude’s proof, which may be useful to some.
+Reply
+Leave a Reply
+Cancel reply
+Name
+Email
+Website
+Δ
+For commenters
+To enter in LaTeX in comments, use $latex
+<Your LaTeX code>
+$ (without the < and > signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\. See the
+about page
+for details and for other commenting policy.
+«
+Finite-Time Singularity Formation for the Three-Dimensional Euler Equations
+On a Physicist’s Version of Proofs and Prompts
+»
+Blog at WordPress.com.
+Ben Eastaugh and Chris Sternal-Johnson.
+Subscribe to feed.
+Comment
+Reblog
+Subscribe
+Subscribed
+What's new
+Join 12,805 other subscribers
+Sign me up
+Have a WordPress.com account?
+Log in now.
+What's new
+Copy shortlink
+View post in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+%d

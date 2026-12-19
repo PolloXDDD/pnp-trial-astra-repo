@@ -1,0 +1,1163 @@
+What's new | Updates on my research and expository papers, discussion of open problems, and other maths-related topics. By Terence Tao
+What's new
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics. By Terence Tao
+Home
+About
+Career advice
+On writing
+Books
+Mastodon+
+Applets
+Subscribe to feed
+A motivated explanation of the negative solution to the invariant subspace problem
+15 December, 2026 in
+expository
+,
+math.FA
+,
+paper
+| Tags:
+invariant subspace problem
+,
+motivated explanation
+| by
+Terence Tao
+|
+32 comments
+I’ve uploaded to the arXiv my paper “
+A motivated explanation of the negative solution to the invariant subspace problem
+“. This (somewhat experimental) paper builds upon my recent reading of the
+AI-generated negative solution to the invariant subspace problem
+, which I recorded
+here
+. The initial AI-generated paper is only five pages long, but very densely written without any motivation provided; it took close to an hour for me to read to the point where I could understand the basic strategy of argument, though there were still a few small steps that I had not gone through carefully. But once I had this “big picture” understanding of the proof, I was able to not only reconstruct the argument, but construct a plausible narrative of how this proof might have been discovered in the first place. Over the next few days, I decided to write this narrative up, resulting in this paper.
+As such, this paper is structured somewhat differently from a typical research paper, in which one tends to present a polished argument that efficiently goes from hypotheses to conclusions in a fairly linear fashion. In contrast, my paper (which is 35 pages long) takes a much more leisurely “stroll” from start to finish, pausing every time there is a “fork in the road” in which one could make one of several possible choices, and trying to justify the choice made at each stage. In some cases, I deliberately take a wrong fork, which does not quite reach the final destination, but still achieves some partial progress that can help inform the true path to take once one backtracks from the “incorrect” choice.
+To give just one example of this type of choice: after a couple initial decisions, one arrives at the strategy of constructing an infinite-dimensional counterexample to the invariant subspace problem as some sort of limit of finite-dimensional shifts. One then faces a fork in the road: does one try to make the finite-dimensional shifts behave like diagonalizable operators, by nilpotent operators, or something in between? In my paper I argue it is more natural to choose the nilpotent path: nilpotent matrices have fewer invariant spaces, and are more unstable with respect to perturbations, making them closer to counterexamples to the problem than, say, a normal matrix.
+More generally, in the modern AI-assisted era where raw proofs have become extremely cheap to generate, I think it will be narrative aspects of a paper, such as explorations of roads not taken, that will become the more valuable content going forward.
+More posts, repositories, interviews
+13 December, 2026 in
+media
+,
+opinion
+| by
+Terence Tao
+|
+41 comments
+Elena Bunina and Alexei Miasnikov, “
+Viewpoint of Optimistic Mathematicians
+“
+Frank Calegari, “
+The future of math
+“
+“
+AI-generated proof commentaries
+“, curated by Sylvia Serfaty
+Some of my own interviews:
+“
+Six Math Essentials: An Evening with Fields Medalist Terence Tao
+“, The Linda Hall: Science Library & Arboretum, Kansas City, December 3, 2026.
+“
+Reading the negative answer to the invariant subspace problem
+“, from my personal Youtube channel, Dec 7, 2026.
+“
+The Michael Jordan of Math Terence Tao on AI, Encryption & Letting Kids Fail
+“, interview with Ronny Chieng, The Daily Show, December 9, 2026.
+“
+Is the Human Mind Ceding Center Stage?
+“, in conversation with Brian Greene, World Science Festival, December 11, 2026. (recorded, Nov 15, 2026).
+Anonymath.ai
+8 December, 2026 in
+advertising
+,
+guest blog
+| Tags:
+AI
+,
+Raghu Meka
+| by
+Terence Tao
+|
+39 comments
+[This is a guest post by
+Raghu Meka
+. -T.]
+This is to bring attention to a new publication venue
+anonymath.ai
+.
+Whether you uncover a result yourself or an AI solves a problem incidentally en route to another goal, you may want to disseminate the discovery without putting your name on 100% AI-generated work. Submitting to
+anonymath.ai
+lets you share valuable findings while avoiding the moral hazard of claiming credit for purely AI-driven breakthroughs—credit that ultimately belongs to all of us. Built to be fast and lightweight, the platform verifies every submission for correctness using a strong AI model before publication.
+More posts, letters, talks, petitions, resources
+5 December, 2026 in
+opinion
+| by
+Terence Tao
+|
+39 comments
+Hiring this year: advice and changes from committees
+, curated by Proofs and Prompts
+Coalition Letter: Restore the Office of Technology Assessment
+A Statement on Hiring in Theoretical Computer Science
+(a petition inspired by
+this report on AI and TCS
+)
+AHM Recommendations on Hiring, Tenure, and Promotion
+David Bessis, “
+Beyond the theorem economy
+” (see also
+this related talk
+)
+Ben Green, “
+Unnatural maths
+“
+Or Zamir, “
+Do not forget where you were headed
+“
+New SAIR competition: the Understanding challenge
+4 December, 2026 in
+advertising
+,
+math.GM
+| Tags:
+competition
+,
+SAIR
+| by
+Terence Tao
+|
+18 comments
+As part of its
+competition series
+, the
+SAIR foundation
+is launching a
+new online mathematics challenge
+, opening for registration on December 10, and co-organized and funded by
+Susquehanna
+and supported by
+Hugging Face
+. (I serve as chair of the board at SAIR.) Season 1 of the challenge officially begins on January 10, and we hope to expand on it in future seasons. It is our first “understanding challenge”, in which the objective is to advance the understanding of an existing result, and using that understanding to explore further questions.
+On January 10 we will publish a list of results whose proofs are currently not well understood. Teams of one to four people each choose one result from the list (at most five teams per result) and do two things:
+Find the key idea that makes the result true, and explain why the hardest step works. A new proof is welcome if it shows better why the result is true.
+Find one question that grows out of that key idea, and take it as far as possible: answer it, prove a special case, or gather evidence such as computations.
+Either the question or the progress on it must be new.
+Each team presents both parts in a video of at most 15 minutes, narrated in the team’s own voices and aimed at a mathematician from another field. The video is accompanied by a written companion of at most 10 pages, in which every main claim carries a label saying how it is supported: proved, Lean-verified, computed, cited, heuristic, or conjectured.
+Submissions will be judged both by human judges (including both domain experts, and mathematicians from other fields) and by a panel of AI models, with a rubric to score correctness, insight, and discovery.
+The challenge is virtual, and anyone can enter. The main dates are:
+December 10, 2026: Registration opens for participants and judges.
+January 10, 2027: Registration closes, and the problem list is published.
+January 20, 2027: Teams and problem choices are final: submission opens.
+March 5 – March 26, 2027: Judges review the entries.
+Mar 31, 2027 – Results released.
+April 16, 2027: Final results ceremony.
+Every team can apply for a team edition of
+Open Math OS
+, which provides open models, scientific computing tools, and Lean with Mathlib.
+The competition rules are in the
+GitHub repository
+, and registration is on the
+SAIR competition platform
+.
+Thanks again to Susquehanna for co-organizing this challenge with us. As usual, questions and comments are welcome below.
+Who owns the embedding of your mathematics?
+3 December, 2026 in
+guest blog
+,
+opinion
+| Tags:
+AI
+| by
+Terence Tao
+|
+24 comments
+[This is a guest post by Paul-Olivier Dehaye (
+PersonalData.IO
+,
+Data.Foundation
+and
+Hestia.ai
+). This blog post was initially written in a different file format and converted using AI. Author AI disclosure: drafted with Claude (Anthropic) from my notes; revised and checked by me. The embeddings of that conversation now sit with Anthropic, and I will be asking for them. — T.]
+“If you don’t have an opinion on your own cognition, someone in Silicon Valley is going to come along and create one for you. And they’re going to say `Your cognition is the same as my embedding, and I can replace you with it’.” — Barry O’Reilly,
+talk of 1 December 2026
+Barry O’Reilly said this two days ago, in a talk on the philosophy of software architecture. It is not surprising that a software architect got there first. After all, software is cognition made explicit: the reasoning of its authors, written down so that a machine can carry it out. I only heard his sentence this week, but it unlocked something: a way of retracing my own life, my actions and my perspective as a mathematician. That is what I want to share here, today, with an audience of mathematicians.
+Today is 3 December 2026. Ten years ago to the day, the story that became the Cambridge Analytica–Facebook scandal broke (
+original
+,
+English
+). I had spent the year before researching it, it really exploded in March 2018, which led to a one day wipe off of over $100 billion off Facebook’s market value after its second-quarter results of 2018. For years, I kept on chasing the evidence, much of it with
+David Carroll
+, who used European data protection law to demand his own profile from a company that had built one without asking; part of that quest ended up in a Netflix documentary,
+The Great Hack
+. In October 2026, a New Mexico court
+ordered Meta to pay $25 billion
+in a case that traces straight back to it.
+I used to do number theory. I now spend my time helping people get their data back from platforms, through
+PersonalData.IO
+, a Swiss public-interest association for data protection rights that I founded: lately Uber drivers, whose data I use to reverse-engineer the algorithms that set their pay and their dismissals, feeding hundreds of labour lawsuits in France and class actions across Europe. Embeddings are not new to this work either. In 2021, during the
+Digipower investigation
+run with the Finnish innovation fund
+Sitra
+, I explained to EU parliamentarians and data regulators what their embedding data was worth, and helped them request their “world2vec” data (see
+Sitra’s final report
+). The findings are in two technical reports (
+one
+,
+two
+; on world2vec, see
+p. 119 of the case studies report
+). Together these define what we call the Digipower methodology: coached access requests, technical audits and collective analysis of what comes back. This post is about why mathematicians, of all people, should start doing the same thing with the AI systems they now think with.
+Read the rest of this entry »
+Even more of my interviews and talks
+2 December, 2026 in
+media
+,
+opinion
+,
+talk
+| Tags:
+AI
+,
+six math essentials
+| by
+Terence Tao
+|
+6 comments
+“
+Terence Tao’s Math(s) Essentials
+“, Brady Haran, Numberphile, November 9, 2026.
+“
+Terence Tao on Proof, Beauty, and the Future of Mathematics
+“, Tyler Cowen, Conversations with Tyler, November 11, 2026.
+“
+Math 2.0
+“, interview with Julien Crockett, Los Angeles Review of Books, November 15, 2026.
+“
+Terence Tao on the Mathpocalypse with Janna Levin
+“, Janna Levin’s Higher Dimensions, November 16, 2026.
+“
+Terence Tao, Six Math Essentials
+“, Harvard Science Book Talks, Hall D, Harvard Science Center, November 16, 2026.
+“
+What does AI mean for mathematical discovery?
+“, Moonshots // ONE, Laude Institute, November 10, 2026.
+“
+Performance is outpacing understanding and safety in AI
+“, T. Tao, The Economist, “The World Ahead 2027”, November 18, 2026.
+“
+In a dark moment for mathematics, Terence Tao says future is ‘quite bright’
+“, Harvard FAS, November 2026.
+Truman Dickerson, “
+Terence Tao calls for a transition to ‘math 2.0’ in the wake of AI bombshells
+“, Business Insider, November 25, 2026.
+“
+How A.I. Is Transforming Mathematics
+“, interview with Max Read, Hard Fork, The New York Times, November 27, 2026 — recorded November 9.
+“
+Innovation at Work: How Artificial Intelligence Is Improving American Lives and Advancing Discovery
+“, testimony before the Subcommittee on Research and Technology, House Committee on Science, Space, and Technology, December 1, 2026. (
+Written testimony
+;
+hearing page
+. Other witnesses: Gevorg Grigoryan, Donald Overton Jr. and Olivia Gámez Holzhaus.)
+On a Physicist’s Version of Proofs and Prompts
+30 November, 2026 in
+advertising
+,
+guest blog
+,
+media
+| Tags:
+AI
+,
+Charlie Cummings
+,
+Cynthia Keeler
+,
+Mark Klinger
+| by
+Terence Tao
+|
+11 comments
+[This is a guest post by
+Marc Klinger
+,
+Charlie Cummings
+, and
+Cynthia Keeler
+. This blog post was initially written in a different file format and converted using AI. — T.]
+We are excited to announce the launch of our new website
+Physics and Prompts
+, a forum for physicists, built by physicists, to discuss the role of AI in science.
+In the last several weeks and months, many in our community have noticed a change in the kinds of conversations happening at our lunch tables, speaker dinners, conferences, collaboration meetings, and slack channels. Scholarly discussion about ongoing projects is still common, but invariably many or even most conversations end up orbiting a different subject: AI. It is the conversational fixed point of our current day and age. Given the recent tenor of messaging surrounding AI, it’s not difficult to understand why this is the case. On a more field specific level, however, much of the discussion about AI amongst physicists reflects a growing anxiety about how this technology will impact our field and, in turn, the human practitioners that comprise it.
+Read the rest of this entry »
+G.R.H. Polymath
+24 November, 2026 in
+advertising
+,
+math.NT
+,
+polymath
+| Tags:
+Anurag Sahay
+,
+Lior Silberman
+,
+Riemann hypothesis
+,
+Will Sawin
+| by
+Terence Tao
+|
+72 comments
+[This is a guest post by
+Anurag Sahay
+,
+Will Sawin
+, and
+Lior Silberman
+– T.]
+Last Friday Levent Alpöge announced a Lean certificate containing a proof of the Generalized Riemann hypothesis. Since then there has been a flurry of activity in validating the certificate, and toward extracting a human-understandable proof and simplifying the Lean certificate itself.
+It seems that this naturally suggests a Polymath-style project with several interrelated goals. These will naturally split into many
+sub-projects since the proof appears to touch on a range of mathematical fields within and without number theory.
+Bringing together the different efforts around the world under one roof, so that we can share our progress instead of duplicating effort.
+Obtaining a human-readable and understandable proof of RH and GRH.
+Understanding and clarifying any related literature.
+Exploring further the mathematical advances embedded in the computer proof, and looking toward more general versions of the argument.
+We hope that enough results be obtained to justify publishing one or more review or research articles (which, traditionally, would be published under a pseudonym), but it is premature to discuss any details at this early stage of the process.
+If you wish to contribute, please join the public forum
+https://rh-polymath.zulipchat.com
+. This will be public, with all discussions preserved and viewable without logging in.
+Finite-Time Singularity Formation for the Three-Dimensional Euler Equations
+23 November, 2026 in
+expository
+,
+math.AP
+| Tags:
+incompressible Euler equations
+,
+Matei Coiculescu
+| by
+Terence Tao
+|
+16 comments
+[This is a guest post by
+Matei P. Coiculescu
+. This blog post was initially written in a different file format and converted using AI. — T.]
+The Euler equations model the motion of an inviscid fluid: fluid motion in the absence of shear stresses arising from fluid particles “sliding past” each other. In an ideal fluid the dynamics are time-reversible since the arrow of time in a real, viscous fluid is determined by the loss of kinetic energy due to the internal friction of the fluid. We also make the distinction of working with the incompressible Euler equations, where the fluid density is assumed to be constant throughout the fluid. Even with all of these assumptions away from the true behavior of fluid motion, the incompressible Euler equations remain useful in modeling, for instance, the amount of lift generated by an airfoil.
+We can also choose to work with a fluid that occupies a so-called “periodic box”, or a cube with the sides identified. Henceforth we will let this box be
+with opposite faces identified. This is an assumption often used in numerical simulations of the Euler equations, where it is easier to consider periodic boundary conditions in space rather than deal with the behavior of the fluid at infinity (computers don’t seem to like infinity). We also assume that the fluid is a continuum rather than a collection of particles, to allow for analysis to be performed. The derivation of the Euler equations relies only on Newton’s second law (the conservation of momentum) and the principle of conservation of mass. The former requires the inertial stresses of the fluid to be balanced and leads to the following system of partial differential equations for the velocity of the fluid
+and the pressure of the fluid
+:
+The latter requires the following constraint on the motion, which is often called the incompressibility constraint:
+Taken together, we solve for four unknown functions, the components of
+and the scalar valued
+, that jointly solve four equations (three from Equation
+(1)
+and one from Equation
+(2)
+). Since only one derivative of the velocity is needed to make sense of the equations in the point-wise sense, we say that solutions in
+are classical. Otherwise, we refer to smooth solutions when dealing in the
+class. We note one useful interpretation of the pressure in Equation
+(1)
+: the term
+acts as the Lagrange multiplier for the incompressibility constraint.
+The main difficulties of analyzing the incompressible Euler equations lie in their nonlinearity and in their nonlocality. We say that the Euler equations are nonlinear due to the presence of the term
+in Equation
+(1)
+, which means that the superposition of two known solutions of the equations is no longer also a solution. In practice, this means that complicated dynamics can occur between, for example, fine-scale eddies and a coarse-scale large vortex that they together lie in. We say that the Euler equations are nonlocal due to the pressure term. Mathematically, we solve for the pressure in terms of the velocity in the following way. If we take the divergence of Equation
+(1)
+and use the incompressibility constraint, we get:
+Solving for
+means inverting the Laplacian operator, which leads to the use of the Fourier multiplier
+, a nonlocal operator. In practice this means that even two blobs of moving fluid located far apart from one another interact on each other through their pressures. This “action at a distance” is why we call the equations non-local.
+We now provide a brief (and heavily truncated) history of the Euler equations with relation to the blowup question. Leonhard Euler derived the system from first principles in [1], a work dating from 1757. In 1925, Lichtenstein proved local-in-time existence of classical solutions to the three-dimensional Euler equations [2], which was followed by Günther’s similar work in 1926 [3]. Then in 1933, Wolibner proved the global-in-time existence for classical solutions of the Euler equations in two-dimensions [4]. Lars Onsager proposed in his 1949 work [5] that solutions of the Euler equations that are not smooth (if you like, “turbulent” solutions) can lose kinetic energy even in the absence of viscosity. This served as the first motivation for studying such “weak” solutions of the Euler equations as well as suggesting the question whether initially smooth solutions can reach such a state in finite-time. In 1966, Arnold proposed a geometric interpretation of solutions of the Euler equations as the geodesic flow in the infinite-dimensional space of fluid particle configurations (the space of volume preserving diffeomorphisms) [6]. Shortly after, Ebin and Marsden proved the local-in-time existence of solutions from smooth data (equivalently, the existence of a geodesic normal neighborhood around the identity diffeomorphism) in [7]. In the same paper from 1970, Ebin and Marsden posed the question whether geodesics can be extended indefinitely, which is equivalent to the global-in-time regularity question for the Euler equations. In 1980, Morf, Orszag, and Frisch provided the first numerical evidence that singularity formation can occur for the three-dimensional Euler equations in a periodic box [8].
+The modern history of the singularity question begins with the 1989 work of DiPerna and Lions in [10], where the first example of norm growth for the three-dimensional Euler equations is given. Bourgain and Li used these ideas to show ill-posedness of the Euler equations in two-dimensions in their 2015 work [11]. Elgindi proved singularity formation for classical
+solutions by use of a self-similar ansatz in 2021 [12]. In 2025, Córdoba, Martínez-Zoroa, and Zheng expanded on the ideas of DiPerna-Lions-Bourgain-Li to prove finite-time singularity formation for classical solutions of the three-dimensional Euler equations with finite kinetic energy and velocity smooth away from the origin [13]. Lastly, in joint work [14] with Levent Alpöge and Tristan Buckmaster, we prove finite-time singularity formation for smooth solutions of the Euler equations on
+:
+Theorem 1
+There is an odd divergence-free
+whose maximal classical solution
+of
+(1)
+—
+(2)
+is smooth and odd on
+for a finite
+, and satisfies
+Moreover,
+For every compact
+and every integer
+, both
+and
+converge in
+as
+.
+Read the rest of this entry »
+Recent Comments
+Terence Tao
+on
+A motivated explanation of the…
+Anonymous on
+More posts, letters, talks, pe…
+Xiangyu Guo on
+A motivated explanation of the…
+Anonymous on
+Dyadic models
+Anonymous on
+Dyadic models
+Gordon Royle on
+Anonymath.ai
+Krishnamurthy on
+Anonymath.ai
+Anonymous on
+More posts, repositories,…
+twinheterodox on
+More posts, repositories,…
+Anonymous on
+A motivated explanation of the…
+Anonymous on
+A motivated explanation of the…
+twinheterodox on
+More posts, repositories,…
+Weixing Shao
+on
+Introducing MathHelm: A Place…
+requestse
+on
+My CSS
+requestse
+on
+My CSS
+Top Posts
+A motivated explanation of the negative solution to the invariant subspace problem
+A Severe Misalignment of AI in Mathematics
+Career advice
+More posts, repositories, interviews
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+New SAIR competition: the Understanding challenge
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Mathematics has changed. Let's act like it
+Anonymath.ai
+Archives
+December 2026
+(7)
+November 2026
+(19)
+October 2026
+(43)
+September 2026
+(39)
+August 2026
+(6)
+July 2026
+(9)
+June 2026
+(3)
+May 2026
+(1)
+March 2026
+(4)
+February 2026
+(3)
+January 2026
+(4)
+December 2025
+(5)
+November 2025
+(5)
+September 2025
+(1)
+August 2025
+(3)
+July 2025
+(1)
+June 2025
+(2)
+May 2025
+(5)
+April 2025
+(2)
+March 2025
+(1)
+February 2025
+(3)
+January 2025
+(1)
+December 2024
+(3)
+November 2024
+(4)
+October 2024
+(1)
+September 2024
+(4)
+August 2024
+(3)
+July 2024
+(3)
+June 2024
+(1)
+May 2024
+(1)
+April 2024
+(5)
+March 2024
+(1)
+December 2023
+(2)
+November 2023
+(2)
+October 2023
+(1)
+September 2023
+(3)
+August 2023
+(3)
+June 2023
+(8)
+May 2023
+(1)
+April 2023
+(1)
+March 2023
+(2)
+February 2023
+(1)
+January 2023
+(2)
+December 2022
+(3)
+November 2022
+(3)
+October 2022
+(3)
+September 2022
+(1)
+July 2022
+(3)
+June 2022
+(1)
+May 2022
+(2)
+April 2022
+(2)
+March 2022
+(5)
+February 2022
+(3)
+January 2022
+(1)
+December 2021
+(2)
+November 2021
+(2)
+October 2021
+(1)
+September 2021
+(2)
+August 2021
+(1)
+July 2021
+(3)
+June 2021
+(1)
+May 2021
+(2)
+February 2021
+(6)
+January 2021
+(2)
+December 2020
+(4)
+November 2020
+(2)
+October 2020
+(4)
+September 2020
+(5)
+August 2020
+(2)
+July 2020
+(2)
+June 2020
+(1)
+May 2020
+(2)
+April 2020
+(3)
+March 2020
+(9)
+February 2020
+(1)
+January 2020
+(3)
+December 2019
+(4)
+November 2019
+(2)
+September 2019
+(2)
+August 2019
+(3)
+July 2019
+(2)
+June 2019
+(4)
+May 2019
+(6)
+April 2019
+(4)
+March 2019
+(2)
+February 2019
+(5)
+January 2019
+(1)
+December 2018
+(6)
+November 2018
+(2)
+October 2018
+(2)
+September 2018
+(5)
+August 2018
+(3)
+July 2018
+(3)
+June 2018
+(1)
+May 2018
+(4)
+April 2018
+(4)
+March 2018
+(5)
+February 2018
+(4)
+January 2018
+(5)
+December 2017
+(5)
+November 2017
+(3)
+October 2017
+(4)
+September 2017
+(4)
+August 2017
+(5)
+July 2017
+(5)
+June 2017
+(1)
+May 2017
+(3)
+April 2017
+(2)
+March 2017
+(3)
+February 2017
+(1)
+January 2017
+(2)
+December 2016
+(2)
+November 2016
+(2)
+October 2016
+(5)
+September 2016
+(4)
+August 2016
+(4)
+July 2016
+(1)
+June 2016
+(3)
+May 2016
+(5)
+April 2016
+(2)
+March 2016
+(6)
+February 2016
+(2)
+January 2016
+(1)
+December 2015
+(4)
+November 2015
+(6)
+October 2015
+(5)
+September 2015
+(5)
+August 2015
+(4)
+July 2015
+(7)
+June 2015
+(1)
+May 2015
+(5)
+April 2015
+(4)
+March 2015
+(3)
+February 2015
+(4)
+January 2015
+(4)
+December 2014
+(6)
+November 2014
+(5)
+October 2014
+(4)
+September 2014
+(3)
+August 2014
+(4)
+July 2014
+(5)
+June 2014
+(5)
+May 2014
+(5)
+April 2014
+(2)
+March 2014
+(4)
+February 2014
+(5)
+January 2014
+(4)
+December 2013
+(4)
+November 2013
+(5)
+October 2013
+(4)
+September 2013
+(5)
+August 2013
+(1)
+July 2013
+(7)
+June 2013
+(12)
+May 2013
+(4)
+April 2013
+(2)
+March 2013
+(2)
+February 2013
+(6)
+January 2013
+(1)
+December 2012
+(4)
+November 2012
+(7)
+October 2012
+(6)
+September 2012
+(4)
+August 2012
+(3)
+July 2012
+(4)
+June 2012
+(3)
+May 2012
+(3)
+April 2012
+(4)
+March 2012
+(5)
+February 2012
+(5)
+January 2012
+(4)
+December 2011
+(8)
+November 2011
+(8)
+October 2011
+(7)
+September 2011
+(6)
+August 2011
+(8)
+July 2011
+(9)
+June 2011
+(8)
+May 2011
+(11)
+April 2011
+(3)
+March 2011
+(10)
+February 2011
+(3)
+January 2011
+(5)
+December 2010
+(5)
+November 2010
+(6)
+October 2010
+(9)
+September 2010
+(9)
+August 2010
+(3)
+July 2010
+(4)
+June 2010
+(8)
+May 2010
+(8)
+April 2010
+(8)
+March 2010
+(8)
+February 2010
+(10)
+January 2010
+(12)
+December 2009
+(11)
+November 2009
+(8)
+October 2009
+(15)
+September 2009
+(6)
+August 2009
+(13)
+July 2009
+(10)
+June 2009
+(11)
+May 2009
+(9)
+April 2009
+(11)
+March 2009
+(14)
+February 2009
+(13)
+January 2009
+(18)
+December 2008
+(8)
+November 2008
+(9)
+October 2008
+(10)
+September 2008
+(5)
+August 2008
+(6)
+July 2008
+(7)
+June 2008
+(8)
+May 2008
+(11)
+April 2008
+(12)
+March 2008
+(12)
+February 2008
+(13)
+January 2008
+(17)
+December 2007
+(10)
+November 2007
+(9)
+October 2007
+(9)
+September 2007
+(7)
+August 2007
+(9)
+July 2007
+(9)
+June 2007
+(6)
+May 2007
+(10)
+April 2007
+(11)
+March 2007
+(9)
+February 2007
+(4)
+Categories
+expository
+(335)
+tricks
+(13)
+guest blog
+(72)
+Mathematics
+(990)
+math.AC
+(9)
+math.AG
+(45)
+math.AP
+(123)
+math.AT
+(17)
+math.CA
+(203)
+math.CO
+(208)
+math.CT
+(9)
+math.CV
+(40)
+math.DG
+(37)
+math.DS
+(90)
+math.FA
+(25)
+math.GM
+(53)
+math.GN
+(21)
+math.GR
+(92)
+math.GT
+(17)
+math.HO
+(17)
+math.IT
+(13)
+math.LO
+(55)
+math.MG
+(48)
+math.MP
+(32)
+math.NA
+(27)
+math.NT
+(220)
+math.OA
+(22)
+math.PR
+(114)
+math.QA
+(6)
+math.RA
+(49)
+math.RT
+(21)
+math.SG
+(4)
+math.SP
+(48)
+math.ST
+(11)
+non-technical
+(254)
+admin
+(49)
+advertising
+(111)
+diversions
+(8)
+media
+(27)
+journals
+(5)
+obituary
+(15)
+opinion
+(77)
+paper
+(279)
+book
+(24)
+Companion
+(13)
+update
+(27)
+question
+(130)
+polymath
+(89)
+talk
+(73)
+DLS
+(20)
+teaching
+(194)
+245A – Real analysis
+(11)
+245B – Real analysis
+(22)
+245C – Real analysis
+(6)
+246A – complex analysis
+(11)
+246B – complex analysis
+(5)
+246C – complex analysis
+(5)
+247A – Classical Fourier Analysis
+(4)
+247B – Classical Fourier Analysis
+(5)
+254A – analytic prime number theory
+(19)
+254A – ergodic theory
+(18)
+254A – Hilbert's fifth problem
+(12)
+254A – Incompressible fluid equations
+(5)
+254A – random matrices
+(14)
+254B – expansion in groups
+(8)
+254B – Higher order Fourier analysis
+(9)
+255B – incompressible Euler equations
+(2)
+275A – probability theory
+(6)
+285G – poincare conjecture
+(20)
+Logic reading seminar
+(8)
+The sciences
+(1)
+travel
+(26)
+additive combinatorics
+AI
+approximate groups
+arithmetic progressions
+Artificial Intelligence
+Ben Green
+Cauchy-Schwarz
+central limit theorem
+Chowla conjecture
+compressed sensing
+correspondence principle
+distributions
+divisor function
+eigenvalues
+Elias Stein
+Emmanuel Breuillard
+entropy
+equidistribution
+Erdos
+ergodic theory
+Euler equations
+exponential sums
+finite fields
+Fourier transform
+Freiman's theorem
+Gowers uniformity norm
+Gowers uniformity norms
+graph theory
+Gromov's theorem
+GUE
+Hilbert's fifth problem
+ICM
+incompressible Euler equations
+inverse conjecture
+Joni Teravainen
+Kaisa Matomaki
+Kakeya conjecture
+Lie algebras
+Lie groups
+Liouville function
+Littlewood-Offord problem
+Maksym Radziwill
+Mobius function
+Navier-Stokes equations
+nilpotent groups
+nilsequences
+nonstandard analysis
+Paul Erdos
+politics
+polymath1
+polymath8
+Polymath15
+polynomial method
+polynomials
+prime gaps
+prime numbers
+prime number theorem
+random matrices
+randomness
+Ratner's theorem
+regularity lemma
+Ricci flow
+Riemann zeta function
+SAIR
+Schrodinger equation
+Shannon entropy
+sieve theory
+structure
+Szemeredi's theorem
+Tamar Ziegler
+UCLA
+ultrafilters
+universality
+Van Vu
+Yitang Zhang
+The Polymath Blog
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+For commenters
+To enter in LaTeX in comments, use $latex
+<Your LaTeX code>
+$ (without the < and > signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\. See the
+about page
+for details and for other commenting policy.
+«
+Previous Entries
+Blog at WordPress.com.
+Ben Eastaugh and Chris Sternal-Johnson.
+Subscribe to feed.
+Subscribe
+Subscribed
+What's new
+Join 12,804 other subscribers
+Sign me up
+Have a WordPress.com account?
+Log in now.
+What's new
+View site in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+Loading Comments...
+Write a Comment...
+Email
+Name
+Website

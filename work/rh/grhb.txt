@@ -1,0 +1,167 @@
+Search | arXiv e-print repository
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Showing 1–3 of 3 results for title:
+generalised Riemann hypothesis
+Search v0.5.6 released 2020-02-24
+Search term or terms
+Field
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Search
+Show abstracts
+Hide abstracts
+Advanced Search
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Show abstracts
+Hide abstracts
+25
+50
+100
+200
+results per page
+.
+Sort results by
+Announcement date (newest first)
+Announcement date (oldest first)
+Submission date (newest first)
+Submission date (oldest first)
+Relevance
+Go
+arXiv:1610.07932
+[
+pdf
+,
+other
+]
+math-ph
+Zeros of Lattice Sums: 3. Reduction of the
+Generalised
+Riemann
+Hypothesis
+to Specific Geometries
+Authors:
+Ross C. McPhedran
+Abstract
+:
+The location of zeros of the basic double sum over the square lattice is studied. This sum can be represented in terms of the product of the Riemann zeta function and the Dirichlet beta function, so that the assertion that all its non-trivial zeros lie on the critical line is a particular case of the Generalised Riemann Hypothesis (GRH). The treatment given here is an extension of that in two prev…
+▽ More
+The location of zeros of the basic double sum over the square lattice is studied. This sum can be represented in terms of the product of the Riemann zeta function and the Dirichlet beta function, so that the assertion that all its non-trivial zeros lie on the critical line is a particular case of the Generalised Riemann Hypothesis (GRH). The treatment given here is an extension of that in two previous papers (arxiv:1601.01724, 1602.06330), where it was shown that non trivial zeros of the double sum either lie on the critical line or on lines of unit modulus of an analytic function intersecting the critical line. The extension enables more specific conclusions to be drawn about the arrangement of zeros of the double sum on the critical line, which are interleaved with zeros of analytic functions, all of which lie on the critical line. Possible arrangements of zeros are studied, and it is shown that in all identified cases the GRH holds.
+△ Less
+Submitted
+8 April, 2017;
+v1
+submitted 22 October, 2016;
+originally announced
+October 2016.
+Comments:
+24 pages, 5 figures This revised version includes a new Corollary (3), and Theorem 8 has been revised
+MSC Class:
+11M26
+arXiv:1602.06330
+[
+pdf
+,
+other
+]
+math-ph
+math.NT
+Zeros of Lattice Sums: 2. A Geometry for the
+Generalised
+Riemann
+Hypothesis
+Authors:
+R. C. McPhedran
+Abstract
+:
+The location of zeros of the basic double sum over the square lattice is studied. This sum can be represented in terms of the product of the Riemann zeta function and the Dirichlet beta function, so that the assertion that all its non-trivial zeros lie on the critical line is a particular case of the Generalised Riemann Hypothesis (GRH). It is shown that a new necessary and sufficient condition fo…
+▽ More
+The location of zeros of the basic double sum over the square lattice is studied. This sum can be represented in terms of the product of the Riemann zeta function and the Dirichlet beta function, so that the assertion that all its non-trivial zeros lie on the critical line is a particular case of the Generalised Riemann Hypothesis (GRH). It is shown that a new necessary and sufficient condition for this special case of the GRH to hold is that a particular set of equimodular and equiargument contours of a ratio of MacDonald function double sums intersect only on the critical line. It is further shown that these contours could only intersect off the critical line on the boundary of discrete regions of the complex plane called "inner islands". Numerical investigations are described related to this geometrical condition, and it is shown that for the first ten thousand zeros of both the zeta function and the beta function over 70\% of zeros lie outside the inner islands, and thus would be guaranteed to lie on the critical line by the arguments presented here. A new sufficient condition for the Riemann Hypothesis to hold is also presented.
+△ Less
+Submitted
+12 February, 2016;
+originally announced
+February 2016.
+Comments:
+25 pages; 7 figures
+arXiv:1111.1951
+math.NT
+math.CA
+Generalised
+Cesaro Convergence, Root Identities and the
+Riemann
+Hypothesis
+Authors:
+Richard Stone
+Abstract
+:
+We extend the notion of generalised Cesaro summation/convergence developed previously to the more natural setting of what we call "remainder" Cesaro summation/convergence and, after illustrating the utility of this approach in deriving certain classical results, use it to develop a notion of generalised root identities. These extend elementary root identities for polynomials both to more general f…
+▽ More
+We extend the notion of generalised Cesaro summation/convergence developed previously to the more natural setting of what we call "remainder" Cesaro summation/convergence and, after illustrating the utility of this approach in deriving certain classical results, use it to develop a notion of generalised root identities. These extend elementary root identities for polynomials both to more general functions and to a family of identities parametrised by a complex parameter μ. In so doing they equate one expression (the derivative side) which is defined via Fourier theory, with another (the root side) which is defined via remainder Cesaro summation. For μa non-positive integer these identities are naturally adapted to investigating the asymptotic behaviour of the given function and the geometric distribution of its roots. For the Gamma function we show that it satisfies the generalised root identities and use them to constructively deduce Stirling's theorem. For the Riemann zeta function the implications of the generalised root identities for μ=0,-1 and -2 are explored in detail; in the case of μ=-2 a symmetry of the non-trivial roots is broken and allows us to conclude, after detailed computation, that the Riemann hypothesis must be false. In light of this, some final direct discussion is given of areas where the arguments used throughout the paper are deficient in rigour and require more detailed justification. The conclusion of section 1 gives guidance on the most direct route through the paper to the claim regarding the Riemann hypothesis.
+△ Less
+Submitted
+19 April, 2026;
+v1
+submitted 7 November, 2011;
+originally announced
+November 2011.
+Comments:
+While the rest of the paper remains correct, there is a key error regarding the Cesaro limits of expressions T^j*S_k(T) in equations (109)-(111) on page 48. These Cesaro limits do not contribute zero and this renders our argument for the falseness of the Riemann hypothesis incorrect. This claim is therefore withdrawn and we regret the error
+Search v0.5.6 released 2020-02-24
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

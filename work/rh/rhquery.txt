@@ -1,0 +1,3100 @@
+Search | arXiv e-print repository
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Showing 1–100 of 430 results for title:
+Riemann hypothesis
+Search v0.5.6 released 2020-02-24
+Search term or terms
+Field
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Search
+Show abstracts
+Hide abstracts
+Advanced Search
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Show abstracts
+Hide abstracts
+25
+50
+100
+200
+results per page
+.
+Sort results by
+Announcement date (newest first)
+Announcement date (oldest first)
+Submission date (newest first)
+Submission date (oldest first)
+Relevance
+Go
+Previous
+Next
+1
+2
+3
+4
+5
+arXiv:2612.28560
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+Two alternative proofs of Artin holomorphy and the extended
+Riemann
+hypothesis
+, with applications
+Authors:
+Baiying Liu
+Abstract
+:
+We give two alternative proofs of Artin holomorphy and the extended Riemann hypothesis for Dedekind zeta functions and finite-order Hecke $L$-functions. Both use an interval inequality for Frobenius correlations that we derive from OpenAI's tensor theory. In the first proof, Gaussian tests place the nontrivial zeros of Dedekind zeta functions on the critical line, and a nonnegative character test…
+▽ More
+We give two alternative proofs of Artin holomorphy and the extended Riemann hypothesis for Dedekind zeta functions and finite-order Hecke $L$-functions. Both use an interval inequality for Frobenius correlations that we derive from OpenAI's tensor theory. In the first proof, Gaussian tests place the nontrivial zeros of Dedekind zeta functions on the critical line, and a nonnegative character test rules out poles of the individual Artin factors there. In the second, positivity of a Laplace transform gives the critical line, and a two-phase residue calculation rules out poles on it. We also give a mean square criterion for holomorphy in terms of Dirichlet coefficients. For a totally real $A_5$-extension of $\mathbb{Q}$, we determine which of the two degree-three Artin $L$-functions vanishes at each of the first $92$ conjugate pairs of nontrivial zeros of their product.
+△ Less
+Submitted
+16 December, 2026;
+originally announced
+December 2026.
+Comments:
+Comments are welcome. Interestingly, this paper provides another proof of ERH via Frobenius correlations, more details, see a companion paper here: https://hexagonmath.org/2612.02752v1
+arXiv:2612.21475
+[
+pdf
+,
+ps
+,
+other
+]
+hep-th
+math-ph
+math.NT
+The
+Riemann
+Hypothesis
+(Theorem) Enforces a Sharp Bound on Wormhole Amplitudes
+Authors:
+Xingyang Yu
+Abstract
+:
+We derive a sharp bound on arithmetic modes of the connected two-torus amplitude in ensembles of two-dimensional conformal field theories. In a three-dimensional bulk description where disconnected fillings factorize, the bound applies to a projection of the wormhole amplitude. We study two compact bosons and tune a pair of charged scalars toward the Virasoro threshold. As the gap scale $λ$ closes…
+▽ More
+We derive a sharp bound on arithmetic modes of the connected two-torus amplitude in ensembles of two-dimensional conformal field theories. In a three-dimensional bulk description where disconnected fillings factorize, the bound applies to a projection of the wormhole amplitude. We study two compact bosons and tune a pair of charged scalars toward the Virasoro threshold. As the gap scale $λ$ closes, the leading coefficient of the connected double Mellin transform at $ρ/2$ and $\barρ/2$ grows as $λ^{\Reρ-1}$ for each nontrivial Riemann zero $ρ$. The Riemann hypothesis is equivalent to a common upper bound on these coefficients after a fixed normalization in the small-gap limit. For any finite nonempty set of such zeros, we choose positive probabilities so that the one-torus mean matches the full principal part of a reference theory at each selected pole and its conjugate. Precisely these modes saturate the bound. The limiting ratios of their unnormalized coefficients are independent of the ensemble weights. We derive the thermal crossover at two independent temperatures and illustrate the results with five theories. The equivalence with the Riemann hypothesis, the sharp bound and its saturation criterion have been formally verified in Lean 4.
+△ Less
+Submitted
+13 December, 2026;
+originally announced
+December 2026.
+Comments:
+37 pages, 6 figures. Numerical data and scripts are included as ancillary files
+arXiv:2612.21460
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+An alternative proof of the extended
+Riemann
+hypothesis
+for Dedekind zeta functions
+Authors:
+Baiying Liu
+Abstract
+:
+We propose an alternative proof of the extended Riemann hypothesis for Dedekind zeta functions and finite-order Hecke $L$-functions over number fields. The argument combines a covolume comparison inspired by Alpöge's construction for RH and Dirichlet GRH with OpenAI's adelic comparison and spectral geometry of tensors.
+We propose an alternative proof of the extended Riemann hypothesis for Dedekind zeta functions and finite-order Hecke $L$-functions over number fields. The argument combines a covolume comparison inspired by Alpöge's construction for RH and Dirichlet GRH with OpenAI's adelic comparison and spectral geometry of tensors.
+△ Less
+Submitted
+15 December, 2026;
+v1
+submitted 13 December, 2026;
+originally announced
+December 2026.
+Comments:
+Comments are welcome. This paper grew out of the author's earlier attempts to prove the extended Riemann hypothesis for all number fields. The argument is inspired by OpenAI's ERH proof. Lean formalization of this paper is in progress
+arXiv:2612.19682
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+An Arithmetic Criterion for the
+Riemann
+Hypothesis
+Authors:
+Jimmie Adriazola
+Abstract
+:
+The Riemann hypothesis states that every nontrivial zero of the Riemann zeta function has real part one half. Von Koch showed in 1901 that the hypothesis holds exactly when the count of primes stays within about a square root of its expected value, and in 1905 Landau showed that a one-sided bound on a smoothed version of that count suffices. Levent Alpöge, along these lines, proved the hypothesis…
+▽ More
+The Riemann hypothesis states that every nontrivial zero of the Riemann zeta function has real part one half. Von Koch showed in 1901 that the hypothesis holds exactly when the count of primes stays within about a square root of its expected value, and in 1905 Landau showed that a one-sided bound on a smoothed version of that count suffices. Levent Alpöge, along these lines, proved the hypothesis for Dirichlet $L$-functions entirely in Lean, and Michael Rubinstein's account of his argument for the zeta function derives the one-sided bound from a weighted sum over prime powers, averaged over all cyclic shifts of its weights on whole intervals. We show that a bound on the weighted sum at a single shift, at sample points whose gaps grow more slowly than the points themselves, already proves the Riemann hypothesis. We check every numbered result of the paper in Lean, leaving a proof of the bound on the weighted sum at one shift as the next step toward understanding Alpöge's proof of the Riemann hypothesis.
+△ Less
+Submitted
+12 December, 2026;
+originally announced
+December 2026.
+arXiv:2612.17783
+[
+pdf
+,
+ps
+,
+other
+]
+cs.LO
+cs.CR
+Re-checking the Lean Formalization of the
+Riemann
+Hypothesis
+- QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy
+Authors:
+Vaibhav Bajpai
+,
+Oliver Rheinbach
+Abstract
+:
+The Lean 4 kernel checks the proof of a theorem, given definitions and axioms. It does not ensure that the theorem states what was originally intended, nor does it check further verification requirements. Since building a candidate proof may run arbitrary code, a malicious candidate can even alter the statement it is checked against. Recently, Lean 4.35.0 added an outer validation layer (lake chec…
+▽ More
+The Lean 4 kernel checks the proof of a theorem, given definitions and axioms. It does not ensure that the theorem states what was originally intended, nor does it check further verification requirements. Since building a candidate proof may run arbitrary code, a malicious candidate can even alter the statement it is checked against. Recently, Lean 4.35.0 added an outer validation layer (lake check, lake comparator). We present QED_LEAF, a tool that adds further checks on top. It protects the theorem statements, uses fixed tool versions, and allows only approved logical axioms as well as approved compiled code. Its Gate exports the specification before running any candidate code and re-verifies its build outputs afterwards. A decision function, written in Lean, then returns passed, failed or inconclusive; we prove 20 theorems about its decisions. We compared the Gate with lake comparator on 23 test cases (20 attacks, three legitimate candidates); all 69 preregistered predictions held. The Gate rejected or refused every attack and passed all legitimate candidates, one after a profile adjustment. In five cases with valid proofs using compiled code the release profile forbids, all three comparator modes accepted and the Gate rejected. At larger scale, two editions of a Lean formalization of the generalized Riemann Hypothesis for Dirichlet L-functions passed in two and four hours on one node. The Lean formalization of the Riemann Hypothesis (70,418 modules including its imports) passed in 8h39min, without two checks that do not finish at this size (lean4lean and a paranoid replay of all modules). Seven modules were judged only against the exported view of their imports, the view the compiler uses. On 279 variants of 24 core-Lean theorems, a logic-only equivalence check recognized all 96 rewordings and accepted none of the 93 Lean-refuted variants. These pilot counts are descriptive.
+△ Less
+Submitted
+10 December, 2026;
+originally announced
+December 2026.
+MSC Class:
+68V15 (Primary) 68V20; 03B35 (Secondary)
+ACM Class:
+F.4.1; D.2.4; I.2.3
+arXiv:2612.13303
+[
+pdf
+,
+ps
+,
+other
+]
+cs.AI
+Preserving Human Understanding by Compressing for the Reader: A Case Study on the Lean Proof of the
+Riemann
+Hypothesis
+Authors:
+Zhou Ziheng
+,
+Demetri Terzopoulos
+,
+Ying Nian Wu
+Abstract
+:
+Levent Alpoge's Lean proof of the Riemann Hypothesis, written with Claude, has been checked by a computer, yet no person can read it: about 71k lines of code and 30k declarations. To preserve human understanding of such a result, we want mathematicians to grasp its key ideas and how they fit together, while still being able to check any step. Starting from the view that understanding is compressio…
+▽ More
+Levent Alpoge's Lean proof of the Riemann Hypothesis, written with Claude, has been checked by a computer, yet no person can read it: about 71k lines of code and 30k declarations. To preserve human understanding of such a result, we want mathematicians to grasp its key ideas and how they fit together, while still being able to check any step. Starting from the view that understanding is compression for a particular reader, we write explanation as a rate-distortion problem and identify four choices it must make: in what language, for which reader, at what level of detail, and how much at a time. Answering them for this proof, we take human mathematical language and a mathematics graduate student as the reader, simulated by AI models in testing, and compress the proof at two levels of detail, giving two deliverables. The first, the Proof Breakdown, loses nothing: it splits the proof into 113 theorems, each summed up in one paragraph from which a model can rebuild its proof, and each written out in full and rebuilt in Lean, which also exposed 32 issues in the original's names and documentation, none a logical error. The second, the Proof Roadmap, deliberately drops detail: built on the first, it walks through the whole argument in seven boxes, explains the steps no one would guess, and links each box to the theorems behind it. The method is not specific to mathematics: it is a general way of preserving human understanding of machine-produced results that go beyond what people can read, turning them into something people can understand and check.
+△ Less
+Submitted
+16 December, 2026;
+v1
+submitted 8 December, 2026;
+originally announced
+December 2026.
+arXiv:2612.09198
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The Alpöge-Claude proof of the
+Riemann
+hypothesis
+Authors:
+William D. Banks
+Abstract
+:
+This paper is an expository account of the Alpöge-Claude proof, formalized in Lean, of the Riemann hypothesis for Dirichlet L-functions.
+This paper is an expository account of the Alpöge-Claude proof, formalized in Lean, of the Riemann hypothesis for Dirichlet L-functions.
+△ Less
+Submitted
+5 December, 2026;
+originally announced
+December 2026.
+Comments:
+39 pages, 9 figures, 2 tables
+Report number:
+MPIM-Bonn-2026
+MSC Class:
+11M26 (Primary) 11N13; 11F27; 11G15; 68V20 (Secondary)
+arXiv:2612.08225
+[
+pdf
+,
+ps
+,
+other
+]
+cs.AI
+The
+Riemann
+Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib's
+Riemann
+hypothesis
+Authors:
+Ahmad B. Hassanat
+Abstract
+:
+In November 2026 Levent Alpöge announced a proof of the Riemann hypothesis found with Claude, with a Lean formalisation of about 17.4 million lines. Luke Sernau and colleagues at Anthropic have since released a readable rewrite whose Lean text was written by Claude: about 300,000 lines of code that compile against Mathlib and prove Mathlib's RiemannHypothesis using only Lean's three standard axiom…
+▽ More
+In November 2026 Levent Alpöge announced a proof of the Riemann hypothesis found with Claude, with a Lean formalisation of about 17.4 million lines. Luke Sernau and colleagues at Anthropic have since released a readable rewrite whose Lean text was written by Claude: about 300,000 lines of code that compile against Mathlib and prove Mathlib's RiemannHypothesis using only Lean's three standard axioms. Kernel checking does not by itself give mathematicians a human understanding of the argument, or a check that the formal statement says what is intended, and the readable edition is far longer than one person can review. We describe the Riemann Proof Atlas, an open infrastructure for dividing that review among many mathematicians. A Lean metaprogram extracts the dependency graph of the headline theorem from the compiled environment; the 802 source files it reaches, each under 1,500 lines, become review units, together with one unit that asks whether the formal statement says the classical Riemann hypothesis. Reviews are filed through GitHub or by email and recorded in a public register; a unit meets the register's threshold after approvals from two distinct accounts with no open gap, and status rolls up a 16-step reading map that follows Michael Rubinstein's outline. We report our reproduction of the build and axiom check, a cross-check of the dependency graph against the source imports, a first end-to-end test of the review loop, and the start of an expert review of the formal statement. Lean kernel-checked. The Atlas's structured human audit is pending. We are auditing the argument as presented in Anthropic's readable rewrite of Alpöge's proof. We invite analytic number theorists, specialists in automorphic forms, and Lean users to take part.
+△ Less
+Submitted
+4 December, 2026;
+originally announced
+December 2026.
+Comments:
+14 pages, 2 figures
+arXiv:2612.05104
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Restricted Primorial Criteria and Second-Order Extremal Values of the Euler Totient Function Equivalent to the
+Riemann
+Hypothesis
+Authors:
+Abdelhai Doukali
+Abstract
+:
+Let $\varphi$ denote Euler's totient function, let $γ$ be the Euler--Mascheroni constant, and let $F$ be a fixed finite set of primes. Put $S_F=\{n\in\mathbb{N}:p\nmid n$ for every $p\in F\}$ and $e^{γ_F}=e^γ\prod_{p\in F}(1-1/p)$. For $n\in S_F$, $n\geq 2$, define $c_F(n)=(n/\varphi(n)-e^{γ_F}\log\log n)\sqrt{\log n}$. We establish an exact finite-factor transfer identity relating $c_F$ to th…
+▽ More
+Let $\varphi$ denote Euler's totient function, let $γ$ be the Euler--Mascheroni constant, and let $F$ be a fixed finite set of primes. Put $S_F=\{n\in\mathbb{N}:p\nmid n$ for every $p\in F\}$ and $e^{γ_F}=e^γ\prod_{p\in F}(1-1/p)$. For $n\in S_F$, $n\geq 2$, define $c_F(n)=(n/\varphi(n)-e^{γ_F}\log\log n)\sqrt{\log n}$. We establish an exact finite-factor transfer identity relating $c_F$ to the unrestricted discrepancy studied by Nicolas. Using his second-order extremal theorem, we prove that the limit superior of $c_F(n)$ as $n$ tends to infinity through $S_F$ equals $e^{γ_F}(4+γ-\log(4π))$ if the Riemann hypothesis holds, and $+\infty$ otherwise. If the Riemann hypothesis fails, the restricted discrepancy is also unbounded below along restricted primorials formed from the smallest admissible primes. We also generalize Nicolas's first-order primorial criterion: for every fixed finite $F$, the Riemann hypothesis is equivalent to $Q_j(F)/\varphi(Q_j(F))>e^{γ_F}\log\log Q_j(F)$ for every $j\geq 1$, where $Q_j(F)$ is the product of the first $j$ primes outside $F$. Furthermore, a quantitative consequence of Nicolas's estimates under the Riemann hypothesis yields an explicit, effectively computable threshold beyond which the restricted discrepancy is strictly smaller than its critical second-order constant. The results extend the second-order extremal theory of the reciprocal totient function to integers avoiding an arbitrary fixed finite set of primes.
+△ Less
+Submitted
+12 December, 2026;
+v1
+submitted 3 December, 2026;
+originally announced
+December 2026.
+Comments:
+16 pages
+MSC Class:
+11N37; 11M26; 11N56
+arXiv:2612.04283
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Primes between consecutive real powers under the
+Riemann
+hypothesis
+Authors:
+Balakrishnan Varadarajan
+Abstract
+:
+Assume the Riemann hypothesis. We prove that, for every real $x \ge 1$ and every $α\ge 2.2158$, the interval $[x^α,(x+1)^α]$ contains a prime. To our knowledge, this improves the best previously established exponent for all real $x \ge 1$, namely $2.25$, due to Chamberland and Straub, and their indicated refinement $2.2253$. The proof combines the explicit prime-interval argument of Carneiro, Mili…
+▽ More
+Assume the Riemann hypothesis. We prove that, for every real $x \ge 1$ and every $α\ge 2.2158$, the interval $[x^α,(x+1)^α]$ contains a prime. To our knowledge, this improves the best previously established exponent for all real $x \ge 1$, namely $2.25$, due to Chamberland and Straub, and their indicated refinement $2.2253$. The proof combines the explicit prime-interval argument of Carneiro, Milinovich, and Soundararajan with the verification of Oppermann's conjecture by Sorenson and Webster. A six-term cosine kernel is certified with 192-bit Arb ball arithmetic. We also give a simpler one-term proof for $α\ge 2.218$, quantify a limitation of the present explicit-formula-Brun-Titchmarsh framework, and show, again under RH, that the exponent $11/5$ for all real $x \ge 1$ would follow from an Oppermann verification through $2.6 \cdot 10^{15}$. Finally, we describe an independently checkable prime-chain certificate for the corresponding direct computation.
+△ Less
+Submitted
+2 December, 2026;
+originally announced
+December 2026.
+Comments:
+13 pages. Submitted to Mathematics of Computation. Use of AI tools is described in the paper
+MSC Class:
+11N05; 11M26; 11Y35
+arXiv:2612.03144
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The
+Riemann
+Hypothesis
+for humans
+Authors:
+Olga Holtz
+Abstract
+:
+Following Alpöge/Claude Lean proof, its simplification by Sernau, and Rubinstein's exposition, we provide a short derivation of the Riemann Hypothesis from a one-sided average of a weighted inert-prime sum at the integers $j^4$. The sampling preserves every pole of the relevant Mellin transform in $\Re s>1/2$. A quadratic large sieve supplies a twist for which a proposed zeta zero survives in that…
+▽ More
+Following Alpöge/Claude Lean proof, its simplification by Sernau, and Rubinstein's exposition, we provide a short derivation of the Riemann Hypothesis from a one-sided average of a weighted inert-prime sum at the integers $j^4$. The sampling preserves every pole of the relevant Mellin transform in $\Re s>1/2$. A quadratic large sieve supplies a twist for which a proposed zeta zero survives in that transform. For a construction by iterated theta lifts, we express the remaining arithmetic estimate on a single space of columns, in a form invariant under change of basis. The arithmetic bound for its signed finite-place contribution is {\em not\/} derived here.
+△ Less
+Submitted
+1 December, 2026;
+originally announced
+December 2026.
+Comments:
+6 pages
+MSC Class:
+Primary 11M26; Secondary 11F27; 11N13
+arXiv:2612.01091
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Primon Gas Dynamics and
+Riemann
+Hypothesis
+for all Number Fields
+Authors:
+Emre Alkan
+Abstract
+:
+A primon gas for a number field $K$ is the free bosonic system with one mode of energy $\log N\mathfrak{p}$ for every prime ideal $\mathfrak{p}$ of $K$; its partition function is the Dedekind zeta function $ζ_K(β)$, with Hagedorn pole at $β=1$. Truncating the gas to prime ideals of norm at most $x$ yields two quantities: an analog $f_K(x)$ of Nicolas' function, built from the residue of $ζ_K$ at i…
+▽ More
+A primon gas for a number field $K$ is the free bosonic system with one mode of energy $\log N\mathfrak{p}$ for every prime ideal $\mathfrak{p}$ of $K$; its partition function is the Dedekind zeta function $ζ_K(β)$, with Hagedorn pole at $β=1$. Truncating the gas to prime ideals of norm at most $x$ yields two quantities: an analog $f_K(x)$ of Nicolas' function, built from the residue of $ζ_K$ at its pole, and the free energy $τ^K_β(x)$ of the discarded modes at inverse temperature $β>1$. We study the inequalities $\log f_K(x)<τ^K_β(x)$ thermodynamically. For each $x$ they hold exactly for $β$ below a critical value $β^*_x$, and we determine $β_c(K)=\liminf_xβ^*_x$ in terms of the zeros of $ζ_K$. If $ζ_K$ has a vertical zero-free strip, then $β_c(K)=2-Θ^\natural_K$, where $Θ^\natural_K$ is the supremum of the real parts of the non-real zeros, provided they lie to the right of the real zeros; a real zero to the right of all non-real zeros forces $β_c(K)=\infty$. Thus the Riemann hypothesis for $K$ is equivalent to the universal threshold $β_c(K)\geq 3/2$. Under this hypothesis, we prove an explicit formula for $\sqrt{x}\log x\log f_K(x)$ over the critical zeros, governed by the invariant $S_K=2+2γ_K+\log|d_K|-r_1(γ+\log4π)-2r_2(γ+\log2π)$, where $γ_K$ is the Euler-Kronecker constant of $K$. For $K=\mathbb{Q}$ one has $S_\mathbb{Q}<2$, the mechanism behind Nicolas' criterion, while for $\mathbb{Q}(\sqrt{-163})$, $S_K\approx7.75$ and $f_K(x)>1$ for every $9350\le x\le3\cdot10^7$. Assuming linear independence of zeros, Nicolas' inequality $f_K(x)<1$ fails for large $x$ for all but finitely many imaginary quadratic fields, and $β_c(K)$ can only take the values $3/2$ and $\infty$. The approach rests on an approximate partition of unity built from Euler's function and primorials.
+△ Less
+Submitted
+1 December, 2026;
+originally announced
+December 2026.
+arXiv:2612.00887
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Recombining earlier mathematics in an AI-assisted proof: The Alpöge-Claude Lean proof of the
+Riemann
+hypothesis
+Authors:
+Leonidas Askianakis
+Abstract
+:
+Each of the 58 steps we examined in the Alpöge-Claude Lean 4 proof uses at least one substantive technique documented before the proof appeared. In 48, an earlier argument performs the complete inference for a comparable purpose. In seven of the other ten, combining earlier techniques yields the local conclusion from the stated inputs. The proof covers the Riemann hypothesis and the generalized Ri…
+▽ More
+Each of the 58 steps we examined in the Alpöge-Claude Lean 4 proof uses at least one substantive technique documented before the proof appeared. In 48, an earlier argument performs the complete inference for a comparable purpose. In seven of the other ten, combining earlier techniques yields the local conclusion from the stated inputs. The proof covers the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet $L$-functions. We trace dependencies backward from five concluding theorems, use graph clustering to guide inspection, and link each comparison to Lean and a dated source. A worked example shows where mathematical judgment still matters. Two arguments may each have a suitable auxiliary object even when no single object works for both. An end-to-end reconstruction from prior work remains conditional on a shared weighted prime-power estimate. The findings suggest that models could improve their proof proposals by retrieving relevant arguments together with their hypotheses and checking that those hypotheses can hold jointly. The same analysis shows where mathematicians can contribute by finding compatible constructions, sharpening estimates, or simplifying how the arguments fit together.
+△ Less
+Submitted
+30 November, 2026;
+originally announced
+December 2026.
+arXiv:2612.00674
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Leading Digits of Primes: Closed Forms to All Orders, Divergence and the
+Riemann
+Hypothesis
+Authors:
+James M. Hyman
+Abstract
+:
+The leading digits of the primes do not follow Benford's law. Ohkubo and Strauch found their limit laws and Berger and Rahmatidehkordi the first-order term; we expand the proportions to every order in closed form, at every cutoff $N$. At decade endpoints $N = 10^K$ the expansion diverges: its coefficients are asymptotic to $(\log_{10}(1+1/d) - 1/9)\,n!/(\ln 10)^n$, so Benford's law minus the unifo…
+▽ More
+The leading digits of the primes do not follow Benford's law. Ohkubo and Strauch found their limit laws and Berger and Rahmatidehkordi the first-order term; we expand the proportions to every order in closed form, at every cutoff $N$. At decade endpoints $N = 10^K$ the expansion diverges: its coefficients are asymptotic to $(\log_{10}(1+1/d) - 1/9)\,n!/(\ln 10)^n$, so Benford's law minus the uniform law sets the size of the divergent tail. What the expansion leaves over is arithmetic. The digit proportions stay within $O(N^{-1/2+\varepsilon})$, for every $\varepsilon > 0$, of the expansion's logarithmic-integral model at every real cutoff if and only if the Riemann hypothesis holds; the converse uses cutoffs between decade endpoints, and at the endpoints alone we prove a partial converse. Without any hypothesis, $\max_d |π_d(10^K)/π(10^K) - 1/9| < 0.06/K$ for every $K \geq 15$, and the bound fails at $K = 14$. For the size-dependent law that Luque and Lacasa fitted, we derive the decade-endpoint limits of both constants, for primes and for zeta zeros, and prove that they differ by exactly $\ln 2π$ for every fixed nondegenerate moment estimator. Exact counts up to $9 \cdot 10^{18}$ confirm the expansion.
+△ Less
+Submitted
+30 November, 2026;
+originally announced
+December 2026.
+Comments:
+26 pages, 5 figures, with a 46-page supplementary document included as an ancillary file. Reproducibility code and data are available
+MSC Class:
+11N05; 11M26; 11K06
+arXiv:2612.00545
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+On the Extended
+Riemann
+Hypothesis
+for Totally Real and CM Fields
+Authors:
+Baiying Liu
+Abstract
+:
+We prove the Extended Riemann Hypothesis for the Dedekind zeta function of every totally real or CM field. We compare upper and lower covolume bounds on the same automorphic family over an auxiliary CM field. The comparison gives a one-sided bound for a centered prime remainder. Artin formalism gives zero- and pole-freeness off the critical line in the open strip for Artin factors with a totally…
+▽ More
+We prove the Extended Riemann Hypothesis for the Dedekind zeta function of every totally real or CM field. We compare upper and lower covolume bounds on the same automorphic family over an auxiliary CM field. The comparison gives a one-sided bound for a centered prime remainder. Artin formalism gives zero- and pole-freeness off the critical line in the open strip for Artin factors with a totally real or CM splitting field. For a finite-order Hecke character over a totally real or CM field, we characterize when the cyclic extension cut out by the character is itself totally real or CM. This gives the Riemann hypothesis for the characters satisfying that condition and for their imaginary norm twists. Over Q, the Dirichlet theorem and the norm-shift identity give the Riemann hypothesis for every continuous unitary Hecke character. We also obtain a critical-line result for unitary Weil representations with finite projective image under conditions on their determinant and splitting field. By cyclic automorphic induction, we obtain cuspidal standard L-functions satisfying the Riemann hypothesis in every rank over every totally real or CM base field.
+△ Less
+Submitted
+3 December, 2026;
+v1
+submitted 30 November, 2026;
+originally announced
+December 2026.
+Comments:
+Comments are welcome. Revision based on the new version of the DKSW paper. The first version of this paper was submitted to Hexagon on November 29, 2026 [22]
+arXiv:2611.38669
+[
+pdf
+,
+ps
+,
+other
+]
+cs.AI
+cs.LO
+Pruned or Rewritten? Tracing Declarations Across Three Versions of a 17-Million-Line Lean Proof of the
+Riemann
+Hypothesis
+, Based on Eduinformatics
+Authors:
+Kunihiko Takamatsu
+,
+Katsuhiko Murakami
+,
+Sayaka Matsumoto
+,
+Tomohiro Akiyama
+,
+Shimpei Matsumoto
+,
+Katsuyuki Kunida
+,
+Satoshi Takahashi
+,
+Tokuro Matsuo
+,
+Sachio Hirokawa
+,
+Kazuya Tsuruta
+,
+Ryosuke Kozaki
+,
+Shuto Nishida
+,
+Koma Takamatsu
+,
+Ford Lumban Gaol
+,
+Masao Mori
+Abstract
+:
+A Lean 4 proof of the Riemann Hypothesis was released on 20 November 2026 with 175,187 files and 17.4 million lines. Within a week it existed in three versions: the original release, a branch consolidated by volunteers (47,885 modules, 14.6 million lines), and a condensed rewriting that became the community's main line (802 files, 0.48 million lines, 2.8% of the original). We ask whether the reduc…
+▽ More
+A Lean 4 proof of the Riemann Hypothesis was released on 20 November 2026 with 175,187 files and 17.4 million lines. Within a week it existed in three versions: the original release, a branch consolidated by volunteers (47,885 modules, 14.6 million lines), and a condensed rewriting that became the community's main line (802 files, 0.48 million lines, 2.8% of the original). We ask whether the reduction came from pruning or from rewriting, and how far pruning alone could have gone. Using compiled indexes and declaration-level dependency graphs, we trace declarations across the versions. Consolidation kept the names: 92% of the consolidated branch's real declarations have a counterpart of the same name in the original. On a compiled dependency graph of the original release published by others, the names that disappeared are concentrated among those unreachable from the five main theorems: 89.7% of the original's real declarations that did not survive are unreachable, against 25.2% of all, and only 3.3% of the reachable ones disappeared. The condensed version shares almost nothing with the consolidated branch: only 47 of its 26,018 real declarations in the dependency graph (0.18%) match one by name and statement, and the nine full names common to all three versions are the fixed statements of the challenge. The declarations dropped were not the unused ones; their use profile is close to that of the whole branch. Removing every declaration of the consolidated branch that is unreachable from the five main theorems would cut its declaration lines by only 2.8%, whereas the condensed version has 2.7% of the reachable lines. The first reduction is thus consistent with pruning by reachability, whereas the second, at the level of declaration text, was almost entirely a rewriting. We discuss what this implies for checking and maintaining very large AI-written formal artifacts.
+△ Less
+Submitted
+12 December, 2026;
+v1
+submitted 28 November, 2026;
+originally announced
+November 2026.
+Comments:
+15 pages, 5 figures, 8 tables. v3: added an analysis of which declarations of the original release disappeared in the consolidation, using the compiled dependency graph published by Aksenov et al. (arXiv:2603.20396)
+ACM Class:
+D.2.7; F.4.1
+arXiv:2611.38650
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Small Central $L$-Values of Prime Quadratic Twists of Elliptic Curves under the Generalized
+Riemann
+Hypothesis
+Authors:
+Zikang Dong
+,
+Haidong Li
+Abstract
+:
+Let $E/\mathbb{Q}$ be an elliptic curve with Hasse--Weil $L$-function $L(s,E)$, normalized so that its central point is $s=\frac12$. Using a long resonator method, we prove that for every fixed $0<c<\sqrt{2}$ and all sufficiently large $X$, there exists a fundamental discriminant $d$ with $X\le |d|\le 2X$ and $|d|$ prime such that the quadratic twist $E_d$ has root number $+1$ and \[ 0 \le L(1/2,E…
+▽ More
+Let $E/\mathbb{Q}$ be an elliptic curve with Hasse--Weil $L$-function $L(s,E)$, normalized so that its central point is $s=\frac12$. Using a long resonator method, we prove that for every fixed $0<c<\sqrt{2}$ and all sufficiently large $X$, there exists a fundamental discriminant $d$ with $X\le |d|\le 2X$ and $|d|$ prime such that the quadratic twist $E_d$ has root number $+1$ and \[ 0 \le L(1/2,E_d) \le \exp\left(-c\sqrt{\frac{\log X\,\log\log\log X}{\log\log X}}\right), \] conditionally on the Generalized Riemann Hypothesis for Dirichlet $L$-functions and for the Hasse--Weil $L$-functions of elliptic curves over $\mathbb{Q}$. As an application, we obtain upper bounds for the orders of Shafarevich--Tate groups of prime quadratic twists of $X_0(49)$ under GRH.
+△ Less
+Submitted
+28 November, 2026;
+originally announced
+November 2026.
+Comments:
+10pages, comments are welcome!
+MSC Class:
+11G05; 11G40; 11F67
+arXiv:2611.38136
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+On a complete written proof of the Generalized
+Riemann
+Hypothesis
+for Dirichlet L-Functions
+Authors:
+Baiying Liu
+Abstract
+:
+In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau's shorter arrangement of the Alpöge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.
+In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau's shorter arrangement of the Alpöge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.
+△ Less
+Submitted
+1 December, 2026;
+v1
+submitted 27 November, 2026;
+originally announced
+November 2026.
+Comments:
+Comments are welcome. This file is a generalization of the v1 file on the Riemann Hypothesis (first posted at https://hexagonmath.org/2611.01134v1), also completed on November 27, 2026 and was first posted at https://hexagonmath.org/2611.01218v1
+arXiv:2611.37492
+[
+pdf
+,
+ps
+,
+other
+]
+cs.LO
+Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alpöge Lean Archive for the
+Riemann
+Hypothesis
+Authors:
+Eryk Schiller
+Abstract
+:
+On 20 November 2026 L. Alpöge released a Lean 4 archive of 175,187 source files whose headline theorem has type RiemannHypothesis. A critique by Nielsen argues that the formalization fails because its geometric witnesses are trivial or degenerate and several associated equalities hold by definition. The geometry predicate on the theorem's dependency route is the constant predicate True. We report…
+▽ More
+On 20 November 2026 L. Alpöge released a Lean 4 archive of 175,187 source files whose headline theorem has type RiemannHypothesis. A critique by Nielsen argues that the formalization fails because its geometric witnesses are trivial or degenerate and several associated equalities hold by definition. The geometry predicate on the theorem's dependency route is the constant predicate True. We report an independent source build of the archive with its pinned Lean toolchain and the prebuilt Mathlib cache for the pinned commit. The build completed without error. The statement is Mathlib's Riemann Hypothesis, and the reported axiom dependencies are exactly propext, Classical.choice and Quot.sound. We then examine the compiled environment with two transitive dependency traversals whose result sets agree exactly and contain 1,478,219 constants. We confirm that anyGeometry is reached and that the non-trivial predicate geoOf is not. The geometric certificate is constructed and transported, but we detect no explicit elimination of it: the recursors of the two types that hold it are not reached. The audit detects primitive projections and was validated on a synthetic development. These findings separate two questions the critique merges: what the intermediate constructions mean, and whether the closed formal derivation is valid. Trivially inhabited predicates, definitional equalities and explicitly assigned intermediate quantities do not, by themselves, invalidate a theorem accepted by a sound verification chain. We do not establish that the geometric certificate is removable, we do not identify the mathematical mechanism of the archive, and we have not traced the other constructions the critique reports. Others have reported independent kernel verification; we have not reproduced it. Our result addresses the specific logical objection; it is not a certification of the claimed proof.
+△ Less
+Submitted
+27 November, 2026;
+originally announced
+November 2026.
+Comments:
+31 pages (8 pages of main text, 23 pages of appendices), 1 figure, 3 tables. Preprint, not peer-reviewed. The appendices reproduce all commands, their output and the Lean audit programs. Also archived on Zenodo: https://zenodo.org/records/24543750
+arXiv:2611.37167
+[
+pdf
+,
+ps
+,
+other
+]
+cs.AI
+cs.LO
+cs.SE
+"Not Used Elsewhere" Is Not "Unused" in a Lean Formalization of the
+Riemann
+Hypothesis
+: Reverse Lookup Against the Compiled Index, Based on Eduinformatics
+Authors:
+Kunihiko Takamatsu
+,
+Katsuhiko Murakami
+,
+Sayaka Matsumoto
+,
+Tomohiro Akiyama
+,
+Shimpei Matsumoto
+,
+Katsuyuki Kunida
+,
+Satoshi Takahashi
+,
+Tokuro Matsuo
+,
+Sachio Hirokawa
+,
+Kazuya Tsuruta
+,
+Ryosuke Kozaki
+,
+Shuto Nishida
+,
+Koma Takamatsu
+,
+Ford Lumban Gaol
+,
+Masao Mori
+Abstract
+:
+On 20 November 2026 a Lean 4 proof of the Riemann Hypothesis of about 175,000 files was released, and some 200 volunteers began to consolidate and prune it. Deciding that a declaration is unused, and can be deleted, is a reverse lookup: it is only as reliable as the forward links it is built from. From the compiled files of the consolidated branch (commit e497a66) we built a forward and reverse in…
+▽ More
+On 20 November 2026 a Lean 4 proof of the Riemann Hypothesis of about 175,000 files was released, and some 200 volunteers began to consolidate and prune it. Deciding that a declaration is unused, and can be deleted, is a reverse lookup: it is only as reliable as the forward links it is built from. From the compiled files of the consolidated branch (commit e497a66) we built a forward and reverse index of all declarations, covering 47,780 of 47,885 modules. Of the 454,574 declarations that no other file uses, 96.5% are used inside their own file, so "not used elsewhere" badly overstates "unused"; a deletion based on it broke the build and had to be partly reverted. Restoring the pre-consolidation partition of 174,793 files while holding the use relation fixed leaves this share unchanged (96.7% on the mapped declarations), so the false zeros are not an artifact of the consolidation: helper declarations already sat in the files of their users. We then asked how much a capture-recapture estimate built from source text alone can say about use. When the compiled index serves both as one capture and as the ground truth, the ratio of the Lincoln-Petersen estimate to the truth equals the reciprocal of the text matcher's precision by construction; we make this identity explicit, and report what the comparison still shows: how low the precision of plausible text matchers is, how recall differs between same-file and cross-file uses, and which uses text cannot see at all. We give a procedure for safe deletion based on the compiled index.
+△ Less
+Submitted
+27 November, 2026;
+originally announced
+November 2026.
+Comments:
+13 pages, 2 figures, 2 tables
+ACM Class:
+D.2.7; F.4.1; G.3
+arXiv:2611.31469
+[
+pdf
+,
+ps
+,
+other
+]
+cs.HC
+cs.LO
+math.CV
+math.NT
+Voronin--Bagchi Universality and Proof Compression--Dependent Undecidability of the
+Riemann
+Hypothesis
+in ZFC and ZF
+Authors:
+Andreas Martin Lisewski
+Abstract
+:
+We establish a conditional undecidability result in ZFC linking the Riemann Hypothesis (RH) and uniform analytic proof compression. Encoding binary derivations into zeta-modulated waveforms on the right half of the critical strip yields a recursively enumerable proof verifier with unconditional soundness and RH-conditional bounded completeness. ZFC proves that its consistency rules out uniform com…
+▽ More
+We establish a conditional undecidability result in ZFC linking the Riemann Hypothesis (RH) and uniform analytic proof compression. Encoding binary derivations into zeta-modulated waveforms on the right half of the critical strip yields a recursively enumerable proof verifier with unconditional soundness and RH-conditional bounded completeness. ZFC proves that its consistency rules out uniform compression and refutes compression at every sufficiently large fixed scale. Conversely, under RH, Voronin--Bagchi universality imprints explosion derivations into the zeta function, making the failure of uniform compression equivalent to ZFC consistency. Assuming ZFC is one-consistent, ZFC cannot prove uniform compression; assuming only the consistency of ZFC plus RH, any ZFC refutation renders RH undecidable in both ZFC and Choice-free ZF. In contrast, standard Lean~4--in which RH has been verified non-constructively--proves ZFC consistency outside ZFC via its universe hierarchy, ruling out uniform compression outright, whereas Choice-free Lean~4 still requires a hypothetical constructive proof of RH.
+△ Less
+Submitted
+17 December, 2026;
+v1
+submitted 23 November, 2026;
+originally announced
+November 2026.
+Comments:
+9 pages
+MSC Class:
+11M26; 11M06; 03F20; 03F30; 28A80
+arXiv:2611.30138
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+The
+Riemann
+Hypothesis
+for L-Functions of Linearly Constrained Kloosterman Families: Frobenius Polynomials and Intersection Cohomology
+Authors:
+Hamed Ebadi
+Abstract
+:
+We study Frobenius polynomials attached to linearly constrained Kloosterman families, taking the rank-$r(n)=2^n-\binom{n}{\lfloor n/2\rfloor}$, weight-$(n+1)$ sheaf of the author's companion papers as an explicit input. The present contribution is the passage from that sheaf to local characteristic polynomials and the intermediate-extension intersection cohomology on $(\mathbb P^1)^n$. We prove th…
+▽ More
+We study Frobenius polynomials attached to linearly constrained Kloosterman families, taking the rank-$r(n)=2^n-\binom{n}{\lfloor n/2\rfloor}$, weight-$(n+1)$ sheaf of the author's companion papers as an explicit input. The present contribution is the passage from that sheaf to local characteristic polynomials and the intermediate-extension intersection cohomology on $(\mathbb P^1)^n$. We prove the local reciprocal-root bounds and the degreewise purity of the completed factors; their weights are $n+1+i$ in cohomological degree $i$. Using the imported arithmetic relative-image identification, we construct a reflection pairing and derive the completed functional equation with positive root number. We also give a canonical Frobenius-equivariant splitting of the fibrewise compact-support/parabolic sequence by separation of weights and examine the comparison on open coordinate-zero divisors. The statements do not assume global arithmetic Frobenius semisimplicity or a higher-codimension wild-boundary exchange. An explicit source-and-dependency ledger distinguishes results imported from the companion papers from deductions established here.
+△ Less
+Submitted
+23 November, 2026;
+originally announced
+November 2026.
+Comments:
+115 pages, no figures. Related preprints: arXiv:2610.03081v3 and arXiv:2610.04099v2
+MSC Class:
+11L05; 11T23; 14F20 (Primary); 11M38; 14G10; 14F43 (Secondary)
+arXiv:2611.25753
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The
+Riemann
+Hypothesis
+and Prime Numbers -- A simple Introduction
+Authors:
+Stephan Rosebrock
+Abstract
+:
+The Riemann hypothesis is attracting a great deal of attention at present. It is one of the seven Millennium Prize Problems in mathematics, for each of which the Clay Mathematics Institute offers a prize of one million dollars. It is arguably the most important open problem in all of mathematics. Numerous results have so far been proved only under the assumption of the Riemann hypothesis. Yet the…
+▽ More
+The Riemann hypothesis is attracting a great deal of attention at present. It is one of the seven Millennium Prize Problems in mathematics, for each of which the Clay Mathematics Institute offers a prize of one million dollars. It is arguably the most important open problem in all of mathematics. Numerous results have so far been proved only under the assumption of the Riemann hypothesis. Yet the hypothesis itself sounds rather dull: it conjectures that the zeros of a certain function have a certain form. Things become truly exciting, however, when we look at its connection with prime numbers, and that is what we shall do here. We give an elementary introduction to the subject.
+△ Less
+Submitted
+23 November, 2026;
+v1
+submitted 19 November, 2026;
+originally announced
+November 2026.
+arXiv:2611.16665
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Proof of the Quasi
+Riemann
+Hypothesis
+using $\mathbb Q[i]$
+Authors:
+XinHang Ji
+Abstract
+:
+Using quartic Gauss sums in place of the cubic Gauss sums in OpenAI's original proof, we prove that the Dedekind $ζ$-function $ζ_{\mathbb Q(i)}(s)$ of $\mathbb Q(i)$ has no zeros in the half-plane $\Re s>599/600$, thereby obtaining the same zero-free half-plane for the Riemann $ζ$-function.We obtain the upper bound for the smoothed sum by applying Poisson summation twice and using the functional e…
+▽ More
+Using quartic Gauss sums in place of the cubic Gauss sums in OpenAI's original proof, we prove that the Dedekind $ζ$-function $ζ_{\mathbb Q(i)}(s)$ of $\mathbb Q(i)$ has no zeros in the half-plane $\Re s>599/600$, thereby obtaining the same zero-free half-plane for the Riemann $ζ$-function.We obtain the upper bound for the smoothed sum by applying Poisson summation twice and using the functional equation of the quartic Kubota series of angular weight $1$.In the Mellin representation, a zero-density bound for the family of quartic characters controls the terms from nonprincipal characters,and a residue and a lattice average over fourth powers give the main term.
+△ Less
+Submitted
+15 November, 2026;
+v1
+submitted 12 November, 2026;
+originally announced
+November 2026.
+arXiv:2611.10726
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A quantitative two-interval criterion for the
+Riemann
+hypothesis
+Authors:
+Payam Danesh
+Abstract
+:
+We aim to study whether the Weil form can detect a zero of the Riemann zeta function away from the critical line using two functions with increasingly narrow, widely separated supports. We prove that the Riemann hypothesis is equivalent to the Cauchy-Schwarz inequality on every such pair at all sufficiently large separations, provided the component widths decrease subexponentially. A zero to the r…
+▽ More
+We aim to study whether the Weil form can detect a zero of the Riemann zeta function away from the critical line using two functions with increasingly narrow, widely separated supports. We prove that the Riemann hypothesis is equivalent to the Cauchy-Schwarz inequality on every such pair at all sufficiently large separations, provided the component widths decrease subexponentially. A zero to the right of the critical line forces the normalized cross term to exceed an exponential at arbitrarily large separations, with any exponent smaller than the horizontal displacement of that zero. In particular, reciprocal-width intervals suffice. Our proof combines a short-support positivity estimate, a smooth partition of fixed test functions and a pole obstruction for a one-sided Laplace transform. We also express the cross term through prime powers in a moving multiplicative interval. The resulting criterion specifies a uniform arithmetic inequality whose proof would establish the Riemann hypothesis.
+△ Less
+Submitted
+7 November, 2026;
+originally announced
+November 2026.
+arXiv:2610.39120
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.CO
+CA2 numbers and the
+Riemann
+hypothesis
+: a numerical investigation of Ramanujan's inequalities
+Authors:
+Dmitry R. Leshchiner
+,
+Oleg R. Musin
+,
+James Thompson
+Abstract
+:
+Robin's criterion reduces the Riemann hypothesis to an inequality for colossally abundant (CA) numbers, and Wu's theorem reduces the test further to the subclass CA2. We study this reduction numerically and consider smaller subsets on which the same criterion remains sufficient. We also show that the logarithmic decay law suggested by Briggs's computations follows from Ramanujan's conditional boun…
+▽ More
+Robin's criterion reduces the Riemann hypothesis to an inequality for colossally abundant (CA) numbers, and Wu's theorem reduces the test further to the subclass CA2. We study this reduction numerically and consider smaller subsets on which the same criterion remains sufficient. We also show that the logarithmic decay law suggested by Briggs's computations follows from Ramanujan's conditional bounds. To investigate the next term, we compare the normalized Robin difference with Ramanujan's oscillatory expression involving the nontrivial zeros of the zeta function. The resulting difference has a slowly varying component on both CA and CA2. Its scaled values continue to vary over the computed range, leading to questions about convergence, upper bounds, and higher-order terms. We describe the sampling used in the figures and estimate the error from truncating the sum over zeros.
+△ Less
+Submitted
+28 October, 2026;
+originally announced
+October 2026.
+MSC Class:
+11N37 (Primary) 11M26; 11Y70 (Secondary)
+arXiv:2610.27830
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Primes in short intervals assuming the
+Riemann
+hypothesis
+Authors:
+Matt Visser
+Abstract
+:
+In 2001 Baker, Harman, and Pintz proved, for $x$ sufficiently large, the existence of at least one prime in the sub-linear interval $[x,x+x^{\frac{1}{2} +\frac{1}{40}}]$. But just how large is sufficiently large? In the current note I shall make the Baker--Harman--Pintz theorem effective, but at an extremely high price. Contingent upon assuming validity of the Riemann hypothesis (RH), I shall show…
+▽ More
+In 2001 Baker, Harman, and Pintz proved, for $x$ sufficiently large, the existence of at least one prime in the sub-linear interval $[x,x+x^{\frac{1}{2} +\frac{1}{40}}]$. But just how large is sufficiently large? In the current note I shall make the Baker--Harman--Pintz theorem effective, but at an extremely high price. Contingent upon assuming validity of the Riemann hypothesis (RH), I shall show that the Baker--Harman--Pintz theorem holds for $x \geq 3.5\times 10^{90}$. Furthermore, again assuming RH, I shall also show that for any $0< m\leq15.831$ and $x \geq 1$ there is at least one prime in the interval $[x,x+x^{\frac{1}{2} +\frac{1}{m}}]$, and that for $M\geq 2.29$ and $y \geq 1$ there is at least one prime in the interval $[y^M, (y+1)^M]$.
+△ Less
+Submitted
+20 October, 2026;
+originally announced
+October 2026.
+Comments:
+Brief note; 6 pages
+arXiv:2610.26835
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+Zero-free half-planes for Hecke $L$-functions over number fields and Quasi-
+Riemann
+Hypothesis
+Authors:
+Baiying Liu
+Abstract
+:
+In [Liu26a], varying the length and moment parameters in the cubic-theta argument of [Ope26a] gave the zero-free half-plane $Re(s)>B_{\mathrm{new}}=0.874957019420098946\ldots$ for finite-order Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$ and for Dirichlet $L$-functions, and its optimality in the specified exponent comparison system. In this paper, we extend the argument to finite-order Hecke…
+▽ More
+In [Liu26a], varying the length and moment parameters in the cubic-theta argument of [Ope26a] gave the zero-free half-plane $Re(s)>B_{\mathrm{new}}=0.874957019420098946\ldots$ for finite-order Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$ and for Dirichlet $L$-functions, and its optimality in the specified exponent comparison system. In this paper, we extend the argument to finite-order Hecke $L$-functions over cyclotomic fields containing $μ_{12}$ and, by class-field descent, to every pair $(K,η)$ whose cyclic class field has metabelian normal closure over $\mathbb Q$, including every finite-order character over every abelian number field. Then, adapting the averaged numerator estimate developed by Xu and Sang [XS26] for Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$ and combining it with a limiting contradiction argument, we obtain the boundary $B_\flat=0.874886647039964\ldots$, the root near $0.8749$ of $133488B^4-376596B^3+384534B^2-167541B+26231$; it is the exact infimum of the refined comparison system, unattained by finite chains starting above it. Since the analytic argument uses only $μ_{12}\subset F$, we run it over $F=K(ζ_{12})$ for an arbitrary number field $K$ and descend: every finite-order Hecke $L$-function over every number field is zero-free for $Re(s)>B_\flat$, giving a uniform Quasi-Riemann Hypothesis over number fields. The analytic argument uses the exceptional-theta constructions and local calculations of the preprint [Ope26b].
+△ Less
+Submitted
+29 October, 2026;
+v1
+submitted 19 October, 2026;
+originally announced
+October 2026.
+Comments:
+Comments are welcome
+arXiv:2610.23985
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+Ramanujan Conjecture and
+Riemann
+Hypothesis
+for the unitary groups over function fields
+Authors:
+Luis Alberto Lomelí
+Abstract
+:
+We establish generic local and global Langlands functoriality, namely stable base change, for the unitary groups in characteristic $p$. Main applications are the Ramanujan Conjecture and the Riemann Hypothesis for extended Langlands-Shahidi $L$-functions of the unitary groups over function fields.
+We establish generic local and global Langlands functoriality, namely stable base change, for the unitary groups in characteristic $p$. Main applications are the Ramanujan Conjecture and the Riemann Hypothesis for extended Langlands-Shahidi $L$-functions of the unitary groups over function fields.
+△ Less
+Submitted
+14 October, 2026;
+originally announced
+October 2026.
+Comments:
+This article is a stand-alone version of the second part of arXiv:1507.03625
+MSC Class:
+11F70; 11F66; 22E50; 22E55
+arXiv:2610.18491
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Some applications of the quasi-
+Riemann
+hypothesis
+to class groups and small generators of number fields
+Authors:
+Christopher Frei
+,
+Efthymios Sofos
+,
+Martin Widmer
+Abstract
+:
+We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of OpenAI and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-f…
+▽ More
+We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of OpenAI and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-fields. Further applications are given to the least prime splitting and to small generators in number fields.
+△ Less
+Submitted
+14 October, 2026;
+v1
+submitted 13 October, 2026;
+originally announced
+October 2026.
+Comments:
+11 pages; comments welcome; added references and fixed minor typos
+MSC Class:
+11R45; 11R44; 11R42; 11R29
+arXiv:2610.15291
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Amplified moments and a refinement of the quasi-
+Riemann
+hypothesis
+Authors:
+Hejian Sang
+,
+Zhengze Zhou
+,
+Ran He
+Abstract
+:
+Recently, OpenAI announced a uniform $7/8$ zero-free half-plane for finite-order Hecke $L$-functions over $\mathbb{Q}(\sqrt{-3})$, together with its transfer to Dirichlet $L$-functions. Assuming the analytic inputs of that work, we improve the boundary from $7/8=0.875$ to $8748867/10000000=0.8748867$ for the same families. The improvement combines a relaxed direct estimate with an amplified first…
+▽ More
+Recently, OpenAI announced a uniform $7/8$ zero-free half-plane for finite-order Hecke $L$-functions over $\mathbb{Q}(\sqrt{-3})$, together with its transfer to Dirichlet $L$-functions. Assuming the analytic inputs of that work, we improve the boundary from $7/8=0.875$ to $8748867/10000000=0.8748867$ for the same families. The improvement combines a relaxed direct estimate with an amplified first moment of the reflected numerator, obtained from the existing fourth-moment estimate. A two-stage parameter argument yields the stated boundary without strengthening the inverse-moment estimate.
+△ Less
+Submitted
+10 December, 2026;
+v1
+submitted 10 October, 2026;
+originally announced
+October 2026.
+arXiv:2610.12234
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+Improved zero-free half-planes for the quasi-
+Riemann
+hypothesis
+Authors:
+Baiying Liu
+Abstract
+:
+Recently, a uniform $\frac{7}{8}$ zero-free half-plane for finite-order Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$ and its transfer to Dirichlet $L$-functions was given by OpenAI in [Ope26a]. In its proof, there are several parameters $b=\frac{1}{8}, \ell=\frac{1}{6}$, and $κ$. In this paper, via varying $b$, $\ell$, and $κ$, following the same strategy, we slightly improve the bound…
+▽ More
+Recently, a uniform $\frac{7}{8}$ zero-free half-plane for finite-order Hecke $L$-functions over $\mathbb Q(\sqrt{-3})$ and its transfer to Dirichlet $L$-functions was given by OpenAI in [Ope26a]. In its proof, there are several parameters $b=\frac{1}{8}, \ell=\frac{1}{6}$, and $κ$. In this paper, via varying $b$, $\ell$, and $κ$, following the same strategy, we slightly improve the bound $\frac{7}{8}=0.875$ to \[ B_{\mathrm{new}}=\frac{18ξ_{\mathrm{new}}+7}{18ξ_{\mathrm{new}}+9} =0.874957019420098946\ldots, \] where $ξ_{\mathrm{new}}$ is the unique root in $(0.38858,0.38859)$ of $1188ξ^3-2160ξ^2+171ξ+190=0$. Explicitly, with $\arccos\in[0,π]$, \[ ξ_{\mathrm{new}}=\frac{20}{33}+\frac{\sqrt{1391}}{33} \cos\!\left(\frac13\arccos\frac{28470}{1391^{3/2}} -\frac{2π}{3}\right). \] The limiting parameters are \[ \begin{gathered} b_{\mathrm{new}}=\frac{8(3ξ_{\mathrm{new}}-1)(12ξ_{\mathrm{new}}^2-40ξ_{\mathrm{new}}+15)} {9(2ξ_{\mathrm{new}}+1)(24ξ_{\mathrm{new}}^2-20ξ_{\mathrm{new}}+5)}, \ell_{\mathrm{new}}=\frac{5-6ξ_{\mathrm{new}}}{9+18ξ_{\mathrm{new}}},\qquad κ_{\mathrm{new}}=\frac{18ξ_{\mathrm{new}}+5}{18ξ_{\mathrm{new}}+9} =2B_{\mathrm{new}}-1. \end{gathered} \] We also prove its optimality within the explicitly specified exponent comparison system. This result has been formalized by Lean [Liu26].
+△ Less
+Submitted
+12 October, 2026;
+v1
+submitted 8 October, 2026;
+originally announced
+October 2026.
+Comments:
+Comments are welcome
+arXiv:2609.30306
+[
+pdf
+,
+ps
+,
+other
+]
+cs.FL
+A 120-State Binary Turing Machine Equivalent to the
+Riemann
+Hypothesis
+Authors:
+Joseph M. Shunia
+Abstract
+:
+We construct an explicit deterministic one-tape, two-symbol Turing machine with 120 working states whose blank-tape computation halts if and only if the Riemann hypothesis is false. The machine uses the same binary blank-tape model and state-counting convention as the widely cited 744-state Matiyasevich-O'Rear-Aaronson construction. The reduction from 744 to 120 working states removes 624 states,…
+▽ More
+We construct an explicit deterministic one-tape, two-symbol Turing machine with 120 working states whose blank-tape computation halts if and only if the Riemann hypothesis is false. The machine uses the same binary blank-tape model and state-counting convention as the widely cited 744-state Matiyasevich-O'Rear-Aaronson construction. The reduction from 744 to 120 working states removes 624 states, or 83.87%. Subject to independent end-to-end verification, our machine is a new state-count record for the Riemann hypothesis.
+△ Less
+Submitted
+22 September, 2026;
+originally announced
+September 2026.
+MSC Class:
+11M26 (primary); 03D10; 68Q05 (secondary)
+arXiv:2609.26787
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A finite arithmetic form of Robin's inequality and its equivalence to the
+Riemann
+hypothesis
+Authors:
+Challenger Mishra
+,
+Rahul Sarkar
+Abstract
+:
+Robin's inequality reformulates the Riemann hypothesis as a bound on the sum-of-divisors function $σ$. We introduce a finite-truncation version of Robin's inequality determined intrinsically by the arithmetic structure of $n$, \[ \frac{σ(n)}{n} < e^γ\sum_{j=0}^{ω(n)} \frac{(\ln\ln\ln n)^j}{j!}, \qquad n>5040, \] where $ω(n)$ denotes the number of distinct prime factors of $n$, and $γ$ is the Euler…
+▽ More
+Robin's inequality reformulates the Riemann hypothesis as a bound on the sum-of-divisors function $σ$. We introduce a finite-truncation version of Robin's inequality determined intrinsically by the arithmetic structure of $n$, \[ \frac{σ(n)}{n} < e^γ\sum_{j=0}^{ω(n)} \frac{(\ln\ln\ln n)^j}{j!}, \qquad n>5040, \] where $ω(n)$ denotes the number of distinct prime factors of $n$, and $γ$ is the Euler-Mascheroni constant. The resulting bound is pointwise stronger than Robin's inequality and we prove it unconditionally for integers with $ω(n)\le 6$, primorials, odd integers and square-free integers. We also prove that this inequality is equivalent to Robin's inequality, and hence to the Riemann hypothesis. Consequently, the Riemann hypothesis is equivalent to the truncated inequality holding for all colossally abundant numbers. We further show that if the inequality fails, its minimal counterexample must be a superabundant number, placing any obstruction within a rigid extremal class of integers.
+△ Less
+Submitted
+22 September, 2026;
+originally announced
+September 2026.
+Comments:
+21 pages and 1 figure
+MSC Class:
+Primary 11N56; 11M26; Secondary 11A25
+arXiv:2609.16048
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The Waring-Goldbach problem in short intervals under the Generalized
+Riemann
+Hypothesis
+Authors:
+YaoJie Guo
+Abstract
+:
+Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^θ,N+N^θ]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $θ>1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and \[ m>\frac{6k+10θ-6}{2θ-1}. \] Moreover, t…
+▽ More
+Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^θ,N+N^θ]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $θ>1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and \[ m>\frac{6k+10θ-6}{2θ-1}. \] Moreover, the number of solutions satisfies \[ I(N)\sim\mathfrak G(Q)(\log N)^{-m} N^{θ(m-1)+1-k}. \] For fixed $θ$, this requires only $m=O_θ(k)$ prime variables, the first bound of linear order in $k$; the previous best was $k(k+1)$. Thus, under GRH, the short-interval Waring--Goldbach problem is solvable with a number of variables linear in $k$, the order predicted by the Hardy--Littlewood circle method for Waring's problem.
+△ Less
+Submitted
+1 December, 2026;
+v1
+submitted 12 September, 2026;
+originally announced
+September 2026.
+Comments:
+51 pages
+MSC Class:
+11P32
+arXiv:2607.28632
+[
+pdf
+,
+ps
+,
+other
+]
+cs.AI
+LLM Framework for Discovering Major Mathematical Conjectures: AI's Quest for the Next
+Riemann
+Hypothesis
+Authors:
+Alizer Wong
+,
+Zixin Zeng
+,
+Yi Tan
+,
+Wenyuan Li
+,
+Xuhang Chen
+,
+Xingru Lai
+,
+Yang Shi
+,
+Liangsi Lu
+,
+Yanhui Chen
+Abstract
+:
+Major mathematical conjectures still depend heavily on expert intuition, so a unified method for the systematic generation and validation of conjectures with substantial mathematical potential remains unavailable. We present a three stage pipeline for major conjecture discovery, with region search from explicit local evidence modules, reflective validation for foundationality, novelty, and potenti…
+▽ More
+Major mathematical conjectures still depend heavily on expert intuition, so a unified method for the systematic generation and validation of conjectures with substantial mathematical potential remains unavailable. We present a three stage pipeline for major conjecture discovery, with region search from explicit local evidence modules, reflective validation for foundationality, novelty, and potential significance, and formal validation in Lean 4 and Mathlib. The objective is the discovery of mathematical problems with high problem taste, namely problems whose proofs could reorganize the language of a research area and provide durable help to human mathematical research. Experiments on twenty candidates showstable passage from natural language to formal checks, with twenty out of twenty candidates passing Lean parsing and type checking, twenty out of twenty candidates not directly absorbed by exact?,twenty out of twenty candidates not automatically discharged by aesop, and no explicit duplicates or near duplicates.
+△ Less
+Submitted
+19 April, 2026;
+originally announced
+July 2026.
+Comments:
+25pages, 1 figure
+arXiv:2607.26114
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+Euler's $\ell$-totients and
+Riemann
+hypothesis
+Authors:
+Ahmed Gaber
+Abstract
+:
+This paper develops a new analytic framework for investigating the Riemann hypothesis. For each fixed integer $\ell \ge 1$, define Euler's $\ell$-totient function $\varphi_\ell$ by \[ \varphi_\ell(n):=n\prod_{\substack{p\ \mathrm{prime}\\ v_p(n)\ge \ell}}\left(1-\frac{1}{p}\right), \] and its summatory function by \[ Φ_\ell(x):=\sum_{n\le x}\varphi_\ell(n). \] An analytic study of the generalized…
+▽ More
+This paper develops a new analytic framework for investigating the Riemann hypothesis. For each fixed integer $\ell \ge 1$, define Euler's $\ell$-totient function $\varphi_\ell$ by \[ \varphi_\ell(n):=n\prod_{\substack{p\ \mathrm{prime}\\ v_p(n)\ge \ell}}\left(1-\frac{1}{p}\right), \] and its summatory function by \[ Φ_\ell(x):=\sum_{n\le x}\varphi_\ell(n). \] An analytic study of the generalized Euler $\ell$-totient function $\varphi_\ell(n)$ is carried out, including its Euler product representation, meromorphic continuation, and pole structure. For each $\ell$, necessary and sufficient criteria for the Riemann hypothesis are established in terms of the asymptotic behavior of $Φ_\ell(x)$.
+△ Less
+Submitted
+28 July, 2026;
+originally announced
+July 2026.
+Comments:
+16 pages
+MSC Class:
+11N37; 11M26; 11N64
+arXiv:2607.25002
+[
+pdf
+,
+ps
+,
+other
+]
+math.PR
+math.NT
+How Random Is the Möbius Function? Smoothing, Probability, and the
+Riemann
+Hypothesis
+Authors:
+Alberto Verjovsky
+Abstract
+:
+This article is primarily expository, but it also contains several new observations and reformulations concerning the Möbius function, probabilistic models, dynamical systems, and the Riemann hypothesis. Its starting question is classical: in what sense can the Möbius function be said to behave randomly? We begin with Denjoy's random-walk heuristic and place it in the context of later work on rand…
+▽ More
+This article is primarily expository, but it also contains several new observations and reformulations concerning the Möbius function, probabilistic models, dynamical systems, and the Riemann hypothesis. Its starting question is classical: in what sense can the Möbius function be said to behave randomly? We begin with Denjoy's random-walk heuristic and place it in the context of later work on random multiplicative functions, short intervals, and Möbius pseudorandomness. We then develop two smoothing forms of the classical Mertens criterion for the Riemann hypothesis. The first uses the discrete Laplace transform \[ Φ(t)=\sum_{n\geq1}μ(n)e^{-nt} \] and identifies RH with the condition \[ Φ\in L^p(0,\infty) \qquad\text{for every }1\leq p<2. \] The second uses normalized Möbius Fourier polynomials and local moments on arcs of length comparable with \(1/N\). The paper also revisits the author's earlier criterion for RH in terms of discrete measures, as presented in Broughan's account of analytic equivalents of RH. Denjoy's heuristic is made precise in a simple independent coefficient model, and this model is carefully distinguished from the modern theory of random multiplicative functions. The resulting coefficient space also gives a measure--category contrast: the relevant \(L^p\)-property has full measure but is topologically meagre. A further point of the paper is dynamical: the multiplicative semigroup of positive integers acts naturally on the coefficient space, and the Möbius sequence is a distinguished arithmetic point for this action. The aim throughout is explanatory, while keeping these new observations visible: to show how arithmetic, probability, Fourier analysis, Mellin transforms, and dynamics fit together, and to indicate what modern results add to the older random-walk picture.
+△ Less
+Submitted
+14 August, 2026;
+v1
+submitted 27 July, 2026;
+originally announced
+July 2026.
+Comments:
+Extends and subsumes results of arXiv:2607.25002
+MSC Class:
+Primary 11M26; Secondary 11N37; 42A05; 60G50
+arXiv:2607.14515
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Beyond the
+Riemann
+Hypothesis
+bounds: A pair-correlation approach to the least prime in arithmetic progression and the smallest quadratic non-residue
+Authors:
+Neelam Kandhil
+,
+Alessandro Languasco
+,
+Pieter Moree
+Abstract
+:
+The Generalized Riemann Hypothesis (GRH) has long defined the expected bounds for the smallest prime in an arithmetic progression and the least quadratic non-residue. However, this hypothesis primarily addresses the horizontal location of non-trivial zeros. In this paper, we show that incorporating the vertical spacing--or pair-correlation--of these zeros allows us to surpass these classical bound…
+▽ More
+The Generalized Riemann Hypothesis (GRH) has long defined the expected bounds for the smallest prime in an arithmetic progression and the least quadratic non-residue. However, this hypothesis primarily addresses the horizontal location of non-trivial zeros. In this paper, we show that incorporating the vertical spacing--or pair-correlation--of these zeros allows us to surpass these classical bounds. By combining these two zero-distribution perspectives, we establish sharper estimates for both problems under GRH and specific pair-correlation hypotheses, thereby providing a new link between pair-correlation phenomena for Dirichlet L-functions and these two classical problems.
+△ Less
+Submitted
+15 July, 2026;
+originally announced
+July 2026.
+Comments:
+26 pages
+Report number:
+MPIM-Bonn-2026
+MSC Class:
+Primary 11M26; Secondary 11N13; 11L40; 11M50
+arXiv:2607.09797
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+Explicit formula for the discrete Laplace transform of the Möbius function, related special functions, and a criterion for the
+Riemann
+hypothesis
+Authors:
+Sergey Liflandsky
+Abstract
+:
+In this paper, we assume that all the zeros of the Riemann zeta function are simple. Under this assumption we give an explicit formula for the function $Φ(e^{-t})=\sum_{n=1}^{\infty}μ(n)e^{-nt}$, as a function of the values of $ζ(s)$ and $ζ'(s)$ at the odd integers and as a function of the zeros of $ζ(s)$. A structural feature distinguishes this formula from the classical explicit formula for the…
+▽ More
+In this paper, we assume that all the zeros of the Riemann zeta function are simple. Under this assumption we give an explicit formula for the function $Φ(e^{-t})=\sum_{n=1}^{\infty}μ(n)e^{-nt}$, as a function of the values of $ζ(s)$ and $ζ'(s)$ at the odd integers and as a function of the zeros of $ζ(s)$. A structural feature distinguishes this formula from the classical explicit formula for the Mertens function: the poles of $Γ(s)$ collide with the trivial zeros of $ζ(s)$, producing double poles whose residues contain a logarithmic term. Using this formula, we give a criterion for the Riemann hypothesis: the bound $O(x^{-1/2})$ on the transform implies the Riemann hypothesis unconditionally, while the converse direction requires additional hypotheses on the zeros. We also introduce special entire functions related to $ζ(s)$ and show that they admit absolutely convergent closed forms as Möbius-weighted series of Bessel functions of rotated argument.
+△ Less
+Submitted
+14 September, 2026;
+v1
+submitted 9 July, 2026;
+originally announced
+July 2026.
+Comments:
+37 pages, includes computational appendix, 1 figure. Clearly explained non-circularity of the argument
+arXiv:2607.04338
+math.NT
+A proof of
+Riemann's
+hypothesis
+via Hadamard-Weierstrass factorization
+Authors:
+Athanasios Christou Micheas
+Abstract
+:
+Using the Hadamard-Weierstrass factorization theorem for Riemann's ξ function, we discuss and prove Riemann's hypothesis.
+Using the Hadamard-Weierstrass factorization theorem for Riemann's ξ function, we discuss and prove Riemann's hypothesis.
+△ Less
+Submitted
+8 July, 2026;
+v1
+submitted 5 July, 2026;
+originally announced
+July 2026.
+Comments:
+Mistakes in main approach. Withdrawn
+MSC Class:
+Primary: 11M26; Secondary: 11M06
+arXiv:2606.24924
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+Spectral Riccati--Gamma Concavity, Symmetric Zero Cancellation, and Conditional Criteria for the
+Riemann
+Hypothesis
+Authors:
+Dragos-Patru Covei
+Abstract
+:
+We examine a Riccati--Gamma approach to the logarithmic derivative of the completed Riemann zeta function. The first part proves, in full local detail, that a naive two-sided vertical concavity criterion for $Ξ'/Ξ$ cannot be a proof of the Riemann Hypothesis, because every zero produces opposite vertical curvatures on the two horizontal sides of the pole of the logarithmic derivative. The second p…
+▽ More
+We examine a Riccati--Gamma approach to the logarithmic derivative of the completed Riemann zeta function. The first part proves, in full local detail, that a naive two-sided vertical concavity criterion for $Ξ'/Ξ$ cannot be a proof of the Riemann Hypothesis, because every zero produces opposite vertical curvatures on the two horizontal sides of the pole of the logarithmic derivative. The second part replaces this obstruction by a rigorously formulated finite spectral averaging framework. We prove cancellation at the critical line, positivity of the off-critical paired contribution on the left of the critical line under a concrete low-frequency kernel condition, a conditional zero-density consequence, and a precise conditional theorem showing which additional localisation hypotheses would imply the Riemann Hypothesis. The results are therefore not presented as an unconditional proof of RH. They give a partial resolution of the Riccati--Gamma question: one natural route is ruled out unconditionally, a second symmetric mechanism is proved at the finite spectral level, and the remaining step is isolated as explicit analytic hypotheses. Reproducible Python routines and numerical figures accompany the analytic discussion.
+△ Less
+Submitted
+27 June, 2026;
+v1
+submitted 20 June, 2026;
+originally announced
+June 2026.
+Comments:
+15 pages
+arXiv:2606.22562
+[
+pdf
+,
+ps
+,
+other
+]
+math.CV
+Multiplicative Colombeau algebras and the Nyman--Beurling criterion for the
+Riemann
+hypothesis
+Authors:
+Amaury Alvarez Cruz
+,
+Esteban A Alvarez Gutierrez
+Abstract
+:
+This paper establishes an equivalence between the Riemann hypothesis and the association, together with uniform $L^2$-boundedness, of a moderate net in a Colombeau-type algebra built from polynomially damped Báez-Duarte sums. The regularization is performed by multiplicative (Mellin) convolution, which respects the dilation symmetry of the Beurling functions and guarantees that every a…
+▽ More
+This paper establishes an equivalence between the Riemann hypothesis and the association, together with uniform $L^2$-boundedness, of a moderate net in a Colombeau-type algebra built from polynomially damped Báez-Duarte sums. The regularization is performed by multiplicative (Mellin) convolution, which respects the dilation symmetry of the Beurling functions and guarantees that every approximant lies in the $L^2$-closure of the Beurling space. The equivalence is unconditional under the Riemann hypothesis: it uses only the qualitative convergence of Báez-Duarte, Mazur's theorem, and the classical Nyman--Beurling criterion. As a separate quantitative refinement, we prove that under two additional hypotheses on the non-trivial zeros of $ζ$ (simplicity and separation), the damping error admits a power-law bound with an explicit constant. This refinement is independent of the equivalence and is not used in its proof. The exponential damping $e^{-k\eps^2}$ is discussed as an open problem.
+△ Less
+Submitted
+29 September, 2026;
+v1
+submitted 21 June, 2026;
+originally announced
+June 2026.
+arXiv:2605.30767
+[
+pdf
+,
+ps
+,
+other
+]
+math.AP
+math.CV
+Musings on the
+Riemann
+Hypothesis
+Authors:
+Ali Nadim
+Abstract
+:
+We present a few ideas on the Riemann Hypothesis based on properties of analytic functions in the complex plane. In particular, we focus on the real and imaginary parts of the Riemann xi ($ξ$) function whose zeros coincide with those of the zeta ($ζ$) function within the critical strip. We discuss the forms of the zero contour lines of the two conjugate harmonic functions (the real and imaginary p…
+▽ More
+We present a few ideas on the Riemann Hypothesis based on properties of analytic functions in the complex plane. In particular, we focus on the real and imaginary parts of the Riemann xi ($ξ$) function whose zeros coincide with those of the zeta ($ζ$) function within the critical strip. We discuss the forms of the zero contour lines of the two conjugate harmonic functions (the real and imaginary parts of xi) and consider where their intersections could conceivably occur. Those intersections would be the roots of both $ξ$ and $ζ$ functions. The question of whether a zero could occur away from the critical line becomes equivalent to whether the solutions of a pair of Laplace's equations with well-defined boundary conditions in some semi-infinite strip can possess zero contour lines that intersect within that strip.
+△ Less
+Submitted
+5 June, 2026;
+v1
+submitted 28 May, 2026;
+originally announced
+May 2026.
+Comments:
+12 pages, 6 figures
+arXiv:2605.24363
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The $θ= \infty$ Conjecture and the
+Riemann
+Hypothesis
+for Automorphic $L$-functions
+Authors:
+Anji Dong
+,
+Nawapan Wattanawanichkul
+,
+Alexandru Zaharescu
+Abstract
+:
+The $θ=\infty$ conjecture asserts that the mollified second moments of the Riemann zeta function remain bounded for mollifiers of arbitrary polynomial length. We investigate an analogue of this conjecture for automorphic $L$-functions associated with cuspidal representations of $\text{GL}_m(\mathbb{A}_{\mathbb{Q}})$, exploring its implications for the distribution of their nontrivial zeros. Extend…
+▽ More
+The $θ=\infty$ conjecture asserts that the mollified second moments of the Riemann zeta function remain bounded for mollifiers of arbitrary polynomial length. We investigate an analogue of this conjecture for automorphic $L$-functions associated with cuspidal representations of $\text{GL}_m(\mathbb{A}_{\mathbb{Q}})$, exploring its implications for the distribution of their nontrivial zeros. Extending the framework of Bettin and Gonek, we prove that if the mollified second moments of these $L$-functions remain suitably bounded for mollifiers of arbitrary polynomial length, then the $L$-functions are non-vanishing in corresponding regions of the critical strip. Furthermore, we establish a version of this criterion for families of $L$-functions, demonstrating that the $θ= \infty$ conjecture for a family of $L$-functions implies a quasi-Riemann Hypothesis for that family.
+△ Less
+Submitted
+22 May, 2026;
+originally announced
+May 2026.
+Comments:
+11 pages
+MSC Class:
+Primary: 11F66; Secondary: 11M06; 11M26
+arXiv:2604.15396
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+A new equivalence to the
+Riemann
+Hypothesis
+by means of the Salem integral equation
+Authors:
+Benito J. González
+,
+Emilio R. Negrín
+Abstract
+:
+This note presents a new equivalence to the Riemann Hypothesis by means of the Salem integral equation.
+This note presents a new equivalence to the Riemann Hypothesis by means of the Salem integral equation.
+△ Less
+Submitted
+16 April, 2026;
+originally announced
+April 2026.
+Comments:
+A note of 2 pages
+MSC Class:
+11M06; 11M36; 44A15
+arXiv:2602.04022
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.AG
+math.QA
+The
+Riemann
+Hypothesis
+: Past, Present and a Letter Through Time
+Authors:
+Alain Connes
+Abstract
+:
+This paper, commissioned as a survey of the Riemann Hypothesis, provides a comprehensive overview of 165 years of mathematical approaches to this fundamental problem, while introducing a new perspective that emerged during its preparation. The paper begins with a detailed description of what we know about the Riemann zeta function and its zeros, followed by an extensive survey of mathematical theo…
+▽ More
+This paper, commissioned as a survey of the Riemann Hypothesis, provides a comprehensive overview of 165 years of mathematical approaches to this fundamental problem, while introducing a new perspective that emerged during its preparation. The paper begins with a detailed description of what we know about the Riemann zeta function and its zeros, followed by an extensive survey of mathematical theories developed in pursuit of RH -- from classical analytic approaches to modern geometric and physical methods. We also discuss several equivalent formulations of the hypothesis. Within this survey framework, we present an original contribution in the form of a "Letter to Riemann," using only mathematics available in his time. This letter reveals a method inspired by Riemann's own approach to the conformal mapping theorem: by extremizing a quadratic form (restriction of Weil's quadratic form in modern language), we obtain remarkable approximations to the zeros of zeta. Using only primes less than 13, this optimization procedure yields approximations to the first 50 zeros with accuracies ranging from $2.6 \times 10^{-55}$ to $10^{-3}$. Moreover we prove a general result that these approximating values lie exactly on the critical line. Following the letter, we explain the underlying mathematics in modern terms, including the description of a deep connection of the Weil quadratic form with the world of information theory. The final sections develop a geometric perspective using trace formulas, outlining a potential proof strategy based on establishing convergence of zeros from finite to infinite Euler products. While completing the commissioned survey, these new results suggest a promising direction for future research on Riemann's conjecture.
+△ Less
+Submitted
+3 February, 2026;
+originally announced
+February 2026.
+Comments:
+Submitted to Journal of Open Mathematical Problems on 19/9/2025. 42 pages
+MSC Class:
+11M06; 11M55; 58B34; 33D60; 34B20
+arXiv:2601.22413
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The
+Riemann
+Hypothesis
+through the looking of partitions
+Authors:
+Carlos Segovia
+Abstract
+:
+An equivalence of the Riemann Hypothesis due to Espinosa reveals a direct bridge to the theory of integer partitions. Building on this formulation, we analyze the asymptotic behavior of a family of combinatorial sums $A_r(n)$, called Espinosa's branches, and their realization by divisors of superabundant numbers. Our main result is an unconditional asymptotic formula for the associated cutoff divi…
+▽ More
+An equivalence of the Riemann Hypothesis due to Espinosa reveals a direct bridge to the theory of integer partitions. Building on this formulation, we analyze the asymptotic behavior of a family of combinatorial sums $A_r(n)$, called Espinosa's branches, and their realization by divisors of superabundant numbers. Our main result is an unconditional asymptotic formula for the associated cutoff divisors: for every fixed integer $r\geq 1$, $d^{(r)}(N)\sim e^{-γ}(\log N)^{α_r}$, as $N$ tends to infinity through superabundant numbers, where the exponents $α_r$ are given by the Dickman--de Bruijn distribution. This yields explicit sets of divisors $\mathcal{D}_r(N)$ satisfying $\sum_{d\in\mathcal{D}_r(N)}d=ρ_r N\log\log N+o(N)$ for each fixed $r$, where $ ρ_r = \lim_{n\to\infty} A_r(n)/n\log\log n $. We also compute exactly the contribution of the hook-shaped family of partitions $[r,1^l]$, denoted by $\tildeρ_r$. Summed over all branches, these contributions account for approximately $91.85\%$ of $e^γ\approx 1.781072417990\ldots$. The remaining proportion, coming from all other partitions, satisfies $ \lim_{r\to\infty} ρ_r/(ρ_r - \tildeρ_r) = 1. $
+△ Less
+Submitted
+16 October, 2026;
+v1
+submitted 29 January, 2026;
+originally announced
+January 2026.
+arXiv:2512.19761
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+Some Series Related to Extended
+Riemann
+Hypothesis
+for Dedekind Zeta Functions
+Authors:
+Muhammad Atif Zaheer
+Abstract
+:
+We obtain closed form of some infinite series involving derivatives of an analogue of the Riemann xi function for Dedekind zeta function and nontrivial zeros of Dedekind zeta function assuming the Extended Riemann Hypothesis. Conversely, we prove that if this closed form holds, then all of the zeros of Dedekind zeta function beyond a certain height lie on the critical line. This yields a large num…
+▽ More
+We obtain closed form of some infinite series involving derivatives of an analogue of the Riemann xi function for Dedekind zeta function and nontrivial zeros of Dedekind zeta function assuming the Extended Riemann Hypothesis. Conversely, we prove that if this closed form holds, then all of the zeros of Dedekind zeta function beyond a certain height lie on the critical line. This yields a large number of equivalent statements of Riemann Hypothesis.
+△ Less
+Submitted
+19 December, 2025;
+originally announced
+December 2025.
+MSC Class:
+11M06; 11R42
+arXiv:2512.12374
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+On the
+Riemann
+Hypothesis
+for Drinfeld Modules
+Authors:
+Giacomo Micheli
+Abstract
+:
+In this paper we provide a short proof of the Riemann Hypothesis for Drinfeld modules which uses only basic notions from the theory of global function fields and of Drinfeld modules.
+In this paper we provide a short proof of the Riemann Hypothesis for Drinfeld modules which uses only basic notions from the theory of global function fields and of Drinfeld modules.
+△ Less
+Submitted
+30 September, 2026;
+v1
+submitted 13 December, 2025;
+originally announced
+December 2025.
+MSC Class:
+11G09; 11T06; 11R58
+arXiv:2512.03297
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Mean values of the
+Riemann
+zeta function at shifted zeros under the
+Riemann
+Hypothesis
+Authors:
+Ramūnas Garunkštis
+,
+Julija Paliulionytė
+Abstract
+:
+Assuming the Riemann hypothesis, we obtain asymptotic formulas for $\sum_{0<γ<T}ζ(ρ+δ)ζ(1-ρ+\overlineδ)$ in the region $-\frac{a}{\log T} \leq \Re δ\leq \frac{1}{2}+\frac{a}{\log T}$, $|\Im δ|\ll 1$. Unconditionally, this asymptotic formula was recently obtained by Garunkštis and Novikas in essentially the same region, with a slight incompleteness. Assuming RH, we obtain a sharper error term, and…
+▽ More
+Assuming the Riemann hypothesis, we obtain asymptotic formulas for $\sum_{0<γ<T}ζ(ρ+δ)ζ(1-ρ+\overlineδ)$ in the region $-\frac{a}{\log T} \leq \Re δ\leq \frac{1}{2}+\frac{a}{\log T}$, $|\Im δ|\ll 1$. Unconditionally, this asymptotic formula was recently obtained by Garunkštis and Novikas in essentially the same region, with a slight incompleteness. Assuming RH, we obtain a sharper error term, and we also correct an inaccuracy in the unconditional error term there.
+△ Less
+Submitted
+2 December, 2025;
+originally announced
+December 2025.
+MSC Class:
+11M06
+arXiv:2511.11199
+[
+pdf
+,
+ps
+,
+other
+]
+quant-ph
+hep-th
+math-ph
+The
+Riemann
+Hypothesis
+Emerges in Dynamical Quantum Phase Transitions
+Authors:
+ShiJie Wei
+,
+Yue Zhai
+,
+Quanfeng Lu
+,
+Wentao Yang
+,
+Pan Gao
+,
+Chao Wei
+,
+Junda Song
+,
+Franco Nori
+,
+Tao Xin
+,
+GuiLu Long
+Abstract
+:
+The Riemann Hypothesis (RH), one of the most profound unsolved problems in mathematics, concerns the nontrivial zeros of the Riemann zeta function. Establishing connections between the RH and physical phenomena could offer new perspectives on its physical origin and verification. Here, we establish a direct correspondence between the nontrivial zeros of the zeta function and dynamical quantum phas…
+▽ More
+The Riemann Hypothesis (RH), one of the most profound unsolved problems in mathematics, concerns the nontrivial zeros of the Riemann zeta function. Establishing connections between the RH and physical phenomena could offer new perspectives on its physical origin and verification. Here, we establish a direct correspondence between the nontrivial zeros of the zeta function and dynamical quantum phase transitions (DQPTs) in two realizable quantum systems, characterized by the averaged accumulated phase factor and the Loschmidt amplitude, respectively. This precise correspondence reveals that the RH can be viewed as the emergence of DQPTs at a specific temperature. We experimentally demonstrate this correspondence on a five-qubit spin-based system and further propose an universal quantum simulation framework for efficiently realizing both systems with polynomial resources, offering a quantum advantage for numerical verification of the RH. These findings uncover an intrinsic link between nonequilibrium critical dynamics and the RH, positioning quantum computing as a powerful platform for exploring one of mathematics' most enduring conjectures and beyond.
+△ Less
+Submitted
+14 November, 2025;
+originally announced
+November 2025.
+arXiv:2511.06729
+[
+pdf
+,
+ps
+,
+other
+]
+math.AG
+math.NT
+Riemann
+Hypothesis
+for Non-Abelian Zeta Functions of Genus 2 Curves
+Authors:
+Shi Zhan
+Abstract
+:
+In this paper, we investigate Weng zeta functions associated with curves of genus 2 over finite fields. Building upon Weng's framework for non-abelian zeta functions, we establish that, as the rank n tends to infinity, the Riemann Hypothesis holds for these zeta functions. Our proof relies on the geometric properties of the moduli space of semi-stable bundles, together with several established res…
+▽ More
+In this paper, we investigate Weng zeta functions associated with curves of genus 2 over finite fields. Building upon Weng's framework for non-abelian zeta functions, we establish that, as the rank n tends to infinity, the Riemann Hypothesis holds for these zeta functions. Our proof relies on the geometric properties of the moduli space of semi-stable bundles, together with several established results for high rank zeta functions, complemented by detailed asymptotic analysis. This result provides new evidence supporting the general validity of the Riemann Hypothesis for Weng zeta functions and offers insight into the analytic structure of non-abelian zeta functions associated with higher-genus curves.
+△ Less
+Submitted
+10 November, 2025;
+originally announced
+November 2025.
+Comments:
+24 pages
+arXiv:2509.21518
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Some series equivalent to the extended
+Riemann
+hypothesis
+for Dedekind zeta functions
+Authors:
+Vincent Nguyen
+Abstract
+:
+The extended Riemann hypothesis (ERH) for Dedekind zeta functions remains one of the most elusive open problems in number theory. Over the last century, many equivalent statements to the classical Riemann hypothesis alone have been discovered. We prove that the closed form of some infinite series over the non-trivial zeros of Dedekind zeta functions holds if and only if ERH is true.
+The extended Riemann hypothesis (ERH) for Dedekind zeta functions remains one of the most elusive open problems in number theory. Over the last century, many equivalent statements to the classical Riemann hypothesis alone have been discovered. We prove that the closed form of some infinite series over the non-trivial zeros of Dedekind zeta functions holds if and only if ERH is true.
+△ Less
+Submitted
+21 October, 2025;
+v1
+submitted 25 September, 2025;
+originally announced
+September 2025.
+Comments:
+5 pages
+MSC Class:
+11M26; 11R42
+arXiv:2509.16240
+[
+pdf
+,
+ps
+,
+other
+]
+math.DS
+Off Critical Zeros Contradict Contraction in the Dynamical Reformulation of the
+Riemann
+Hypothesis
+Authors:
+Hendrik Wladimir Albrecht Edwin Kuipers
+Abstract
+:
+We continue the dynamical reformulation of the Riemann Hypothesis initiated in [1]. The framework is built from an integer map in which composites advance by pi(m) and primes retreat by their prime gap, producing trajectories whose contraction properties encode the distribution of primes. In this setting, RH is equivalent to the persistence of contraction inequalities for trajectory-based error fu…
+▽ More
+We continue the dynamical reformulation of the Riemann Hypothesis initiated in [1]. The framework is built from an integer map in which composites advance by pi(m) and primes retreat by their prime gap, producing trajectories whose contraction properties encode the distribution of primes. In this setting, RH is equivalent to the persistence of contraction inequalities for trajectory-based error functionals E(X), E~(X) across multiplicative scales. In the present paper we prove that if zeta(s) has a zero off the critical line Re(s)=1/2, then the Landau--Littlewood Omega-theorem forces oscillations of size x^beta in psi(x)-x. A window-capture lemma shows that these oscillations are inherited by the composite-only window suprema Esup(X), and hence by E(X), producing lower bounds that contradict contraction. Thus any off--critical zero is incompatible with contraction. Headline result. Part I introduced the dynamical system and showed that RH is equivalent to the persistence of contraction inequalities. Part II proves that off--critical zeros force oscillations in psi(x)-x that inevitably violate contraction. Taken together, these two steps close the circle: contraction characterizes RH, and off--critical zeros contradict contraction. Hence every nontrivial zero of zeta(s) lies on the critical line. In particular, the Riemann Hypothesis holds. More generally, the present result shows that whenever contraction holds, the critical line is forced as the only location of nontrivial zeros. In this sense, the critical line is not merely the conjectured locus of zeros, but the equilibrium point singled out by contraction itself.
+△ Less
+Submitted
+16 September, 2025;
+originally announced
+September 2025.
+Comments:
+Part II of a two paper project on dynamical reformulation of the Riemann Hypothesis. 12 pages, 5 appendices. Companion to Part I: Dynamical Reformulation of the Riemann Hypothesis via Trajectory Contraction (arXiv:2509.10588v1)
+MSC Class:
+11M26 (Primary); 37A25; 11N05; 11N35 (Secondary)
+arXiv:2509.10588
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+A Dynamical Criterion Equivalent to the
+Riemann
+Hypothesis
+Authors:
+Hendrik Wladimir Albrecht Edwin Kuipers
+Abstract
+:
+We introduce a discrete dynamical system on the integers, defined by moving a composite $m$ forward to $m+π(m)$ and a prime $p$ backward to $p-\mathrm{prevprime}(p)$. This map produces trajectories whose contraction properties are closely tied to the distribution of primes. We prove unconditional contraction inequalities for error terms derived from these trajectories, using explicit remainder b…
+▽ More
+We introduce a discrete dynamical system on the integers, defined by moving a composite $m$ forward to $m+π(m)$ and a prime $p$ backward to $p-\mathrm{prevprime}(p)$. This map produces trajectories whose contraction properties are closely tied to the distribution of primes. We prove unconditional contraction inequalities for error terms derived from these trajectories, using explicit remainder bounds from the smoothed explicit formula. Building on this, we show that the Riemann Hypothesis is equivalent to a sharp contraction condition: the trajectory error functional satisfies $E(X)\ll X^{1/2}\log X$. The forward implication follows directly from von Koch's classical bound under RH. For the converse, we invoke the Landau--Littlewood $Ω$-results, which guarantee that any off-critical zero forces oscillations large enough to violate the contraction inequality. This establishes a new dynamical reformulation of RH: the critical-line conjecture is equivalent to the assertion that integer trajectories remain uniformly contracted at the scale $X^{1/2}\log X$, equivalently, RH holds. The perspective is distinct from earlier analytic equivalents, as it arises from stability properties of a simple deterministic system rather than from Hilbert space or Dirichlet polynomial approximations.
+△ Less
+Submitted
+12 September, 2025;
+originally announced
+September 2025.
+Comments:
+Comments: 25 pages; includes appendices with explicit constants and numerical audit
+MSC Class:
+11M26; 11N05 (Primary) 37A25; 37E05; 11N56 (Secondary)
+arXiv:2508.13882
+[
+pdf
+,
+ps
+,
+other
+]
+math.DS
+math.AG
+math.SP
+Standard conjecture D and some conjectures around Weil's
+Riemann
+hypothesis
+Authors:
+Tuyen Trung Truong
+Abstract
+:
+Let $X$ be a smooth projective variety defined on a finite field $\mathbb{F}_q$. On $X$ there is a special morphism $Fr_X$, which raises coordinates to exponent $q$: $t\mapsto t^q$. The two main results in this paper are: Result 1: If Standard conjecture D holds (for algebraic cycles of dimension $=\dim (X)$) on $X\times X$, then all polarised endomorphisms on $X$ are semisimple. Result 2: We…
+▽ More
+Let $X$ be a smooth projective variety defined on a finite field $\mathbb{F}_q$. On $X$ there is a special morphism $Fr_X$, which raises coordinates to exponent $q$: $t\mapsto t^q$. The two main results in this paper are: Result 1: If Standard conjecture D holds (for algebraic cycles of dimension $=\dim (X)$) on $X\times X$, then all polarised endomorphisms on $X$ are semisimple. Result 2: We provide heuristic arguments to show that Standard Conjecture D should imply both Dynamical degree comparison conjecture (a generalisation of both Weil's Riemann hypothesis and Tate's question on the absolute value of the eigenvalues of polarised endomorphisms), Norm comparison conjecture (allowing to bound the growth of the pullback of iterations of an endomorphism on cohomology groups in terms of that on algebraic cycles, in particularly implying the semisimplicity of polarised endomorphisms), and Conjecture $G_r$ (which together with Standard conjecture D imply the previous mentioned two conjectures), proposed in previous works by Fei Hu and the author. The heuristic argument relies on the possibility of defining the self-composition $Fr_X^s$ in a good way, where $s$ is an arbitrary rational number (allowed to be negative), and similarly for another object related to the Frobenius morphism.
+△ Less
+Submitted
+8 December, 2025;
+v1
+submitted 19 August, 2025;
+originally announced
+August 2025.
+Comments:
+14 pages. Main changes: 1. Abstract is more concise. 2. Add a new (may be clearer and better) idea to take the k-th roots of the involved linear operators (see the new Section 0.4). 3. In Section 0.4, also a heuristic argument is given to support that Standard conjecture D should also imply Conjecture G_r
+arXiv:2508.10857
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The Alternative
+Hypothesis
+for Zeros of the
+Riemann
+Zeta-Function
+Authors:
+Siegfred Alan C. Baluyot
+,
+Daniel Alan Goldston
+,
+Ade Irma Suriajaya
+,
+Caroline L. Turnage-Butterbaugh
+Abstract
+:
+In 2016, the first-named author introduced a formulation of the Alternative Hypothesis that assumes that consecutive zeros of the Riemann zeta-function are spaced at multiples of half of the average spacing, but does not assume that the zeros are simple. In this paper, we assume the Riemann Hypothesis and a similar formulation of the Alternative Hypothesis, and for each integer $k$ we obtain const…
+▽ More
+In 2016, the first-named author introduced a formulation of the Alternative Hypothesis that assumes that consecutive zeros of the Riemann zeta-function are spaced at multiples of half of the average spacing, but does not assume that the zeros are simple. In this paper, we assume the Riemann Hypothesis and a similar formulation of the Alternative Hypothesis, and for each integer $k$ we obtain constraints on the density of pairs of zeros whose normalized differences are at $k/2$ times the average spacing. These constraints, in turn, restrict the density of (possible) multiple zeros. We also formulate a stronger version of the Alternative Hypothesis and show that it implies the Essential Simplicity Hypothesis.
+△ Less
+Submitted
+14 August, 2025;
+originally announced
+August 2025.
+Comments:
+27 pages, 3 figures
+Report number:
+RIKEN-iTHEMS-Report-25
+MSC Class:
+11M06; 11M26
+arXiv:2507.06823
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Pair Correlation Conjecture for the zeros of the
+Riemann
+zeta-function II: The Alternative
+Hypothesis
+Authors:
+Daniel A. Goldston
+,
+Junghun Lee
+,
+Jordan Schettler
+,
+Ade Irma Suriajaya
+Abstract
+:
+In an earlier paper, we proved that Montgomery's Pair Correlation Conjecture (PCC) for zeros of the Riemann zeta-function can be used to prove without the assumption of the Riemann Hypothesis (RH) that asymptotically 100% of the zeros are both simple and on the critical line. This is based on a method of Gallagher and Mueller from 1978. We formulate an appropriate form of the Alternative Hypothesi…
+▽ More
+In an earlier paper, we proved that Montgomery's Pair Correlation Conjecture (PCC) for zeros of the Riemann zeta-function can be used to prove without the assumption of the Riemann Hypothesis (RH) that asymptotically 100% of the zeros are both simple and on the critical line. This is based on a method of Gallagher and Mueller from 1978. We formulate an appropriate form of the Alternative Hypothesis (AH), which determines a different PCC, and, using the same method as above, prove that asymptotically, 100% of the zeros are both simple and on the critical line. As in our previous paper, we do not assume RH.
+△ Less
+Submitted
+9 July, 2025;
+originally announced
+July 2025.
+Comments:
+11 pages
+Report number:
+RIKEN-iTHEMS-Report-25
+MSC Class:
+11M06; 11M26
+arXiv:2507.03625
+[
+pdf
+,
+ps
+,
+other
+]
+math.FA
+On the dynamics of a semigroup and its relation with the
+Riemann
+Hypothesis
+Authors:
+Carlos F. Álvarez
+,
+Juan Manzur
+Abstract
+:
+The semigroup of weighted composition operators $(W_n)_{n\in \mathbb{N}}$, defined by $$W_nf(z)=(1+z+\cdots +z^n)f(z^n),$$ acts on the classical Hardy-Hilbert space $H^{2}(\mathbb{D})$, and exhibits intriguing connections with both the Riemann Hypothesis (RH) and the Invariant Subspace Problem (ISP). In this paper, we prove that the adjoint operators $W^{\ast}_{n}$, for $n\geq 2$, are Devaney chao…
+▽ More
+The semigroup of weighted composition operators $(W_n)_{n\in \mathbb{N}}$, defined by $$W_nf(z)=(1+z+\cdots +z^n)f(z^n),$$ acts on the classical Hardy-Hilbert space $H^{2}(\mathbb{D})$, and exhibits intriguing connections with both the Riemann Hypothesis (RH) and the Invariant Subspace Problem (ISP). In this paper, we prove that the adjoint operators $W^{\ast}_{n}$, for $n\geq 2$, are Devaney chaotic, frequently hypercyclic and mixing. In particular, these operators are hypercyclic and discuss connections with the RH and invariant subspaces.
+△ Less
+Submitted
+21 March, 2026;
+v1
+submitted 4 July, 2025;
+originally announced
+July 2025.
+Comments:
+9 pages. Comments are welcome
+MSC Class:
+47A16; 47B33 (Primary) 46E20 (Secondary)
+arXiv:2505.05493
+[
+pdf
+,
+ps
+,
+other
+]
+math.OC
+math-ph
+FTNILO: Explicit Multivariate Function Inversion, Optimization and Counting, Cryptography Weakness and
+Riemann
+Hypothesis
+Solution Equation with Tensor Networks
+Authors:
+Alejandro Mata Ali
+Abstract
+:
+In this paper, we present a new formalism, the Field Tensor Network Integral Logical Operator (FTNILO), to obtain the explicit equation that returns the minimum, maximum, and zeros of a multivariable injective function, and an algorithm for non-injective ones. This method extends the MeLoCoToN algorithm for inversion and optimization problems with continuous variables, by using Field Tensor Networ…
+▽ More
+In this paper, we present a new formalism, the Field Tensor Network Integral Logical Operator (FTNILO), to obtain the explicit equation that returns the minimum, maximum, and zeros of a multivariable injective function, and an algorithm for non-injective ones. This method extends the MeLoCoToN algorithm for inversion and optimization problems with continuous variables, by using Field Tensor Networks. The fundamentals of the method are the conversion of the problem of minimization of $N$ continuous variables into a problem of maximization of a dependent functional of a single variable. It can also be adapted to determine other properties, such as the zeros of any function. For this purpose, we use an extension of the imaginary time evolution, the new method of continuous signals, and partial or total integration, depending on the case. In addition, we show a direct way to recover both the tensor networks and the MeLoCoToN from this formalism. We show some examples of application, such as the Riemann hypothesis resolution. We provide an explicit integral equation that gives the solution of the Riemann hypothesis, being that if it results in a zero value, it is correct; otherwise, it is wrong. This algorithm requires no deep mathematical knowledge and is based on simple mathematical properties.
+△ Less
+Submitted
+3 May, 2025;
+originally announced
+May 2025.
+Comments:
+32 pages, 15 figures, any suggestions are welcome
+MSC Class:
+11M06; 65K10; 15A69
+arXiv:2503.09644
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+hep-th
+A Majorana Relativistic Quantum Spectral Approach to the
+Riemann
+Hypothesis
+in (1+1)-Dimensional Rindler Spacetimes
+Authors:
+Fabrizio Tamburini
+Abstract
+:
+We present a Hilbert--Pólya approach to the Riemann zeta function via a Mellin--Barnes integral for massive Majorana modes in $(1+1)$-dimensional Rindler spacetime. The boost spectrum is continuous on the full wedge and discrete with a reflecting wall. Summing positive momentum modes on a transverse circle yields $ζ(2s)$ in the radial Mellin transform. Building on our one-sided Cesàro criterion fo…
+▽ More
+We present a Hilbert--Pólya approach to the Riemann zeta function via a Mellin--Barnes integral for massive Majorana modes in $(1+1)$-dimensional Rindler spacetime. The boost spectrum is continuous on the full wedge and discrete with a reflecting wall. Summing positive momentum modes on a transverse circle yields $ζ(2s)$ in the radial Mellin transform. Building on our one-sided Cesàro criterion for additive correlations of $Λ(n)-1$, we assign each prime $p$ a chiral channel of optical length $\tfrac12\log p$. Its $k$th return at $u=k\log p$ carries weight $\log p$. The centered correlation obeys $C(u)\le C(0)$ for all real $u$ exactly when the Riemann hypothesis (RH) holds. For a Majorana oscillator with linear mass profile, a bounded self-adjoint function of its Hamiltonian assigns period $kT_1$ to mode pair $k$. The first $n$ pairs have least common period $T_n=T_1\operatorname{lcm}(1,\ldots,n)$, so $\log(T_n/T_{n-1})=Λ(n)$ for $n\ge2$. Set $m=\lceil\sqrt{x}\rceil$, $N=\lfloor mx\rfloor$, and $ψ(y)=\sum_{n\le y}Λ(n)$. The signed revival mean $A(x)=m^{-1}\sum_{j=1}^{m-1}(N/j-ψ(N/j))$ satisfies $A(x)=R(x)+o(\sqrt{x})$, where $R(x)=\sum_{n\le x}Λ(n)(x/n-1)-x\log x+(1+γ_{\mathrm E})x$. At each zeta zero $ρ$ of multiplicity $d$ with $\Re(ρ)>1/2$, the meromorphic continuation of $\int_2^\infty A(x)x^{-s-1}\,dx$ has a simple pole of residue $d/[ρ(1-ρ)]$. For fixed $λ>1$, $1/2<θ<\Re(ρ)$ and $K>0$, the Kaczorowski--Pintz theorem gives $A(x)>Kx^θ$ at some $x\in[Y,Y^λ]$ for all large $Y$. Thus RH follows if for each $\varepsilon>0$ there is a $C_\varepsilon$ with $A(x)\le C_\varepsilon x^{1/2+\varepsilon}$ throughout $[Y,Y^λ]$ for arbitrarily large $Y$. For $λ=3/2$, the independent theta-lift estimate reported by Alpöge and Claude for $G=R$ gives this bound for $A$.
+△ Less
+Submitted
+22 November, 2026;
+v1
+submitted 12 March, 2025;
+originally announced
+March 2025.
+Comments:
+38 pages + appendix for a total of 108 pages 3 Figures in tikzpicture, updated and in agreement with Alpöge - Claude route to RH as Hilbert Pólya approach with Majorana fields
+arXiv:2501.10220
+[
+pdf
+,
+other
+]
+math.NT
+math.AG
+Murmurations and Sato-Tate Conjectures for High Rank Zetas of Elliptic Curves II: Beyond
+Riemann
+Hypothesis
+Authors:
+Zhan Shi
+,
+Lin Weng
+Abstract
+:
+As a continuation of our earlier paper, we offer a new approach to murmurations and Sato-Tate laws for higher rank zetas of elliptic curves. Our approach here does not depend on the Riemann hypothesis for the so-called a-invariant in rank n>2 even for the Sato-Tate law, rather, on a much refined structure, a similar version of which was already observed by Zagier and the senior author when the ran…
+▽ More
+As a continuation of our earlier paper, we offer a new approach to murmurations and Sato-Tate laws for higher rank zetas of elliptic curves. Our approach here does not depend on the Riemann hypothesis for the so-called a-invariant in rank n>2 even for the Sato-Tate law, rather, on a much refined structure, a similar version of which was already observed by Zagier and the senior author when the rank n Riemann hypothesis was established. Namely, instead of the rank n Riemann hypothesis bounds, we use much stronger asymptotic bounds. Accordingly, rank n Sato-Tate law can be established and rank n murmuration can be formulated equally well, similar to the corresponding structures in the abelian framework for Artin zetas of elliptic curves.
+△ Less
+Submitted
+21 January, 2025;
+v1
+submitted 17 January, 2025;
+originally announced
+January 2025.
+Comments:
+14 pages, 4 figures
+arXiv:2412.11130
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+Investigation about a statement equivalent to
+Riemann
+Hypothesis
+(RH)
+Authors:
+Giovanni Lodone
+Abstract
+:
+First idea is to compute a quantity like the angular momentum with respect to (0, 0), of an unitary mass of coordinates (<[Xi(s)], =[Xi(s)]) while =[s] is the time, and, <[s] = constant. If we impose that the derivative along <[s], at points <[s] = 1/2 is grater than zero, then, we find exactly a known RH equivalence statement about relative maxima and minima of Xi(1/2 + i=[s]) along critical line…
+▽ More
+First idea is to compute a quantity like the angular momentum with respect to (0, 0), of an unitary mass of coordinates (<[Xi(s)], =[Xi(s)]) while =[s] is the time, and, <[s] = constant. If we impose that the derivative along <[s], at points <[s] = 1/2 is grater than zero, then, we find exactly a known RH equivalence statement about relative maxima and minima of Xi(1/2 + i=[s]) along critical line. After representing this fictitious angular momentum by Euler Product, and, using PNT as a tool, it can be proved that this positivity condition is granted everywhere at least for Xi(1/2 + i=[s]) 6 = 0. So, if the above equivalence is true, it is found that off-critical line zeros must be excluded for Z(s) function along all critical strip . Further analysis on Euler Product(Lemma 2) has evidenced others shorter ways to same objective. Besides the converging spectrum of prime numbers is highlighted as a by-product.
+△ Less
+Submitted
+18 March, 2026;
+v1
+submitted 15 December, 2024;
+originally announced
+December 2024.
+Comments:
+31 pages , 12 figures
+MSC Class:
+11M06; 11M99
+arXiv:2412.00169
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+Investigation about a statement equivalent to
+Riemann
+Hypothesis
+(RH) applied to Dirichlet primitive L functions
+Authors:
+Giovanni Lodone
+Abstract
+:
+We apply a known equivalence, for RH about Riemann Z function, to Dirichlet L functions with primitive characters. A key point is the study of positivity condition in phase derivative of primitive L functions. In order to write it in workable form it is crucial to extend Euler product to critical strip. By exploiting the concept of y-friable integers this task is accomplished. Afterward, by use of…
+▽ More
+We apply a known equivalence, for RH about Riemann Z function, to Dirichlet L functions with primitive characters. A key point is the study of positivity condition in phase derivative of primitive L functions. In order to write it in workable form it is crucial to extend Euler product to critical strip. By exploiting the concept of y-friable integers this task is accomplished. Afterward, by use of the ratio limit in P.N.T.,it is shown that this partial derivative expression cannot be negative along critical line. Fulfilling so the statement above. Then, if the mentioned equivalence is true, this implies that no off-critical line zeros are allowed for at least odd-primitive Dirichlet L functions.
+△ Less
+Submitted
+1 December, 2026;
+v1
+submitted 29 November, 2024;
+originally announced
+December 2024.
+Comments:
+49 pages, 20 figures
+MSC Class:
+11M06; 11M26; 11M99
+arXiv:2411.05095
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.CA
+Fourier optimization and consequences of the generalized
+Riemann
+hypothesis
+Authors:
+Emily Quesada-Herrera
+Abstract
+:
+We give an exposition of some connections between Fourier optimization problems and problems in number theory. In particular, we present some recent conditional bounds under the generalized Riemann hypothesis, achieved via a Fourier optimization framework, on bounding the maximum possible gap between consecutive prime numbers represented by a given quadratic form; and on bounding the least quadrat…
+▽ More
+We give an exposition of some connections between Fourier optimization problems and problems in number theory. In particular, we present some recent conditional bounds under the generalized Riemann hypothesis, achieved via a Fourier optimization framework, on bounding the maximum possible gap between consecutive prime numbers represented by a given quadratic form; and on bounding the least quadratic non-residue modulo a prime number. This is based on joint works with Emanuel Carneiro, Andrés Chirre, Micah Milinovich, and Antonio Pedro Ramos.
+△ Less
+Submitted
+7 November, 2024;
+originally announced
+November 2024.
+Comments:
+7 pages, 1 figure. To appear in "Women in Mathematics Latin America" (Springer-Birkhäuser Trends in Mathematics Series)
+MSC Class:
+11M06; 11M26; 42A38; 65K05; 11N05
+arXiv:2409.19790
+[
+pdf
+]
+cs.AI
+cs.CE
+Analysis on
+Riemann
+Hypothesis
+with Cross Entropy Optimization and Reasoning
+Authors:
+Kevin Li
+,
+Fulu Li
+Abstract
+:
+In this paper, we present a novel framework for the analysis of Riemann Hypothesis [27], which is composed of three key components: a) probabilistic modeling with cross entropy optimization and reasoning; b) the application of the law of large numbers; c) the application of mathematical inductions. The analysis is mainly conducted by virtue of probabilistic modeling of cross entropy optimization a…
+▽ More
+In this paper, we present a novel framework for the analysis of Riemann Hypothesis [27], which is composed of three key components: a) probabilistic modeling with cross entropy optimization and reasoning; b) the application of the law of large numbers; c) the application of mathematical inductions. The analysis is mainly conducted by virtue of probabilistic modeling of cross entropy optimization and reasoning with rare event simulation techniques. The application of the law of large numbers [2, 3, 6] and the application of mathematical inductions make the analysis of Riemann Hypothesis self-contained and complete to make sure that the whole complex plane is covered as conjectured in Riemann Hypothesis. We also discuss the method of enhanced top-p sampling with large language models (LLMs) for reasoning, where next token prediction is not just based on the estimated probabilities of each possible token in the current round but also based on accumulated path probabilities among multiple top-k chain of thoughts (CoTs) paths. The probabilistic modeling of cross entropy optimization and reasoning may suit well with the analysis of Riemann Hypothesis as Riemann Zeta functions are inherently dealing with the sums of infinite components of a complex number series. We hope that our analysis in this paper could shed some light on some of the insights of Riemann Hypothesis. The framework and techniques presented in this paper, coupled with recent developments with chain of thought (CoT) or diagram of thought (DoT) reasoning in large language models (LLMs) with reinforcement learning (RL) [1, 7, 18, 21, 24, 34, 39-41], could pave the way for eventual proof of Riemann Hypothesis [27].
+△ Less
+Submitted
+29 September, 2024;
+originally announced
+September 2024.
+Comments:
+13 pages, 3 figures
+arXiv:2409.17708
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Equivalent criteria for the
+Riemann
+hypothesis
+for a general class of $L$-functions
+Authors:
+Meghali Garg
+,
+Bibekananda Maji
+Abstract
+:
+In 1916, Riesz gave an equivalent criterion for the Riemann hypothesis (RH). Inspired from Riesz's criterion, Hardy and Littlewood showed that RH is equivalent to the following bound: \begin{align*} P_1(x):= \sum_{n=1}^\infty \frac{μ(n)}{n} \exp\left({-\frac{x}{n^2}}\right) = O_ε\left( x^{-\frac{1}{4}+ ε} \right), \quad \mathrm{as}\,\, x \rightarrow \infty. \end{align*} Recently, the authors exten…
+▽ More
+In 1916, Riesz gave an equivalent criterion for the Riemann hypothesis (RH). Inspired from Riesz's criterion, Hardy and Littlewood showed that RH is equivalent to the following bound: \begin{align*} P_1(x):= \sum_{n=1}^\infty \frac{μ(n)}{n} \exp\left({-\frac{x}{n^2}}\right) = O_ε\left( x^{-\frac{1}{4}+ ε} \right), \quad \mathrm{as}\,\, x \rightarrow \infty. \end{align*} Recently, the authors extended the above bound for the generalized Riemann hypothesis for Dirichlet $L$-functions and gave a conjecture for a class of ``nice'' $L$-functions. In this paper, we settle this conjecture. In particular, we give equivalent criteria for the Riemann hypothesis for $L$-functions associated to cusp forms. We also obtain an entirely novel form of equivalent criteria for the Riemann hypothesis of $ζ(s)$. Furthermore, we generalize an identity of Ramanujan, Hardy and Littlewood for Chandrasekharan-Narasimhan class of $L$-functions.
+△ Less
+Submitted
+28 September, 2024;
+v1
+submitted 26 September, 2024;
+originally announced
+September 2024.
+Comments:
+30 pages, 2 tables
+MSC Class:
+Primary 11M06; Secondary 11M26
+arXiv:2408.13292
+[
+pdf
+,
+ps
+,
+other
+]
+physics.gen-ph
+Proof of
+Riemann
+hypothesis
+by topological and analytical methods
+Authors:
+Farhad Ghaboussi
+Abstract
+:
+We introduce a differential topological proof and an analytical proof of Riemann hypothesis according to the saddle point method because Riemann calculated the integral representation of zeta function on the critical line by this method. This topological proof of RH proves that the existence of integral representation of zeta functions requires certain differential topological conditions on its in…
+▽ More
+We introduce a differential topological proof and an analytical proof of Riemann hypothesis according to the saddle point method because Riemann calculated the integral representation of zeta function on the critical line by this method. This topological proof of RH proves that the existence of integral representation of zeta functions requires certain differential topological conditions on its integrand according to which the zeta function vanishes on the critical line. The analytical proof of RH is the local implementation of topological proof or its coordinate representation.
+△ Less
+Submitted
+27 November, 2024;
+v1
+submitted 23 August, 2024;
+originally announced
+August 2024.
+Comments:
+7 pages
+MSC Class:
+11Mxx
+arXiv:2408.00187
+[
+pdf
+,
+other
+]
+math.NT
+A method for verifying the generalized
+Riemann
+hypothesis
+Authors:
+Ghaith Hiary
+,
+Summer Ireland
+,
+Megan Kyi
+Abstract
+:
+Riemann numerically approximated at least three zeta zeros. According to Edwards, Riemann even took steps to verify that the lowest zero he computed was indeed the first zeta zero. This approach to verification is developed, improved, and generalized to a large class of $L$-functions. Results of numerical calculations demonstrating the efficacy of the method are presented.
+Riemann numerically approximated at least three zeta zeros. According to Edwards, Riemann even took steps to verify that the lowest zero he computed was indeed the first zeta zero. This approach to verification is developed, improved, and generalized to a large class of $L$-functions. Results of numerical calculations demonstrating the efficacy of the method are presented.
+△ Less
+Submitted
+31 July, 2024;
+originally announced
+August 2024.
+Comments:
+28 pages, 3 figures
+MSC Class:
+11M06; 11Y35
+arXiv:2407.18859
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A Tauberian characterization of the
+Riemann
+hypothesis
+through the floor function
+Authors:
+Benoit Cloitre
+Abstract
+:
+We introduce a new Tauberian framework through the theory of "regular arithmetic functions". This allows us to establish a characterization of the Riemann hypothesis by linking the floor function to the distribution of nontrivial zeros of the Riemann zeta function. We thereby obtain a novel Tauberian equivalence of the Riemann hypothesis, extending classical Tauberian theorems beyond their traditi…
+▽ More
+We introduce a new Tauberian framework through the theory of "regular arithmetic functions". This allows us to establish a characterization of the Riemann hypothesis by linking the floor function to the distribution of nontrivial zeros of the Riemann zeta function. We thereby obtain a novel Tauberian equivalence of the Riemann hypothesis, extending classical Tauberian theorems beyond their traditional confinement to the prime number theorem. We further uncover connections to combinatorial number theory and set the groundwork for a "combinatorial Tauberian theory", highlighting the broader applicability of regular arithmetic functions.
+△ Less
+Submitted
+16 December, 2024;
+v1
+submitted 26 July, 2024;
+originally announced
+July 2024.
+Comments:
+36 pages. Major revisions: revised title and abstract to focus on Tauberian-floor function approach; restructured introduction with RAF framework; added combinatorial applications; streamlined presentation (reduced from 44 to 36 pages). All essential results preserved
+MSC Class:
+40E05; 11M26; 11B75 (Primary); 11A05; 11A25; 11N37; 05A19; 11N05 (Secondary)
+arXiv:2407.00060
+[
+pdf
+,
+other
+]
+math.GM
+Sandwiching the
+Riemann
+hypothesis
+Authors:
+R. C. McPhedran
+Abstract
+:
+We consider a system of three analytic functions, two of which are known to have all their zeros on the critical line $\Re (s)=σ=1/2$. We construct inequalities which constrain the third function, $ξ(s)$, on $\Im(s)=0$ to lie between the other two functions, in a sandwich structure. We investigate what can be said about the location of zeros and radius of convergence of expansions of $ξ(s)$, with…
+▽ More
+We consider a system of three analytic functions, two of which are known to have all their zeros on the critical line $\Re (s)=σ=1/2$. We construct inequalities which constrain the third function, $ξ(s)$, on $\Im(s)=0$ to lie between the other two functions, in a sandwich structure. We investigate what can be said about the location of zeros and radius of convergence of expansions of $ξ(s)$, with promising results.
+△ Less
+Submitted
+8 September, 2024;
+v1
+submitted 16 June, 2024;
+originally announced
+July 2024.
+Comments:
+22 pages, 12 figures, 1 table
+MSC Class:
+11M26
+arXiv:2406.00331
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+On the Lindelöf
+Hypothesis
+for the
+Riemann
+Zeta function and Piltz divisor problem
+Authors:
+Lahoucine Elaissaoui
+Abstract
+:
+In order to well understand the behaviour of the Riemann zeta function inside the critical strip, we show; among other things, the Fourier expansion of the $ζ^k(s)$ ($k \in \mathbb{N}$) in the half-plane $\Re s > 1/2$ and we deduce a necessary and sufficient condition for the truth of the Lindelöf Hypothesis. Moreover, if $Δ_k$denotes the error term in the Piltz divisor problem then for almost all…
+▽ More
+In order to well understand the behaviour of the Riemann zeta function inside the critical strip, we show; among other things, the Fourier expansion of the $ζ^k(s)$ ($k \in \mathbb{N}$) in the half-plane $\Re s > 1/2$ and we deduce a necessary and sufficient condition for the truth of the Lindelöf Hypothesis. Moreover, if $Δ_k$denotes the error term in the Piltz divisor problem then for almost all $x\geq 1$ and any given $k \in \mathbb{N}$ we have $$Δ_k(x) = \lim_{ρ\to 1^-}\sum_{n=0}^{+\infty}(-1)^n\ell_{n,k}L_n\left(\log(x)\right)ρ^n $$ where $(\ell_{n,k})_{n}$ and $L_n$ denote, respectively, the Fourier coefficients of $ζ^k(s)$ and Laguerre polynomials.
+△ Less
+Submitted
+14 April, 2025;
+v1
+submitted 1 June, 2024;
+originally announced
+June 2024.
+Comments:
+18 pages
+MSC Class:
+11M06; 30B10; 30B40; 30B50; 30B30; 11N56; 11B65
+arXiv:2405.18940
+[
+pdf
+,
+ps
+,
+other
+]
+math.CA
+math.CV
+math.NT
+Brenke polynomials with real zeros and the
+Riemann
+Hypothesis
+Authors:
+Antonio J. Durán
+Abstract
+:
+If $A(z)=\sum_{n=0}^\infty a_nz^n$ and $B(z)=\sum_{n=0}^\infty b_nz^n$ are two formal power series, with $a_n,b_n\in \mathbb{R}$, the polynomials $(p_n)_n$ defined by the generating function $$ A(z)B(xz)=\sum_{n=0}^\infty p_n(x)z^n $$ are called the Brenke polynomials generated by $A$ and associated to $B$. We say that $A\in \mathcal{R}_B$ if the Brenke polynomials $(p_n)_n$ have only real zeros.…
+▽ More
+If $A(z)=\sum_{n=0}^\infty a_nz^n$ and $B(z)=\sum_{n=0}^\infty b_nz^n$ are two formal power series, with $a_n,b_n\in \mathbb{R}$, the polynomials $(p_n)_n$ defined by the generating function $$ A(z)B(xz)=\sum_{n=0}^\infty p_n(x)z^n $$ are called the Brenke polynomials generated by $A$ and associated to $B$. We say that $A\in \mathcal{R}_B$ if the Brenke polynomials $(p_n)_n$ have only real zeros. Among other results, in this paper we find necessary and sufficient conditions on $B$ such that $\mathcal{R}_B=\mathcal{L}\text{-}\mathcal{P}$, where $\mathcal{L}\text{-}\mathcal{P}$ denotes the Laguerre-Pólya class (of entire functions). These results can be considered an extension to Brenke polynomials of the Jensen, and Pólya and Schur characterization $\mathcal{R}_{e^z}=\mathcal{L}\text{-}\mathcal{P}$, for Appell polynomials. When applying our results to a relative of the Riemann zeta function, we find new equivalencies for the Riemann Hypothesis in terms of real-rootedness of some sequences of Brenke polynomials.
+△ Less
+Submitted
+29 May, 2024;
+originally announced
+May 2024.
+MSC Class:
+30C15; 11M26; 26C10
+arXiv:2405.05834
+[
+pdf
+,
+other
+]
+math.DS
+math.CV
+math.NT
+math.OC
+The
+Riemann
+hypothesis
+and dynamics of Backtracking New Q-Newton's method
+Authors:
+Thuan Quang Tran
+,
+Tuyen Trung Truong
+Abstract
+:
+A new variant of Newton's method - named Backtracking New Q-Newton's method (BNQN) - was recently introduced by the second author. This method has good global convergence guarantees, specially concerning finding roots of meromorphic functions. This paper explores using BNQN for the Riemann xi function. We show in particular that the Riemann hypothesis is equivalent to that all attractors of BNQN l…
+▽ More
+A new variant of Newton's method - named Backtracking New Q-Newton's method (BNQN) - was recently introduced by the second author. This method has good global convergence guarantees, specially concerning finding roots of meromorphic functions. This paper explores using BNQN for the Riemann xi function. We show in particular that the Riemann hypothesis is equivalent to that all attractors of BNQN lie on the critical line. We also explain how an apparent relation between the basins of attraction of BNQN and Voronoi's diagram can be helpful for verifying the Riemann hypothesis or finding a counterexample to it. Some illustrating experimental results are included, which convey some interesting phenomena. The experiments show that BNQN works very stably with highly transcendental functions like the Riemann xi function and its derivatives. Based on insights from the experiments, we discuss some concrete steps on using BNQN towards the Riemann hypothesis, by combining with de Bruijn -Newman's constant. Ideas and results from this paper can be extended to other zeta functions.
+△ Less
+Submitted
+5 June, 2024;
+v1
+submitted 9 May, 2024;
+originally announced
+May 2024.
+Comments:
+20 pages. Some typos are fixed, references are updated. Exposition is improved. Main change: A further idea is added to Section 4, where we combine with de Bruijn -Newman's constant. Comments are welcome!
+arXiv:2404.19647
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Character Sums and the
+Riemann
+Hypothesis
+Authors:
+Brian Conrey
+Abstract
+:
+We prove that an innocent looking inequality implies the Riemann Hypothesis and show a way to approach this inequality through sums of Legendre symbols.
+We prove that an innocent looking inequality implies the Riemann Hypothesis and show a way to approach this inequality through sums of Legendre symbols.
+△ Less
+Submitted
+30 April, 2024;
+originally announced
+April 2024.
+MSC Class:
+11M26; 11L40
+arXiv:2404.06642
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Modulus representation of the
+Riemann
+$ξ$ function and polynomial inequalities equivalent to the
+Riemann
+hypothesis
+Authors:
+Wei Sun
+Abstract
+:
+We use the Jacobi theta function to give a representation of the modulus of the Riemann $ξ$ function. Based on this modulus representation, we show that the Riemann hypothesis is equivalent to the validity of a family of polynomial inequalities. We also present some preliminary results on the polynomial inequalities.
+We use the Jacobi theta function to give a representation of the modulus of the Riemann $ξ$ function. Based on this modulus representation, we show that the Riemann hypothesis is equivalent to the validity of a family of polynomial inequalities. We also present some preliminary results on the polynomial inequalities.
+△ Less
+Submitted
+5 November, 2024;
+v1
+submitted 9 April, 2024;
+originally announced
+April 2024.
+MSC Class:
+11M26; 26C10
+arXiv:2404.06306
+[
+pdf
+]
+math.GM
+Disproof of the
+Riemann
+Hypothesis
+Authors:
+Dasheng Liu
+Abstract
+:
+The Riemann Hypothesis is a conjecture that all non-trivial zeros of Riemann Zeta function are located on the critical line in the complex plane. Hundreds of propositions in function theory and analytic number theory rely on this hypothesis. However, the problem has been unresolved for over a century. Here we show that at least one set of quadruplet-zeros exists outside the critical line through e…
+▽ More
+The Riemann Hypothesis is a conjecture that all non-trivial zeros of Riemann Zeta function are located on the critical line in the complex plane. Hundreds of propositions in function theory and analytic number theory rely on this hypothesis. However, the problem has been unresolved for over a century. Here we show that at least one set of quadruplet-zeros exists outside the critical line through expanding the infinite product of the Riemann Xi zero function. We found that assuming there are no zeros outside the critical line will result in a contradiction with the known result that the reciprocal sum of all zeros of the xi-function is a constant, thereby refuting the Riemann Hypothesis. Furthermore, we give a lower bound estimation of a kind of summation formula for the zero points outside the critical line.
+△ Less
+Submitted
+19 January, 2025;
+v1
+submitted 9 April, 2024;
+originally announced
+April 2024.
+arXiv:2404.00583
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+nlin.CD
+If our chaotic operator is derived correctly, then the
+Riemann
+hypothesis
+holds true
+Authors:
+Zeraoulia Rafik
+,
+Pedro Caceres
+Abstract
+:
+This work develops an operator-theoretic and dynamical framework inspired by the Riemann--von Mangoldt formula, chaotic dynamics, and random-matrix models for the Riemann zeta function, without attempting to prove the Riemann Hypothesis. Starting from the explicit zero-counting function $N(T)$, we construct a discrete map on the critical line and analyse its Lyapunov exponents and bifurcation diag…
+▽ More
+This work develops an operator-theoretic and dynamical framework inspired by the Riemann--von Mangoldt formula, chaotic dynamics, and random-matrix models for the Riemann zeta function, without attempting to prove the Riemann Hypothesis. Starting from the explicit zero-counting function $N(T)$, we construct a discrete map on the critical line and analyse its Lyapunov exponents and bifurcation diagrams, showing that the smooth von Mangoldt term generates a strongly unstable flow that captures the global growth of the zero density. Motivated by this dynamics, we define a self-adjoint ``chaotic'' operator $\mathcal{O}_α$ on a weighted Hilbert space with weight $\mathrm{d}N/\mathrm{d}T$, prove its unboundedness and essential self-adjointness, and describe its spectral resolution via the spectral theorem. Finite-dimensional truncations of $\mathcal{O}_α$ yield Hermitian random matrices whose eigenvalue statistics agree numerically with Gaussian unitary ensemble predictions and show qualitative similarities to both Odlyzko's zeta zeros and the hydrogen-atom spectrum, suggesting that $\mathcal{O}_α$ lies in the same universality class as the nontrivial zeros and providing a concrete Hilbert--Pólya--type framework rather than a proof of the conjecture.
+△ Less
+Submitted
+23 December, 2025;
+v1
+submitted 31 March, 2024;
+originally announced
+April 2024.
+Comments:
+Revised version: rigorous operator-theoretic framework from the Riemann--von Mangoldt formula, with spectral and numerical analysis (Lyapunov exponents, bifurcations, random-matrix truncations, hydrogen comparison), without claiming a proof of RH (with Pedro Ceras)
+MSC Class:
+47Sxx-19F05-37P99-39A22-15A33
+arXiv:2403.05347
+math.GM
+Attempting to Prove the
+Riemann
+Hypothesis
+through the Reflection Formula
+Authors:
+Farid Kenas
+Abstract
+:
+The Riemann Hypothesis, originally proposed by the eminent mathematician Bernard Riemann in 1859, remains one of the most profound challenges in number theory. It posits that all non-trivial zeros of the Riemann zeta function ζ(s) are concentrated precisely along the critical line where the real part equals 1/2. In this paper, our aim is to present an attempt to prove this conjecture. Our approach…
+▽ More
+The Riemann Hypothesis, originally proposed by the eminent mathematician Bernard Riemann in 1859, remains one of the most profound challenges in number theory. It posits that all non-trivial zeros of the Riemann zeta function ζ(s) are concentrated precisely along the critical line where the real part equals 1/2. In this paper, our aim is to present an attempt to prove this conjecture. Our approach relies on the use of the reflection formula. By applying this tool with precision and insight, we can conclusively establish that ξ(s)^2 (Riemann's ξ-function) is valid only when Re(s)=1/2. As a direct consequence of this determination, we can assert that every zero of both ξ(s)^2 and ξ(s) has a real part equal to 1/2. This, in turn, leads us to the tentative conclusion that the real part of all non-trivial zeros of the zeta function is consistently 1/2.
+△ Less
+Submitted
+25 August, 2024;
+v1
+submitted 8 March, 2024;
+originally announced
+March 2024.
+Comments:
+An expert from the Annals of Mathematics confirmed that proving the Riemann Hypothesis using only the functional equation is not feasible. The expert referenced H. Davenport and H. Heilbronn's 1936 paper, "On the Zeros of Certain Dirichlet Series," which shows that functions can be constructed that meet the properties used in this paper but do not satisfy the Riemann Hypothesis
+arXiv:2401.07635
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Riemann's
+hypothesis
+via Robin's Theorem
+Authors:
+Dmitri Martila
+,
+Stefan Groote
+Abstract
+:
+As essential condition for the validy of Robin's Theorem as a precondition for the proof of the Riemann hypothesis, we show that the minimum of the function $F={\rm e}^γ\,\ln(\ln\,n)-σ(n)/n$ is found to be positive. Therefore, $F>0$ holds for any $n>5040$.
+As essential condition for the validy of Robin's Theorem as a precondition for the proof of the Riemann hypothesis, we show that the minimum of the function $F={\rm e}^γ\,\ln(\ln\,n)-σ(n)/n$ is found to be positive. Therefore, $F>0$ holds for any $n>5040$.
+△ Less
+Submitted
+11 March, 2024;
+v1
+submitted 15 January, 2024;
+originally announced
+January 2024.
+Comments:
+3 pages, no figures
+MSC Class:
+11M26; 11M06
+arXiv:2401.07214
+[
+pdf
+,
+ps
+,
+other
+]
+math.CV
+math.NT
+Ordinality and
+Riemann
+Hypothesis
+II
+Authors:
+Young Deuk Kim
+Abstract
+:
+For $\frac{1}{2}<x<1$, $y>0$, and $n\in\mathbb{N}$, let $\displaystyleθ_n(x+iy)=\sum_{i=1}^n\frac{\mbox{sgn}\, q_i}{q_i^{x+iy}}$, where $Q=\{q_1,q_2,q_3,\cdots\}$ is the set of finite products of distinct odd primes, and ${\mbox{sgn}}\, q=(-1)^k$ if $q$ is the product of $k$ distinct primes. In this paper, we prove that there exists an ordering of $Q$ such that the sequence $θ_n(x+iy)$ has a conve…
+▽ More
+For $\frac{1}{2}<x<1$, $y>0$, and $n\in\mathbb{N}$, let $\displaystyleθ_n(x+iy)=\sum_{i=1}^n\frac{\mbox{sgn}\, q_i}{q_i^{x+iy}}$, where $Q=\{q_1,q_2,q_3,\cdots\}$ is the set of finite products of distinct odd primes, and ${\mbox{sgn}}\, q=(-1)^k$ if $q$ is the product of $k$ distinct primes. In this paper, we prove that there exists an ordering of $Q$ such that the sequence $θ_n(x+iy)$ has a convergent subsequence. As an application, we study the Riemann hypothesis.
+△ Less
+Submitted
+11 June, 2025;
+v1
+submitted 14 January, 2024;
+originally announced
+January 2024.
+Comments:
+12 pages, There is no proof of Proposition 4.12
+MSC Class:
+11M26
+arXiv:2401.03614
+[
+pdf
+,
+ps
+,
+other
+]
+math.CV
+Holomorphic motion, rational approximation and an equivalent formulation of the
+Riemann
+Hypothesis
+Authors:
+P. M. Gauthier
+,
+Jujie Wu
+Abstract
+:
+A compact subset $K$ of the complex plane $\C$ is a set of polynomial (respectively rational) approximation if $P(K)=A(K)$ (respectively $R(K)=A(K)$), where $P(K)$ (respectively $R(K)$) is the family of functions on $K$ which are uniform limits of polynomials (respectively rational functions, having no poles on $K$) and $A(K)$ is the family of continuous functions on $K,$ which are holomorphic on…
+▽ More
+A compact subset $K$ of the complex plane $\C$ is a set of polynomial (respectively rational) approximation if $P(K)=A(K)$ (respectively $R(K)=A(K)$), where $P(K)$ (respectively $R(K)$) is the family of functions on $K$ which are uniform limits of polynomials (respectively rational functions, having no poles on $K$) and $A(K)$ is the family of continuous functions on $K,$ which are holomorphic on the interior of $K.$ In the class of compact sets, the property of being a set of polynomial approximation is easily seen to be invariant under holomorphic motion. We show that this is no longer the case for rational approximation. Secondly, we show that the Riemann Hypothesis holds if and only if a certain map is a holomorphic motion.
+△ Less
+Submitted
+29 December, 2024;
+v1
+submitted 7 January, 2024;
+originally announced
+January 2024.
+Comments:
+Comments are welcome!
+MSC Class:
+30E10; 37F44
+arXiv:2312.12760
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+An equivalent inequality for the
+Riemann
+hypothesis
+Authors:
+Wei Sun
+Abstract
+:
+We present a purely analytical inequality which is equivalent to the Riemann hypothesis (RH). The proof of the equivalence is based on a representation of the modulus of the Riemann $ξ$ function. As the first step to analyze the inequality, we consider polynomial approximations. We also show that the RH is equivalent to the statement that some wave functions constructed using the Brownian motion n…
+▽ More
+We present a purely analytical inequality which is equivalent to the Riemann hypothesis (RH). The proof of the equivalence is based on a representation of the modulus of the Riemann $ξ$ function. As the first step to analyze the inequality, we consider polynomial approximations. We also show that the RH is equivalent to the statement that some wave functions constructed using the Brownian motion never evolve into perfectly distinguishable states.
+△ Less
+Submitted
+31 March, 2024;
+v1
+submitted 19 December, 2023;
+originally announced
+December 2023.
+MSC Class:
+11M26; 26D05; 26D15; 81Q10
+arXiv:2312.11565
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The Decidability of the
+Riemann
+Hypothesis
+Authors:
+Kevin Broughan
+Abstract
+:
+Using a result of recursive function theory and results of the complex analysis of Takeuti, which is based on a type theory and the work of Kreisel, and which gives a conservative extension of first order Peano arithmetic (PA), assuming all critical zeros of the Riemann zeta function are simple, we show that RH is decidable in PA.
+Using a result of recursive function theory and results of the complex analysis of Takeuti, which is based on a type theory and the work of Kreisel, and which gives a conservative extension of first order Peano arithmetic (PA), assuming all critical zeros of the Riemann zeta function are simple, we show that RH is decidable in PA.
+△ Less
+Submitted
+2 December, 2024;
+v1
+submitted 17 December, 2023;
+originally announced
+December 2023.
+Comments:
+Comment: have added information in the introduction on what is meant by "decidability", indicating that it is comparable to that used in the famous DPRM negative solution to Hilbert's 10th problem. References for that theorem have been added
+MSC Class:
+11M26
+arXiv:2312.05628
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Sharper bounds for the error in the prime number theorem assuming the
+Riemann
+Hypothesis
+Authors:
+Ethan Simpson Lee
+,
+Paweł Nosal
+Abstract
+:
+In this paper, we establish new bounds for classical prime-counting functions. All of our bounds are explicit and assume the Riemann Hypothesis. First, we prove that $|ψ(x) - x|$ and $|\vartheta(x) - x|$ are bounded from above by $$\frac{\sqrt{x}\log{x}(\log{x} - \log\log{x})}{8π}$$ for all $x\geq 101$ and $x \geq 2\,657$ respectively, where $ψ(x)$ and $\vartheta(x)$ are the Chebyshev $ψ$ and…
+▽ More
+In this paper, we establish new bounds for classical prime-counting functions. All of our bounds are explicit and assume the Riemann Hypothesis. First, we prove that $|ψ(x) - x|$ and $|\vartheta(x) - x|$ are bounded from above by $$\frac{\sqrt{x}\log{x}(\log{x} - \log\log{x})}{8π}$$ for all $x\geq 101$ and $x \geq 2\,657$ respectively, where $ψ(x)$ and $\vartheta(x)$ are the Chebyshev $ψ$ and $\vartheta$ functions. Using the extra precision offered by these results, we also prove new explicit descriptions for the error in each of Mertens' theorems which improve earlier bounds by Schoenfeld.
+△ Less
+Submitted
+2 October, 2025;
+v1
+submitted 9 December, 2023;
+originally announced
+December 2023.
+Comments:
+Big update over previous versions of the paper, wherein we have streamlined all of our arguments to improve readability of the paper
+MSC Class:
+11N05; 11L20; 11Y60; 11Y60; 11Y35
+arXiv:2312.00211
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Interpolation and Extrapolation Statements equivalent to the
+Riemann
+Hypothesis
+Authors:
+Álvaro Corvalán
+Abstract
+:
+The goal of this paper is twofold; on one hand we wish to present some statements that can be formulated in terms of Interpolation theory which are equivalent to the truth or the falseness of the Riemann Hypothesis, on the other hand we will use a key result of the Jawerth-Milman extrapolation to improve on a well-known criterion by Beurling and Nyman for the Riemann Hypothesis giving sharper suff…
+▽ More
+The goal of this paper is twofold; on one hand we wish to present some statements that can be formulated in terms of Interpolation theory which are equivalent to the truth or the falseness of the Riemann Hypothesis, on the other hand we will use a key result of the Jawerth-Milman extrapolation to improve on a well-known criterion by Beurling and Nyman for the Riemann Hypothesis giving sharper sufficient conditions to the celebrated hypothesis.
+△ Less
+Submitted
+1 June, 2026;
+v1
+submitted 30 November, 2023;
+originally announced
+December 2023.
+arXiv:2311.09464
+[
+pdf
+,
+other
+]
+math.HO
+math.LO
+math.NT
+On the
+Riemann
+Hypothesis
+and Hilbert's Tenth Problem
+Authors:
+Aran Nayebi
+Abstract
+:
+The Riemann hypothesis is one of the most famous unresolved problems in modern mathematics. The discussion here will present an overview of past methods that prove the Riemann hypothesis is a $Π_1^0$ sentence. We also end with some attempts towards showing the Elliott-Halberstam conjecture is $Π_1^0$.
+The Riemann hypothesis is one of the most famous unresolved problems in modern mathematics. The discussion here will present an overview of past methods that prove the Riemann hypothesis is a $Π_1^0$ sentence. We also end with some attempts towards showing the Elliott-Halberstam conjecture is $Π_1^0$.
+△ Less
+Submitted
+5 November, 2023;
+originally announced
+November 2023.
+Comments:
+14 pages
+arXiv:2311.00003
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.CV
+Ordinality and
+Riemann
+Hypothesis
+I
+Authors:
+Young Deuk Kim
+Abstract
+:
+We present a sufficient condition for the Riemann hypothesis. This condition is the existence of a special ordering on the set of finite products of distinct odd primes.
+We present a sufficient condition for the Riemann hypothesis. This condition is the existence of a special ordering on the set of finite products of distinct odd primes.
+△ Less
+Submitted
+19 May, 2025;
+v1
+submitted 27 October, 2023;
+originally announced
+November 2023.
+Comments:
+9 pages. Completion of English editing
+MSC Class:
+11M26
+arXiv:2310.06723
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Bounding zeta on the 1-line under the partial
+Riemann
+hypothesis
+Authors:
+Andrés Chirre
+Abstract
+:
+We provide explicit bounds in the theory of the Riemann zeta-function at the line $\Re{s}=1$, assuming that the Riemann hypothesis holds until the height $T$. In particular, we improve some bounds, in finite regions, for the logarithmic derivative and the reciprocal of the Riemann zeta-function.
+We provide explicit bounds in the theory of the Riemann zeta-function at the line $\Re{s}=1$, assuming that the Riemann hypothesis holds until the height $T$. In particular, we improve some bounds, in finite regions, for the logarithmic derivative and the reciprocal of the Riemann zeta-function.
+△ Less
+Submitted
+17 November, 2023;
+v1
+submitted 10 October, 2023;
+originally announced
+October 2023.
+Comments:
+Typos corrected. To appear in the Bulletin of the Australian Mathematical Society
+MSC Class:
+11M06; 11M26; 11Y35
+arXiv:2309.09171
+[
+pdf
+,
+other
+]
+stat.ML
+cs.LG
+On the Connection Between
+Riemann
+Hypothesis
+and a Special Class of Neural Networks
+Authors:
+Soufiane Hayou
+Abstract
+:
+The Riemann hypothesis (RH) is a long-standing open problem in mathematics. It conjectures that non-trivial zeros of the zeta function all have real part equal to 1/2. The extent of the consequences of RH is far-reaching and touches a wide spectrum of topics including the distribution of prime numbers, the growth of arithmetic functions, the growth of Euler totient, etc. In this note, we revisit a…
+▽ More
+The Riemann hypothesis (RH) is a long-standing open problem in mathematics. It conjectures that non-trivial zeros of the zeta function all have real part equal to 1/2. The extent of the consequences of RH is far-reaching and touches a wide spectrum of topics including the distribution of prime numbers, the growth of arithmetic functions, the growth of Euler totient, etc. In this note, we revisit and extend an old analytic criterion of the RH known as the Nyman-Beurling criterion which connects the RH to a minimization problem that involves a special class of neural networks. This note is intended for an audience unfamiliar with RH. A gentle introduction to RH is provided.
+△ Less
+Submitted
+17 September, 2023;
+originally announced
+September 2023.
+arXiv:2309.03817
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The Generalized
+Riemann
+Hypothesis
+from zeros of a single L-function
+Authors:
+William D. Banks
+Abstract
+:
+For each primitive Dirichlet character $χ$, a hypothesis ${\rm GRH}^\dagger[χ]$ is formulated in terms of zeros of the associated $L$-function $L(s,χ)$. It is shown that for any such character, ${\rm GRH}^\dagger[χ]$ is equivalent to the Generalized Riemann Hypothesis.
+For each primitive Dirichlet character $χ$, a hypothesis ${\rm GRH}^\dagger[χ]$ is formulated in terms of zeros of the associated $L$-function $L(s,χ)$. It is shown that for any such character, ${\rm GRH}^\dagger[χ]$ is equivalent to the Generalized Riemann Hypothesis.
+△ Less
+Submitted
+7 September, 2023;
+originally announced
+September 2023.
+Comments:
+11 pages
+MSC Class:
+11M06; 11M26
+arXiv:2308.09679
+[
+pdf
+,
+ps
+,
+other
+]
+math.PR
+math.NT
+The Rate of Convergence for Selberg's Central Limit Theorem under the
+Riemann
+Hypothesis
+Authors:
+Asher Roberts
+Abstract
+:
+We assume the Riemann hypothesis to improve upon the rate of convergence of $(\log\log\log T)^2/\sqrt{\log\log T}$ in Selberg's central limit theorem for $\log|ζ(1/2+it)|$ given by the author. We achieve a rate of convergence of $\sqrt{\log\log\log\log T}/\sqrt{\log\log T}$ in the Dudley distance. The proof is an adaptation of the techniques used by the author, based on the work of Radziwill and S…
+▽ More
+We assume the Riemann hypothesis to improve upon the rate of convergence of $(\log\log\log T)^2/\sqrt{\log\log T}$ in Selberg's central limit theorem for $\log|ζ(1/2+it)|$ given by the author. We achieve a rate of convergence of $\sqrt{\log\log\log\log T}/\sqrt{\log\log T}$ in the Dudley distance. The proof is an adaptation of the techniques used by the author, based on the work of Radziwill and Soundararajan and Arguin et al., combined with a lemma of Selberg that provides for a mollifier close to the critical line $\operatorname{Re}(s)=1/2$ under the Riemann hypothesis.
+△ Less
+Submitted
+18 August, 2023;
+originally announced
+August 2023.
+Comments:
+This paper is submitted to the the Proceedings of CANT 2023. 13 pages
+MSC Class:
+11M06; 60F05
+arXiv:2306.08317
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.PR
+On infinitely divisible distributions related to the
+Riemann
+hypothesis
+Authors:
+Takashi Nakamura
+,
+Masatoshi Suzuki
+Abstract
+:
+For the Riemann zeta-function, we introduce a function such that it is a characteristic function of an infinitely divisible distribution on the real line if and only if the Riemann Hypothesis is true.
+For the Riemann zeta-function, we introduce a function such that it is a characteristic function of an infinitely divisible distribution on the real line if and only if the Riemann Hypothesis is true.
+△ Less
+Submitted
+14 June, 2023;
+originally announced
+June 2023.
+Comments:
+5 pages. To appear in Statistics and Probability Letters
+MSC Class:
+11M26; 60E07
+arXiv:2305.14664
+[
+pdf
+,
+other
+]
+math.NT
+hep-th
+math-ph
+Two Matrix Model, the
+Riemann
+Hypothesis
+and Master Matrix Obstruction
+Authors:
+Michael McGuigan
+Abstract
+:
+We identify the Riemann Xi function as the Baker-Akhiezer function for a (p,1) two matrix model as p goes to infinity. We solve the two matrix model using biorthogonal polynomials and study the zeros of the polynomials in the double scaling limit as N goes to infinity. We find zeros off the critical line at finite N which possibly go to infinity as N goes to infinity. We study other Baker-Akhiezer…
+▽ More
+We identify the Riemann Xi function as the Baker-Akhiezer function for a (p,1) two matrix model as p goes to infinity. We solve the two matrix model using biorthogonal polynomials and study the zeros of the polynomials in the double scaling limit as N goes to infinity. We find zeros off the critical line at finite N which possibly go to infinity as N goes to infinity. We study other Baker-Akhiezer functions whose zeros are known to be on a critical line using the two matrix model technique and find the zeros on the critical line in those cases. We study other L-functions using the two matrix model and compare the biorthogonal method with other approaches to the two matrix model such as the master matrix approach and saddle point method. In cases where there are zeros off the critical line the master matrix approach encounters an obstruction to the solution to a quenched master matrix.
+△ Less
+Submitted
+26 June, 2023;
+v1
+submitted 23 May, 2023;
+originally announced
+May 2023.
+arXiv:2305.03951
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The
+Riemann
+Hypothesis
+for period polynomials of cusp forms
+Authors:
+William Craig
+,
+Wissam Raji
+Abstract
+:
+We consider the period polynomials $r_f(z)$ associated with cusp forms $f$ of weight $k$ on all of $\mathrm{SL}_2\left( \mathbb{Z} \right)$, which are generating functions for the critical $L$-values of the modular $L$-function associated to $f$. In 2014, El-Guindy and Raji proved that if $f$ is an eigenform, then $r_f(z)$ satisfies a ``Riemann hypothesis" in the sense that all its zeros lie on th…
+▽ More
+We consider the period polynomials $r_f(z)$ associated with cusp forms $f$ of weight $k$ on all of $\mathrm{SL}_2\left( \mathbb{Z} \right)$, which are generating functions for the critical $L$-values of the modular $L$-function associated to $f$. In 2014, El-Guindy and Raji proved that if $f$ is an eigenform, then $r_f(z)$ satisfies a ``Riemann hypothesis" in the sense that all its zeros lie on the natural boundary of its functional equation. We show that this phenomenon is not restricted to eigenforms, and we provide large natural infinite families of cusp forms whose period polynomials almost always satisfy the Riemann hypothesis. For example, we show that for weights $k \geq 120$, linear combinations of eigenforms with positive coefficients always have unimodular period polynomials.
+△ Less
+Submitted
+6 May, 2023;
+originally announced
+May 2023.
+arXiv:2303.09510
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The Generalized
+Riemann
+Hypothesis
+from zeros of the zeta function
+Authors:
+William D. Banks
+Abstract
+:
+We show that the Generalized Riemann Hypothesis for all Dirichlet L-functions is a consequence of certain conjectural properties of the zeros of the Riemann zeta function. Conversely, we prove that the zeros of $ζ(s)$ satisfy those properties under GRH.
+We show that the Generalized Riemann Hypothesis for all Dirichlet L-functions is a consequence of certain conjectural properties of the zeros of the Riemann zeta function. Conversely, we prove that the zeros of $ζ(s)$ satisfy those properties under GRH.
+△ Less
+Submitted
+7 September, 2023;
+v1
+submitted 16 March, 2023;
+originally announced
+March 2023.
+Comments:
+9 pages; version 3 corrects minor typos, and a dedication has been added
+MSC Class:
+11M06; 11M26
+arXiv:2303.04602
+[
+pdf
+,
+other
+]
+quant-ph
+hep-th
+math-ph
+Quantum Computing and the
+Riemann
+Hypothesis
+Authors:
+Michael McGuigan
+Abstract
+:
+Quantum computing is a promising new area of computing with quantum algorithms offering a potential speedup over classical algorithms if fault tolerant quantum computers can be built. One of the first applications of the classical computer was to the study of the Riemann hypothesis and quantum computers may be applied to this problem as well. In this paper we apply the Quantum Fourier Transform (Q…
+▽ More
+Quantum computing is a promising new area of computing with quantum algorithms offering a potential speedup over classical algorithms if fault tolerant quantum computers can be built. One of the first applications of the classical computer was to the study of the Riemann hypothesis and quantum computers may be applied to this problem as well. In this paper we apply the Quantum Fourier Transform (QFT) to study three functions with non-trivial zeros obeying a version of the Riemann hypothesis. We perform our quantum computations with six qubits, but more qubits can be used if quantum error correction allows the QFT algorithm to scale. We represent these functions as ground state wave functions transformed to momentum space. We show how to obtain these functions as states in supersymmetric quantum mechanics. Finally we discuss the relation of these functions to (p,1) Random two matrix models at large N.
+△ Less
+Submitted
+6 March, 2023;
+originally announced
+March 2023.
+arXiv:2302.07834
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A Generalized
+Riemann
+Hypothesis
+Authors:
+Andre Unterberger
+Abstract
+:
+In this sequel to the preprint arXiv:2208.12937, we prove the Riemann hypothesis for a class of $L$-functions including those associated to Hecke eigenforms for the full unimodular group. Pseudidifferential calculus (the Weyl calculus of operators) is again the key to the discussion.
+In this sequel to the preprint arXiv:2208.12937, we prove the Riemann hypothesis for a class of $L$-functions including those associated to Hecke eigenforms for the full unimodular group. Pseudidifferential calculus (the Weyl calculus of operators) is again the key to the discussion.
+△ Less
+Submitted
+18 November, 2026;
+v1
+submitted 14 February, 2023;
+originally announced
+February 2023.
+Comments:
+In the case of the Riemann zeta function, the last section of arXiv:2208.12937 underwent repeated corrections, which led finally to the conclusion that RH does hold. This propagates to the present preprint, which deals with more general L-functions
+MSC Class:
+11
+arXiv:2212.12337
+[
+pdf
+,
+other
+]
+math.GM
+doi
+10.17352/amp.000083
+Analyzing
+Riemann's
+hypothesis
+Authors:
+Mercedes Orus-Lacort
+,
+Roman Orus
+,
+Christophe Jouis
+Abstract
+:
+In this paper we perform a detailed analysis of Riemann's hypothesis, dealing with the zeros of the analytically-extended zeta function. We use the functional equation $ζ(s) = 2^{s}π^{s-1}\sin{(\displaystyle πs/2)}Γ(1-s)ζ(1-s)$ for complex numbers $s$ such that $0<{\rm Re(s)}<1$ and the reduction to the absurd method where we use an analytical study based on a complex function and its modulus as a…
+▽ More
+In this paper we perform a detailed analysis of Riemann's hypothesis, dealing with the zeros of the analytically-extended zeta function. We use the functional equation $ζ(s) = 2^{s}π^{s-1}\sin{(\displaystyle πs/2)}Γ(1-s)ζ(1-s)$ for complex numbers $s$ such that $0<{\rm Re(s)}<1$ and the reduction to the absurd method where we use an analytical study based on a complex function and its modulus as a real function of two real variables in combination with a deep numerical analysis to show that the real part of the non-trivial zeros of the Riemann zeta function is equal to $1/2$ to the best of our resources. This is done in two steps. Firstly, we show what would happen if we assumed that the real part of $s$ has a value between $0$ and $1$ but different from $1/2$ arriving at a possible contradiction for the zeros. Secondly assuming that there is no real value $y$ such that $ζ\left(1/2 +yi \right)=0$ by applying the rules of logic to negate a quantifier and the corresponding Morgan's law we also arrive to a plausible contradiction. Finally, we analyze what conditions should be satisfied by $y \in \mathbb R$ such that $ζ(\displaystyle 1/2 +yi)=0$. While these results are valid to the best of our numerical calculations, we do not observe and foresee any tendency for a change. Our findings open the way towards assessing the validity of Riemman's hypothesis from a fresh and new mathematical perspective.
+△ Less
+Submitted
+29 June, 2023;
+v1
+submitted 2 December, 2022;
+originally announced
+December 2022.
+Comments:
+17 pages, 3 figures, 1 appendix, revised version
+Journal ref:
+Ann Math Phys 6(1): 075-082 (2023)
+Previous
+Next
+1
+2
+3
+4
+5
+Search v0.5.6 released 2020-02-24
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

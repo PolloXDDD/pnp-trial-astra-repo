@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:04:18 GMT
+server: envoy
+
+HTTP/2 200 
+link: <https://www.claymath.org/wp-json/>; rel="https://api.w.org/", <https://www.claymath.org/wp-json/wp/v2/millennium/1250>; rel="alternate"; title="JSON"; type="application/json", <https://www.claymath.org/?p=1250>; rel=shortlink
+strict-transport-security: max-age=63072000
+vary: Accept-Encoding
+content-type: text/html; charset=UTF-8
+date: Sat, 19 Dec 2026 18:04:19 GMT
+server: envoy
+x-envoy-upstream-service-time: 587
+

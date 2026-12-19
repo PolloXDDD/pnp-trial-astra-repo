@@ -1,0 +1,25 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:04:25 GMT
+server: envoy
+
+HTTP/2 200 
+date: Sat, 19 Dec 2026 18:04:25 GMT
+content-type: application/xml; charset=utf-8
+age: 135
+cache-control: public, max-age=0
+nel: [redacted]
+server: envoy
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-matched-path: /sitemap.xml/[category]
+x-vercel-cache: HIT
+x-vercel-id: [redacted]
+cf-cache-status: DYNAMIC
+set-cookie: [redacted]
+set-cookie: [redacted]
+vary: accept-encoding
+x-content-type-options: nosniff
+report-to: [redacted]
+cf-ray: [redacted]
+alt-svc: h3=":443"; ma=86400
+x-envoy-upstream-service-time: 58
+

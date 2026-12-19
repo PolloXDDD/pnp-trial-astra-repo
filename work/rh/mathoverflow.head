@@ -1,0 +1,26 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:03:36 GMT
+server: envoy
+
+HTTP/2 200 
+date: Sat, 19 Dec 2026 18:03:36 GMT
+content-type: text/html; charset=utf-8
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+cf-ray: [redacted]
+cf-cache-status: DYNAMIC
+cache-control: private
+server: envoy
+x-worker-origin-response-time: 161000000
+strict-transport-security: max-age=31536000; includeSubDomains
+vary: Accept-Encoding
+x-dns-prefetch-control: off
+content-security-policy: upgrade-insecure-requests; frame-ancestors 'self' https://stackexchange.com
+x-clacks-overhead: GNU Terry Pratchett
+x-frame-options: SAMEORIGIN
+x-request-guid: b521d3d7-b508-4a27-8a93-c60b7c16065c
+x-envoy-upstream-service-time: 236
+

@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- new favicon config and versions by realfavicongenerator.net -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-16x16.png">
+<link rel="manifest" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/site.webmanifest">
+<link rel="mask-icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/safari-pinned-tab.svg" color="#b31b1b">
+<link rel="shortcut icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon.ico">
+<meta name="msapplication-TileColor" content="#b31b1b">
+<meta name="msapplication-config" content="images/icons/browserconfig.xml">
+<meta name="theme-color" content="#b31b1b">
+<!-- end favicon config -->
+<title>Search | arXiv e-print repository</title>
+<script defer src="https://static.arxiv.org/static/base/1.0.0a5/fontawesome-free-5.11.2-web/js/all.js"></script>
+<link rel="stylesheet" href="https://static.arxiv.org/static/base/1.0.0a5/css/arxivstyle.css" />
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      processEscapes: true,
+      ignoreClass: '.*',
+      processClass: 'mathjax.*'
+    },
+    TeX: {
+        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js"],
+        noErrors: {
+          inlineDelimiters: ["$","$"],
+          multiLine: false,
+          style: {
+            "font-size": "normal",
+            "border": ""
+          }
+        }
+    },
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+<script src='//static.arxiv.org/MathJax-2.7.3/MathJax.js'></script>
+<script src="https://static.arxiv.org/static/base/1.0.0a5/js/notification.js"></script>
+
+    
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/bulma-tooltip.min.css" />
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/search.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
+    crossorigin="anonymous"></script>
+
+  <script src="https://static.arxiv.org/static/search/0.5.6/js/fieldset.js"></script>
+  <style>
+  radio#cf-customfield_11400 {
+    display: none;
+  }
+  /* Render the spinout .ds-site-footer standalone / full-bleed. search extends the
+     legacy base, whose bare wrapping <footer> (in base/base.html, outside any
+     overridable block — so it can't be removed from here) is styled by
+     arxivstyle.css with a grey background (hsl(0,0%,95%)) + 1em 2em padding,
+     boxing our warm-wash footer inside a second grey band. display:contents drops
+     the wrapper's box entirely (cleaner than zeroing individual properties) so
+     .ds-site-footer renders in its place; it inherits flex-shrink:0 from the same
+     legacy `footer` rule, so the sticky footer still works. Search-specific
+     legacy-base integration; the shared chrome CSS stays byte-identical to the SSOT. */
+  body > footer {
+    display: contents;
+  }
+  </style>
+
+  </head>
+  <body>
+  
+  
+  <header><a href="#main-container" class="is-sr-only">Skip to main content</a>
+    
+
+<div id="ds-announcement"></div>
+
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+    
+    <a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>
+  </nav>
+  
+  
+</header>
+
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+
+  </header>
+  <main class="container" id="main-container">
+    
+
+
+    
+  <div class="level is-marginless">
+    <div class="level-left">
+      <h1 class="title is-clearfix">
+    
+        Showing 1&ndash;34 of 34 results for title: <span class="mathjax">generalized Riemann hypothesis</span>
+    
+</h1>
+    </div>
+    <div class="level-right is-hidden-mobile">
+      <!-- feedback for mobile is moved to footer -->
+      <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+    </div>
+  </div>
+    <div class="content">
+      
+  <form method="GET" action="/search/"  aria-role="search">
+    
+
+    
+    <div class="field has-addons-tablet">
+      <div class="control is-expanded">
+        <label for="query" class="hidden-label">Search term or terms</label>
+        
+          <input class="input is-medium" id="query" name="query" placeholder="Search term..." type="text" value="generalized Riemann hypothesis">
+        
+        
+      </div>
+      <div class="select control is-medium">
+        <label class="is-hidden" for="searchtype">Field</label>
+        <select class="is-medium" id="searchtype" name="searchtype"><option value="all">All fields</option><option selected value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+      </div>
+      <div class="control">
+          <button class="button is-link is-medium">Search</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="control is-size-7">
+        
+        <label class="radio">
+          <input checked id="abstracts-0" name="abstracts" type="radio" value="show"> Show abstracts
+        </label>
+        
+        <label class="radio">
+          <input id="abstracts-1" name="abstracts" type="radio" value="hide"> Hide abstracts
+        </label>
+        
+      </div>
+    </div>
+    <div class="is-clearfix" style="height: 2.5em"> 
+      <div class="is-pulled-right">
+        
+        <a href="/search/advanced?terms-0-term=generalized+Riemann+hypothesis&amp;terms-0-field=title&amp;size=50&amp;order=-announced_date_first">Advanced Search</a>
+        
+      </div>
+    </div>
+    <input type="hidden" name="order" value="-announced_date_first">
+    <input type="hidden" name="size" value="50">
+  </form>
+
+  
+
+  
+      
+<div class="level breathe-horizontal">
+  <div class="level-left">
+    <form method="GET" action="/search/">
+      <div style="display: none;">
+        
+          
+            <select id="searchtype" name="searchtype"><option value="all">All fields</option><option selected value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+          
+        
+          
+            <input id="query" name="query" type="text" value="generalized Riemann hypothesis">
+          
+        
+          
+        
+          
+        
+          
+            <ul id="abstracts"><li><input checked id="abstracts-0" name="abstracts" type="radio" value="show"> <label for="abstracts-0">Show abstracts</label></li><li><input id="abstracts-1" name="abstracts" type="radio" value="hide"> <label for="abstracts-1">Hide abstracts</label></li></ul>
+          
+        
+      </div>
+      <div class="box field is-grouped is-grouped-multiline level-item">
+        <div class="control">
+          <span class="select is-small">
+            <select id="size" name="size"><option value="25">25</option><option selected value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+          </span>
+          <label for="size">results per page</label>.
+        </div>
+        <div class="control">
+          <label for="order">Sort results by</label>
+          <span class="select is-small">
+            <select id="order" name="order"><option selected value="-announced_date_first">Announcement date (newest first)</option><option value="announced_date_first">Announcement date (oldest first)</option><option value="-submitted_date">Submission date (newest first)</option><option value="submitted_date">Submission date (oldest first)</option><option value="">Relevance</option></select>
+          </span>
+        </div>
+        <div class="control">
+          <button class="button is-small is-link">Go</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+      
+
+
+
+
+<ol class="breathe-horizontal" start="1"> 
+
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2611.38650">arXiv:2611.38650</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2611.38650">pdf</a>, <a href="https://arxiv.org/ps/2611.38650">ps</a>, <a href="https://arxiv.org/format/2611.38650">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Small Central $L$-Values of Prime Quadratic Twists of Elliptic Curves under the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Dong%2C+Z">Zikang Dong</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Li%2C+H">Haidong Li</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2611.38650v1-abstract-short" style="display: inline;">
+        Let $E/\mathbb{Q}$ be an elliptic curve with Hasse--Weil $L$-function $L(s,E)$, normalized so that its central point is $s=\frac12$. Using a long resonator method, we prove that for every fixed $0&lt;c&lt;\sqrt{2}$ and all sufficiently large $X$, there exists a fundamental discriminant $d$ with $X\le |d|\le 2X$ and $|d|$ prime such that the quadratic twist $E_d$ has root number $+1$ and \[ 0 \le L(1/2,E&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2611.38650v1-abstract-full').style.display = 'inline'; document.getElementById('2611.38650v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2611.38650v1-abstract-full" style="display: none;">
+        Let $E/\mathbb{Q}$ be an elliptic curve with Hasse--Weil $L$-function $L(s,E)$, normalized so that its central point is $s=\frac12$. Using a long resonator method, we prove that for every fixed $0&lt;c&lt;\sqrt{2}$ and all sufficiently large $X$, there exists a fundamental discriminant $d$ with $X\le |d|\le 2X$ and $|d|$ prime such that the quadratic twist $E_d$ has root number $+1$ and \[ 0 \le L(1/2,E_d) \le \exp\left(-c\sqrt{\frac{\log X\,\log\log\log X}{\log\log X}}\right), \] conditionally on the Generalized Riemann Hypothesis for Dirichlet $L$-functions and for the Hasse--Weil $L$-functions of elliptic curves over $\mathbb{Q}$. As an application, we obtain upper bounds for the orders of Shafarevich--Tate groups of prime quadratic twists of $X_0(49)$ under GRH.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2611.38650v1-abstract-full').style.display = 'none'; document.getElementById('2611.38650v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 28 November, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">10pages, comments are welcome!</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11G05; 11G40; 11F67
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2611.38136">arXiv:2611.38136</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2611.38136">pdf</a>, <a href="https://arxiv.org/ps/2611.38136">ps</a>, <a href="https://arxiv.org/format/2611.38136">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Representation Theory">math.RT</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        On a complete written proof of the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span> for Dirichlet L-Functions
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Liu%2C+B">Baiying Liu</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2611.38136v2-abstract-short" style="display: inline;">
+        In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau&#39;s shorter arrangement of the Alpöge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2611.38136v2-abstract-full" style="display: none;">
+        In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau&#39;s shorter arrangement of the Alpöge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2611.38136v2-abstract-full').style.display = 'none'; document.getElementById('2611.38136v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 1 December, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 27 November, 2026;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">Comments are welcome. This file is a generalization of the v1 file on the Riemann Hypothesis (first posted at https://hexagonmath.org/2611.01134v1), also completed on November 27, 2026 and was first posted at https://hexagonmath.org/2611.01218v1</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2610.18491">arXiv:2610.18491</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2610.18491">pdf</a>, <a href="https://arxiv.org/ps/2610.18491">ps</a>, <a href="https://arxiv.org/format/2610.18491">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Some applications of the quasi-<span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span> to class groups and small <span class="search-hit mathjax">generators</span> of number fields
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Frei%2C+C">Christopher Frei</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Sofos%2C+E">Efthymios Sofos</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Widmer%2C+M">Martin Widmer</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2610.18491v2-abstract-short" style="display: inline;">
+        We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of OpenAI and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-f&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2610.18491v2-abstract-full').style.display = 'inline'; document.getElementById('2610.18491v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2610.18491v2-abstract-full" style="display: none;">
+        We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of OpenAI and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-fields. Further applications are given to the least prime splitting and to small generators in number fields.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2610.18491v2-abstract-full').style.display = 'none'; document.getElementById('2610.18491v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 14 October, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 13 October, 2026;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> October 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">11 pages; comments welcome; added references and fixed minor typos</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11R45; 11R44; 11R42; 11R29
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2609.16048">arXiv:2609.16048</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2609.16048">pdf</a>, <a href="https://arxiv.org/ps/2609.16048">ps</a>, <a href="https://arxiv.org/format/2609.16048">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The Waring-Goldbach problem in short intervals under the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Guo%2C+Y">YaoJie Guo</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2609.16048v2-abstract-short" style="display: inline;">
+        Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^θ,N+N^θ]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $θ&gt;1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and \[ m&gt;\frac{6k+10θ-6}{2θ-1}. \] Moreover, t&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.16048v2-abstract-full').style.display = 'inline'; document.getElementById('2609.16048v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2609.16048v2-abstract-full" style="display: none;">
+        Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^θ,N+N^θ]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $θ&gt;1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and \[ m&gt;\frac{6k+10θ-6}{2θ-1}. \] Moreover, the number of solutions satisfies \[ I(N)\sim\mathfrak G(Q)(\log N)^{-m} N^{θ(m-1)+1-k}. \] For fixed $θ$, this requires only $m=O_θ(k)$ prime variables, the first bound of linear order in $k$; the previous best was $k(k+1)$. Thus, under GRH, the short-interval Waring--Goldbach problem is solvable with a number of variables linear in $k$, the order predicted by the Hardy--Littlewood circle method for Waring&#39;s problem.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.16048v2-abstract-full').style.display = 'none'; document.getElementById('2609.16048v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 1 December, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 12 September, 2026;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">51 pages</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11P32
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2411.05095">arXiv:2411.05095</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2411.05095">pdf</a>, <a href="https://arxiv.org/ps/2411.05095">ps</a>, <a href="https://arxiv.org/format/2411.05095">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Classical Analysis and ODEs">math.CA</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Fourier optimization and consequences of the <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Quesada-Herrera%2C+E">Emily Quesada-Herrera</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2411.05095v1-abstract-short" style="display: inline;">
+        We give an exposition of some connections between Fourier optimization problems and problems in number theory. In particular, we present some recent conditional bounds under the generalized Riemann hypothesis, achieved via a Fourier optimization framework, on bounding the maximum possible gap between consecutive prime numbers represented by a given quadratic form; and on bounding the least quadrat&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2411.05095v1-abstract-full').style.display = 'inline'; document.getElementById('2411.05095v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2411.05095v1-abstract-full" style="display: none;">
+        We give an exposition of some connections between Fourier optimization problems and problems in number theory. In particular, we present some recent conditional bounds under the generalized Riemann hypothesis, achieved via a Fourier optimization framework, on bounding the maximum possible gap between consecutive prime numbers represented by a given quadratic form; and on bounding the least quadratic non-residue modulo a prime number. This is based on joint works with Emanuel Carneiro, Andrés Chirre, Micah Milinovich, and Antonio Pedro Ramos.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2411.05095v1-abstract-full').style.display = 'none'; document.getElementById('2411.05095v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 7 November, 2024; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2024.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">7 pages, 1 figure. To appear in &#34;Women in Mathematics Latin America&#34; (Springer-Birkhäuser Trends in Mathematics Series)</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06; 11M26; 42A38; 65K05; 11N05
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2409.17708">arXiv:2409.17708</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2409.17708">pdf</a>, <a href="https://arxiv.org/ps/2409.17708">ps</a>, <a href="https://arxiv.org/format/2409.17708">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Equivalent criteria for the <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span> for a <span class="search-hit mathjax">general</span> class of $L$-functions
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Garg%2C+M">Meghali Garg</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Maji%2C+B">Bibekananda Maji</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2409.17708v2-abstract-short" style="display: inline;">
+        In 1916, Riesz gave an equivalent criterion for the Riemann hypothesis (RH). Inspired from Riesz&#39;s criterion, Hardy and Littlewood showed that RH is equivalent to the following bound: \begin{align*} P_1(x):= \sum_{n=1}^\infty \frac{μ(n)}{n} \exp\left({-\frac{x}{n^2}}\right) = O_ε\left( x^{-\frac{1}{4}+ ε} \right), \quad \mathrm{as}\,\, x \rightarrow \infty. \end{align*} Recently, the authors exten&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2409.17708v2-abstract-full').style.display = 'inline'; document.getElementById('2409.17708v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2409.17708v2-abstract-full" style="display: none;">
+        In 1916, Riesz gave an equivalent criterion for the Riemann hypothesis (RH). Inspired from Riesz&#39;s criterion, Hardy and Littlewood showed that RH is equivalent to the following bound: \begin{align*} P_1(x):= \sum_{n=1}^\infty \frac{μ(n)}{n} \exp\left({-\frac{x}{n^2}}\right) = O_ε\left( x^{-\frac{1}{4}+ ε} \right), \quad \mathrm{as}\,\, x \rightarrow \infty. \end{align*} Recently, the authors extended the above bound for the generalized Riemann hypothesis for Dirichlet $L$-functions and gave a conjecture for a class of ``nice&#39;&#39; $L$-functions. In this paper, we settle this conjecture. In particular, we give equivalent criteria for the Riemann hypothesis for $L$-functions associated to cusp forms. We also obtain an entirely novel form of equivalent criteria for the Riemann hypothesis of $ζ(s)$. Furthermore, we generalize an identity of Ramanujan, Hardy and Littlewood for Chandrasekharan-Narasimhan class of $L$-functions.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2409.17708v2-abstract-full').style.display = 'none'; document.getElementById('2409.17708v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 28 September, 2024; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 26 September, 2024;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2024.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">30 pages, 2 tables</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          Primary 11M06; Secondary 11M26
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2408.00187">arXiv:2408.00187</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2408.00187">pdf</a>, <a href="https://arxiv.org/format/2408.00187">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A method for verifying the <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Hiary%2C+G">Ghaith Hiary</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ireland%2C+S">Summer Ireland</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Kyi%2C+M">Megan Kyi</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2408.00187v1-abstract-short" style="display: inline;">
+        Riemann numerically approximated at least three zeta zeros. According to Edwards, Riemann even took steps to verify that the lowest zero he computed was indeed the first zeta zero. This approach to verification is developed, improved, and generalized to a large class of $L$-functions. Results of numerical calculations demonstrating the efficacy of the method are presented.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2408.00187v1-abstract-full" style="display: none;">
+        Riemann numerically approximated at least three zeta zeros. According to Edwards, Riemann even took steps to verify that the lowest zero he computed was indeed the first zeta zero. This approach to verification is developed, improved, and generalized to a large class of $L$-functions. Results of numerical calculations demonstrating the efficacy of the method are presented.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2408.00187v1-abstract-full').style.display = 'none'; document.getElementById('2408.00187v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 31 July, 2024; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2024.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">28 pages, 3 figures</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06; 11Y35
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2309.03817">arXiv:2309.03817</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2309.03817">pdf</a>, <a href="https://arxiv.org/ps/2309.03817">ps</a>, <a href="https://arxiv.org/format/2309.03817">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span> from zeros of a single L-function
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Banks%2C+W+D">William D. Banks</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2309.03817v1-abstract-short" style="display: inline;">
+        For each primitive Dirichlet character $χ$, a hypothesis ${\rm GRH}^\dagger[χ]$ is formulated in terms of zeros of the associated $L$-function $L(s,χ)$. It is shown that for any such character, ${\rm GRH}^\dagger[χ]$ is equivalent to the Generalized Riemann Hypothesis.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2309.03817v1-abstract-full" style="display: none;">
+        For each primitive Dirichlet character $χ$, a hypothesis ${\rm GRH}^\dagger[χ]$ is formulated in terms of zeros of the associated $L$-function $L(s,χ)$. It is shown that for any such character, ${\rm GRH}^\dagger[χ]$ is equivalent to the Generalized Riemann Hypothesis.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2309.03817v1-abstract-full').style.display = 'none'; document.getElementById('2309.03817v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 7 September, 2023; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2023.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">11 pages</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06; 11M26
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2303.09510">arXiv:2303.09510</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2303.09510">pdf</a>, <a href="https://arxiv.org/ps/2303.09510">ps</a>, <a href="https://arxiv.org/format/2303.09510">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span> from zeros of the zeta function
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Banks%2C+W+D">William D. Banks</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2303.09510v3-abstract-short" style="display: inline;">
+        We show that the Generalized Riemann Hypothesis for all Dirichlet L-functions is a consequence of certain conjectural properties of the zeros of the Riemann zeta function. Conversely, we prove that the zeros of $ζ(s)$ satisfy those properties under GRH.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2303.09510v3-abstract-full" style="display: none;">
+        We show that the Generalized Riemann Hypothesis for all Dirichlet L-functions is a consequence of certain conjectural properties of the zeros of the Riemann zeta function. Conversely, we prove that the zeros of $ζ(s)$ satisfy those properties under GRH.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2303.09510v3-abstract-full').style.display = 'none'; document.getElementById('2303.09510v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 7 September, 2023; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 16 March, 2023;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2023.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">9 pages; version 3 corrects minor typos, and a dedication has been added</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06; 11M26
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2302.07834">arXiv:2302.07834</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2302.07834">pdf</a>, <a href="https://arxiv.org/ps/2302.07834">ps</a>, <a href="https://arxiv.org/format/2302.07834">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Unterberger%2C+A">Andre Unterberger</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2302.07834v5-abstract-short" style="display: inline;">
+        In this sequel to the preprint arXiv:2208.12937, we prove the Riemann hypothesis for a class of $L$-functions including those associated to Hecke eigenforms for the full unimodular group. Pseudidifferential calculus (the Weyl calculus of operators) is again the key to the discussion.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2302.07834v5-abstract-full" style="display: none;">
+        In this sequel to the preprint arXiv:2208.12937, we prove the Riemann hypothesis for a class of $L$-functions including those associated to Hecke eigenforms for the full unimodular group. Pseudidifferential calculus (the Weyl calculus of operators) is again the key to the discussion.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2302.07834v5-abstract-full').style.display = 'none'; document.getElementById('2302.07834v5-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 18 November, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 14 February, 2023;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2023.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">In the case of the Riemann zeta function, the last section of arXiv:2208.12937 underwent repeated corrections, which led finally to the conclusion that RH does hold. This propagates to the present preprint, which deals with more general L-functions</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2211.08844">arXiv:2211.08844</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2211.08844">pdf</a>, <a href="https://arxiv.org/ps/2211.08844">ps</a>, <a href="https://arxiv.org/format/2211.08844">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        An explicit version of Chen&#39;s theorem assuming the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Bordignon%2C+M">Matteo Bordignon</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Starichkova%2C+V">Valeriia Starichkova</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2211.08844v1-abstract-short" style="display: inline;">
+        We prove that assuming the Generalized Riemann Hypothesis every even integer larger than $\exp(\exp(15.85))$ can be written as the sum of a prime number and a number that has at most two prime factors.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2211.08844v1-abstract-full" style="display: none;">
+        We prove that assuming the Generalized Riemann Hypothesis every even integer larger than $\exp(\exp(15.85))$ can be written as the sum of a prime number and a number that has at most two prime factors.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2211.08844v1-abstract-full').style.display = 'none'; document.getElementById('2211.08844v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 16 November, 2022; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2022.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">23 pages</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11P32; 11N36 (Primary); 11N13 (Secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2209.11768">arXiv:2209.11768</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2209.11768">pdf</a>, <a href="https://arxiv.org/ps/2209.11768">ps</a>, <a href="https://arxiv.org/format/2209.11768">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span> via the <span class="search-hit mathjax">generalized</span> von Mangoldt Function
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Banks%2C+W+D">William D. Banks</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Sinha%2C+S">Saloni Sinha</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2209.11768v2-abstract-short" style="display: inline;">
+        Gonek, Graham, and Lee have shown recently that the Riemann Hypothesis (RH) can be reformulated in terms of certain asymptotic estimates for twisted sums with von Mangoldt function $Λ$. Building on their ideas, for each $k\in\mathbb{N}$, we study twisted sums with the \emph{generalized von Mangoldt function} $$ Λ_k(n):=\sum_{d\,\mid\,n}μ(d)\Big(\log\frac{n}{d}\,\Big)^k $$ and establish similar con&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2209.11768v2-abstract-full').style.display = 'inline'; document.getElementById('2209.11768v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2209.11768v2-abstract-full" style="display: none;">
+        Gonek, Graham, and Lee have shown recently that the Riemann Hypothesis (RH) can be reformulated in terms of certain asymptotic estimates for twisted sums with von Mangoldt function $Λ$. Building on their ideas, for each $k\in\mathbb{N}$, we study twisted sums with the \emph{generalized von Mangoldt function} $$ Λ_k(n):=\sum_{d\,\mid\,n}μ(d)\Big(\log\frac{n}{d}\,\Big)^k $$ and establish similar connections with RH. For example, for $k=2$ we show that RH is equivalent to the assertion that, for any fixed $ε&gt;0$, the estimate $$ \sum_{n\leq x}Λ_2(n)n^{-iy} =\frac{2x^{1-iy}(\log x-C_0)}{(1-iy)} -\frac{2x^{1-iy}}{(1-iy)^2} +O\big(x^{1/2}(x+|y|)^ε\big) $$ holds uniformly for all $x,y\in\mathbb{R}$, $x\geq 2$; hence, the validity of RH is governed by the distribution of almost-primes in the integers. We obtain similar results for the function $$ Λ^k:=\mathop{\underbrace{\,Λ\star\cdots\starΛ\,}}\limits_{k\text{~copies}}\,, $$ the $k$-fold convolution of the von Mangoldt function.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2209.11768v2-abstract-full').style.display = 'none'; document.getElementById('2209.11768v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 10 March, 2023; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 22 September, 2022;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2022.
+      
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M26 (Primary); 11M06 (Secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2208.07596">arXiv:2208.07596</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2208.07596">pdf</a>, <a href="https://arxiv.org/ps/2208.07596">ps</a>, <a href="https://arxiv.org/format/2208.07596">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Hardy-Littlewood-Riesz type equivalent criteria for the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Garg%2C+M">Meghali Garg</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Maji%2C+B">Bibekananda Maji</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2208.07596v1-abstract-short" style="display: inline;">
+        In the present paper, we prove that the generalized Riemann hypothesis for the Dirichlet $L$-function $L(s,χ)$ is equivalent to the following bound: Let $k \geq 1$ and $\ell$ be positive real numbers. For any $ε&gt;0$, we have \begin{align*} \sum_{n=1}^{\infty} \frac{χ(n) μ(n)}{n^{k}} \exp \left(- \frac{ x}{n^{\ell}}\right) = O_{ε,k,\ell} \bigg(x^{-\frac{k}{\ell}+\frac{1}{2 \ell} + ε}\bigg), \quad \m&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2208.07596v1-abstract-full').style.display = 'inline'; document.getElementById('2208.07596v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2208.07596v1-abstract-full" style="display: none;">
+        In the present paper, we prove that the generalized Riemann hypothesis for the Dirichlet $L$-function $L(s,χ)$ is equivalent to the following bound: Let $k \geq 1$ and $\ell$ be positive real numbers. For any $ε&gt;0$, we have \begin{align*} \sum_{n=1}^{\infty} \frac{χ(n) μ(n)}{n^{k}} \exp \left(- \frac{ x}{n^{\ell}}\right) = O_{ε,k,\ell} \bigg(x^{-\frac{k}{\ell}+\frac{1}{2 \ell} + ε}\bigg), \quad \mathrm{as}\,\, x \rightarrow \infty, \end{align*} where $χ$ is a primitive Dirichlet character modulo $q$, and $μ(n)$ denotes the Möbius function. This bound generalizes the previous bounds given by Riesz, and Hardy-Littlewood.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2208.07596v1-abstract-full').style.display = 'none'; document.getElementById('2208.07596v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 16 August, 2022; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2022.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">17 pages, Comments are welcome!</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2206.09134">arXiv:2206.09134</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2206.09134">pdf</a>, <a href="https://arxiv.org/ps/2206.09134">ps</a>, <a href="https://arxiv.org/format/2206.09134">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A modular relation involving non-trivial zeros of the Dedekind zeta function, and the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Dixit%2C+A">Atul Dixit</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Gupta%2C+S">Shivajee Gupta</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Vatwani%2C+A">Akshaa Vatwani</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2206.09134v1-abstract-short" style="display: inline;">
+        We give a number field analogue of a result of Ramanujan, Hardy and Littlewood, thereby obtaining a modular relation involving the non-trivial zeros of the Dedekind zeta function. We also provide a Riesz-type criterion for the Generalized Riemann Hypothesis for $ζ_K(s)$. New elegant transformations are obtained when $K$ is a quadratic extension, one of which involves the modified Bessel function o&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2206.09134v1-abstract-full').style.display = 'inline'; document.getElementById('2206.09134v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2206.09134v1-abstract-full" style="display: none;">
+        We give a number field analogue of a result of Ramanujan, Hardy and Littlewood, thereby obtaining a modular relation involving the non-trivial zeros of the Dedekind zeta function. We also provide a Riesz-type criterion for the Generalized Riemann Hypothesis for $ζ_K(s)$. New elegant transformations are obtained when $K$ is a quadratic extension, one of which involves the modified Bessel function of the second kind.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2206.09134v1-abstract-full').style.display = 'none'; document.getElementById('2206.09134v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 18 June, 2022; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> June 2022.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">To appear in Journal of Mathematical Analysis and Applications</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2205.04576">arXiv:2205.04576</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2205.04576">pdf</a>, <a href="https://arxiv.org/ps/2205.04576">ps</a>, <a href="https://arxiv.org/format/2205.04576">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Towards the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span> using only zeros of the <span class="search-hit mathjax">Riemann</span> zeta function
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Banks%2C+W+D">William D. Banks</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2205.04576v2-abstract-short" style="display: inline;">
+        For any real $β_0\in[\tfrac12,1)$, let ${\rm GRH}[β_0]$ be the assertion that for every Dirichlet character $χ$ and all zeros $ρ=β+iγ$ of $L(s,χ)$, one has $β\leβ_0$ (in particular, ${\rm GRH}[\frac12]$ is the Generalized Riemann Hypothesis). In this paper, we show that the validity of ${\rm GRH}[\frac{9}{10}]$ depends only on certain distributional properties of the zeros of the Riemann zeta func&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2205.04576v2-abstract-full').style.display = 'inline'; document.getElementById('2205.04576v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2205.04576v2-abstract-full" style="display: none;">
+        For any real $β_0\in[\tfrac12,1)$, let ${\rm GRH}[β_0]$ be the assertion that for every Dirichlet character $χ$ and all zeros $ρ=β+iγ$ of $L(s,χ)$, one has $β\leβ_0$ (in particular, ${\rm GRH}[\frac12]$ is the Generalized Riemann Hypothesis). In this paper, we show that the validity of ${\rm GRH}[\frac{9}{10}]$ depends only on certain distributional properties of the zeros of the Riemann zeta function $ζ(s)$. No conditions are imposed on the zeros of nonprincipal Dirichlet $L$-functions.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2205.04576v2-abstract-full').style.display = 'none'; document.getElementById('2205.04576v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 31 January, 2023; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 9 May, 2022;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> May 2022.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">version 2; 13 pages; a flaw in version 1 has been corrected; paper has been accepted by Research in Number Theory</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          Primary: 11M06; 11M26; Secondary: 11M20
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2106.10228">arXiv:2106.10228</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2106.10228">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Mathematics">math.GM</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        New <span class="search-hit mathjax">generating</span> and counting Functions of prime numbers applied to approximate Chebyschev 2nd class function and the least action principle applied to find non-trivial roots of the Zeta function and to <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Stella%2C+E">Eduardo Stella</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ladera%2C+C+L">Celso L Ladera</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Donoso%2C+G">Guillermo Donoso</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2106.10228v4-abstract-short" style="display: inline;">
+        We introduce a new set of prime numbers functions including an exact Generating Function and a Discriminating Function of Prime Numbers neither based on prime number tables nor on algorithms. Instead these functions are defined in terms of ordinary elementary functions, therefore having the advantage of being analytic and readily calculable. Also presented are four applications of our new Prime Nu&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2106.10228v4-abstract-full').style.display = 'inline'; document.getElementById('2106.10228v4-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2106.10228v4-abstract-full" style="display: none;">
+        We introduce a new set of prime numbers functions including an exact Generating Function and a Discriminating Function of Prime Numbers neither based on prime number tables nor on algorithms. Instead these functions are defined in terms of ordinary elementary functions, therefore having the advantage of being analytic and readily calculable. Also presented are four applications of our new Prime Numbers Generating Function, namely: obtaining a new analytic formula for counting prime numbers, obtaining an approximant to Euler product function, obtaining an approximant to Riemann Zeta (sigma,tau) function based on our primes discriminating function, an accurate approximant to the Chebyshev function of second class in terms of our primes generating function, and the application of this approximant in sharp estimates related to the validity of the Riemann Hypothesis. We also apply the variational calculus of classical mechanics to obtain the non-trivial roots of Riemann zeta function in the complex plane, in an original and novel approach. A variational test function based on the modulus squared of Riemann function is defined, and then Hamilton Principle is applied to analytically obtain the non-trivial roots of Riemann zeta in a completely original way. We optimize our analytical procedure by defining a more general test function that depends explicitly on the abscissa variable sigma, and present a procedure to find non-trivial roots along the critical line, as demanded by Riemann Hypothesis, thus confirming it. Our method even allows us to define a function, that behaves analogous to the Riemann zeta function, and that even admits a functional type equation.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2106.10228v4-abstract-full').style.display = 'none'; document.getElementById('2106.10228v4-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 5 September, 2021; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 13 June, 2021;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> June 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">36 pages, 27 figures</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11 (Primary) 33 (Secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2102.04405">arXiv:2102.04405</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2102.04405">pdf</a>, <a href="https://arxiv.org/ps/2102.04405">ps</a>, <a href="https://arxiv.org/format/2102.04405">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Algebraic Geometry">math.AG</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Dynamical Systems">math.DS</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1007/s11425-024-2363-9">10.1007/s11425-024-2363-9 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A dynamical approach to <span class="search-hit mathjax">generalized</span> Weil&#39;s <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span> and semisimplicity
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Hu%2C+F">Fei Hu</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Truong%2C+T+T">Tuyen Trung Truong</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2102.04405v3-abstract-short" style="display: inline;">
+        Let $X$ be a smooth projective variety over an algebraically closed field of arbitrary characteristic, and $f$ a dynamical correspondence of $X$. In 2016, the second author conjectured that the dynamical degrees of $f$ defined by the pullback actions on étale cohomology groups and on numerical cycle class groups are equivalent, which we call the dynamical degree comparison (DDC) conjecture. It con&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2102.04405v3-abstract-full').style.display = 'inline'; document.getElementById('2102.04405v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2102.04405v3-abstract-full" style="display: none;">
+        Let $X$ be a smooth projective variety over an algebraically closed field of arbitrary characteristic, and $f$ a dynamical correspondence of $X$. In 2016, the second author conjectured that the dynamical degrees of $f$ defined by the pullback actions on étale cohomology groups and on numerical cycle class groups are equivalent, which we call the dynamical degree comparison (DDC) conjecture. It contains the generalized Weil&#39;s Riemann hypothesis (for polarized endomorphisms) as a special case.
+  To proceed, we introduce the so-called Conjecture $G_r$, which is a quantitative strengthening of the standard conjecture $C$ and holds on abelian varieties and Kummer surfaces. We prove that for arbitrary varieties, Conjecture $G_r$ yields the generalized Weil&#39;s Riemann hypothesis. Moreover, Conjecture $G_r$ plus the standard conjecture $D$ imply the so-called norm comparison (NC) conjecture, whose consequences include the DDC conjecture and the generalized semisimplicity conjecture (for polarized endomorphisms). As an application, we obtain new results on the DDC conjecture for abelian varieties and Kummer surfaces, and the generalized semisimplicity conjecture for Kummer surfaces. Finally, we also obtain a similar comparison result for effective finite correspondences of abelian varieties.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2102.04405v3-abstract-full').style.display = 'none'; document.getElementById('2102.04405v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 29 November, 2021; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 8 February, 2021;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">36 pages; Title changed; this article is extracted from the last longer version with a focus on Conjecture $G_r$, the norm comparison conjecture, and the dynamical degree comparison conjecture; new results on generalized semisimplicity (for polarized endomorphisms) added; comments very welcome!</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          14G17; 37P25; 14K05; 14J28; 14C25; 14F20
+        
+
+        
+      </p>
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Sci. China Math. 69 (2026), no. 7, 1767--1796
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2003.01925">arXiv:2003.01925</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2003.01925">pdf</a>, <a href="https://arxiv.org/ps/2003.01925">ps</a>, <a href="https://arxiv.org/format/2003.01925">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Explicit bound for the number of primes in arithmetic progressions assuming the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Ernvall-Hyt%C3%B6nen%2C+A">Anne-Maria Ernvall-Hytönen</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Paloj%C3%A4rvi%2C+N">Neea Palojärvi</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2003.01925v4-abstract-short" style="display: inline;">
+        We prove an explicit error term for the $ψ(x,χ)$ function assuming the Generalized Riemann Hypothesis. Using this estimate, we prove a conditional explicit bound for the number of primes in arithmetic progressions.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2003.01925v4-abstract-full" style="display: none;">
+        We prove an explicit error term for the $ψ(x,χ)$ function assuming the Generalized Riemann Hypothesis. Using this estimate, we prove a conditional explicit bound for the number of primes in arithmetic progressions.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2003.01925v4-abstract-full').style.display = 'none'; document.getElementById('2003.01925v4-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 7 February, 2022; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 4 March, 2020;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2020.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1903.09470">arXiv:1903.09470</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1903.09470">pdf</a>, <a href="https://arxiv.org/format/1903.09470">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Cotangent sums, quantum modular forms, and the <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Lewis%2C+J">John Lewis</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Zagier%2C+D">Don Zagier</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1903.09470v1-abstract-short" style="display: inline;">
+        We show that an asymptotic property of the determinants of certain matrices whose entries are finite sums of cotangents with rational arguments is equivalent to the GRH for odd Dirichlet characters. This is then connected to the existence of certain quantum modular forms related to Maass Eisenstein series.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1903.09470v1-abstract-full" style="display: none;">
+        We show that an asymptotic property of the determinants of certain matrices whose entries are finite sums of cotangents with rational arguments is equivalent to the GRH for odd Dirichlet characters. This is then connected to the existence of certain quantum modular forms related to Maass Eisenstein series.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1903.09470v1-abstract-full').style.display = 'none'; document.getElementById('1903.09470v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 22 March, 2019; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2019.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">24 pages, 8 figures</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1809.06158">arXiv:1809.06158</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1809.06158">pdf</a>, <a href="https://arxiv.org/format/1809.06158">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1088/1742-5468/aaf717">10.1088/1742-5468/aaf717 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>, Time Series and Normal Distributions
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=LeClair%2C+A">André LeClair</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Mussardo%2C+G">Giuseppe Mussardo</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1809.06158v1-abstract-short" style="display: inline;">
+        $L$ functions based on Dirichlet characters are natural generalizations of the Riemann $ζ(s)$ function: they both have series representations and satisfy an Euler product representation, i.e. an infinite product taken over prime numbers. In this paper we address the Generalized Riemann Hypothesis relative to the non-trivial complex zeros of the Dirichlet $L&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1809.06158v1-abstract-full').style.display = 'inline'; document.getElementById('1809.06158v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1809.06158v1-abstract-full" style="display: none;">
+        $L$ functions based on Dirichlet characters are natural generalizations of the Riemann $ζ(s)$ function: they both have series representations and satisfy an Euler product representation, i.e. an infinite product taken over prime numbers. In this paper we address the Generalized Riemann Hypothesis relative to the non-trivial complex zeros of the Dirichlet $L$ functions by studying the possibility to enlarge the original domain of convergence of their Euler product. The feasibility of this analytic continuation is ruled by the asymptotic behavior in $N$ of the series $B_N = \sum_{n=1}^N \cos \bigl( t \log p_n - \arg χ(p_n) \bigr)$ involving Dirichlet characters $χ$ modulo $q$ on primes $p_n$. Although deterministic, these series have pronounced stochastic features which make them analogous to random time series. We show that the $B_N$&#39;s satisfy various normal law probability distributions. The study of their large asymptotic behavior poses an interesting problem of statistical physics equivalent to the Single Brownian Trajectory Problem, here addressed by defining an appropriate ensemble $\mathcal{E}$ involving intervals of primes. For non-principal characters, we show that the series $B_N$ present a universal diffusive random walk behavior $B_N = O(\sqrt{N})$ in view of the Dirichlet theorem on the equidistribution of reduced residue classes modulo $q$ and the Lemke Oliver-Soundararajan conjecture on the distribution of pairs of residues on consecutive primes. This purely diffusive behavior of $B_N$ implies that the domain of convergence of the infinite product representation of the Dirichlet $L$-functions for non-principal characters can be extended from $\Re(s) &gt; 1$ down to $\Re (s) = \frac{1}{2}$, without encountering any zeros before reaching this critical line.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1809.06158v1-abstract-full').style.display = 'none'; document.getElementById('1809.06158v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 17 September, 2018; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2018.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">50 pages, 19 figures. Dedicated to Giorgio Parisi on the occasion of his 70th birthday. arXiv admin note: text overlap with arXiv:1803.10223</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        2019 J. Stat. Mech. 2019 023203
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1803.10223">arXiv:1803.10223</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1803.10223">pdf</a>, <a href="https://arxiv.org/format/1803.10223">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Mathematical Physics">math-ph</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1088/1742-5468/aac2ff">10.1088/1742-5468/aac2ff <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span> and Stochastic Time Series
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Mussardo%2C+G">Giuseppe Mussardo</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=LeClair%2C+A">Andre LeClair</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1803.10223v2-abstract-short" style="display: inline;">
+        Using the Dirichlet theorem on the equidistribution of residue classes modulo $q$ and the Lemke Oliver-Soundararajan conjecture on the distribution of pairs of residues on consecutive primes, we show that the domain of convergence of the infinite product of Dirichlet $L$-functions of non-principal characters can be extended from $\Re(s) &gt; 1$ down to $\Re(s) &gt; \half$, without encountering any zeros&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1803.10223v2-abstract-full').style.display = 'inline'; document.getElementById('1803.10223v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1803.10223v2-abstract-full" style="display: none;">
+        Using the Dirichlet theorem on the equidistribution of residue classes modulo $q$ and the Lemke Oliver-Soundararajan conjecture on the distribution of pairs of residues on consecutive primes, we show that the domain of convergence of the infinite product of Dirichlet $L$-functions of non-principal characters can be extended from $\Re(s) &gt; 1$ down to $\Re(s) &gt; \half$, without encountering any zeros before reaching this critical line. The possibility of doing so can be traced back to a universal diffusive random walk behavior $C_N = {\cal O}(N^{1/2})$ of the series $C_N = \sum_{n=1}^N χ(p_n)$ over the primes $p_n$ where $χ$ is a Dirichlet character, which underlies the convergence of the infinite product of the Dirichlet functions. The series $C_N$ presents several aspects in common with stochastic time series and its control requires to address a problem similar to the Single Brownian Trajectory Problem in statistical mechanics. In the case of the Dirichlet functions of non principal characters, we show that this problem can be solved in terms of a self-averaging procedure based on an ensemble $\CE$ of block variables computed on extended intervals of primes. Those intervals, called {\em inertial intervals}, ensure the ergodicity and stationarity of the time series underlying the quantity $C_N$. The infinity of primes also ensures the absence of rare events which would have been responsible for a different scaling behavior than the universal law $C_N = {\cal O}(N^{1/2})$ of the random walks.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1803.10223v2-abstract-full').style.display = 'none'; document.getElementById('1803.10223v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 10 May, 2018; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 26 March, 2018;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2018.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">20 pages, 3 figures</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        J. Stat. Mech. (2018) 063205
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1602.01799">arXiv:1602.01799</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1602.01799">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Complex Variables">math.CV</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        On the <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span> II
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Ghisa%2C+D">Dorin Ghisa</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1602.01799v1-abstract-short" style="display: inline;">
+        Some of my previous publications were incomplete in the sense that non trivial zeros belonging to a particular type of fundamental domain have been inadvertently ignored. Due to this fact, I was brought to believe that computations done by some authors in order to show counterexamples to RH were affected of approximation errors. In this paper I illustrate graphically the correctness of those compu&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1602.01799v1-abstract-full').style.display = 'inline'; document.getElementById('1602.01799v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1602.01799v1-abstract-full" style="display: none;">
+        Some of my previous publications were incomplete in the sense that non trivial zeros belonging to a particular type of fundamental domain have been inadvertently ignored. Due to this fact, I was brought to believe that computations done by some authors in order to show counterexamples to RH were affected of approximation errors. In this paper I illustrate graphically the correctness of those computations and I fill the gaps in my publications.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1602.01799v1-abstract-full').style.display = 'none'; document.getElementById('1602.01799v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 3 February, 2016; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2016.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">12 pages, 2 figures</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          30C35; 11M26
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1511.04603">arXiv:1511.04603</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1511.04603">pdf</a>, <a href="https://arxiv.org/ps/1511.04603">ps</a>, <a href="https://arxiv.org/format/1511.04603">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        On relations equivalent to the <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span> for the Selberg class
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Mazhouda%2C+K">Kamel Mazhouda</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Smajlovi%C4%87%2C+L">Lejla Smajlović</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1511.04603v1-abstract-short" style="display: inline;">
+        In this paper we prove that the Generalized Riemann Hypothesis (GRH) for functions in the class $\mathcal{S}^{\sharp\flat}$ containing the Selberg class is equivalent to a certain integral expression of the real part of the generalized Li coefficient $λ_F(n)$ associated to $F\in\mathcal{S}^{\sharp\flat}$, for positive integers $n$. Moreover, we deduce that the GRH is equivalent to a certain expres&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1511.04603v1-abstract-full').style.display = 'inline'; document.getElementById('1511.04603v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1511.04603v1-abstract-full" style="display: none;">
+        In this paper we prove that the Generalized Riemann Hypothesis (GRH) for functions in the class $\mathcal{S}^{\sharp\flat}$ containing the Selberg class is equivalent to a certain integral expression of the real part of the generalized Li coefficient $λ_F(n)$ associated to $F\in\mathcal{S}^{\sharp\flat}$, for positive integers $n$. Moreover, we deduce that the GRH is equivalent to a certain expression of $Re(λ_F(n))$ in terms of the sum of the Chebyshev polynomials of the first kind. Then, we partially evaluate the integral expression and deduce further relations equivalent to the GRH involving the generalized Euler-Stieltjes constants of the second kind associated to $F$. The class $\mathcal{S}^{\sharp\flat}$ unconditionally contains all automorphic $L$-functions attached to irreducible cuspidal unitary representations of $GL_N(\mathbb{Q})$, hence, as a corollary we also derive relations equivalent to the GRH for automorphic $L$-functions.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1511.04603v1-abstract-full').style.display = 'none'; document.getElementById('1511.04603v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 14 November, 2015; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2015.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">22 pages</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06; 11M26; 11M36; 11M41
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1503.05701">arXiv:1503.05701</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1503.05701">pdf</a>, <a href="https://arxiv.org/ps/1503.05701">ps</a>, <a href="https://arxiv.org/format/1503.05701">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.5802/jtnb.988">10.5802/jtnb.988 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Two estimates on the distribution of zeros of the first derivative of Dirichlet $L$-functions under the <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Suriajaya%2C+A+I">Ade Irma Suriajaya</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1503.05701v4-abstract-short" style="display: inline;">
+        Zeros of the Riemann zeta function and its derivatives have been studied by many mathematicians. Among, the number of zeros and the distribution of the real part of non-real zeros of the derivatives of the Riemann zeta function have been investigated by Berndt, Levinson, Montgomery, Akatsuka, and the author. Berndt, Levinson, and Montgomery investigated the unconditional case, while Akatsuka and t&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1503.05701v4-abstract-full').style.display = 'inline'; document.getElementById('1503.05701v4-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1503.05701v4-abstract-full" style="display: none;">
+        Zeros of the Riemann zeta function and its derivatives have been studied by many mathematicians. Among, the number of zeros and the distribution of the real part of non-real zeros of the derivatives of the Riemann zeta function have been investigated by Berndt, Levinson, Montgomery, Akatsuka, and the author. Berndt, Levinson, and Montgomery investigated the unconditional case, while Akatsuka and the author gave sharper estimates under the truth of the Riemann hypothesis. In this paper, we prove similar results related to the first derivative of the Dirichlet $L$-functions associated with primitive Dirichlet characters under the assumption of the generalized Riemann hypothesis.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1503.05701v4-abstract-full').style.display = 'none'; document.getElementById('1503.05701v4-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 27 April, 2016; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 19 March, 2015;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2015.
+      
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M06
+        
+
+        
+      </p>
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        J. Théor. Nombres Bordeaux 29 (2017), no. 2, 471-502
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1406.2803">arXiv:1406.2803</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1406.2803">pdf</a>, <a href="https://arxiv.org/ps/1406.2803">ps</a>, <a href="https://arxiv.org/format/1406.2803">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        An explicit upper bound of the argument of Dirichlet $L$-functions on the <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Wakasa%2C+T">Takahiro Wakasa</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1406.2803v3-abstract-short" style="display: inline;">
+        We prove an explicit upper bound of the function $S(t,χ)$, defined by the argument of Dirichlet $L$-functions. An explicit upper bound of the function $S_1(t)$, defined by the integral of the argument of the Riemann zeta-function, have already been obtained by A. Fujii. Our result is obtained by applying an idea of Fujii&#39;s result on $S_1(t)$. The constant part of the explicit upper bound of&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1406.2803v3-abstract-full').style.display = 'inline'; document.getElementById('1406.2803v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1406.2803v3-abstract-full" style="display: none;">
+        We prove an explicit upper bound of the function $S(t,χ)$, defined by the argument of Dirichlet $L$-functions. An explicit upper bound of the function $S_1(t)$, defined by the integral of the argument of the Riemann zeta-function, have already been obtained by A. Fujii. Our result is obtained by applying an idea of Fujii&#39;s result on $S_1(t)$. The constant part of the explicit upper bound of $S(t,χ)$ in this paper does not depend on a primitive Dirichlet character $χ\pmod {q&gt;1}$.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1406.2803v3-abstract-full').style.display = 'none'; document.getElementById('1406.2803v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 25 July, 2014; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 11 June, 2014;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> June 2014.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1404.4333">arXiv:1404.4333</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1404.4333">pdf</a>, <a href="https://arxiv.org/ps/1404.4333">ps</a>, <a href="https://arxiv.org/format/1404.4333">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Mathematics">math.GM</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        On the <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span> and its <span class="search-hit mathjax">generalizations</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Guti%C3%A9rrez%2C+D+E+B">Daniel E. Borrajo Gutiérrez</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1404.4333v2-abstract-short" style="display: inline;">
+        A proof for the original Riemann hypothesis is proposed based on the infinite Hadamard product representation for the Riemann zeta function and later generalized to Dirichlet L-functions. The extension of the hypothesis to other functions is also discussed.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1404.4333v2-abstract-full" style="display: none;">
+        A proof for the original Riemann hypothesis is proposed based on the infinite Hadamard product representation for the Riemann zeta function and later generalized to Dirichlet L-functions. The extension of the hypothesis to other functions is also discussed.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1404.4333v2-abstract-full').style.display = 'none'; document.getElementById('1404.4333v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 28 April, 2014; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 15 April, 2014;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> April 2014.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">8 pages, 0 figures</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M26
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1403.4484">arXiv:1403.4484</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1403.4484">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Asymptotic of the <span class="search-hit mathjax">generalized</span> Li&#39;s sums which non-negativity is equivalent to the <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Sekatskii%2C+S+K">Sergey K. Sekatskii</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1403.4484v1-abstract-short" style="display: inline;">
+        Recently, we have established the generalized Li&#39;s criterion equivalent to the Riemann hypothesis, viz. demonstrated that the sums over all non-trivial Riemann function zeroes k_n,b=Sum_rho(1-(1-((rho+b)/(rho-b-1))**n) for any real b not equal to -1/2 are non-negative if and only if the Riemann hypothesis holds true; arXiv:1304.7895 (2013); Ukrainian Math. J., 66, 371 - 383, 2014. (Famous Li&#39;s cri&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1403.4484v1-abstract-full').style.display = 'inline'; document.getElementById('1403.4484v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1403.4484v1-abstract-full" style="display: none;">
+        Recently, we have established the generalized Li&#39;s criterion equivalent to the Riemann hypothesis, viz. demonstrated that the sums over all non-trivial Riemann function zeroes k_n,b=Sum_rho(1-(1-((rho+b)/(rho-b-1))**n) for any real b not equal to -1/2 are non-negative if and only if the Riemann hypothesis holds true; arXiv:1304.7895 (2013); Ukrainian Math. J., 66, 371 - 383, 2014. (Famous Li&#39;s criterion corresponds to the case b=0 (or b=1) here). This makes timely the detailed studies of these sums, and in particular also the study of their asymptotic for large n. This question, assuming the truth of RH, is answered in the present Note. We show that on RH, for large enough n, for any real b not equal to -1/2, one has: k_n,b=Sum_rho(1-(1-((rho+b)/(rho-b-1))**n)=0.5*abs(2b+1)*n*ln(n)+0.5*abs(2b+1)*(gamma-1-ln(2*pi/abs(2b+1))*n+o(n), where gamma is Euler-Mascheroni constant.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1403.4484v1-abstract-full').style.display = 'none'; document.getElementById('1403.4484v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 18 March, 2014; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2014.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">8 pages; part of a future paper about first applications of generalized Li&#39;s criterion to study the Riemann zeta-function zeroes location</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1310.5618">arXiv:1310.5618</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1310.5618">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Complex Variables">math.CV</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        On The <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Ghisa%2C+D">Dorin Ghisa</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1310.5618v1-abstract-short" style="display: inline;">
+        The study of the global mapping properties of arbitrary Dirichlet L-functions is undertaken. The results are applied to the proof of the Generalized Riemann Hypothesis.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1310.5618v1-abstract-full" style="display: none;">
+        The study of the global mapping properties of arbitrary Dirichlet L-functions is undertaken. The results are applied to the proof of the Generalized Riemann Hypothesis.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1310.5618v1-abstract-full').style.display = 'none'; document.getElementById('1310.5618v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 14 October, 2013; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> October 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">21 pages, 13 figures ref: arXiv:0905.1527v4</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          30C35; 11M26
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1305.5726">arXiv:1305.5726</a>
+        <span>&nbsp;&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Mathematics">math.GM</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Hilbert-Polya conjecture and <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Barrau%2C+B">Bertrand Barrau</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1305.5726v4-abstract-short" style="display: inline;">
+        Extending a classical integral representation of Dirichlet L-functions associated to a non trivial primitive character we define associated functions B(y,z) which are eigenfunction of a Hermitian operator H. The eigenvalues are the imaginary parts of the L-functions zeros. We prove that if s is a non trivial zero of such a Dirichlet L-function with Re(s)&lt;1/2, then: - the associated eigenfunction B&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1305.5726v4-abstract-full').style.display = 'inline'; document.getElementById('1305.5726v4-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1305.5726v4-abstract-full" style="display: none;">
+        Extending a classical integral representation of Dirichlet L-functions associated to a non trivial primitive character we define associated functions B(y,z) which are eigenfunction of a Hermitian operator H. The eigenvalues are the imaginary parts of the L-functions zeros. We prove that if s is a non trivial zero of such a Dirichlet L-function with Re(s)&lt;1/2, then: - the associated eigenfunction B(z,y) is square integrable. - the operator H is &#34;Hermitian&#34; for this function: &lt;BH,B&gt;=&lt;B,HB&gt;. We deduce from this (using the idea of Hilbert-Polya and finding a contradiction) the Generalized Riemann Hypothesis: the non trivial zeros of a Dirichlet L-function lie on the critical line Re(s)=1/2. This results correspond to a weak form of the Hilbert-Polya conjecture (as for Re(s)=1/2 the eigenfunctions presented here are not square integrable).
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1305.5726v4-abstract-full').style.display = 'none'; document.getElementById('1305.5726v4-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 21 September, 2013; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 22 May, 2013;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> May 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">16 Pages. Article withdraw as function Bs presented is not square integrable as claimed. (Mistake is on one sub-domain considered: function I2 near y=0)</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          Primary: 11M06; 11M26; Secondary: 47A75; 47B15
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1112.2398">arXiv:1112.2398</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1112.2398">pdf</a>, <a href="https://arxiv.org/ps/1112.2398">ps</a>, <a href="https://arxiv.org/format/1112.2398">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Chebyshev&#39;s bias and <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Alamadhi%2C+A">Adel Alamadhi</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Planat%2C+M">Michel Planat</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Sol%C3%A9%2C+P">Patrick Solé</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1112.2398v1-abstract-short" style="display: inline;">
+        It is well known that $li(x)&gt;π(x)$ (i) up to the (very large) Skewes&#39; number $x_1 \sim 1.40 \times 10^{316}$ \cite{Bays00}. But, according to a Littlewood&#39;s theorem, there exist infinitely many $x$ that violate the inequality, due to the specific distribution of non-trivial zeros $γ$ of the Riemann zeta function $ζ(s)$, encoded by the equation&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1112.2398v1-abstract-full').style.display = 'inline'; document.getElementById('1112.2398v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1112.2398v1-abstract-full" style="display: none;">
+        It is well known that $li(x)&gt;π(x)$ (i) up to the (very large) Skewes&#39; number $x_1 \sim 1.40 \times 10^{316}$ \cite{Bays00}. But, according to a Littlewood&#39;s theorem, there exist infinitely many $x$ that violate the inequality, due to the specific distribution of non-trivial zeros $γ$ of the Riemann zeta function $ζ(s)$, encoded by the equation $li(x)-π(x)\approx \frac{\sqrt{x}}{\log x}[1+2 \sum_γ\frac{\sin (γ\log x)}γ]$ (1). If Riemann hypothesis (RH) holds, (i) may be replaced by the equivalent statement $li[ψ(x)]&gt;π(x)$ (ii) due to Robin \cite{Robin84}. A statement similar to (i) was found by Chebyshev that $π(x;4,3)-π(x;4,1)&gt;0$ (iii) holds for any $x&lt;26861$ \cite{Rubin94} (the notation $π(x;k,l)$ means the number of primes up to $x$ and congruent to $l\mod k$). The {\it Chebyshev&#39;s bias}(iii) is related to the generalized Riemann hypothesis (GRH) and occurs with a logarithmic density $\approx 0.9959$ \cite{Rubin94}. In this paper, we reformulate the Chebyshev&#39;s bias for a general modulus $q$ as the inequality $B(x;q,R)-B(x;q,N)&gt;0$ (iv), where $B(x;k,l)=li[φ(k)*ψ(x;k,l)]-φ(k)*π(x;k,l)$ is a counting function introduced in Robin&#39;s paper \cite{Robin84} and $R$ resp. $N$) is a quadratic residue modulo $q$ (resp. a non-quadratic residue). We investigate numerically the case $q=4$ and a few prime moduli $p$. Then, we proove that (iv) is equivalent to GRH for the modulus $q$.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1112.2398v1-abstract-full').style.display = 'none'; document.getElementById('1112.2398v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 11 December, 2011; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> December 2011.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">9 pages</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Journal of Algebra, Number Theory: Advances and Applications 8, 1-2 (2013) 41-55
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1102.2043">arXiv:1102.2043</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1102.2043">pdf</a>, <a href="https://arxiv.org/format/1102.2043">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Norm-Euclidean Galois fields and the <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=McGown%2C+K+J">Kevin J. McGown</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1102.2043v2-abstract-short" style="display: inline;">
+        Assuming the Generalized Riemann Hypothesis (GRH), we show that the norm-Euclidean Galois cubic fields are exactly those with discriminant $Δ=7^2,9^2,13^2,19^2,31^2,37^2,43^2,61^2,67^2,103^2,109^2,127^2,157^2$. A large part of the proof is in establishing the following more general result: Let $K$ be a Galois number field of odd prime degree $\ell$ and conductor $f$. Assume the GRH for $ζ_K(s)$. I&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1102.2043v2-abstract-full').style.display = 'inline'; document.getElementById('1102.2043v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1102.2043v2-abstract-full" style="display: none;">
+        Assuming the Generalized Riemann Hypothesis (GRH), we show that the norm-Euclidean Galois cubic fields are exactly those with discriminant $Δ=7^2,9^2,13^2,19^2,31^2,37^2,43^2,61^2,67^2,103^2,109^2,127^2,157^2$. A large part of the proof is in establishing the following more general result: Let $K$ be a Galois number field of odd prime degree $\ell$ and conductor $f$. Assume the GRH for $ζ_K(s)$. If $38(\ell-1)^2(\log f)^6\log\log f&lt;f$, then $K$ is not norm-Euclidean.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1102.2043v2-abstract-full').style.display = 'none'; document.getElementById('1102.2043v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 14 April, 2011; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 10 February, 2011;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2011.
+      
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11A05; 11R04; 11R16 (Primary) 11R80; 11Y40 (Secondary)
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/0706.0256">arXiv:0706.0256</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/0706.0256">pdf</a>, <a href="https://arxiv.org/ps/0706.0256">ps</a>, <a href="https://arxiv.org/format/0706.0256">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Mathematics">math.GM</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Proof of <span class="search-hit mathjax">generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">hypothesis</span> for Dedekind zetas and Dirichlet L-functions
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Mcadrecki%2C+A">Andrzej Mcadrecki</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="0706.0256v1-abstract-short" style="display: inline;">
+        A short proof of the generalized Riemann hypothesis (gRH in short) for zeta functions $ζ_{k}$ of algebraic number fields $k$ - based on the Hecke&#39;s proof of the functional equation for $ζ_{k}$ and the method of the proof of the Riemann hypothesis derived in [$M_{A}$] (algebraic proof of the Riemann hypothesis) is given. The generalized Riemann hypothesis for Dirichlet L-functions is an immediate&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('0706.0256v1-abstract-full').style.display = 'inline'; document.getElementById('0706.0256v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="0706.0256v1-abstract-full" style="display: none;">
+          A short proof of the generalized Riemann hypothesis (gRH in short) for zeta functions $ζ_{k}$ of algebraic number fields $k$ - based on the Hecke&#39;s proof of the functional equation for $ζ_{k}$ and the method of the proof of the Riemann hypothesis derived in [$M_{A}$] (algebraic proof of the Riemann hypothesis) is given. The generalized Riemann hypothesis for Dirichlet L-functions is an immediately consequence of (gRH) for $ζ_{k}$ and suitable product formula which connects the Dedekind zetas with L-functions.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('0706.0256v1-abstract-full').style.display = 'none'; document.getElementById('0706.0256v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 2 June, 2007; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> June 2007.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">47 pages</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M26
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/math/0505453">arXiv:math/0505453</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/math/0505453">pdf</a>, <a href="https://arxiv.org/ps/math/0505453">ps</a>, <a href="https://arxiv.org/format/math/0505453">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Number Theory">math.NT</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A <span class="search-hit mathjax">general</span> strong Nyman-Beurling Criterion for the <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Baez-Duarte%2C+L">Luis Baez-Duarte</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="math/0505453v1-abstract-short" style="display: inline;">
+        For each $f:[0,\infty)\to\Com$ formally consider its co-Poisson or Müntz transform $g(x)=\sum_{n\geq 1}f(nx)-\frac{1}{x}\int_0^\infty f(t)dt$. For certain $f$&#39;s with both $f, g \in L_2(0,\infty)$ it is true that the Riemann hypothesis holds if and only if $f$ is in the $L_2$ closure of the vector space generated by the dilations $g(kx)$, $k\in\Nat$. Such is the case for example when&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('math/0505453v1-abstract-full').style.display = 'inline'; document.getElementById('math/0505453v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="math/0505453v1-abstract-full" style="display: none;">
+          For each $f:[0,\infty)\to\Com$ formally consider its co-Poisson or Müntz transform $g(x)=\sum_{n\geq 1}f(nx)-\frac{1}{x}\int_0^\infty f(t)dt$. For certain $f$&#39;s with both $f, g \in L_2(0,\infty)$ it is true that the Riemann hypothesis holds if and only if $f$ is in the $L_2$ closure of the vector space generated by the dilations $g(kx)$, $k\in\Nat$. Such is the case for example when $f=χ_{(0,1]}$ where the above statement reduces to the strong Nyman criterion already established by the author. In this note we show that the necessity implication holds for any continuously differentiable function $f$ vanishing at infinity and satisfying $\int_0^\infty t|f&#39;(t)|dt&lt;\infty$. If in addition $f$ is of compact support then the sufficiency implication also holds true. It would be convenient to remove this compactness condition.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('math/0505453v1-abstract-full').style.display = 'none'; document.getElementById('math/0505453v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 21 May, 2005; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> May 2005.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">10 pages</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/math/0308001">arXiv:math/0308001</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/math/0308001">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Mathematics">math.GM</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        A Geometric Proof of <span class="search-hit mathjax">Generalized</span> <span class="search-hit mathjax">Riemann</span> <span class="search-hit mathjax">Hypothesis</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Shi%2C+K">Kaida Shi</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="math/0308001v1-abstract-short" style="display: inline;">
+        Beginning from the resolution of Dirichlet L function, using the inner product formula of infinite-dimensional vectors in the complex space, the author proved the world&#39;s baffling problem--Generalized Riemann hypothesis.
+        
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="math/0308001v1-abstract-full" style="display: none;">
+          Beginning from the resolution of Dirichlet L function, using the inner product formula of infinite-dimensional vectors in the complex space, the author proved the world&#39;s baffling problem--Generalized Riemann hypothesis.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('math/0308001v1-abstract-full').style.display = 'none'; document.getElementById('math/0308001v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 31 July, 2003; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2003.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">18 pages, 4 figures</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          11M
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+</ol>
+
+
+  
+
+
+      <div class="is-hidden-tablet">
+        <!-- feedback for mobile only -->
+        <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </footer>
+  <script src="https://static.arxiv.org/static/base/1.0.0a5/js/member_acknowledgement.js"></script>
+  </body>
+</html>

@@ -1,0 +1,2038 @@
+
+<!DOCTYPE html>
+
+
+    <html  class="html__responsive " lang="en">
+
+        <head>
+            
+            <title>Posts matching &#39;Alpoge Riemann Hypothesis&#39; - MathOverflow</title>
+                    <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" charset="UTF-8" data-document-language="true" data-domain-script="df781aaa-3224-4466-b227-bb6c901339e7"></script>
+    <script type="text/javascript">
+        function OptanonWrapper() { }
+    </script>
+
+<link rel="icon" sizes="32x32" href="https://mathoverflow.net/Content/Sites/mathoverflow/Img/favicon.ico?v=8bbfe38cfc48">
+
+
+<link rel="apple-touch-icon" href="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon.png?v=8c5ff8612fb4">
+<link rel="image_src" href="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon.png?v=8c5ff8612fb4"> 
+    <link rel="search" type="application/opensearchdescription+xml" title="MathOverflow" href="/opensearch.xml">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mathoverflow.net/search?q=Alpoge&#x2B;Riemann&#x2B;Hypothesis" />
+    <meta property="og:site_name" content="MathOverflow" />
+    <meta property="og:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff" />
+        <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mathoverflow.net/#website",
+      "name": "MathOverflow",
+      "url": "https://mathoverflow.net",
+      "image": "https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff",
+      "publisher": {
+        "@id": "https://stackoverflow.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Posts matching \u0027Alpoge Riemann Hypothesis\u0027",
+      "description": "Q\u0026A for professional mathematicians",
+      "url": "https://mathoverflow.net/search?q=Alpoge\u002BRiemann\u002BHypothesis",
+      "image": "https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff",
+      "primaryImageOfPage": "https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff",
+      "publisher": {
+        "@id": "https://stackoverflow.com/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://mathoverflow.net/#website"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://stackoverflow.com/#organization",
+      "name": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "logo": "https://stackoverflow.com/Content/Sites/stackoverflow/Img/logo.png?v=0a124c963f5f",
+      "sameAs": [
+        "https://stackoverflow.co/",
+        "https://www.facebook.com/officialstackoverflow/",
+        "https://x.com/stackoverflow",
+        "https://www.linkedin.com/company/stack-overflow",
+        "https://www.youtube.com/c/StackOverflowOfficial",
+        "https://twitter.com/stackoverflow"
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "Customer support",
+          "url": "https://stackoverflow.com/contact"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "Stack Ads",
+          "url": "https://stackoverflow.co/advertising/"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "Stack Internal",
+          "url": "https://stackoverflow.co/teams/"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "Stack Data Licensing",
+          "url": "https://stackoverflow.co/api-solutions/"
+        }
+      ],
+      "description": "Q\u0026A for professional and enthusiast programmers"
+    }
+  ]
+}
+</script>
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:domain" content="mathoverflow.net" />
+    <meta name="twitter:title" property="og:title" content="Posts matching &#x27;Alpoge Riemann Hypothesis&#x27;" />
+    <meta name="twitter:description" property="og:description" content="Q&amp;A for professional mathematicians" />
+
+<script id="webpack-public-path" type="text/uri-list">https://mathoverflow.net/Content/</script>
+
+<script type="application/json" data-role="module-args" data-module-name="args/options.mod">{"options":{"locale":"en","serverTime":1797703416,"routeName":"Search/Search","stackAuthUrl":"https://stackauth.com","networkMetaHostname":"meta.stackexchange.com","site":{"name":"MathOverflow","description":"Q\u0026A for professional mathematicians","isNoticesTabEnabled":true,"enableNewTagCreationWarning":true,"insertSpaceAfterNameTabCompletion":false,"id":504,"cookieDomain":".mathoverflow.net","childUrl":"https://meta.mathoverflow.net","negativeVoteScoreFloor":null,"enableSocialMediaInSharePopup":true,"protocol":"https"},"user":{"fkey":"[redacted]","tid":"b6a089bc-bc75-4667-8976-7252dc4e19af","rep":0,"isAnonymous":true,"isAnonymousNetworkWide":true},"realtime":{"newest":true,"active":true,"tagged":true,"staleDisconnectIntervalInHours":0},"events":{"postType":{"question":1},"postEditionSection":{"title":1,"body":2,"tags":3}}}}</script>
+<script type="application/json" data-role="module-args" data-module-name="args/settings.mod">{"settings":{"image":{"maxImageUploadSizeInBytes":10485760,"maxImageUploadSizeInBytesAnimatedGif":2097152},"questionLinkTitleReplacement":{"maxReplacementsPerSite":20,"maxNumberOfSitesProcessed":10},"userMessaging":{},"tags":{},"legal":{"oneTrustTCFConfigId":"df781aaa-3224-4466-b227-bb6c901339e7","useCustomConsent":false},"elections":{"opaVoteResultsBaseUrl":"https://www.opavote.com/results/"},"api":{"oneTrustDataLicensingApiConfigId":"019c4e40-2b18-7d09-b854-450af38a31c8"},"comments":{},"intercom":{"appId":"inf0secd"},"questions":{"enableSavesFeature":true,"enableQuestionTitleLengthLiveWarning":true,"questionTitleLengthStartLiveWarningChars":50,"maxTitleSize":150},"search":{},"freshdesk":{"widgetId":"22000000768"},"paths":{"jQueryUIJSPath":"https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.0/jquery-ui.min.js","jQueryUICSSPath":"https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.0/themes/smoothness/jquery-ui.css"},"mentions":{"maxNumUsersInDropdown":50},"accounts":{"currentPasswordRequiredForChangingStackIdPassword":true},"subscriptions":{"defaultFreemiumMaxTrueUpSeats":50,"defaultBasicMaxTrueUpSeats":250,"defaultMaxTrueUpSeats":1000},"auth":{"oauthInPopup":true},"markdown":{"enableTables":true},"signup":{},"flags":{"allowRetractingFlags":true,"allowRetractingCommentFlags":true},"site":{"allowImageUploads":true,"forceHttpsImages":true,"enableImageHttps":true,"stacksEditorPreviewEnabled":true,"enableUserHovercards":true},"snippets":{"renderDomain":"stacksnippets.net","stacksEditorSnippetsEnabledFor":{"Metadata":{"Name":"NewHomepageSettings.ShowNewHomepageFor","Filter":0},"AppliedFilter":0,"IsNobody":true,"All":false,"Anonymous":false,"LoggedIn":false,"ChannelsMembers":false,"Moderators":false,"Employees":false,"Developers":false,"TeamAdmins":false,"AccountIds":[],"ExcludedAccountIds":[],"Serialization":""}}}}</script>
+
+<script type="text/javascript">
+    (function () {
+        // see getArgs() in modules.ts
+        function readModuleArgs(moduleName) {
+            const selector = `script[type="application/json"][data-role="module-args"][data-module-name="${moduleName}"]`;
+            return JSON.parse(document.querySelector(selector).innerText);
+        }
+
+        StackExchange = window.StackExchange || {};
+
+        var options = StackExchange.options = readModuleArgs("args/options.mod").options;
+        StackExchange.settings = readModuleArgs("args/settings.mod").settings;
+
+        options.serverTimeOffsetSec = options.serverTime - (new Date()).getTime() / 1000;
+
+        options.enableLogging = (options.user.isEmployee || options.isDebugBuild) && typeof console !== 'undefined' && typeof console.log !== 'undefined';
+    })();
+</script>
+
+
+<script src="https://mathoverflow.net/Content/Js/google-analytics.en.js?v=48615a9a9bc4"></script>
+
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+            <script defer src="https://mathoverflow.net/Content/Js/third-party/npm/@stackoverflow/stacks/dist/js/stacks.min.js?v=79a2fd33ef4b"></script>
+            <script src="https://mathoverflow.net/Content/Js/stub.en.js?v=5038180f837e"></script>
+
+
+            <link rel="stylesheet" type="text/css" href="https://mathoverflow.net/Content/Shared/stacks.css?v=b2264ccf0463">
+            <link rel="stylesheet" type="text/css" href="https://mathoverflow.net/Content/Sites/mathoverflow/primary.css?v=10574fd73a75">
+
+                <link rel="stylesheet" type="text/css" href="https://mathoverflow.net/Content/Sites/mathoverflow/secondary.css?v=962e0f2152bf">
+
+            
+        <link rel="alternate" type="application/atom+xml" title="Feed of recent questions" href="/feeds">
+    <style>
+        mark {
+            background-color: transparent;
+            color: inherit;
+        }
+    </style>
+    <script>
+        $(function () {
+            $(".js-advanced-tips-toggle").on("click", function(e) {
+                $(".js-advanced-tips").toggleClass("d-none");
+                e.preventDefault();
+                return false;
+            });
+        });
+    </script>
+
+
+
+                
+                
+                
+            <link rel="stylesheet" type="text/css" href="https://mathoverflow.net/Content/Shared/Channels/channels.css?v=d431b1be5a03">
+
+            
+            <script src="https://mathoverflow.net/Content/Js/third-party/citation-helper.js?v=22bdb4c50e60"></script>
+<script type="application/json" data-role="module-args" data-module-name="legacy/global/site-includes/index.mod">{"moduleName":"mathHideUserRep"}</script>
+            
+        <script type="text/x-mathjax-config">
+            MathJax.Hub.Config({
+                "HTML-CSS": {
+                    preferredFont: "TeX",
+                    availableFonts: ["STIX", "TeX"],
+                    linebreaks: { automatic: true },
+                    EqnChunk: (MathJax.Hub.Browser.isMobile ? 10 : 50)
+                },
+                tex2jax: {
+                    inlineMath: [["$", "$"], ["\\\\(","\\\\)"]],
+                    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+                    processEscapes: true,
+                    ignoreClass: "tex2jax_ignore|dno"
+                },
+                TeX: {
+                    extensions: ["begingroup.js"],
+                    noUndefined: { attributes: { mathcolor: "red", mathbackground: "#FFEEEE", mathsize: "90%" } },
+                    Macros: { href: "{}" }
+                },
+                messageStyle: "none",
+                styles: { ".MathJax_Display, .MathJax_Preview, .MathJax_Preview > *": { "background": "inherit" } },
+                SEEditor: "mathjaxEditing"
+            });
+        </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS_HTML-full"></script>
+
+
+                <script>
+                    StackExchange.ready(function () {
+                        StackExchange.realtime.init('wss://qa.sockets.stackexchange.com');
+                            StackExchange.realtime.subscribeToReputationNotifications('504');
+                    StackExchange.realtime.subscribeToTopBarNotifications('504');
+                    });
+                </script>
+            <script>StackExchange.init();</script>
+
+            <script>
+                StackExchange.using.setCacheBreakers({"Js/adops.en.js":"6da43f5e0a84","Js/ask.en.js":"","Js/begin-edit-event.en.js":"dd955babf04d","Js/events.en.js":"","Js/explore-qlist.en.js":"ee2a4f8c3992","Js/full-anon.en.js":"d27cd84fa32b","Js/full.en.js":"4037c31ba490","Js/google-analytics.en.js":"48615a9a9bc4","Js/highlightjs-loader.en.js":"38e31a32f7f7","Js/inline-tag-editing.en.js":"fdefea94bdc8","Js/keyboard-shortcuts.en.js":"9ce498b8114c","Js/markdown-it-loader.en.js":"9e901e1e3a2c","Js/mentions-transpiled.en.js":"3796f7c0d2dd","Js/moderator.en.js":"5fcd3709b700","Js/postCollections-transpiled.en.js":"5986a25ad831","Js/post-validation.en.js":"f300cd09206e","Js/question-editor.en.js":"","Js/review-v2-transpiled.en.js":"c8732b5bcfc7","Js/revisions.en.js":"9dd135bb585f","Js/stacks-editor.en.js":"31f608b1cd31","Js/tageditor.en.js":"a23bf2c72de6","Js/tageditornew.en.js":"2365a349c118","Js/tagsuggestions.en.js":"c54b483b692e","Js/wmd.en.js":"3449d4176d95","Js/mathjax-editing.v3.en.js":"646c246f66b6","Js/mathjax-editing.en.js":"6558995bbf25"});
+                StackExchange.using("gps", function() {
+                        StackExchange.gps.init(false);
+                });
+            </script>
+            <noscript id="noscript-css"><style>body, .s-topbar { margin-top: 1.9em }</style></noscript>
+
+            
+<script defer src="https://mathoverflow.net/Content/Js/sprinkles/cookie-consent.en.js?v=7ee6963139c5"></script>
+        </head>
+
+    <body class="unified-theme search-page">
+        
+<div id="signup-modal-container"></div>
+<script type="application/json" data-role="module-args" data-module-name="islands/signup-modal/index.mod">{"ContainerElementId":"signup-modal-container","FKey":"[redacted]","TriggerEvent":"signupModalShow","OauthInPopup":true,"ReturnUrl":"https://mathoverflow.net/search?q=Alpoge+Riemann+Hypothesis","ReturnUrlForPopup":"https://mathoverflow.net/users/after-signup/oauth-only","SiteName":"MathOverflow","SiteLogoPath":"https://mathoverflow.net/Content/Sites/mathoverflow/Img/icon-48.png?v=6c004a7b4d5d","AuthProviders":["Google"],"ParentSiteUrl":"","IsInitiallyVisible":false,"IsSignupProductEventsEnabled":false}</script>
+<script defer src="https://mathoverflow.net/Content/Js/webpack-chunks/svelte.en.js?v=7019d200880d"></script><script defer src="https://mathoverflow.net/Content/Js/webpack-chunks/svelte-floating-ui.en.js?v=a2f77eef5fb2"></script><script defer src="https://mathoverflow.net/Content/Js/webpack-chunks/stacks-svelte.en.js?v=505f457a2b8b"></script><script defer src="https://mathoverflow.net/Content/Js/webpack-chunks/9366.en.js?v=c8d4e4e64bf3"></script><script defer src="https://mathoverflow.net/Content/Js/islands/signup-modal.en.js?v=d5f6e51bcd83"></script>
+
+<script defer>
+    dispatchEvent(new CustomEvent("openSignupModal"));
+</script>
+    
+    
+
+    <div id="one-tap-container"></div>
+<script type="application/json" data-role="module-args" data-module-name="islands/one-tap/index.mod">{"ContainerElementId":"one-tap-container","FKey":"[redacted]","GoogleClientId":"717762328687-iludtf96g1hinl76e4lc1b9a82g457nn.apps.googleusercontent.com","Autoselect":false,"ReturnUrl":"https%253a%252f%252fmathoverflow.net%252fsearch%253fq%253dAlpoge%252bRiemann%252bHypothesis"}</script><script defer src="https://mathoverflow.net/Content/Js/webpack-chunks/svelte.en.js?v=7019d200880d"></script><script defer src="https://mathoverflow.net/Content/Js/islands/one-tap.en.js?v=85d7fce4ff2d"></script>
+
+    <div id="notify-container"></div>
+    <div id="custom-header"></div>
+        
+
+<header class="s-topbar ps-fixed t0 l0 js-top-bar">
+    <a href="#content" class="s-topbar--skip-link">Skip to main content</a>
+	<div class="s-topbar--container">
+
+			<a href="#" class="s-topbar--menu-btn js-left-sidebar-toggle" aria-haspopup="true" aria-controls="left-sidebar" aria-expanded="false"><span></span></a>
+			<div class="topbar-dialog leftnav-dialog js-leftnav-dialog dno">
+				<div class="left-sidebar js-unpinned-left-sidebar" data-can-be="left-sidebar" data-is-here-when="sm"></div>
+			</div>
+			<a href="#" class="s-topbar--logo network-logo js-gps-track js-network-logo" data-gps-track="stack_exchange_popup.show" aria-haspopup="true" aria-controls="topbar-network-logo-dialog" aria-expanded="false">
+				<svg aria-hidden="true" class="fc-black-200 d:fc-black-350 mtn1 svg-icon iconGlyphNew" width="26" height="31"  viewBox="0 0 26 31"><path fill="currentColor"  d="m22.18 16.32.05.02-.02.01za19 19 0 0 0-2.45 4.14l-.03.07q-.94 2.19-1.29 4.6v.03a18 18 0 0 0-.05 4.85H.01v-4.88h15.94l.1-.6L.69 20.48l1.28-4.7 15.55 4.1.22-.46-13.96-7.96 2.47-4.22 14.16 8.07.34-.4L9.15 3.47 12.65 0l11.78 11.64 1.25 1.23q-1.97 1.5-3.5 3.44"/></svg>
+			</a>
+			<div class="s-popover topbar-dialog network-logo-dialog btr0 btw0 md:wmx-initial overflow-hidden js-network-logo-dialog dno" id="topbar-network-logo-dialog" role="dialog" aria-labelledby="topbar-network-logo-dialog-title" aria-describedby="topbar-network-logo-dialog-body">
+				<div class="dialog-content">
+					<h4 class="bold fs-body2 mb8" id="topbar-network-logo-dialog-title">184 communities for the curious</h4>
+					<p class="fc-medium" id="topbar-network-logo-dialog-body">
+						<b>MathOverflow</b> is part of Stack Overflow’s open communities: specialist spaces where curiosity is welcome, knowledge is shared freely, and the best answers rise to the top.
+					</p>
+					<a class="s-btn s-btn__filled bg-black h:bg-black-500" href="https://stackexchange.com"
+				   data-gps-track="stack_exchange_popup.click">Find your community</a>
+					<button class="s-btn s-btn__muted ps-absolute p4 t8 r8 js-close-button" aria-label="Close"><svg aria-hidden="true" class="svg-icon iconClear" width="18" height="18"  viewBox="0 0 18 18"><path  d="M15 4.41 13.59 3 9 7.59 4.41 3 3 4.41 7.59 9 3 13.59 4.41 15 9 10.41 13.59 15 15 13.59 10.41 9z"/></svg></button>
+
+					<svg class="ps-absolute r0 b0" aria-hidden="true" height="61" viewBox="0 0 95 61" width="95">
+						<path d="m88.009 0v61h-50v-61.00000219z" fill="#fc0"/>
+						<path d="m95.009 0v61h-7v-61.00000031z" fill="#ff5e00"/>
+						<path d="m77.7493 3.21625-6.4673 4.94164h-49.4984l6.4673-4.94164z" fill="#5074ef"/>
+						<path d="m83.1467 61h-49.498l-11.8653-52.8418h49.4981z" fill="#fc0"/>
+						<path d="m90.7239 61h-7.5772l-11.8652-52.8418 6.4678-4.94238z" fill="#ff5e00"/>
+						<path d="m62.7966 18.6167-4.9498 9.131h-49.4984l4.9498-9.131z" fill="#5074ef"/>
+						<path d="m75.8723 61h-49.498l-18.02542-33.252h49.49802z" fill="#fc0"/>
+						<path d="m85.7727 61h-9.9004l-18.0254-33.252 4.9502-9.1308z" fill="#ff5e00"/>
+						<path d="m52.1772 43.4004-2.6788 11.9301h-49.49838102l2.67884102-11.9301z" fill="#5074ef"/>
+						<path d="m75.2102 61h-18.292l-7.4199-5.6699 2.6787-11.9297z" fill="#ff5e00"/>
+						<path d="m56.9182 61h-49.49803l-7.4111368-5.6641v-.0058h49.4892668z" fill="#fc0"/>
+					</svg>
+				</div>
+			</div>
+
+
+
+
+
+		        <form id="search" role="search" action=/search class="s-topbar--searchbar js-searchbar " autocomplete="off">
+                        <div class="s-topbar--searchbar--input-group">
+                             <input name="q"
+                                    type="text"
+                                    role="combobox"
+                                    aria-haspopup="dialog"
+                                    aria-expanded="false"
+                                    placeholder="Search on MathOverflow&#x2026;"
+                                    value="Alpoge Riemann Hypothesis"
+                                   autocomplete="off"
+                                    maxlength="240"
+                                    class="s-input s-input__search js-search-field wmn1 "
+                                    aria-label="Search"
+                                    aria-controls="top-search" 
+                                    aria-describedby="top-search-description"
+                                    data-controller="s-popover"
+                                    data-action="focus->s-popover#show"
+                                    data-s-popover-placement="bottom-start" />
+                            <svg aria-hidden="true" class="s-input-icon s-input-icon__search svg-icon iconSearch" width="18" height="18"  viewBox="0 0 18 18"><path  d="m18 16.5-5.14-5.18h-.35a7 7 0 1 0-1.19 1.19v.35L16.5 18zM12 7A5 5 0 1 1 2 7a5 5 0 0 1 10 0"/></svg>
+                            
+<span id="top-search-description" class="v-visible-sr">Search supports filters by tag, author, exact phrase, answer count, score, or accepted status.</span>
+
+<div class="s-popover p0 wmx100 wmn4 sm:wmn-initial js-top-search-popover"
+     id="top-search"
+     role="dialog"
+     aria-label="Search suggestions and help">
+    <div class="s-popover--arrow"></div>
+    <div class="s-popover--content">
+        <div class="js-spinner p24 d-flex ai-center jc-center d-none">
+            <div class="s-spinner s-spinner__sm fc-orange-400">
+                <div class="v-visible-sr">Loading&#x2026;</div>
+            </div>
+        </div>
+
+        <span class="v-visible-sr js-screen-reader-info" role="status" aria-live="polite" aria-atomic="true"></span>
+        <div class="js-ac-results overflow-y-auto hmx3 d-none"></div>
+
+        <div class="js-search-hints"></div>
+    </div>
+</div>
+
+                        </div>
+                </form>
+		
+
+<nav class="h100 ml-auto overflow-x-auto pr12" aria-label="Topbar">
+    <ol class="s-topbar--content">
+
+
+
+        <li>
+            <a href="/help" class="s-topbar--item js-help-button" title="Help Center and other resources" aria-label="Help Center and other resources" aria-haspopup="true" aria-controls="topbar-help-dialog"
+               data-ga="[&quot;top navigation&quot;,&quot;help menu click&quot;,null,null,null]"><svg aria-hidden="true" class="svg-icon iconHelp" width="18" height="18"  viewBox="0 0 18 18"><path  d="M9 1C4.64 1 1 4.64 1 9s3.64 8 8 8 8-3.64 8-8-3.64-8-8-8m.81 12.13c-.02.71-.55 1.15-1.24 1.13-.66-.02-1.17-.49-1.15-1.2.02-.72.56-1.18 1.22-1.16.7.03 1.2.51 1.17 1.23M11.77 8c-.59.66-1.78 1.09-2.05 1.97a4 4 0 0 0-.09.75c0 .05-.03.16-.18.16H7.88c-.16 0-.18-.1-.18-.15.06-1.35.66-2.2 1.83-2.88.39-.29.7-.75.7-1.24.01-1.24-1.64-1.82-2.35-.72-.21.33-.18.73-.18 1.1H5.75c0-1.97 1.03-3.26 3.03-3.26 1.75 0 3.47.87 3.47 2.83 0 .57-.2 1.05-.48 1.44"/></svg></a>
+            <div class="topbar-dialog help-dialog js-help-dialog dno" id="topbar-help-dialog" role="menu">
+                <div class="modal-content">
+                    <ul>
+                            <li>
+                                <a href="/tour" class="js-gps-track s-block-link" data-gps-track="help_popup.click({ item_type:1 })"
+                                   data-ga="[&quot;top navigation&quot;,&quot;tour submenu click&quot;,null,null,null]">
+                                    Tour
+                                    <span class="item-summary">
+                                        Start here for a quick overview of the site
+                                    </span>
+                                </a>
+                            </li>
+                        <li>
+                            <a href="/help" class="js-gps-track s-block-link"
+                               data-gps-track="help_popup.click({ item_type:4 })"
+                               data-ga="[&quot;top navigation&quot;,&quot;help center&quot;,null,null,null]">
+                                Help Center
+                                <span class="item-summary">
+                                    Detailed answers to any questions you might have
+                                </span>
+                            </a>
+                        </li>
+                                    <li>
+                                        <a href="https://meta.mathoverflow.net" class="js-gps-track s-block-link" data-gps-track="help_popup.click({ item_type:2 })"
+                                           data-ga="[&quot;top navigation&quot;,&quot;meta submenu click&quot;,null,null,null]">
+                                            Meta
+                                            <span class="item-summary">
+                                                Discuss the workings and policies of this site
+                                            </span>
+                                        </a>
+                                    </li>
+                                <li>
+                                    <a href="https://stackoverflow.co/" class="js-gps-track s-block-link" data-gps-track="help_popup.click({ item_type:6 })"
+                                       data-ga="[&quot;top navigation&quot;,&quot;about us submenu click&quot;,null,null,null]">
+                                        About Us
+                                        <span class="item-summary">
+                                            Learn more about Stack Overflow the company, and our products
+                                        </span>
+                                    </a>
+                                </li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+
+        <li>
+            <a href="https://stackexchange.com" class="s-topbar--item js-site-switcher-button js-gps-track" data-gps-track="site_switcher.show"
+               aria-label="Site switcher"
+               title="A list of all 184 Stack Overflow communities"
+               aria-haspopup="true" aria-expanded="false"
+               data-ga="[&quot;top navigation&quot;,&quot;stack exchange click&quot;,null,null,null]">
+                <svg aria-hidden="true" class="svg-icon iconStackExchange" width="18" height="18"  viewBox="0 0 18 18"><path  d="M15 1H3a2 2 0 0 0-2 2v2h16V3a2 2 0 0 0-2-2M1 13c0 1.1.9 2 2 2h8v3l3-3h1a2 2 0 0 0 2-2v-2H1zm16-7H1v4h16z"/></svg>
+            </a>
+        </li>
+
+    
+        <li class="js-topbar-dialog-corral">
+                
+
+    <div class="topbar-dialog siteSwitcher-dialog dno" role="menu">
+        <div class="header fw-wrap">
+            <h3 class="flex--item">
+                <a href="https://mathoverflow.net">current community</a>
+            </h3>
+            <div class="flex--item fl1">
+                <div class="ai-center d-flex jc-end">
+                    <button
+                        class="js-close-button s-btn s-btn__muted p0 ml8 d-none sm:d-block"
+                        type="button"
+                        aria-label="Close"
+                    >
+                        <svg aria-hidden="true" class="svg-icon iconClear" width="18" height="18"  viewBox="0 0 18 18"><path  d="M15 4.41 13.59 3 9 7.59 4.41 3 3 4.41 7.59 9 3 13.59 4.41 15 9 10.41 13.59 15 15 13.59 10.41 9z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-content bg-blue-200 current-site-container">
+            <ul class="current-site">
+                    <li class="d-flex">
+                            <div class="fl1">
+                <a href="https://mathoverflow.net"  
+       class="current-site-link d-flex gx8 site-link js-gps-track"
+       data-id="504"
+       data-gps-track="site_switcher.click({ item_type:3 })">
+        <div class="favicon favicon-mathoverflow site-icon flex--item" title="MathOverflow"></div>
+        <span class="flex--item fl1">
+            MathOverflow
+        </span>
+    </a>
+
+    </div>
+    <div class="related-links">
+            <a href="https://mathoverflow.net/help" class="js-gps-track" data-gps-track="site_switcher.click({ item_type:14 })">help</a>
+            <a href="https://chat.stackexchange.com?tab=site&amp;host=mathoverflow.net" class="js-gps-track" data-gps-track="site_switcher.click({ item_type:6 })">chat</a>
+    </div>
+
+                    </li>
+                    <li class="related-site d-flex">
+                            <div class="L-shaped-icon-container">
+        <span class="L-shaped-icon"></span>
+    </div>
+
+                            <a href="https://meta.mathoverflow.net"  
+       class="s-block-link px16 d-flex gx8 site-link js-gps-track"
+       data-id="505"
+       data-gps-track="site.switch({ target_site:505, item_type:3 }),site_switcher.click({ item_type:4 })">
+        <div class="favicon favicon-mathoverflowmeta site-icon flex--item" title="MathOverflow Meta"></div>
+        <span class="flex--item fl1">
+            MathOverflow Meta
+        </span>
+    </a>
+
+                    </li>
+            </ul>
+        </div>
+
+        <div class="header" id="your-communities-header">
+            <h3>
+your communities            </h3>
+
+        </div>
+        <div class="modal-content" id="your-communities-section">
+
+                <div class="call-to-login">
+<a href="https://mathoverflow.net/users/signup?ssrc=site_switcher&amp;returnurl=https%3a%2f%2fmathoverflow.net%2fsearch%3fq%3dAlpoge%2bRiemann%2bHypothesis" class="login-link js-gps-track" data-gps-track="site_switcher.click({ item_type:10 })">Sign up</a> or <a href="https://mathoverflow.net/users/login?ssrc=site_switcher&amp;returnurl=https%3a%2f%2fmathoverflow.net%2fsearch%3fq%3dAlpoge%2bRiemann%2bHypothesis" class="login-link js-gps-track" data-gps-track="site_switcher.click({ item_type:11 })">log in</a> to customize your list.                </div>
+        </div>
+
+        <div class="header">
+            <h3><a href="https://stackexchange.com/sites">More communities</a>
+            </h3>
+            <a href="https://stackoverflow.blog" class="float-right">company blog</a>
+        </div>
+        <div class="modal-content">
+                <div class="child-content"></div>
+        </div>
+    </div>
+
+        </li>
+    
+            <li><button class="s-topbar--item s-btn s-btn__icon s-btn__muted d-none sm:d-inline-flex js-searchbar-trigger" aria-label="Search" aria-haspopup="true" aria-controls="search" title="Click to show search"><svg aria-hidden="true" class="svg-icon iconSearch" width="18" height="18"  viewBox="0 0 18 18"><path  d="m18 16.5-5.14-5.18h-.35a7 7 0 1 0-1.19 1.19v.35L16.5 18zM12 7A5 5 0 1 1 2 7a5 5 0 0 1 10 0"/></svg></button></li>
+                        <li>
+                            <a href="https://mathoverflow.net/users/login?ssrc=head&returnurl=https%3a%2f%2fmathoverflow.net%2fsearch%3fq%3dAlpoge%2bRiemann%2bHypothesis" class="s-topbar--item s-topbar--item__unset s-btn s-btn__outlined ws-nowrap js-gps-track" rel="nofollow"
+                               data-gps-track="login.click" data-ga="[&quot;top navigation&quot;,&quot;login button click&quot;,null,null,null]">Log in</a>
+                        </li>
+                        <li><a href="https://mathoverflow.net/users/signup?ssrc=head&returnurl=https%3a%2f%2fmathoverflow.net%2fsearch%3fq%3dAlpoge%2bRiemann%2bHypothesis" class="s-topbar--item s-topbar--item__unset ml4 s-btn s-btn__filled ws-nowrap js-signup-button js-gps-track" rel="nofollow" data-gps-track="signup.topbar.click" data-ga="[&quot;sign up&quot;,&quot;Sign Up Navigation&quot;,&quot;Header&quot;,null,null]">Sign up</a></li>
+    </ol>
+</nav>
+
+
+	</div>
+</header>
+
+	<script>
+		StackExchange.ready(function () { StackExchange.topbar.init(); });
+		StackExchange.scrollPadding.setPaddingTop(50, 10); 
+	</script>
+
+    
+
+
+
+
+    
+
+
+        <header class="site-header">
+            <div class="site-header--container">
+            <a class="site-header--link d-flex ai-center fs-headline1 fw-bold" href="https://mathoverflow.net" aria-label="MathOverflow Home">
+                <img class="h-auto wmx100" src="https://mathoverflow.net/Content/Sites/mathoverflow/Img/logo.svg?v=3a674b060adf" alt="MathOverflow" aria-hidden="true">
+            </a>
+
+            </div>
+        </header>
+
+    <div class="container">
+
+            <script defer src="https://mathoverflow.net/Content/Js/sprinkles/left-nav-events.en.js?v=2ac13fd60bf6"></script>    
+
+
+
+<div id="left-sidebar" data-is-here-when="md lg" class="left-sidebar js-pinned-left-sidebar ps-relative">
+    <div class="left-sidebar--sticky-container js-sticky-leftnav">
+        <nav aria-label="Primary">
+            <ol class="nav-links">
+                <li>
+                    <ol class="nav-links">
+                        
+
+<li class="ps-relative"  aria-current="false">
+
+
+    <a
+    href="/"
+    class="s-block-link pl8 js-gps-track js-left-sidebar-focus-restore nav-links--link -link__with-icon"
+    
+    data-gps-track="top_nav.click({is_current: false, location:26, destination:8,  has_activity_notification:False});home_nav.click({location:26})"
+    aria-controls=" "
+    data-controller="  "
+    data-s-popover-placement="right"
+    data-left-nav-events-navigation-destination-value=""
+    data-left-nav-events-navigation-location-value=""
+    data-left-nav-events-navigation-activity-notification-value=""
+    data-action=""
+    aria-current="false"
+    data-s-popover-auto-show="true" data-s-popover-hide-on-outside-click="never"
+    >
+        <div class="d-flex ai-center">
+<svg aria-hidden="true" class="svg-icon iconHome" width="18" height="18"  viewBox="0 0 18 18"><path  d="M15 10v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5H0l9-9 9 9zm-8 1v6h4v-6z"/></svg>                <span class="-link--channel-name pl8">Home</span>
+        </div>
+    </a>
+</li>
+
+
+
+
+                        
+
+<li class="ps-relative  youarehere"  aria-current="true">
+
+
+    <a id="nav-questions"
+    href="/questions"
+    class="s-block-link pl8 js-gps-track js-left-sidebar-focus-restore nav-links--link -link__with-icon"
+    
+    data-gps-track="top_nav.click({is_current: true, location:26, destination:1,  has_activity_notification:False})"
+    aria-controls=" "
+    data-controller="  "
+    data-s-popover-placement="right"
+    data-left-nav-events-navigation-destination-value=""
+    data-left-nav-events-navigation-location-value=""
+    data-left-nav-events-navigation-activity-notification-value=""
+    data-action=""
+    aria-current="false"
+    data-s-popover-auto-show="true" data-s-popover-hide-on-outside-click="never"
+    >
+        <div class="d-flex ai-center">
+<svg aria-hidden="true" class="svg-icon iconQuestion" width="18" height="18"  viewBox="0 0 18 18"><path  d="m4 15-3 3V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v9c0 1.09-.91 2-2 2zm7.75-3.97c.72-.83.98-1.86.98-2.94 0-1.65-.7-3.22-2.3-3.83a4.4 4.4 0 0 0-3.02 0 3.8 3.8 0 0 0-2.32 3.83q0 1.93 1.03 3a3.8 3.8 0 0 0 2.85 1.07q.94 0 1.71-.34.97.66 1.06.7.34.2.7.3l.59-1.13a5 5 0 0 1-1.28-.66m-1.27-.9a5 5 0 0 0-1.5-.8l-.45.9q.5.18.98.5-.3.1-.65.11-.92 0-1.52-.68c-.86-1-.86-3.12 0-4.11.8-.9 2.35-.9 3.15 0 .9 1.01.86 3.03-.01 4.08"/></svg>                <span class="-link--channel-name pl8">Questions</span>
+        </div>
+    </a>
+</li>
+
+
+
+                            
+
+<li class="ps-relative"  aria-current="false">
+
+
+    <a id="nav-unanswered"
+    href="/unanswered"
+    class="s-block-link pl8 js-gps-track js-left-sidebar-focus-restore nav-links--link -link__with-icon"
+    
+    data-gps-track="top_nav.click({is_current: false, location:26, destination:5,  has_activity_notification:False})"
+    aria-controls=" "
+    data-controller="  "
+    data-s-popover-placement="right"
+    data-left-nav-events-navigation-destination-value=""
+    data-left-nav-events-navigation-location-value=""
+    data-left-nav-events-navigation-activity-notification-value=""
+    data-action=""
+    aria-current="false"
+    data-s-popover-auto-show="true" data-s-popover-hide-on-outside-click="never"
+    >
+        <div class="d-flex ai-center">
+<svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg>                <span class="-link--channel-name pl8">Unanswered</span>
+        </div>
+    </a>
+</li>
+
+
+
+                            
+
+<li class="ps-relative"  aria-current="false">
+
+
+    <a id="nav-askstack"
+    href="https://stackoverflow.com/ai-assist"
+    class="s-block-link h32 pl8 ai-center js-gps-track js-left-sidebar-focus-restore nav-links--link -link__with-icon"
+    
+    data-gps-track="top_nav.click({is_current: false, location:26, destination:33,  has_activity_notification:False})"
+    aria-controls=" "
+    data-controller="  "
+    data-s-popover-placement="right"
+    data-left-nav-events-navigation-destination-value=""
+    data-left-nav-events-navigation-location-value=""
+    data-left-nav-events-navigation-activity-notification-value=""
+    data-action=""
+    aria-current="false"
+    data-s-popover-auto-show="true" data-s-popover-hide-on-outside-click="never"
+    >
+        <div class="d-flex ai-center">
+<svg aria-hidden="true" class="h18 w18 svg-icon iconAnswerAI" width="18" height="18"  viewBox="0 0 18 18"><path  d="M15 1a2 2 0 0 1 2 2v14l-3-3H3c-1.09 0-2-.91-2-2V3c0-1.09.91-2 2-2zM8.2 4.13a.2.2 0 0 0-.37 0l-.57 1.31a3.5 3.5 0 0 1-1.82 1.82l-1.3.57a.2.2 0 0 0 0 .36l1.3.57c.82.35 1.47 1 1.82 1.82l.57 1.3c.07.17.3.17.36 0l.57-1.3a3.5 3.5 0 0 1 1.82-1.82l1.3-.57a.2.2 0 0 0 0-.36l-1.3-.57a3.5 3.5 0 0 1-1.82-1.82zm4.9-1.07a.1.1 0 0 0-.2 0l-.28.66c-.17.4-.5.73-.9.9l-.66.29a.1.1 0 0 0 0 .18l.66.29c.4.17.73.5.9.9l.29.66a.1.1 0 0 0 .18 0l.29-.66c.17-.4.5-.73.9-.9l.66-.29a.1.1 0 0 0 0-.18l-.66-.29c-.4-.17-.73-.5-.9-.9z"/></svg>                <span class="-link--channel-name pl8">AI Assist</span>
+        </div>
+    </a>
+</li>
+
+
+
+
+                        
+
+<li class="ps-relative"  aria-current="false">
+
+
+    <a
+    href="/tags"
+    class="s-block-link pl8 js-gps-track js-left-sidebar-focus-restore nav-links--link -link__with-icon"
+    
+    data-gps-track="top_nav.click({is_current: false, location:26, destination:2,  has_activity_notification:False})"
+    aria-controls=" "
+    data-controller="  "
+    data-s-popover-placement="right"
+    data-left-nav-events-navigation-destination-value=""
+    data-left-nav-events-navigation-location-value=""
+    data-left-nav-events-navigation-activity-notification-value=""
+    data-action=""
+    aria-current="false"
+    data-s-popover-auto-show="true" data-s-popover-hide-on-outside-click="never"
+    >
+        <div class="d-flex ai-center">
+<svg aria-hidden="true" class="svg-icon iconTags" width="18" height="18"  viewBox="0 0 18 18"><path  d="M9.24 1a3 3 0 0 0-2.12.88l-5.7 5.7a2 2 0 0 0-.38 2.31 3 3 0 0 1 .67-1.01l6-6A3 3 0 0 1 9.83 2H14a3 3 0 0 1 .79.1A2 2 0 0 0 13 1z" opacity=".4"/><path  d="M9.83 3a2 2 0 0 0-1.42.59l-6 6a2 2 0 0 0 0 2.82L6.6 16.6a2 2 0 0 0 2.82 0l6-6A2 2 0 0 0 16 9.17V5a2 2 0 0 0-2-2zM12 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4"/></svg>                <span class="-link--channel-name pl8">Tags</span>
+        </div>
+    </a>
+</li>
+
+
+
+
+
+                        <li class="pb24"></li>
+
+
+                            <li class="ps-relative">
+                                <a id="nav-chat"
+                                href=https://chat.stackexchange.com
+                                class="s-block-link pl8 ai-center js-ch-popover-controller js-gps-track nav-links--link -link__with-icon"
+                                aria-expanded="true"
+                                aria-current="false"
+                                data-gps-track="chat.click({ is_registered:false, rep_bucket:'new', origin:'MathOverflow' })"
+                                data-controller=" "
+                                >
+                                    <div class="d-flex ai-center">
+                                        <svg aria-hidden="true" class="svg-icon iconChatTest" width="18" height="18"  viewBox="0 0 18 16"><path d="M17 3C17 1.89543 16.1046 1 15 1H7C5.89543 1 5 1.89543 5 3V5C5 6.10457 5.89543 7 7 7H15C16.1046 7 17 6.10457 17 5V3ZM7 3H15V5H7V3Z" /><path d="M17 10C17 8.89543 16.1046 8 15 8H7C5.89543 8 5 8.89543 5 10V14C5 15.1046 5.89543 16 7 16H15C16.1046 16 17 15.1046 17 14V10ZM7 10H15V14H7V10Z" /><path d="M1 9C1 8.44771 1.44772 8 2 8H3C3.55228 8 4 8.44772 4 9V10C4 10.5523 3.55228 11 3 11H2C1.44772 11 1 10.5523 1 10V9Z" /><path d="M2 1C1.44772 1 1 1.44772 1 2V3C1 3.55228 1.44772 4 2 4H3C3.55228 4 4 3.55228 4 3V2C4 1.44772 3.55228 1 3 1H2Z" /></svg>
+                                    </div>
+                                    <span class="-link--channel-name pl8">Chat</span>
+                                   </a>
+                            </li>
+
+
+                        
+
+<li class="ps-relative"  aria-current="false">
+
+
+    <a id="nav-users"
+    href="/users"
+    class="s-block-link pl8 js-gps-track js-left-sidebar-focus-restore nav-links--link -link__with-icon"
+    
+    data-gps-track="top_nav.click({is_current: false, location:26, destination:3,  has_activity_notification:False})"
+    aria-controls=" "
+    data-controller="  "
+    data-s-popover-placement="right"
+    data-left-nav-events-navigation-destination-value=""
+    data-left-nav-events-navigation-location-value=""
+    data-left-nav-events-navigation-activity-notification-value=""
+    data-action=""
+    aria-current="false"
+    data-s-popover-auto-show="true" data-s-popover-hide-on-outside-click="never"
+    >
+        <div class="d-flex ai-center">
+<svg aria-hidden="true" class="svg-icon iconPeople" width="18" height="18"  viewBox="0 0 18 18"><path  d="M17 14c0 .44-.45 1-1 1H9a1 1 0 0 1-1-1H2c-.54 0-1-.56-1-1 0-2.63 3-4 3-4s.23-.4 0-1c-.84-.62-1.06-.59-1-3s1.37-3 2.5-3 2.44.58 2.5 3-.16 2.38-1 3c-.23.59 0 1 0 1s1.55.71 2.42 2.09c.78-.72 1.58-1.1 1.58-1.1s.23-.4 0-1c-.84-.61-1.06-.58-1-3s1.37-3 2.5-3 2.44.59 2.5 3c.05 2.42-.16 2.39-1 3-.23.6 0 1 0 1s3 1.38 3 4"/></svg>                <span class="-link--channel-name pl8">Users</span>
+        </div>
+    </a>
+</li>
+
+
+
+
+                        <li class="pb24"></li>
+
+
+
+
+
+
+                    </ol>
+                </li>
+
+                
+
+
+            </ol>
+        </nav>
+    </div>
+
+
+
+
+
+
+</div>
+
+
+
+        <div id="content" class="" tabindex="-1">
+
+            
+<main id="mainbar">
+    <div class="d-flex mb24 jc-space-between fw-wrap ai-start">
+            <h1 class="flex--item fl1 fs-headline1 mb0">
+Search Results            </h1>
+            <div class="d-flex ai-center fl1 jc-end ml32">
+                <div class="flex--item mr8">
+                    <a href="#" class="js-advanced-tips-toggle">Advanced Search Tips</a>
+                </div>
+                    <div class="ml12 aside-cta flex--item print:d-none">
+                            <a href="/questions/ask" class="ws-nowrap s-btn s-btn__filled">
+        Ask Question
+    </a>
+
+                    </div>
+            </div>
+    </div>
+
+        <table class="s-table s-table__bx-simple mb24 d-none js-advanced-tips">
+            <thead>
+                <tr>
+                    <th class="s-table--cell2" scope="col">Search type</th>
+                    <th scope="col">Search syntax</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Tags</th>
+                    <td class="ff-mono">[tag]</td>
+                </tr>
+                <tr>
+                    <th scope="row">Exact</th>
+                    <td class="ff-mono">"words here"</td>
+                </tr>
+                <tr>
+                    <th scope="row">Author</th>
+                    <td class="ff-mono">
+                        user:1234<br/>
+                        user:me <span class="fc-black-400">(yours)</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Score</th>
+                    <td class="ff-mono">
+                        score:3 <span class="fc-black-400">(3+)</span><br/>
+                        score:0 <span class="fc-black-400">(none)</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Answers</th>
+                    <td class="ff-mono">
+                        answers:3 <span class="fc-black-400">(3+)</span><br/>
+                        answers:0 <span class="fc-black-400">(none)</span><br/>
+                        isaccepted:yes<br/>
+                        hasaccepted:no<br/>
+                        inquestion:1234
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Views</th>
+                    <td class="ff-mono">views:250</td>
+                </tr>
+                <tr>
+                    <th scope="row">Code</th>
+                    <td class="ff-mono">code:"if (foo != bar)"</td>
+                </tr>
+                <tr>
+                    <th scope="row">Sections</th>
+                    <td class="ff-mono">
+                        title:apples<br/>
+                        body:"apples oranges"
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">URL</th>
+                    <td class="ff-mono">url:"*.example.com"</td>
+                </tr>
+
+                    <tr>
+                        <th scope="row">Saves</th>
+                        <td class="ff-mono">
+                            in:saves
+                        </td>
+                        </tr>
+
+
+                <tr>
+                    <th scope="row">Status</th>
+                    <td class="ff-mono">
+                        closed:yes<br/>
+                        duplicate:no<br/>
+                        migrated:no<br/>
+                        wiki:no
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Types</th>
+                    <td class="ff-mono">
+                        is:question<br/>
+                        is:answer
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">Exclude</th>
+                    <td class="ff-mono">
+                        -[tag]<br />
+                        -apples
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="">
+                        For more details on advanced search <a href="https://mathoverflow.net/help/searching">visit our help page</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    
+
+    <div class="mb24 fs-caption fc-black-400 lh-xs">
+            <div class="mb8">Results for alpoge riemann hypothesis</div>
+                <div>Search options                                 <span class="fw-bold">not deleted</span>
+</div>
+    </div>
+
+
+        <div class="d-flex ai-center mb16">
+            <div class="flex--item fl1 ff-sans fw-bold fs-body1 mr12">
+11 results            </div>
+
+            <div class="flex--item">
+                  <div class=" s-btn-group js-filter-btn" role="list">
+            <span class="d-flex" role="listitem" aria-posinset="1" aria-setsize="4">
+            <a
+                href="/search?tab=relevance&amp;q=Alpoge%20Riemann%20Hypothesis&amp;searchOn=3"
+                class="flex--item s-btn s-btn__muted youarehere is-selected js-sort-preference-change"
+                aria-current="page"
+                title="Search results with best match to search terms"
+                data-nav-xhref=""
+                data-shortcut=""
+                data-value="relevance">
+                <span class="s-btn--text" data-text="Relevance">Relevance</span>
+            </a>
+            </span>
+            <span class="d-flex" role="listitem" aria-posinset="2" aria-setsize="4">
+            <a
+                href="/search?tab=newest&amp;q=Alpoge%20Riemann%20Hypothesis&amp;searchOn=3"
+                class="flex--item s-btn s-btn__muted js-sort-preference-change"
+                title="Newest search results"
+                data-nav-xhref=""
+                data-shortcut=""
+                data-value="newest">
+                <span class="s-btn--text" data-text="Newest">Newest</span>
+            </a>
+            </span>
+            <span class="d-flex" role="listitem" aria-posinset="3" aria-setsize="4">
+            <a
+                href="/search?tab=votes&amp;q=Alpoge%20Riemann%20Hypothesis&amp;searchOn=3"
+                class="flex--item s-btn s-btn__muted js-sort-preference-change"
+                title="Highest scored search results"
+                data-nav-xhref=""
+                data-shortcut=""
+                data-value="votes">
+                <span class="s-btn--text" data-text="Score">Score</span>
+            </a>
+            </span>
+            <span class="d-flex" role="listitem" aria-posinset="4" aria-setsize="4">
+            <a
+                href="/search?tab=active&amp;q=Alpoge%20Riemann%20Hypothesis&amp;searchOn=3"
+                class="flex--item s-btn s-btn__muted js-sort-preference-change"
+                title="Recently active search results"
+                data-nav-xhref=""
+                data-shortcut=""
+                data-value="active">
+                <span class="s-btn--text" data-text="Active">Active</span>
+            </a>
+            </span>
+</div>
+
+            </div>
+        </div>
+            <div class="flush-left js-search-results">
+                    <div class=" js-post-summaries">
+
+
+
+
+
+
+
+
+        <div id="question-summary-518468"
+            class="s-post-summary    js-post-summary"
+            data-post-id="518468"
+            data-post-type-id="1"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of -5">
+            <span class="v-visible-sr">Score of -5</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                -5
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+        <div class="s-post-summary--stats-item  ">
+            <span class="v-visible-sr">0 answers</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                0
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">answers</span>
+        </div>
+        <div class="s-post-summary--stats-item ">
+            <span class="v-visible-sr">88 views</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                88
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">views</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Question"><svg aria-hidden="true" class="svg-icon iconQuestion" width="18" height="18"  viewBox="0 0 18 18"><path  d="m4 15-3 3V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v9c0 1.09-.91 2-2 2zm7.75-3.97c.72-.83.98-1.86.98-2.94 0-1.65-.7-3.22-2.3-3.83a4.4 4.4 0 0 0-3.02 0 3.8 3.8 0 0 0-2.32 3.83q0 1.93 1.03 3a3.8 3.8 0 0 0 2.85 1.07q.94 0 1.71-.34.97.66 1.06.7.34.2.7.3l.59-1.13a5 5 0 0 1-1.28-.66m-1.27-.9a5 5 0 0 0-1.5-.8l-.45.9q.5.18.98.5-.3.1-.65.11-.92 0-1.52-.68c-.86-1-.86-3.12 0-4.11.8-.9 2.35-.9 3.15 0 .9 1.01.86 3.03-.01 4.08"/></svg></span>
+<a href="/questions/518468/computational-analysis-of-the-2026-riemann-hypothesis-proof-trivial-axioms-and?r=SearchResults" class="s-link" data-searchsession="/questions/518468/computational-analysis-of-the-2026-riemann-hypothesis-proof-trivial-axioms-and?r=SearchResults&s=1%7C45.6296">Computational Analysis of the 2026 Riemann Hypothesis Proof: Trivial Axioms and Circular Rea... [duplicate]</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    Following the announcement of the 2026 <span class="fw-bold">Riemann</span> <span class="fw-bold">Hypothesis</span> (RH) proof by Levent Alp&#246;ge (verified in Lean), I decided to test both the empirical evidence and the logical structure of the proof. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-riemann-hypothesis t-formalization">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-hypothesis" class="s-tag post-tag flex--item mt0 js-tagname-riemann-hypothesis" title="show questions tagged &#39;riemann-hypothesis&#39;" aria-label="show questions tagged &#39;riemann-hypothesis&#39;" rel="tag" aria-describedby="tag-riemann-hypothesis-tooltip-container" data-tag-menu-origin="Unknown">riemann-hypothesis</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/formalization" class="s-tag post-tag flex--item mt0 js-tagname-formalization" title="show questions tagged &#39;formalization&#39;" aria-label="show questions tagged &#39;formalization&#39;" rel="tag" aria-describedby="tag-formalization-tooltip-container" data-tag-menu-origin="Unknown">formalization</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+            <a href="/users/604743/nouraldeen-azouz" class="s-avatar s-avatar__16 s-user-card--avatar" data-user-id="604743" tabindex="-1" aria-hidden="true">        <div class="gravatar-wrapper-16">
+            <img src="https://www.gravatar.com/avatar/dfcdb869ef1fc8979e1d842342bdc455?s=32&amp;d=identicon&amp;r=PG&amp;f=y&amp;so-version=2" alt="Nouraldeen Azouz&#39;s user avatar" width="16" , height="16" class="s-avatar--image" />
+        </div>
+</a>
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link d-flex gs4" >
+                <a href="/users/604743/nouraldeen-azouz" class="flex--item" data-user-id="604743"><span itemprop="name">Nouraldeen Azouz</span></a>
+            </div>
+        
+                <ul class="s-user-card--awards" role="presentation">
+            <li class="s-user-card--rep" role="presentation">
+                <span aria-hidden="true"><span class="todo-no-class-here" title="reputation score " dir="ltr">1</span></span>
+                <span class="v-visible-sr">reputation score 1</span>
+            </li>
+
+        </ul>
+
+        
+    </div>
+
+        <time class="s-user-card--time">asked <span title='2026-12-06 06:53:05Z' class='relativetime'>Dec 6 at 6:53</span></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="question-summary-518048"
+            class="s-post-summary    js-post-summary"
+            data-post-id="518048"
+            data-post-type-id="1"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 5">
+            <span class="v-visible-sr">Score of 5</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                5
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+        <div class="s-post-summary--stats-item has-answers has-accepted-answer" title="one of the answers was accepted as the correct answer">
+            <span class="v-visible-sr">4 answers</span>
+                <span aria-hidden="true"><svg aria-hidden="true" class="svg-icon iconCheckmarkSm" width="14" height="14"  viewBox="0 0 14 14"><path  d="M13 3.41 11.59 2 5 8.59 2.41 6 1 7.41l4 4z"/></svg></span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                4
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">answers</span>
+        </div>
+        <div class="s-post-summary--stats-item is-warm" title="3039 views">
+            <span class="v-visible-sr">3039 views</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                3k
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">views</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Question"><svg aria-hidden="true" class="svg-icon iconQuestion" width="18" height="18"  viewBox="0 0 18 18"><path  d="m4 15-3 3V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v9c0 1.09-.91 2-2 2zm7.75-3.97c.72-.83.98-1.86.98-2.94 0-1.65-.7-3.22-2.3-3.83a4.4 4.4 0 0 0-3.02 0 3.8 3.8 0 0 0-2.32 3.83q0 1.93 1.03 3a3.8 3.8 0 0 0 2.85 1.07q.94 0 1.71-.34.97.66 1.06.7.34.2.7.3l.59-1.13a5 5 0 0 1-1.28-.66m-1.27-.9a5 5 0 0 0-1.5-.8l-.45.9q.5.18.98.5-.3.1-.65.11-.92 0-1.52-.68c-.86-1-.86-3.12 0-4.11.8-.9 2.35-.9 3.15 0 .9 1.01.86 3.03-.01 4.08"/></svg></span>
+<a href="/questions/518048/should-ai-assisted-landmark-results-be-awarded-and-recognized-in-the-traditional?r=SearchResults" class="s-link" data-searchsession="/questions/518048/should-ai-assisted-landmark-results-be-awarded-and-recognized-in-the-traditional?r=SearchResults&s=2%7C41.7685">Should AI-assisted landmark results be awarded and recognized in the traditional way? [closed]</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    The new proposed proof of the <span class="fw-bold">Riemann</span> <span class="fw-bold">hypothesis</span> is a bit different from the recent OpenAI dumps in that there was a human expert, Levent Alp&#246;ge, at the helm. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-soft-question t-artificial-intelligence">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/soft-question" class="s-tag post-tag flex--item mt0 js-tagname-soft-question" title="show questions tagged &#39;soft-question&#39;" aria-label="show questions tagged &#39;soft-question&#39;" rel="tag" aria-describedby="tag-soft-question-tooltip-container" data-tag-menu-origin="Unknown">soft-question</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/artificial-intelligence" class="s-tag post-tag flex--item mt0 js-tagname-artificial-intelligence" title="show questions tagged &#39;artificial-intelligence&#39;" aria-label="show questions tagged &#39;artificial-intelligence&#39;" rel="tag" aria-describedby="tag-artificial-intelligence-tooltip-container" data-tag-menu-origin="Unknown">artificial-intelligence</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link fc-black-400" title="This post is community owned as of Jan 1, 0001 at 0:00. Votes do not generate reputation, and it can be edited by users with 100 rep">Community wiki</div>
+            <div class="s-user-card--time community-wiki-link d-flex g4 sm:fd-column">
+                <a id="history-518048" href="/posts/518048/revisions" title="show revision history for this post">
+                    GreatNorth1765
+                </a>
+            </div>
+        
+        
+        
+    </div>
+
+        <time class="s-user-card--time"></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="question-summary-519841"
+            class="s-post-summary    js-post-summary"
+            data-post-id="519841"
+            data-post-type-id="1"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 1">
+            <span class="v-visible-sr">Score of 1</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                1
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">vote</span>
+        </div>
+        <div class="s-post-summary--stats-item  ">
+            <span class="v-visible-sr">0 answers</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                0
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">answers</span>
+        </div>
+        <div class="s-post-summary--stats-item ">
+            <span class="v-visible-sr">160 views</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                160
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">views</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Question"><svg aria-hidden="true" class="svg-icon iconQuestion" width="18" height="18"  viewBox="0 0 18 18"><path  d="m4 15-3 3V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v9c0 1.09-.91 2-2 2zm7.75-3.97c.72-.83.98-1.86.98-2.94 0-1.65-.7-3.22-2.3-3.83a4.4 4.4 0 0 0-3.02 0 3.8 3.8 0 0 0-2.32 3.83q0 1.93 1.03 3a3.8 3.8 0 0 0 2.85 1.07q.94 0 1.71-.34.97.66 1.06.7.34.2.7.3l.59-1.13a5 5 0 0 1-1.28-.66m-1.27-.9a5 5 0 0 0-1.5-.8l-.45.9q.5.18.98.5-.3.1-.65.11-.92 0-1.52-.68c-.86-1-.86-3.12 0-4.11.8-.9 2.35-.9 3.15 0 .9 1.01.86 3.03-.01 4.08"/></svg></span>
+<a href="/questions/519841/%cf%80x-lix-o%e2%88%9ax-logx-is-true?r=SearchResults" class="s-link" data-searchsession="/questions/519841/%cf%80x-lix-o%e2%88%9ax-logx-is-true?r=SearchResults&s=3%7C39.5342">π(x)-li(x)=o(√x logx) is true?</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    Alp&#246;ge that the <span class="fw-bold">Riemann</span> <span class="fw-bold">Hypothesis</span> is true, it follows from H. von Koch’s theorem that π(x)-li(x)=O(√x logx). &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-nt&#xFB;number-theory t-analytic-number-theory">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/nt.number-theory" class="s-tag post-tag flex--item mt0 js-tagname-ntûnumber-theory" title="show questions tagged &#39;nt.number-theory&#39;" aria-label="show questions tagged &#39;nt.number-theory&#39;" rel="tag" aria-describedby="tag-nt.number-theory-tooltip-container" data-tag-menu-origin="Unknown">nt.number-theory</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/analytic-number-theory" class="s-tag post-tag flex--item mt0 js-tagname-analytic-number-theory" title="show questions tagged &#39;analytic-number-theory&#39;" aria-label="show questions tagged &#39;analytic-number-theory&#39;" rel="tag" aria-describedby="tag-analytic-number-theory-tooltip-container" data-tag-menu-origin="Unknown">analytic-number-theory</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+            <a href="/users/599485/ryoichi-saito" class="s-avatar s-avatar__16 s-user-card--avatar js-user-hover-target" data-user-id="599485" tabindex="-1" aria-hidden="true">        <div class="gravatar-wrapper-16">
+            <img src="https://www.gravatar.com/avatar/5d1bac76d042f98b9ffd36d61f346400?s=32&amp;d=identicon&amp;r=PG&amp;f=y&amp;so-version=2" alt="Ryoichi Saito&#39;s user avatar" width="16" , height="16" class="s-avatar--image" />
+        </div>
+</a>
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link d-flex gs4" >
+                <a href="/users/599485/ryoichi-saito" class="flex--item" data-user-id="599485"><span itemprop="name">Ryoichi Saito</span></a>
+            </div>
+        
+                <ul class="s-user-card--awards" role="presentation">
+            <li class="s-user-card--rep" role="presentation">
+                <span aria-hidden="true"><span class="todo-no-class-here" title="reputation score " dir="ltr">21</span></span>
+                <span class="v-visible-sr">reputation score 21</span>
+            </li>
+
+        </ul>
+
+        
+    </div>
+
+        <time class="s-user-card--time">asked <span title='2026-12-19 07:12:33Z' class='relativetime'>10 hours ago</span></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="answer-id-518251"
+            class="s-post-summary    js-post-summary"
+            data-post-id="518251"
+            data-post-type-id="2"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 2">
+            <span class="v-visible-sr">Score of 2</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                2
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Answer"><svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg></span>
+<a href="/questions/518068/where-to-begin-understanding-the-proof-of-the-riemann-hypothesis/518251?r=SearchResults#518251" class="answer-hyperlink " data-searchsession="/questions/518068/where-to-begin-understanding-the-proof-of-the-riemann-hypothesis/518251?r=SearchResults&s=4%7C36.2724#518251">Where to begin understanding the proof of the Riemann Hypothesis</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    On Alvaro Lozano-Robledo&#39;s YouTube channel, there is now a talk by Robin Zhang on A preliminary note on Alp&#246;ge&#39;s proposed proof of the generalized <span class="fw-bold">Riemann</span> <span class="fw-bold">hypothesis</span>. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-nt&#xFB;number-theory t-big-list t-riemann-zeta-function t-riemann-hypothesis">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/nt.number-theory" class="s-tag post-tag flex--item mt0 js-tagname-ntûnumber-theory" title="show questions tagged &#39;nt.number-theory&#39;" aria-label="show questions tagged &#39;nt.number-theory&#39;" rel="tag" aria-describedby="tag-nt.number-theory-tooltip-container" data-tag-menu-origin="Unknown">nt.number-theory</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/big-list" class="s-tag post-tag flex--item mt0 js-tagname-big-list" title="show questions tagged &#39;big-list&#39;" aria-label="show questions tagged &#39;big-list&#39;" rel="tag" aria-describedby="tag-big-list-tooltip-container" data-tag-menu-origin="Unknown">big-list</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-zeta-function" class="s-tag post-tag flex--item mt0 js-tagname-riemann-zeta-function" title="show questions tagged &#39;riemann-zeta-function&#39;" aria-label="show questions tagged &#39;riemann-zeta-function&#39;" rel="tag" aria-describedby="tag-riemann-zeta-function-tooltip-container" data-tag-menu-origin="Unknown">riemann-zeta-function</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-hypothesis" class="s-tag post-tag flex--item mt0 js-tagname-riemann-hypothesis" title="show questions tagged &#39;riemann-hypothesis&#39;" aria-label="show questions tagged &#39;riemann-hypothesis&#39;" rel="tag" aria-describedby="tag-riemann-hypothesis-tooltip-container" data-tag-menu-origin="Unknown">riemann-hypothesis</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link fc-black-400" title="This post is community owned as of Jan 1, 0001 at 0:00. Votes do not generate reputation, and it can be edited by users with 100 rep">Community wiki</div>
+            <div class="s-user-card--time community-wiki-link d-flex g4 sm:fd-column">
+                <a id="history-518251" href="/posts/518251/revisions" title="show revision history for this post">
+                    Timothy Chow
+                </a>
+            </div>
+        
+        
+        
+    </div>
+
+        <time class="s-user-card--time"></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="answer-id-518186"
+            class="s-post-summary    js-post-summary"
+            data-post-id="518186"
+            data-post-type-id="2"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 2">
+            <span class="v-visible-sr">Score of 2</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                2
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Answer"><svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg></span>
+<a href="/questions/518104/estimated-length-for-reasonable-presentation-of-proof-of-the-riemann-hypothesis/518186?r=SearchResults#518186" class="answer-hyperlink " data-searchsession="/questions/518104/estimated-length-for-reasonable-presentation-of-proof-of-the-riemann-hypothesis/518186?r=SearchResults&s=5%7C35.9074#518186">Estimated length for reasonable presentation of proof of the Riemann hypothesis</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    Jimmy Adriazola has just released a 287-page document (in natural language) on the Alp&#246;ge-Claude &quot;proof&quot; of the <span class="fw-bold">Riemann</span> <span class="fw-bold">Hypothesis</span>. &hellip; You can find the said document here:
+https://github.com/jimjamzola/RH-<span class="fw-bold">Alpoge</span>-Reconstruction/blob/main/manuscript/main.pdf &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-nt&#xFB;number-theory t-riemann-hypothesis">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/nt.number-theory" class="s-tag post-tag flex--item mt0 js-tagname-ntûnumber-theory" title="show questions tagged &#39;nt.number-theory&#39;" aria-label="show questions tagged &#39;nt.number-theory&#39;" rel="tag" aria-describedby="tag-nt.number-theory-tooltip-container" data-tag-menu-origin="Unknown">nt.number-theory</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-hypothesis" class="s-tag post-tag flex--item mt0 js-tagname-riemann-hypothesis" title="show questions tagged &#39;riemann-hypothesis&#39;" aria-label="show questions tagged &#39;riemann-hypothesis&#39;" rel="tag" aria-describedby="tag-riemann-hypothesis-tooltip-container" data-tag-menu-origin="Unknown">riemann-hypothesis</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+            <a href="/users/1593/jos%c3%a9-hdz-stgo" class="s-avatar s-avatar__16 s-user-card--avatar js-user-hover-target" data-user-id="1593" tabindex="-1" aria-hidden="true">        <div class="gravatar-wrapper-16">
+            <img src="https://i.sstatic.net/j1Hde.jpg?s=32" alt="Jos&#233; Hdz. Stgo.&#39;s user avatar" width="16" , height="16" class="s-avatar--image" />
+        </div>
+</a>
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link d-flex gs4" >
+                <a href="/users/1593/jos%c3%a9-hdz-stgo" class="flex--item" data-user-id="1593"><span itemprop="name">Jos&#233; Hdz. Stgo.</span></a>
+            </div>
+        
+                <ul class="s-user-card--awards" role="presentation">
+            <li class="s-user-card--rep" role="presentation">
+                <span aria-hidden="true"><span class="todo-no-class-here" title="reputation score " dir="ltr">9,896</span></span>
+                <span class="v-visible-sr">reputation score 9896</span>
+            </li>
+
+        </ul>
+
+        
+    </div>
+
+        <time class="s-user-card--time">answered <span title='2026-11-25 05:12:46Z' class='relativetime'>Nov 25 at 5:12</span></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="answer-id-519601"
+            class="s-post-summary    js-post-summary"
+            data-post-id="519601"
+            data-post-type-id="2"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 4">
+            <span class="v-visible-sr">Score of 4</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                4
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Answer"><svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg></span>
+<a href="/questions/518068/where-to-begin-understanding-the-proof-of-the-riemann-hypothesis/519601?r=SearchResults#519601" class="answer-hyperlink " data-searchsession="/questions/518068/where-to-begin-understanding-the-proof-of-the-riemann-hypothesis/519601?r=SearchResults&s=6%7C35.3113#519601">Where to begin understanding the proof of the Riemann Hypothesis</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    Alp&#246;ge&#39;s proof of the <span class="fw-bold">Riemann</span> <span class="fw-bold">hypothesis</span>
+
+It has sections on the background, the development, responses, but for this question the section on the proof strategy is relevant. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-nt&#xFB;number-theory t-big-list t-riemann-zeta-function t-riemann-hypothesis">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/nt.number-theory" class="s-tag post-tag flex--item mt0 js-tagname-ntûnumber-theory" title="show questions tagged &#39;nt.number-theory&#39;" aria-label="show questions tagged &#39;nt.number-theory&#39;" rel="tag" aria-describedby="tag-nt.number-theory-tooltip-container" data-tag-menu-origin="Unknown">nt.number-theory</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/big-list" class="s-tag post-tag flex--item mt0 js-tagname-big-list" title="show questions tagged &#39;big-list&#39;" aria-label="show questions tagged &#39;big-list&#39;" rel="tag" aria-describedby="tag-big-list-tooltip-container" data-tag-menu-origin="Unknown">big-list</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-zeta-function" class="s-tag post-tag flex--item mt0 js-tagname-riemann-zeta-function" title="show questions tagged &#39;riemann-zeta-function&#39;" aria-label="show questions tagged &#39;riemann-zeta-function&#39;" rel="tag" aria-describedby="tag-riemann-zeta-function-tooltip-container" data-tag-menu-origin="Unknown">riemann-zeta-function</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-hypothesis" class="s-tag post-tag flex--item mt0 js-tagname-riemann-hypothesis" title="show questions tagged &#39;riemann-hypothesis&#39;" aria-label="show questions tagged &#39;riemann-hypothesis&#39;" rel="tag" aria-describedby="tag-riemann-hypothesis-tooltip-container" data-tag-menu-origin="Unknown">riemann-hypothesis</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link fc-black-400" title="This post is community owned as of Jan 1, 0001 at 0:00. Votes do not generate reputation, and it can be edited by users with 100 rep">Community wiki</div>
+            <div class="s-user-card--time community-wiki-link d-flex g4 sm:fd-column">
+                <a id="history-519601" href="/posts/519601/revisions" title="show revision history for this post">
+                    Martin Brandenburg
+                </a>
+            </div>
+        
+        
+        
+    </div>
+
+        <time class="s-user-card--time"></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="question-summary-518033"
+            class="s-post-summary    js-post-summary"
+            data-post-id="518033"
+            data-post-type-id="1"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 110">
+            <span class="v-visible-sr">Score of 110</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                110
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+        <div class="s-post-summary--stats-item has-answers ">
+            <span class="v-visible-sr">5 answers</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                5
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">answers</span>
+        </div>
+        <div class="s-post-summary--stats-item is-hot" title="14121 views">
+            <span class="v-visible-sr">14121 views</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                14k
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">views</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Question"><svg aria-hidden="true" class="svg-icon iconQuestion" width="18" height="18"  viewBox="0 0 18 18"><path  d="m4 15-3 3V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v9c0 1.09-.91 2-2 2zm7.75-3.97c.72-.83.98-1.86.98-2.94 0-1.65-.7-3.22-2.3-3.83a4.4 4.4 0 0 0-3.02 0 3.8 3.8 0 0 0-2.32 3.83q0 1.93 1.03 3a3.8 3.8 0 0 0 2.85 1.07q.94 0 1.71-.34.97.66 1.06.7.34.2.7.3l.59-1.13a5 5 0 0 1-1.28-.66m-1.27-.9a5 5 0 0 0-1.5-.8l-.45.9q.5.18.98.5-.3.1-.65.11-.92 0-1.52-.68c-.86-1-.86-3.12 0-4.11.8-.9 2.35-.9 3.15 0 .9 1.01.86 3.03-.01 4.08"/></svg></span>
+<a href="/questions/518033/how-to-humanly-understand-enormous-ai-math-output?r=SearchResults" class="s-link" data-searchsession="/questions/518033/how-to-humanly-understand-enormous-ai-math-output?r=SearchResults&s=7%7C35.2497">How to &quot;humanly understand&quot; enormous AI math output?</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    On November 20, 2026, Levent Alp&#246;ge announced a proof of the (Generalized) <span class="fw-bold">Riemann</span> <span class="fw-bold">Hypothesis</span> produced by Anthropic&#39;s Claude AI system. The proof was presented as 17 million lines of Lean code. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-soft-question t-artificial-intelligence t-formal-proof">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/soft-question" class="s-tag post-tag flex--item mt0 js-tagname-soft-question" title="show questions tagged &#39;soft-question&#39;" aria-label="show questions tagged &#39;soft-question&#39;" rel="tag" aria-describedby="tag-soft-question-tooltip-container" data-tag-menu-origin="Unknown">soft-question</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/artificial-intelligence" class="s-tag post-tag flex--item mt0 js-tagname-artificial-intelligence" title="show questions tagged &#39;artificial-intelligence&#39;" aria-label="show questions tagged &#39;artificial-intelligence&#39;" rel="tag" aria-describedby="tag-artificial-intelligence-tooltip-container" data-tag-menu-origin="Unknown">artificial-intelligence</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/formal-proof" class="s-tag post-tag flex--item mt0 js-tagname-formal-proof" title="show questions tagged &#39;formal-proof&#39;" aria-label="show questions tagged &#39;formal-proof&#39;" rel="tag" aria-describedby="tag-formal-proof-tooltip-container" data-tag-menu-origin="Unknown">formal-proof</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link fc-black-400" title="This post is community owned as of Jan 1, 0001 at 0:00. Votes do not generate reputation, and it can be edited by users with 100 rep">Community wiki</div>
+            <div class="s-user-card--time community-wiki-link d-flex g4 sm:fd-column">
+                <a id="history-518033" href="/posts/518033/revisions" title="show revision history for this post">
+                    Sam Hopkins
+                </a>
+            </div>
+        
+        
+        
+    </div>
+
+        <time class="s-user-card--time"></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="answer-id-518162"
+            class="s-post-summary    js-post-summary"
+            data-post-id="518162"
+            data-post-type-id="2"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 10">
+            <span class="v-visible-sr">Score of 10</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                10
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Answer"><svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg></span>
+<a href="/questions/518068/where-to-begin-understanding-the-proof-of-the-riemann-hypothesis/518162?r=SearchResults#518162" class="answer-hyperlink " data-searchsession="/questions/518068/where-to-begin-understanding-the-proof-of-the-riemann-hypothesis/518162?r=SearchResults&s=8%7C30.6769#518162">Where to begin understanding the proof of the Riemann Hypothesis</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    It says: &quot;The purpose of this repository is to provide a human-readable proof of the <span class="fw-bold">Riemann</span> <span class="fw-bold">hypothesis</span>. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-nt&#xFB;number-theory t-big-list t-riemann-zeta-function t-riemann-hypothesis">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/nt.number-theory" class="s-tag post-tag flex--item mt0 js-tagname-ntûnumber-theory" title="show questions tagged &#39;nt.number-theory&#39;" aria-label="show questions tagged &#39;nt.number-theory&#39;" rel="tag" aria-describedby="tag-nt.number-theory-tooltip-container" data-tag-menu-origin="Unknown">nt.number-theory</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/big-list" class="s-tag post-tag flex--item mt0 js-tagname-big-list" title="show questions tagged &#39;big-list&#39;" aria-label="show questions tagged &#39;big-list&#39;" rel="tag" aria-describedby="tag-big-list-tooltip-container" data-tag-menu-origin="Unknown">big-list</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-zeta-function" class="s-tag post-tag flex--item mt0 js-tagname-riemann-zeta-function" title="show questions tagged &#39;riemann-zeta-function&#39;" aria-label="show questions tagged &#39;riemann-zeta-function&#39;" rel="tag" aria-describedby="tag-riemann-zeta-function-tooltip-container" data-tag-menu-origin="Unknown">riemann-zeta-function</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-hypothesis" class="s-tag post-tag flex--item mt0 js-tagname-riemann-hypothesis" title="show questions tagged &#39;riemann-hypothesis&#39;" aria-label="show questions tagged &#39;riemann-hypothesis&#39;" rel="tag" aria-describedby="tag-riemann-hypothesis-tooltip-container" data-tag-menu-origin="Unknown">riemann-hypothesis</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link fc-black-400" title="This post is community owned as of Jan 1, 0001 at 0:00. Votes do not generate reputation, and it can be edited by users with 100 rep">Community wiki</div>
+            <div class="s-user-card--time community-wiki-link d-flex g4 sm:fd-column">
+                <a id="history-518162" href="/posts/518162/revisions" title="show revision history for this post">
+                    Peter Luschny
+                </a>
+            </div>
+        
+        
+        
+    </div>
+
+        <time class="s-user-card--time"></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="answer-id-514123"
+            class="s-post-summary    js-post-summary"
+            data-post-id="514123"
+            data-post-type-id="2"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 47">
+            <span class="v-visible-sr">Score of 47</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                47
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Answer"><svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg></span>
+<a href="/questions/502120/examples-for-the-use-of-ai-and-especially-llms-in-major-mathematical-development/514123?r=SearchResults#514123" class="answer-hyperlink " data-searchsession="/questions/502120/examples-for-the-use-of-ai-and-especially-llms-in-major-mathematical-development/514123?r=SearchResults&s=9%7C17.0829#514123">Examples for the use of AI and especially LLMs in major mathematical developments</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    Anthropic announced a paper which shows that over 2/3rds of the zeros of the <span class="fw-bold">Riemann</span> zeta function lie on the critical line. The preprint is here. A human-compressed version is here. &hellip; In particular, in 1973, Montgomery introduced a number of new techniques in this area, though these techniques assumed the <span class="fw-bold">hypothesis</span> was true. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-big-list t-machine-learning t-experimental-mathematics t-artificial-intelligence">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/big-list" class="s-tag post-tag flex--item mt0 js-tagname-big-list" title="show questions tagged &#39;big-list&#39;" aria-label="show questions tagged &#39;big-list&#39;" rel="tag" aria-describedby="tag-big-list-tooltip-container" data-tag-menu-origin="Unknown">big-list</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/machine-learning" class="s-tag post-tag flex--item mt0 js-tagname-machine-learning" title="show questions tagged &#39;machine-learning&#39;" aria-label="show questions tagged &#39;machine-learning&#39;" rel="tag" aria-describedby="tag-machine-learning-tooltip-container" data-tag-menu-origin="Unknown">machine-learning</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/experimental-mathematics" class="s-tag post-tag flex--item mt0 js-tagname-experimental-mathematics" title="show questions tagged &#39;experimental-mathematics&#39;" aria-label="show questions tagged &#39;experimental-mathematics&#39;" rel="tag" aria-describedby="tag-experimental-mathematics-tooltip-container" data-tag-menu-origin="Unknown">experimental-mathematics</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/artificial-intelligence" class="s-tag post-tag flex--item mt0 js-tagname-artificial-intelligence" title="show questions tagged &#39;artificial-intelligence&#39;" aria-label="show questions tagged &#39;artificial-intelligence&#39;" rel="tag" aria-describedby="tag-artificial-intelligence-tooltip-container" data-tag-menu-origin="Unknown">artificial-intelligence</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link fc-black-400" title="This post is community owned as of Jan 1, 0001 at 0:00. Votes do not generate reputation, and it can be edited by users with 100 rep">Community wiki</div>
+            <div class="s-user-card--time community-wiki-link d-flex g4 sm:fd-column">
+                <a id="history-514123" href="/posts/514123/revisions" title="show revision history for this post">
+                    JoshuaZ
+                </a>
+            </div>
+        
+        
+        
+    </div>
+
+        <time class="s-user-card--time"></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="answer-id-17232"
+            class="s-post-summary    js-post-summary"
+            data-post-id="17232"
+            data-post-type-id="2"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 297">
+            <span class="v-visible-sr">Score of 297</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                297
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+            <div class="s-post-summary--stats-item has-answers has-accepted-answer">
+                <svg aria-hidden="true" class="svg-icon iconCheckmarkSm" width="14" height="14"  viewBox="0 0 14 14"><path  d="M13 3.41 11.59 2 5 8.59 2.41 6 1 7.41l4 4z"/></svg>
+                Accepted
+            </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Answer"><svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg></span>
+<a href="/questions/17209/consequences-of-the-riemann-hypothesis/17232?r=SearchResults#17232" class="answer-hyperlink " data-searchsession="/questions/17209/consequences-of-the-riemann-hypothesis/17232?r=SearchResults&s=10%7C12.2968#17232">Consequences of the Riemann hypothesis</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    Typically we will need to assume a <span class="fw-bold">Riemann</span> <span class="fw-bold">hypothesis</span> for infinitely many such functions to say anything. &hellip; Some people use the terminology &quot;GRH = Generalized <span class="fw-bold">Riemann</span> <span class="fw-bold">Hypothesis</span>&quot; to mean RH for all Dirichlet $L$-functions and &quot;ERH = Extended <span class="fw-bold">Riemann</span> <span class="fw-bold">Hypothesis</span>&quot; to mean RH for all Dedekind zeta-functions. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-nt&#xFB;number-theory t-analytic-number-theory t-big-list t-riemann-hypothesis">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/nt.number-theory" class="s-tag post-tag flex--item mt0 js-tagname-ntûnumber-theory" title="show questions tagged &#39;nt.number-theory&#39;" aria-label="show questions tagged &#39;nt.number-theory&#39;" rel="tag" aria-describedby="tag-nt.number-theory-tooltip-container" data-tag-menu-origin="Unknown">nt.number-theory</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/analytic-number-theory" class="s-tag post-tag flex--item mt0 js-tagname-analytic-number-theory" title="show questions tagged &#39;analytic-number-theory&#39;" aria-label="show questions tagged &#39;analytic-number-theory&#39;" rel="tag" aria-describedby="tag-analytic-number-theory-tooltip-container" data-tag-menu-origin="Unknown">analytic-number-theory</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/big-list" class="s-tag post-tag flex--item mt0 js-tagname-big-list" title="show questions tagged &#39;big-list&#39;" aria-label="show questions tagged &#39;big-list&#39;" rel="tag" aria-describedby="tag-big-list-tooltip-container" data-tag-menu-origin="Unknown">big-list</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-hypothesis" class="s-tag post-tag flex--item mt0 js-tagname-riemann-hypothesis" title="show questions tagged &#39;riemann-hypothesis&#39;" aria-label="show questions tagged &#39;riemann-hypothesis&#39;" rel="tag" aria-describedby="tag-riemann-hypothesis-tooltip-container" data-tag-menu-origin="Unknown">riemann-hypothesis</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link fc-black-400" title="This post is community owned as of Jan 1, 0001 at 0:00. Votes do not generate reputation, and it can be edited by users with 100 rep">Community wiki</div>
+            <div class="s-user-card--time community-wiki-link d-flex g4 sm:fd-column">
+                <a id="history-17232" href="/posts/17232/revisions" title="show revision history for this post">
+                    KConrad
+                </a>
+            </div>
+        
+        
+        
+    </div>
+
+        <time class="s-user-card--time"></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div id="answer-id-518113"
+            class="s-post-summary    js-post-summary"
+            data-post-id="518113"
+            data-post-type-id="2"
+            
+            >
+        <div class="s-post-summary--stats js-post-summary-stats">
+        <div class="s-post-summary--stats-item s-post-summary--stats-item__emphasized" title="Score of 35">
+            <span class="v-visible-sr">Score of 35</span>
+            <span 
+                class="s-post-summary--stats-item-number"
+                aria-hidden="true"
+                >
+                35
+            </span>
+            <span class="s-post-summary--stats-item-unit" aria-hidden="true">votes</span>
+        </div>
+
+
+
+        </div>
+        <div class="s-post-summary--content">
+
+
+                <h3 class="s-post-summary--content-title">
+
+                    
+                    <span title="Answer"><svg aria-hidden="true" class="svg-icon iconAnswer" width="18" height="18"  viewBox="0 0 18 18"><path  d="M14 15H3c-1.09 0-2-.91-2-2V4c0-1.1.9-2 2-2h12c1.09 0 2 .91 2 2v14zm-1.02-3L9.82 4H8.14l-3.06 8h1.68l.65-1.79h3.15l.69 1.79zm-2.93-3.12H7.9l1.06-2.92z"/></svg></span>
+<a href="/questions/518109/after-the-lean-verification-of-the-riemann-hypothesis-proof-what-residual-trust/518113?r=SearchResults#518113" class="answer-hyperlink " data-searchsession="/questions/518109/after-the-lean-verification-of-the-riemann-hypothesis-proof-what-residual-trust/518113?r=SearchResults&s=11%7C11.7390#518113">After the Lean verification of the Riemann Hypothesis proof, what residual trust assumptions...</a>        
+                </h3>
+                <div 
+                    class="s-post-summary--content-excerpt"
+                    >
+                    In the specific case of <span class="fw-bold">Riemann</span> hypotesis, the formulation of basic <span class="fw-bold">Riemann</span> <span class="fw-bold">hypothesis</span> was already provided by Mathlib. &hellip; 
+                </div>
+            <div class="s-post-summary--meta">
+                <div class="s-post-summary--meta-tags d-inline-block tags js-tags t-computer-science t-riemann-hypothesis t-formal-proof">
+
+<ul class='ml0 list-ls-none js-post-tag-list-wrapper d-inline'><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/computer-science" class="s-tag post-tag flex--item mt0 js-tagname-computer-science" title="show questions tagged &#39;computer-science&#39;" aria-label="show questions tagged &#39;computer-science&#39;" rel="tag" aria-describedby="tag-computer-science-tooltip-container" data-tag-menu-origin="Unknown">computer-science</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/riemann-hypothesis" class="s-tag post-tag flex--item mt0 js-tagname-riemann-hypothesis" title="show questions tagged &#39;riemann-hypothesis&#39;" aria-label="show questions tagged &#39;riemann-hypothesis&#39;" rel="tag" aria-describedby="tag-riemann-hypothesis-tooltip-container" data-tag-menu-origin="Unknown">riemann-hypothesis</a></li><li class='d-inline mr4 js-post-tag-list-item'><a href="/questions/tagged/formal-proof" class="s-tag post-tag flex--item mt0 js-tagname-formal-proof" title="show questions tagged &#39;formal-proof&#39;" aria-label="show questions tagged &#39;formal-proof&#39;" rel="tag" aria-describedby="tag-formal-proof-tooltip-container" data-tag-menu-origin="Unknown">formal-proof</a></li></ul>
+                </div>
+                
+
+
+<div class="s-user-card s-user-card__minimal" aria-live="polite">
+
+            <a href="/users/526209/miroslav-ol%c5%a1%c3%a1k" class="s-avatar s-avatar__16 s-user-card--avatar" data-user-id="526209" tabindex="-1" aria-hidden="true">        <div class="gravatar-wrapper-16">
+            <img src="https://www.gravatar.com/avatar/46e8f0e8b23e3b11231374b55571cbb1?s=32&amp;d=identicon&amp;r=PG&amp;f=y&amp;so-version=2" alt="Miroslav Olš&#225;k&#39;s user avatar" width="16" , height="16" class="s-avatar--image" />
+        </div>
+</a>
+
+    <div class="s-user-card--info">
+            <div class="s-user-card--link d-flex gs4" >
+                <a href="/users/526209/miroslav-ol%c5%a1%c3%a1k" class="flex--item" data-user-id="526209"><span itemprop="name">Miroslav Olš&#225;k</span></a>
+            </div>
+        
+                <ul class="s-user-card--awards" role="presentation">
+            <li class="s-user-card--rep" role="presentation">
+                <span aria-hidden="true"><span class="todo-no-class-here" title="reputation score " dir="ltr">461</span></span>
+                <span class="v-visible-sr">reputation score 461</span>
+            </li>
+
+        </ul>
+
+        
+    </div>
+
+        <time class="s-user-card--time">answered <span title='2026-11-23 01:13:49Z' class='relativetime'>Nov 23 at 1:13</span></time>
+</div>
+
+            </div>
+       
+        </div>
+        </div>
+                    </div>
+            </div>
+            <br class="clear-both">
+<div class="s-pagination site504 themed pager float-left">
+</div>
+
+</main>
+<div id="sidebar" role="complementary" aria-label="Sidebar">
+
+        <div class="js-sidebar-zone">
+            
+            
+        </div>
+</div>
+    <script>
+        $(".js-search-results").on("mousedown touchstart", "[data-searchsession]", function (ev) {
+            this.href = $(this).data("searchsession");
+        });
+    </script>
+<script type="application/json" data-role="module-args" data-module-name="entry-points/search/search-results.mod">{"previousEventId":"e9aa68cc-871a-40ac-b0e9-f1c628b52b33"}</script><script defer src="https://mathoverflow.net/Content/Js/search/search-results.en.js?v=7c1ed44b5087"></script>
+
+        </div>
+    </div>
+
+    
+
+        
+    <footer id="footer" class="site-footer js-footer" role="contentinfo">
+        <div class="site-footer--container">
+            <nav class="site-footer--nav" aria-label="Footer">
+                        <div class="site-footer--col">
+                            <h5 class="-title"><a href="https://stackoverflow.co/">Business</a></h5>
+                            <ul class="-list">
+                                <li><a href="https://stackoverflow.co/internal/?utm_medium=referral&amp;utm_source=stackoverflow-community&amp;utm_content=footer" class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 29 })">Stack Internal</a></li>
+                            </ul>
+                        </div>
+                    <div class="site-footer--col">
+                        <h5 class="-title"><a href="/">MathOverflow</a></h5>
+                        <ul class="-list js-primary-footer-links">
+                                <li><a href="/questions" class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 16})">Questions</a></li>
+                                    <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 2 })" href="/tour">Tour</a></li>
+                                <li><a href="/help" class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 3 })">Help</a></li>
+                                    <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 5 })" href="https://chat.stackexchange.com?tab=site&host=mathoverflow.net">Chat</a></li>
+                            <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 13 })" href="/contact">Contact</a></li>
+                                <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 14 })" href="https://meta.mathoverflow.net">Feedback</a></li>
+                        </ul>
+                    </div>
+                <div class="site-footer--col">
+                    <h5 class="-title"><a class="js-gps-track" data-gps-track="footer.click({ location: 26, link: 1 })" href="https://stackoverflow.co/">Company</a></h5>
+                    <ul class="-list">
+                            <li><a href="https://stackoverflow.com" class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 15})">Stack Overflow</a></li>
+                            <li><a href="https://stackoverflow.co/data-licensing/" class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 44 })">Stack Data Licensing</a></li>
+                            <li><a href="https://stackoverflow.co/advertising/" class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 21 })">Stack Ads</a></li>  
+                                <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 1 })" href="https://stackoverflow.co/">About</a></li>
+                        <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 27 })" href="https://stackoverflow.co/company/press/">Press</a></li>
+                        <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 7 })" href="https://stackoverflow.com/legal">Legal</a></li>
+                        <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 8 })" href="https://stackoverflow.com/legal/privacy-policy">Privacy Policy</a></li>
+                        <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 37 })" href="https://stackoverflow.com/legal/terms-of-service/public">Terms of Service</a></li>
+        <li id="consent-footer-link"><button type="button" data-controller="cookie-settings" data-action="click->cookie-settings#toggle" class="s-btn s-btn__link py4 js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 38 })" data-consent-popup-loader="footer">
+Cookie Settings        </button></li>
+                        <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link: 39 })" href="https://policies.stackoverflow.co/stack-overflow/cookie-policy">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer--col site-footer--categories-nav">
+                    <div>
+                        <h5 class="-title"><a href="https://stackexchange.com" data-gps-track="footer.click({ location: 26, link: 30 })">Stack Overflow&#x2019;s open communities</a></h5>
+                        <ul class="-list">
+                            <li>
+                                <a href="https://stackexchange.com/sites#technology" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    Technology
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://stackexchange.com/sites#culturerecreation" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    Culture &amp; recreation
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://stackexchange.com/sites#lifearts" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    Life &amp; arts
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://stackexchange.com/sites#science" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    Science
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://stackexchange.com/sites#professional" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    Professional
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://stackexchange.com/sites#business" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    Business
+                                </a>
+                            </li>
+
+                            <li class="mt16 md:mt0">
+                                <a href="https://api.stackexchange.com/" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    API
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="https://data.stackexchange.com/" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 24 })">
+                                    Data
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <div class="site-footer--copyright fs-fine md:mt24">
+                <ul class="-list -social md:mb8">
+                    <li><a class="js-gps-track -link" data-gps-track="footer.click({ location: 26, link:4 })" href="https://stackoverflow.blog?blb=1">Blog</a></li>
+                    <li><a href="https://www.facebook.com/officialstackoverflow/" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 31 })">Facebook</a></li>
+                    <li><a href="https://twitter.com/stackoverflow" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 32 })">Twitter</a></li>
+                    <li><a href="https://linkedin.com/company/stack-overflow" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 33 })">LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/thestackoverflow" class="-link js-gps-track" data-gps-track="footer.click({ location: 26, link: 36 })">Instagram</a></li>
+                </ul>
+
+                <p class="md:mb0">
+                    <span>Site design / logo © 2026 Stack Exchange Inc; </span>
+                    <span>user contributions licensed under </span>
+                    <a class="-link s-link td-underline" href="https://stackoverflow.com/help/licensing">CC BY-SA</a>
+                    <span>. </span>
+                    <span id="svnrev">rev&nbsp;2026.12.18.48576</span>
+                </p>
+            </div>
+        </div>
+
+    </footer>
+
+
+    
+
+
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'analytics_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied'
+        });
+    </script>
+            <!-- Google tag (gtag.js) -->
+            <script async src="https://www.googletagmanager.com/gtag/js?id=G-S812YQPLT2"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+            </script>
+        <script>
+            function initGa() {
+                var customGA4Dimensions = {};
+
+
+                customGA4Dimensions["requestid"] = "b521d3d7-b508-4a27-8a93-c60b7c16065c";
+
+                    customGA4Dimensions["routename"] = "Search/Search";
+
+
+
+
+
+                var ga4Settings = {
+                    tracker: gtag,
+                    trackingCodes: [
+                        'G-S812YQPLT2'
+                    ],
+                    consentsToPerformanceCookies: "denied",
+                    consentsToTargetingCookies: "denied",
+                    eventParameters: customGA4Dimensions,
+                    checkForAdBlock: true,
+                    sendTitles: true,
+                    trackClicks: false,
+                };
+
+                StackExchange.ga.init({ GA4: ga4Settings });
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initGa);
+            } else {
+                initGa();
+            }
+        </script>
+
+    
+
+
+
+
+    
+    </body>
+    </html>

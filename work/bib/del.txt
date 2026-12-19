@@ -1,0 +1,3460 @@
+                                                    The Landau function and the Riemann
+                                                                hypothesis
+arXiv:1907.07664v1 [math.NT] 17 Jul 2019
+
+
+
+
+                                                                 Marc Deléglise, Jean-Louis Nicolas∗
+                                                                                 July 18, 2019
+
+
+                                                                                     Abstract
+                                                      The Landau function 𝑔(𝑛) is the maximal order of an element of the sym-
+
+                                                  is ≤ 𝑛. The√main result of this article is that the property “ For all 𝑛 ≥ 1,
+                                                  metric group 𝔖𝑛 ; it is also the largest product of powers of primes whose sum
+
+                                                  log 𝑔(𝑛) < li−1 (𝑛) ” (where li−1 denotes the inverse function of the loga-
+                                                  rithmic integral) is equivalent to the Riemann hypothesis.
+
+                                           2010 Mathematics Subject Classiﬁcation: Primary 11A25; Secondary 11N37,
+                                           11N05, 11-04.
+                                           Keywords: distribution of primes, champion number, highly composite number,
+                                           Landau function, Riemann hypothesis.
+
+
+                                           1     Introduction
+                                           Let 𝑛 be a positive integer. In [13], Landau introduced the function 𝑔(𝑛) as the
+                                           maximal order of an element in the symmetric group 𝔖𝑛 ; he showed that
+
+                                                                                𝑔(𝑛) = max 𝑀                                       (1.1)
+                                                                                         𝓁(𝑀)≤𝑛
+
+
+                                           where 𝓁 is the additive function such that 𝓁(𝑝𝛼 ) = 𝑝𝛼 for 𝑝 prime and 𝛼 ≥ 1.
+                                                                                                        𝛼 𝛼       𝛼
+                                           In other words, if the standard factorization of 𝑀 is 𝑀 = 𝑞1 1 𝑞2 2 ⋯ 𝑞𝑗 𝑗 we have
+                                                     𝛼     𝛼          𝛼
+                                           𝓁(𝑀) = 𝑞1 1 + 𝑞2 2 + ⋯ + 𝑞𝑗 𝑗 and 𝓁(1) = 0. He also proved that
+                                                                                     √
+                                                                        log 𝑔(𝑛) ∼    𝑛 log 𝑛,     𝑛 → ∞.
+                                               ∗ Research partially supported by CNRS, Institut Camille Jordan, UMR 5208.
+
+
+
+
+                                                                                         1
+A function close to the Landau function is the function ℎ(𝑛) deﬁned for 𝑛 ≥ 2 as
+the greatest product of a family of primes 𝑞1 < 𝑞2 < ⋯ < 𝑞𝑗 the sum of which
+does not exceed 𝑛. If 𝜇 denotes the Möbius function, ℎ(𝑛) can also be deﬁned by
+
+                                  ℎ(𝑛) = max 𝑀.                                 (1.2)
+                                          𝓁(𝑀)≤𝑛
+                                          𝜇(𝑀)≠0
+
+
+The above equality implies ℎ(1) = 1. Note that
+
+                         𝓁(𝑔(𝑛)) ≤ 𝑛 and 𝓁(ℎ(𝑛)) ≤ 𝑛.                           (1.3)
+
+From (1.2) and (1.1), it follows that
+
+                              ℎ(𝑛) ≤ 𝑔(𝑛),     (𝑛 ≥ 1).                         (1.4)
+
+    Sequences (𝑔(𝑛))𝑛≥1 and (ℎ(𝑛))𝑛≥1 are sequences A000793 and A159685 in the
+OEIS (On-line Encyclopedia of Integer Sequences). One can ﬁnd results about
+𝑔(𝑛) in [15, 17, 7, 11, 20], see also [18] and [4, §10.10]. In the introductions of
+[7, 11], other references are given. The three papers [8, 9, 10] are devoted to ℎ(𝑛).
+A fast algorithm to compute 𝑔(𝑛) (resp. ℎ(𝑛)) is described in [11] (resp. [8, §8]).
+In [9, (4.13)], it is shown that
+
+            log ℎ(𝑛) ≤ log 𝑔(𝑛) ≤ log ℎ(𝑛) + 5.68 (𝑛 log 𝑛)1∕4 ,   𝑛 ≥ 1.       (1.5)
+
+Let li denote the logarithmic integral and li−1 its inverse function (cf. below §2.2).
+In [15, Theorem 1 (i)], it is proved that
+                              √             (√                     )
+                   log 𝑔(𝑛) = li−1 (𝑛) + 
+                                                           √
+                                                 𝑛 exp(−𝑎 log 𝑛)                 (1.6)
+
+holds for some positive
+                 √       𝑎. The asymptotic expansion of log 𝑔(𝑛) does coincide
+                      −1
+with the one of li (𝑛) (cf. [15, Corollaire, p. 225]) and also, from (1.5), with
+the one of log ℎ(𝑛) :
+
+    log ℎ(𝑛) ⎫
+               ⎪
+    log
+    √    𝑔(𝑛)  ⎬=
+      li (𝑛) ⎪
+        −1
+               ⎭
+                 (                                                       )
+      √              log log 𝑛 − 1 (log log 𝑛)2 − 6 log log 𝑛 + 9 + 𝑜(1)
+         𝑛 log 𝑛 1 +              −                                        (1.7)
+                        2 log 𝑛                   8 log2 𝑛
+    In [15, Théorème 1 (iv)], it is proved that under the Riemann hypothesis the
+inequality                                 √
+                                log 𝑔(𝑛) <     li−1 (𝑛)                         (1.8)
+
+                                          2
+holds for 𝑛 large enough. In August 2009, the second author received an e-mail
+
+“𝑛 ≥ 𝑛0 ” with a precise value of 𝑛0 . The aim of this paper is to anwer this question
+of Richard Brent asking whether it was possible to replace “𝑛 large enough” by
+
+positively. For 𝑛 ≥ 2, let us introduce the sequences
+              √                                         √
+                   −1                  1∕4                li−1 (𝑛) − log 𝑔(𝑛)
+   log 𝑔(𝑛) = li (𝑛) − 𝑎𝑛 (𝑛 log 𝑛)         i.e. 𝑎𝑛 =                         ,  (1.9)
+                                                             (𝑛 log 𝑛)1∕4
+              √                                         √
+                   −1                  1∕4                li−1 (𝑛) − log ℎ(𝑛)
+   log ℎ(𝑛) = li (𝑛) − 𝑏𝑛 (𝑛 log 𝑛)         i.e. 𝑏𝑛 =                         , (1.10)
+                                                             (𝑛 log 𝑛)1∕4
+and the constant
+                        ∑            1
+                   𝑐=                       = 0.046 117 644 421 509 …           (1.11)
+                            𝜌
+                                 |𝜌(𝜌 + 1)|
+
+where 𝜌 runs over the non trivial zeros of the Riemann 𝜁 function. The computation
+of the above numerical value is explained in [10, Section 2.4.2]. We prove
+Theorem 1.1. Under the Riemann hypothesis,
+                  √
+   (i) log 𝑔(𝑛) < li−1 (𝑛) for 𝑛 ≥ 1,
+                 √
+  (ii) 𝑎𝑛 ≥                               > 0 for 𝑛 ≥ 2,
+             2− 2          0.43 log log 𝑛
+                    −𝑐−
+                3               log 𝑛
+                 √
+ (iii) 𝑎𝑛 ≤                                for 𝑛 ≥ 19425,
+             2− 2          1.02 log log 𝑛
+                    +𝑐+
+                3               log 𝑛
+ (iv) 0.11104 < 𝑎𝑛 ≤ 𝑎2 = 0.9102 …       for 𝑛 ≥ 2,
+                     √                                     √
+                        − 𝑐 ≤ lim inf 𝑎𝑛 ≤ lim sup 𝑎𝑛 ≤
+                 2− 2                                   2− 2
+  (v) 0.149 … =                                              + 𝑐 = 0.241 …
+                    3                                     3
+ (vi) When 𝑛 → ∞,
+
+                                      log log 𝑛 + (1) )
+               √
+        (2 −                )(
+                                                         ≤ 𝑎𝑛
+                   2
+                       −𝑐        1+
+             3                             4 log 𝑛
+                                                                 log log 𝑛 + (1) )
+                                                       √
+                                                  (2 − 2      )(
+                                               ≤           +𝑐 1+                   .
+                                                      3               4 log 𝑛
+
+Remark 1.2. It does not seem easy to calculate inf 𝑛≥2 𝑎𝑛 , and to decide whether
+it is a minimum or not.
+
+                                               3
+Corollary 1.3. Each of the six points of Theorem 1.1 is equivalent to the Riemann
+hypothesis.
+
+Proof. If the Riemann hypothesis fails, it is proved in [15, Theorem 1 (ii)] that
+there exists 𝑏 > 1∕4 such that
+                                 √
+                       log 𝑔(𝑛) = li−1 (𝑛) + Ω± ((𝑛 log 𝑛)𝑏 )             (1.12)
+
+which contradicts (i), (ii), …, (vi) of Theorem 1.1.
+   In the paper [10], the following theorem is proved:
+
+Theorem 1.4. Under the Riemann hypothesis,
+                √
+  (i) log ℎ(𝑛) < li−1 (𝑛) for 𝑛 ≥ 1,
+
+ (ii) 𝑏17 = 0.49795 … ≤ 𝑏𝑛 ≤ 𝑏1137 = 1.04414 … for 𝑛 ≥ 2,
+
+ (iii) 𝑏𝑛 ≥                        for 𝑛 ≥ 18,
+              2     0.23 log log 𝑛
+                −𝑐−
+              3         log 𝑛
+
+ (iv) 𝑏𝑛 ≤                         for 𝑛 ≥ 4 422 212 326,
+              2     0.77 log log 𝑛
+                +𝑐+
+              3         log 𝑛
+  (v) 2∕3 − 𝑐 = 0.620 … ≤ lim inf 𝑏𝑛 ≤ lim sup 𝑏𝑛 ≤ 2∕3 + 𝑐 = 0.712 …
+
+ (vi) and, when 𝑛 → ∞,
+                   )(      log log 𝑛 + (1)
+        (                                     )
+                                                  ≤ 𝑏𝑛
+            2
+              −𝑐        1+
+            3                   4 log 𝑛
+                                                           )(   log log 𝑛 + (1)
+                                                   (                             )
+                                                  ≤
+                                                    2
+                                                      +𝑐     1+                    .
+                                                    3                4 log 𝑛
+
+    The main tools in the proof of Theorem 1.4 in [10] are the explicit formulas
+   ∑            ∑
+for 𝑝𝑚 ≤𝑥 𝑝 and 𝑝𝑚 ≤𝑥 log 𝑝.
+    We deduce Theorem 1.1 about 𝑔(𝑛) from Theorem 1.4 about ℎ(𝑛) by studying
+the diﬀerence log 𝑔(𝑛) − log ℎ(𝑛) in view of improving inequalities (1.5). More
+precisely, we prove
+
+Theorem 1.5. Without any hypothesis,
+
+
+
+
+                                          4
+  (i) For 𝑛 tending to inﬁnity,
+                       √               (
+              𝑔(𝑛)       2                    log log 𝑛 − 4 log 2 − 11∕3
+          log       =      (𝑛 log 𝑛)1∕4 1 +
+              ℎ(𝑛)      3                                4 log 𝑛
+                                 (            )                    2
+                                                                                 635 )
+                3
+               32
+                  (log log 𝑛)2 − 3 log
+                                     4
+                                       2   15
+                                         + 16   log log 𝑛 + (log22) + 29 12
+                                                                         log 2
+                                                                               + 288
+             −
+                                            (log 𝑛)2
+                                                                     (               )
+                                                                +
+                                                                       (log log 𝑛)3
+                                                                          (log 𝑛)3
+
+ (ii)
+                     √               (                    )
+                   ≤
+              𝑔(𝑛)    2          1∕4     log log 𝑛 + 2.43
+          log           (𝑛 log 𝑛)     1+
+              ℎ(𝑛)   3                        4 log 𝑛
+                                                    for 𝑛 ≥ 3 997 022 083 663,
+                  √               (                     )
+                ≥                                         for 𝑛 ≥ 4 230,
+           𝑔(𝑛)    2          1∕4      log log 𝑛 − 11.6
+ (iii) log           (𝑛 log 𝑛)      1+
+           ℎ(𝑛)   3                         4 log 𝑛
+
+ (iv) For 𝑛 ≥ 1 we have              ≥ 1 with equality for
+                               𝑔(𝑛)
+                               ℎ(𝑛)
+        𝑛 = 1, 2, 3, 5, 6, 8, 10, 11, 15, 17, 18, 28, 41, 58, 77.
+
+  (v) For 𝑛 ≥ 1, we have log              ≤ 0.62066 … (𝑛 log 𝑛)1∕4 with equality for
+                                     𝑔(𝑛)
+                                     ℎ(𝑛)
+        𝑛 = 2243.
+
+Remark 1.6. From the asymptotic   √expansion (i), it follows that, for 𝑛 very large,
+the inequality log(𝑔(𝑛)∕ℎ(𝑛)) > ( 2∕3)(𝑛 log 𝑛)1∕4 holds. But ﬁnding the largest
+𝑛 for which                                  √
+(log(𝑔(𝑛)∕ℎ(𝑛)))∕(𝑛 log 𝑛)1∕4 does not exceed 2∕3 = 0.471 … seems diﬃcult.
+
+Theorem 1.7. For 𝑛 ≥ 373 623 863,
+            (                               )
+                                              ≤ log ℎ(𝑛) ≤ log 𝑔(𝑛)
+   √             log log 𝑛 − 1 (log log 𝑛)2
+     𝑛 log 𝑛 1 +              −                                                     (1.13)
+                    2 log 𝑛       8 log2 𝑛
+and, for 𝑛 ≥ 4,
+                                                     (                     )
+                  log ℎ(𝑛) ≤ log 𝑔(𝑛) ≤
+                                           √               log log 𝑛 − 1
+                                               𝑛 log 𝑛 1 +                          (1.14)
+                                                              2 log 𝑛
+
+                                               5
+    The lower bound (1.13) of log ℎ(𝑛) improves on [9, Theorem    ( 4] where it was   )
+shown that, for 𝑛 ≥ 77 615 268, we have log ℎ(𝑛) ≥ 𝑛 log 𝑛 1 + log log
+                                                        √                      𝑛−1.16
+                                                                           2 log 𝑛
+                                                                                       .
+Inequality (1.14) improves on the result of [15, Corollaire, p. 225], where −1 was
+replaced by −0.975. From the common asymptotic expansion (1.7) of log ℎ(𝑛) and
+log 𝑔(𝑛), one can see that the constants 8 in (1.13) and −1 in (1.14) are optimal.
+
+1.1 Notation
+                ∑                                   ∑
+   − 𝜋𝑟 (𝑥) =       𝑝𝑟 . For 𝑟 = 0, 𝜋(𝑥) = 𝜋0 (𝑥) =     1 is the prime counting
+                𝑝≤𝑥
+                          ∑                         𝑝≤𝑥
+      function. 𝜋𝑟− (𝑥) =     𝑝𝑟 .
+                             𝑝<𝑥
+               ∑                                                  ∑
+   − 𝜃(𝑥) =          log 𝑝 is the Chebichev function. 𝜃 − (𝑥) =    𝑝<𝑥 log 𝑝.
+               𝑝≤𝑥
+
+   −  = {2, 3, 5, …} denotes the set of primes. 𝑝1 = 2, 𝑝2 = 3, … , 𝑝𝑗 is the 𝑗-th
+     prime. For 𝑝 ∈  and 𝑛 ∈ ℕ, 𝑣𝑝 (𝑛) denotes the largest exponent such that
+     𝑝𝑣𝑝 (𝑛) divides 𝑛.
+
+   − P+ (𝑛) denotes the largest prime factor of 𝑛.
+
+   − li(𝑥) denotes the logarithmic integral of 𝑥 (cf. below Section 2.2). The
+     inverse function is denoted by li−1 .
+
+   − If lim 𝑢𝑛 = +∞, 𝑣𝑛 = Ω± (𝑢𝑛 ) is equivalent to lim sup 𝑣𝑛 ∕𝑢𝑛 > 0 and
+         𝑛→∞                                                      𝑛→∞
+      lim inf 𝑣𝑛 ∕𝑢𝑛 < 0.
+        𝑛→∞
+
+   − We use the following constants:
+
+         – 𝑥1 takes three values (cf. (2.3)),
+         – 𝑥0 = 1010 +19 is the smallest prime exceeding 1010 , log(𝑥0 ) = 23.025 850 …,
+         – 𝜈0 = 2 220 832 950 051 364 840 = 2.22 … 1018 is deﬁned below in
+           (3.17),
+         – log 𝜈0 = 42.244414 … , log log 𝜈0 = 3.743472 …
+         – The numbers (𝜆𝑗 )𝑗≥2 described in Lemma 3.8 and (𝑥(0)
+                                                             𝑗 )2≤𝑗≤29 deﬁned
+           in (3.18).
+         – For convenience, we sometimes write 𝐿 for log 𝑛, 𝜆 for log log 𝑛, 𝐿0
+           for log 𝜈0 and 𝜆0 for log log 𝜈0 .
+
+
+
+                                            6
+    We often implicitly use the following result : for 𝑢 and 𝑣 positive and 𝑤 real,
+the function
+                  (log 𝑡 − 𝑤)𝑢
+             𝑡↦                      is decreasing for   𝑡 > exp(𝑤 + 𝑢∕𝑣).   (1.15)
+                        𝑡𝑣
+    Also, if 𝜖 and 𝜖0 are real numbers satisfying 0 ≤ 𝜖 ≤ 𝜖0 < 1 we shall use the
+following upper bound
+
+                                         ≤1+
+                              1       𝜖        𝜖
+                                 =1+                .                        (1.16)
+                             1−𝜖     1−𝜖     1 − 𝜖0
+
+   Let us write 𝜎0 = 0, 𝑁0 = 1, and, for 𝑗 ≥ 1,
+
+         𝑁𝑗 = 𝑝 1 𝑝 2 ⋯ 𝑝𝑗     and     𝜎𝑗 = 𝑝1 + 𝑝2 + ⋯ + 𝑝𝑗 = 𝓁(𝑁𝑗 ).       (1.17)
+
+For 𝑛 ≥ 0, let 𝑘 = 𝑘(𝑛) denote the integer 𝑘 ≥ 0 such that
+
+         𝜎𝑘 = 𝑝1 + 𝑝2 + ⋯ + 𝑝𝑘 ≤ 𝑛 < 𝑝1 + 𝑝2 + ⋯ + 𝑝𝑘+1 = 𝜎𝑘+1 .             (1.18)
+
+In [8, Proposition 3.1], for 𝑗 ≥ 1, it is proved that
+
+                                        ℎ(𝜎𝑗 ) = 𝑁𝑗 .                        (1.19)
+
+In the general case, one writes 𝑛 = 𝜎𝑘 +𝑚 with 0 < 𝑚 < 𝑝𝑘+1 and, from [8, Section
+8], we have
+                                 ℎ(𝑛) = 𝑁𝑘 𝐺(𝑝𝑘 , 𝑚)                       (1.20)
+where 𝐺(𝑝𝑘 , 𝑚) can be calculated by the algorithm described in [11, Section 9].
+
+1.2 Plan of the article
+   − In Section 2, we recall some eﬀective bounds for the Chebichev function
+                           ∑
+     𝜃(𝑥) and for 𝜋𝑟 (𝑥) = 𝑝≤𝑥 𝑝𝑟 . We give also some properties of the logarith-
+     mic integral li(𝑥) and its inverse li−1 .
+
+   − Section 3 is devoted to the deﬁnition and properties of 𝓁-superchampion
+     numbers. These numbers, deﬁned on the model of the superior highly com-
+     posite numbers introduced by Ramanujan in [22], are crucial for the study
+     of the Landau function. They allow the construction of an inﬁnite number
+     of integers 𝑛 for which 𝑔(𝑛) is easy to calculate. To reduce the running time
+     of computation, an argument of convexity is given in Section 3.3 and used
+     in Section 5.5 and in Lemma 8.1 in conjunction with the tools presented in
+     Section 4.
+
+                                             7
+    − In Section 4 we present some methods used to compute eﬃciently: how
+      to quickly enumerate the superchampion numbers, how to ﬁnd the largest
+      integer 𝑛 in a ﬁnite interval [𝑎, 𝑏] which does not satisfy a boolean property
+      𝑜𝑘(𝑛), by computing only a small number of values 𝑜𝑘(𝑛).
+    − In Section 5 we prove Theorem 1.7.
+
+
+      tion log 𝑔(𝑛) − log ℎ(𝑛) for which we give an eﬀective estimate for 𝑛 ≥ 𝜈0
+    − In Section 6, in preparation to the proof of Theorem 1.5, we study the func-
+
+      (deﬁned in (3.17)) and also an asymptotic estimate.
+    − In Section 7, we prove Theorem 1.5, ﬁrst for 𝑛 ≥ 𝜈0 , by using the results of
+      Section 6, and further, for 𝑛 < 𝜈0 , by explaining the required computation.
+    − In Section 8, we prove Theorem 1.1. For 𝑛 ≥ 𝜈0 , it follows from the reunion
+      of the proofs of Theorem 1.4 (given in [10]) and of Theorem 1.5. For 𝑛 < 𝜈0 ,
+      some more computation is needed.
+
+All computer calculations have been implemented in Maple and C++ . Maple pro-
+grams are slow but can be executed by anyone disposing of Maple. C++ programs
+are much faster. They use real double precision, except for the demonstration of
+the Lemma 8.1 where we used the GNU-MPFR Library to compute with real num-
+bers with a mantissa of 80 bits. The most expensive computations are the proof of
+theorem 1.5.(ii) and the proof of Lemma 8.1 which took respectively 40 hours and
+10 hours of CPU (with the C++ programs). The Maple programs can be loaded on
+[27].
+
+
+2     Useful results
+2.1 Effective estimates
+In [5], Büthe has proved
+                                       log 𝑝 < 𝑥 for 𝑥 ≤ 1019
+                                 ∑
+                        𝜃(𝑥) =                                                 (2.1)
+                                 𝑝≤𝑥
+
+while Platt and Trudgian in [21] have shown that
+                        𝜃(𝑥) < (1 + 7.5 ⋅ 10−7 ) 𝑥 for 𝑥 ≥ 2                   (2.2)
+so improving on results of Schoenfeld [26]. Without any hypothesis, we know that
+
+                                              for 𝑥 ≥ 𝑥1 = 𝑥1 (𝛼)
+                                        𝛼𝑥
+                      |𝜃(𝑥) − 𝑥] <                                             (2.3)
+                                       log3 𝑥
+
+                                            8
+with
+           ⎧ 1       and   𝑥1 =     89 967 803         (cf. [12, Theorem 4.2])
+           ⎪
+       𝛼 = ⎨ 0.5     and   𝑥1 =    767 135 587         (cf. [12, Theorem 4.2])
+           ⎪ 0.15    and   𝑥1 = 19 035 709 163         (cf. [3, Theorem 1.1]) .
+           ⎩
+                                       ∑
+Lemma 2.1. Let us denote 𝜃 − (𝑥) =       𝑝<𝑥 log 𝑝. Then
+
+
+           𝜃(𝑥) ≥ 𝜃 − (𝑥) ≥ 𝑥 − 0.0746
+                                          𝑥
+                                                              (𝑥 > 48757)         (2.4)
+                                        log 𝑥
+                             (               )
+                   𝜃(𝑥) ≤ 𝑥 1 +
+                                   0.000079
+                                                                   (𝑥 > 1)        (2.5)
+                                     log 𝑥
+                                  𝑥
+                   𝜋(𝑥) < 1.26                                    (𝑥 > 1).        (2.6)
+                                log 𝑥
+Proof.     − From [26, Corollary 2*, p. 359], for 𝑥 ≥ 70877, we have 𝜃(𝑥) >
+      𝐹 (𝑥) with 𝐹 (𝑡) = 𝑡(1 − 1∕(15 log 𝑡)). As 𝐹 (𝑡) is increasing for 𝑡 > 0, this
+      implies that if 𝑥 > 70877 then 𝜃 − (𝑥) ≥ 𝐹 (𝑥) holds. Indeed, if 𝑥 is not prime,
+      we have 𝜃 − (𝑥) = 𝜃(𝑥) while if 𝑥 > 70877 is prime then 𝑥 − 1 > 70877 holds
+      and we have 𝜃 − (𝑥) = 𝜃(𝑦) > 𝐹 (𝑦) for 𝑦 satisfying 𝑥 − 1 < 𝑦 < 𝑥. When 𝑦
+      tends to 𝑥, we get 𝜃 − (𝑥) ≥ 𝐹 (𝑥) and, as 1∕15 < 0.0746 holds, this proves
+      (2.4) for 𝑥 > 70877. Now, let us assume that 48757 < 𝑥 ≤ 70877 holds.
+      For all primes 𝑝 satisfying 48757 ≤ 𝑝 < 70877 and 𝑝+ the prime following
+      𝑝 we consider the function 𝑓 (𝑡) = 𝑡(1 − 0.0746∕ log 𝑡) for 𝑡 ∈ (𝑝, 𝑝+]. As 𝑓
+      is increasing, the maximum of 𝑓 is 𝑓 (𝑝+ ) and 𝜃 − (𝑡) is constant and equal to
+      𝜃(𝑝). So, to complete the proof of (2.4), we check that 𝜃(𝑝) ≥ 𝑓 (𝑝+ ) holds
+      for all these 𝑝’s.
+
+   − (2.5) follows from (2.1) for 𝑥 ≤ 1019 , while, for 𝑥 > 1019 , from (2.3), we
+     have
+                 (            )     (                        )
+       𝜃(𝑥) ≤ 𝑥 1 +             ≤𝑥 1+
+                        0.15                    0.15
+                       log3 𝑥            (log2 1019 )(log 𝑥)
+                                                        (                   )
+                                                               0.0000783 …
+                                                    =𝑥 1+                      .
+                                                                   log 𝑥
+
+   − (2.6) is stated in [24, (3.6)].
+
+
+Lemma 2.2. Let us set
+                                           ∑ log 𝑝
+                               𝑊 (𝑥) =                 .                          (2.7)
+                                           𝑝≤𝑥
+                                               1 − 1∕𝑝
+
+                                            9
+Then, for 𝑥 > 0,
+                              {
+                                                          if 𝑥 ≤ 7.32
+                   ≤𝜔=
+             𝑊 (𝑥)                𝑊 (7)∕7 = 1.045 176 …
+                                                                               (2.8)
+              𝑥                   1.000014                if 𝑥 > 7.32.
+
+Proof. First, we calculate 𝑊 (𝑝) for all primes 𝑝 < 106 . For 11 ≤ 𝑝 < 106 ,
+𝑊 (𝑝) < 𝑝 holds while, for 𝑝 ∈ {2, 3, 5, 7}, the maximum of 𝑊 (𝑝)∕𝑝 is attained
+for 𝑝 = 7. If 𝑝 and 𝑝+ are consecutive primes, 𝑊 (𝑥) is constant and 𝑊 (𝑥)∕𝑥 is
+decreasing on [𝑝, 𝑝+ ). As 𝑊 (7) = 7.316 … this proves (2.8) for 𝑥 ≤ 7.32 and
+𝑊 (𝑥) < 𝑥 for 7.32 < 𝑥 ≤ 106 .
+    Let us assume now that 𝑥 > 𝑦 = 106 holds. We have
+
+                                  ≤ 𝑊 (𝑦) +
+                     ∑     log 𝑝              𝑦 ∑
+  𝑊 (𝑥) = 𝑊 (𝑦) +                                       log 𝑝
+                    𝑦<𝑝≤𝑥
+                          1 − 1∕𝑝           𝑦 − 1 𝑦<𝑝≤𝑥
+                             𝑦          𝑦                         106
+             = 𝑊 (𝑦) −          𝜃(𝑦) +     𝜃(𝑥) = 12.240 465 … + 6     𝜃(𝑥)
+                            𝑦−1        𝑦−1                      10 − 1
+and, from (2.2),
+
+       𝑊 (𝑥) ≤ 12.241
+                         𝑥    106
+                           +        (1 + 7.5 × 10−7 )𝑥 < 1.00001399 … 𝑥,
+                        106 106 − 1
+which completes the proof of Lemma 2.2.
+Lemma 2.3. Let 𝐾 ≥ 0 and 𝛼 > 0 be two real numbers. Let us assume that there
+exists 𝑋0 > 1 such that, for 𝑥 ≥ 𝑋0 ,
+
+                                     ≤ 𝜃(𝑥) ≤ 𝑥 +
+                               𝛼𝑥                    𝛼𝑥
+                       𝑥−      𝐾+1
+                                                           .                   (2.9)
+                            log    𝑥              log𝐾+1 𝑥
+
+If 𝑎 is a positive real number satisfying 𝑎 < log𝐾+1 𝑋0 , for 𝑥 ≥ 𝑋0 , we have
+                          (            )
+                                         − 𝜋(𝑥) ≥ 𝑏
+                                 𝑎𝑥                      𝑥
+                        𝜋 𝑥+       𝐾                    𝐾+1
+                                                                              (2.10)
+                               log 𝑥                 log     𝑥
+with               (                    )(                        )
+                                𝑎              2𝛼       𝛼𝑎
+              𝑏=       1−                 𝑎−       −                  .
+                            log𝐾+1 𝑋0        log 𝑋0 log𝐾+1
+                                                           𝑋0
+
+Proof. Let us set 𝑦 = 𝑥(1 + 𝑎∕ log𝐾 𝑥). For 𝑥 ≥ 𝑋0 , we have
+                                 (            )      (            )
+           1 < 𝑋0 ≤ 𝑥 < 𝑦 = 𝑥 1 +               ≤𝑥 1+
+                                          𝑎                  𝑎
+                                       log𝐾 𝑥             log𝐾 𝑋0
+
+                                          10
+and
+                                              (              )
+                                 𝑎                      𝑎
+  0 < log 𝑥 < log 𝑦 < log 𝑥 +        = (log 𝑥) 1 +
+                              log𝐾 𝑥                log𝐾+1 𝑥
+                                 (               )
+                       ≤ (log 𝑥) 1 +
+                                           𝑎                log 𝑥
+                                          𝐾+1
+                                                   <                   . (2.11)
+                                      log     𝑋0      1 − 𝑎∕ log𝐾+1 𝑋0
+Further,
+
+                                    1≥
+                            ∑            ∑ log 𝑝               1
+            𝜋(𝑦) − 𝜋(𝑥) =                                =         (𝜃(𝑦) − 𝜃(𝑥))
+                            𝑥<𝑝≤𝑦        𝑥<𝑝≤𝑦
+                                                 log 𝑦       log 𝑦
+and, from (2.9),
+                        (                              )
+  𝜋(𝑦) − 𝜋(𝑥) ≥
+                  1                  𝛼𝑦          𝛼𝑥
+                        𝑦−𝑥−               −
+                log 𝑦            log𝐾+1 𝑦 log𝐾+1 𝑥
+                            (                                )
+                        1       𝑎𝑥          𝛼𝑦         𝛼𝑥
+                    =                 −            −
+                      log 𝑦 log𝐾 𝑥 log𝐾+1 𝑥 log𝐾+1 𝑥
+                                      (                      )
+                            𝑥                 2𝛼       𝛼𝑎
+                    =                   𝑎−        −
+                      (log 𝑦) log𝐾 𝑥        log 𝑥 log𝐾+1 𝑥
+                                                    [                     ]
+                                  ≥
+                                           𝑥               2𝛼      𝛼𝑎
+                                                      𝑎−       −            .
+                                     (log 𝑦) log𝐾 𝑥      log 𝑋0 log𝐾+1 𝑋0
+If the above bracket is ≤ 0 then 𝑏 is also ≤ 0 and (2.10) trivially holds. If the
+bracket is positive then (2.10) follows from (2.11), which ends the proof of Lemma
+2.3.
+Corollary 2.4. For 𝑥 ≥ 𝑥0 = 1010 + 19,
+                   𝜋(𝑥(1 + 0.045∕ log2 𝑥)) − 𝜋(𝑥) ≥ 0.012 𝑥.
+                                                         √
+                                                                                   (2.12)
+Proof. Since, for 𝑥 ≥ 𝑥0 , (2.3) implies (2.9) with 𝛼 = 1∕2, 𝐾 = 2 and 𝑋0 = 𝑥0 ,
+we may apply Lemma 2.3 that yields 𝜋(𝑥(1 + 0.045∕ log2 𝑥)) − 𝜋(𝑥) ≥ 𝑏 𝑥∕ log3 𝑥
+with 𝑏 = 0.001568 …
+    From (1.15), for 𝑥 ≥ 𝑥0 , 𝑥∕ log3 𝑥 is increasing and 𝑥0 ∕ log3 𝑥0 = 8.19 …,
+                             √                           √
+
+so that 𝜋(𝑥(1+0.045∕ log2 𝑥))−𝜋(𝑥) ≥ 𝑏 𝑥∕ log3 𝑥 ≥ 8.19 𝑏 𝑥 ≥ 0.012 𝑥.
+                                                            √           √
+
+
+2.2 The logarithmic integral
+For 𝑥 real > 1, we deﬁne li(𝑥) as (cf. [1, p. 228])
+                  𝑥             ( 1−𝜀          𝑥       )     𝑥
+
+                ⨍0 log 𝑡 𝜀→0 ∫0             ∫1+𝜀 log 𝑡     ∫2 log 𝑡
+                     𝑑𝑡                           𝑑𝑡           𝑑𝑡
+        li(𝑥) =         = lim+           +               =          + li(2).
+
+                                           11
+From the deﬁnition of li(𝑥), it follows that
+                  𝑑            1                        𝑑2                 1
+                     li(𝑥) =                 and             li(𝑥) = −          .
+                  𝑑𝑥         log 𝑥                      𝑑𝑥 2
+                                                                       𝑥 log2 𝑥
+For 𝑥 → ∞, the logarithmic integral has the asymptotic expansion
+                                             (            )
+                                         +
+                          ∑𝑁
+                              (𝑘 − 1)!𝑥             𝑥
+                  li(𝑥) =                                   .                                 (2.13)
+                          𝑘=1
+                               (log 𝑥)𝑘        (log 𝑥)𝑁+1
+The function 𝑡 ↦ li(𝑡) is an increasing bijection from (1, +∞) onto (−∞, +∞).
+We denote by li−1 (𝑦) its inverse function that is deﬁned for all 𝑦 ∈ ℝ. Note that
+li−1 (𝑦) > 1 always holds.
+     To compute numerical values of li(𝑥), we used the formula, due to Ramanujan
+(cf. [6, p. 126-131]),
+
+                                                                                    ⌊ 𝑛−1 ⌋
+                         √ ∑∞
+                                                                        (−1)𝑛−1 ∑  2
+                                                                                        1
+ li(𝑥) = 𝛾0 + log log 𝑥 + 𝑥   𝑎𝑛 (log 𝑥)𝑛                  with    𝑎𝑛 =       𝑛−1
+                                                                                             .
+                                     𝑛=1
+                                                                         𝑛! 2     𝑚=0
+                                                                                      2𝑚 + 1
+The computation of li−1 𝑦 is carried out by solving the equation li(𝑥) = 𝑦 by the
+Newton method.
+
+                                     ∑        𝑟
+2.3 Study of 𝜋𝑟 (𝑥) =                    𝑝≤𝑥 𝑝
+In the article [10], we have deduced from (2.3) the following proposition:
+Proposition 2.5. Let 𝛼, 𝑥1 = 𝑥1 (𝛼) be two real numbers such that 0 < 𝛼 ≤ 1,
+𝑥1 ≥ 89 967 803 and |𝜃(𝑥) − 𝑥| < 𝛼 𝑥∕ log3 𝑥 for 𝑥 ≥ 𝑥1 . Then, for 𝑟 ≥ 0.6 and
+𝑥 ≥ 𝑥1 ,
+
+  𝜋𝑟 (𝑥) ≤ 𝐶0 +
+                      𝑥𝑟+1           𝑥𝑟+1           2𝑥𝑟+1
+                               +               +
+                  (𝑟 + 1) log 𝑥 (𝑟 + 1)2 log2 𝑥 (𝑟 + 1)3 log3 𝑥
+                        (51𝛼𝑟4 + 176𝛼𝑟3 + 222𝛼𝑟2 + 120𝛼𝑟 + 23𝛼 + 168)𝑥𝑟+1
+                    +                                                                         (2.14)
+                                                  24(𝑟 + 1)4 log4 𝑥
+with
+                    𝑥𝑟1 𝜃(𝑥1 ) 3𝛼 𝑟4 + 8𝛼 𝑟3 + 6𝛼 𝑟2 + 24 − 𝛼
+  𝐶0 = 𝜋𝑟 (𝑥1 ) −                −                               li(𝑥𝑟+1
+                                                                      1
+                                                                         )
+                     log 𝑥1                   24
+                            (3𝛼 𝑟3 + 5𝛼 𝑟2 + 𝛼 𝑟 + 24 − 𝛼 )𝑥𝑟+1
+                                                             1
+                          +
+                                         24 log 𝑥1
+                          𝛼 (3𝑟 + 2𝑟 − 1)𝑥𝑟+1
+                               2
+                                            1
+                                                   𝛼 (3𝑟 − 1)𝑥𝑟+1
+                                                               1
+                                                                        𝛼 𝑥𝑟+1
+                                                                            1
+                        +             2
+                                                +          3
+                                                                    −            . (2.15)
+                               24 log 𝑥1             12 log 𝑥1         4 log4 𝑥1
+
+                                                   12
+     The unique positive root 𝑟0 (𝛼) of the equation 3𝑟4 + 8𝑟3 + 6𝑟2 − 24∕𝛼 − 1 =
+
+𝑟0 (0.15) = 2.1086 … For 0.06 ≤ 𝑟 ≤ 𝑟0 (𝛼) and 𝑥 ≥ 𝑥1 (𝛼), we have
+0 is decreasing on 𝛼 and satisﬁes 𝑟0 (1) = 1.1445 …, 𝑟0 (0.5) = 1.4377 … and
+
+
+
+  𝜋𝑟 (𝑥) ≥ 𝐶
+           ̂0 +       𝑥𝑟+1           𝑥𝑟+1           2𝑥𝑟+1
+                               +               +
+                  (𝑟 + 1) log 𝑥 (𝑟 + 1)2 log2 𝑥 (𝑟 + 1)3 log3 𝑥
+                                         (2𝛼 𝑟4 + 7𝛼 𝑟3 + 9𝛼 𝑟2 + 5𝛼 𝑟 + 𝛼 − 6)𝑥𝑟+1
+                                     −                                                (2.16)
+                                                      (𝑟 + 1)4 log4 𝑥
+while, if 𝑟 > 𝑟0 (𝛼) and 𝑥 ≥ 𝑥1 (𝛼), we have
+
+  𝜋𝑟 (𝑥) ≥ 𝐶
+           ̂0 +       𝑥𝑟+1           𝑥𝑟+1           2𝑥𝑟+1
+                               +               +
+                  (𝑟 + 1) log 𝑥 (𝑟 + 1)2 log2 𝑥 (𝑟 + 1)3 log3 𝑥
+                    (51𝛼 𝑟4 + 176𝛼 𝑟3 + 222𝛼 𝑟2 + 120𝛼 𝑟 + 23𝛼 − 168)𝑥𝑟+1
+              −                                                                   , (2.17)
+                                             24(𝑟 + 1)4 log4 𝑥
+with
+                    𝑥𝑟1 𝜃(𝑥1 ) 3𝛼 𝑟4 + 8𝛼 𝑟3 + 6𝛼 𝑟2 − 𝛼 − 24
+  ̂0 = 𝜋𝑟 (𝑥1 ) −
+  𝐶                              +                               li(𝑥𝑟+1 )
+                                                                     1
+                     log 𝑥1                   24
+                            (3𝛼 𝑟3 + 5𝛼 𝑟2 + 𝛼 𝑟 − 𝛼 − 24)𝑥𝑟+1
+                                                             1
+                          −
+                                         24 log 𝑥1
+                          𝛼 (3𝑟 + 2𝑟 − 1)𝑥𝑟+1
+                               2
+                                            1
+                                                   𝛼 (3𝑟 − 1)𝑥𝑟+1
+                                                               1
+                                                                        𝛼 𝑥𝑟+1
+                                                                            1
+                        −            2
+                                                −          3
+                                                                    +            . (2.18)
+                               24 log 𝑥1             12 log 𝑥1         4 log4 𝑥1
+Corollary 2.6. For 𝑥 ≥ 110 117 910, we have
+
+               𝜋1 (𝑥) ≤
+                                𝑥2      𝑥2       𝑥2     107 𝑥2
+                                    +        +        +                               (2.19)
+                             2 log 𝑥 4 log2 𝑥 4 log3 𝑥 160 log4 𝑥
+
+and, for 𝑥 ≥ 905 238 547,
+
+                  𝜋1 (𝑥) ≥
+                                𝑥2      𝑥2       𝑥2      3 𝑥2
+                                    +        +        +          .                    (2.20)
+                             2 log 𝑥 4 log2 𝑥 4 log3 𝑥 20 log4 𝑥
+
+Proof. It is Corollary 2.7 of [10], cf. also [2, Theorem 6.7 and Proposition 6.9].
+
+
+Corollary 2.7. For 𝑥 ≥ 60 173,
+
+               𝜋2 (𝑥) ≤
+                               𝑥3      𝑥3      2𝑥3      1181𝑥3
+                                   +        +         +                               (2.21)
+                            3 log 𝑥 9 log2 𝑥 27 log3 𝑥 648 log4 𝑥
+
+                                                 13
+and for 𝑥 ≥ 60 297,                               (              )
+                               𝜋2 (𝑥) ≤
+                                           𝑥3            0.385
+                                                      1+                               (2.22)
+                                        3 log 𝑥          log 𝑥
+while, for 𝑥 ≥ 1 091 239, we have
+
+                𝜋2 (𝑥) ≥
+                                𝑥3      𝑥3      2𝑥3      1069𝑥3
+                                    +        +         −           .                   (2.23)
+                             3 log 𝑥 9 log2 𝑥 27 log3 𝑥 648 log4 𝑥
+                                        ∑
+and for 𝑥 > 32 321, with 𝜋2− (𝑥) =             2
+                                          𝑝<𝑥 𝑝 ,
+                                                        (         )
+                         𝜋2 (𝑥) ≥ 𝜋2− (𝑥) ≥
+                                                 𝑥3         0.248
+                                                         1+         .                  (2.24)
+                                              3 log 𝑥       log 𝑥
+
+Proof. From (2.3), the hypothesis |𝜃(𝑥) − 𝑥| ≤ 𝛼𝑥∕ log3 𝑥 is satisﬁed with 𝛼 = 1
+and 𝑥1 = 89 967 803. By computation, we ﬁnd 𝜋2 (𝑥1 ) = 13 501 147 086 873 627
+946 348, 𝜃(𝑥1 ) = 89 953 175.416 013 726 … and 𝐶0 , deﬁned by (2.15) with
+𝑟 = 2 and 𝛼 = 1 is equal to −1.040 … × 1018 < 0 so that (2.21) follows from
+(2.14) for 𝑥 ≥ 𝑥1 . From (1.15), the right-hand side of (2.21) is increasing on 𝑥
+for 𝑥 ≥ 𝑒4∕3 = 3.79 … We check that (2.21) holds when 𝑥 runs over the primes
+𝑝 satisfying 60209 ≤ 𝑝 ≤ 𝑥1 but not for 𝑝 = 60169. For 𝑥 = 60172.903 …,
+the right-hand side of (2.21) is equal to 𝜋2 (60169), which completes the proof of
+(2.21).
+    Let us set 𝑥2 = 315 011. From (2.21), for 𝑥 ≥ 𝑥2 , we have
+                     (             (                                 ))
+  𝜋2 (𝑥) ≤
+              𝑥3            1          1     2      1181
+                       1+                +       +
+           3 log 𝑥        log 𝑥        3 9 log 𝑥2 216 log2 𝑥2
+                                                                             (              )
+                                                                 ≤
+                                                                      𝑥3            0.385
+                                                                                 1+
+                                                                   3 log 𝑥          log 𝑥
+
+which proves (2.22) for 𝑥 ≥ 𝑥2 . Further, we check that (2.22) holds when 𝑥 runs
+over the primes 𝑝 such that 60317 ≤ 𝑝 ≤ 𝑥2 but does not hold for 𝑝 = 60293. Solv-
+ing the equation 𝜋2 (60293) = 𝑡3 ∕(3 log 𝑡)(1+0.385∕ log 𝑡) yields 𝑡 = 60296.565 …
+which completes the proof of (2.22).
+               ̂0 deﬁned by (2.18) is equal to 8.022 … × 1018 > 0 which implies
+    Similarly, 𝐶
+(2.23) from (2.17) for 𝑥 ≥ 𝑥1 . Let us deﬁne 𝐹 (𝑡) = 3 log
+                                                        𝑡3
+                                                           𝑡
+                                                             +    𝑡3
+                                                                     2 +
+                                                               9 log 𝑡
+                                                                           2𝑡3
+                                                                               3 −
+                                                                         27 log 𝑡
+                                                                                    1069𝑡3
+                                                                                   648 log4 𝑡
+                                                                                              .
+                         2
+We have 𝐹 ′ (𝑡) = 648 𝑡log5 𝑡 (648 log4 𝑡 − 3351 log 𝑡 + 4276) which is positive for 𝑡 > 1
+and thus, 𝐹 (𝑡) is increasing for 𝑡 > 1. For all primes 𝑝 satisfying 1 091 239 ≤ 𝑝 ≤
+𝑥1 , we denote by 𝑝+ the prime following 𝑝 and we check that 𝜋2 (𝑝) ≥ 𝐹 (𝑝+ ), which
+proves (2.23).
+
+
+                                               14
+                           𝑡3                                             3
+     Let us set 𝑓 (𝑡) = 3 log 𝑡
+                                (1 + 0.248
+                                      log 𝑡
+                                            ), so that 𝐹 (𝑡) − 𝑓 (𝑡) = 81000𝑡 log4 𝑡 (2304 log2 𝑡
++ 6000 log 𝑡 − 133625). The largest root of the trinomial on log 𝑡 is 6.424 … so
+that 𝐹 (𝑡) > 𝑓 (𝑡) holds for 𝑡 ≥ 618 > exp(6.425), which, as (2.23) holds for
+𝑥 ≥ 1 091 239, proves (2.24) for 𝑥 ≥ 1 091 239.
+     After that, we check that 𝜋2 (𝑝) ≥ 𝑓 (𝑝+ ) for all pairs (𝑝, 𝑝+ ) of consecutive
+primes satisfying 32321 ≤ 𝑝 < 𝑝+ ≤ 1 091 239, which, for 𝑥 ≥ 32321, proves
+that 𝜋2 (𝑥) ≥ 𝑓 (𝑥) and (2.24) if 𝑥 is not prime. For 𝑥 prime and 𝑥 > 32321, we
+have 𝑥 − 1 > 32321 and we consider 𝑦 satisfying 𝑥 − 1 < 𝑦 < 𝑥. We have
+𝜋2− (𝑥) = 𝜋2 (𝑦) ≥ 𝑓 (𝑦), which proves (2.24) when 𝑦 tends to 𝑥.
+
+Corollary 2.8. We have
+
+                           𝜋3 (𝑥) ≤ 0.271              for 𝑥 ≥ 664,
+                                               𝑥4
+                                                                                         (2.25)
+                                             log 𝑥
+
+                           𝜋4 (𝑥) ≤ 0.237              for 𝑥 ≥ 200,
+                                               𝑥5
+                                                                                         (2.26)
+                                             log 𝑥
+
+                           𝜋5 (𝑥) ≤ 0.226               for 𝑥 ≥ 44
+                                               𝑥6
+                                                                                         (2.27)
+                                              log 𝑥
+                           (       ( )𝑟 ) 𝑟+1
+          𝜋𝑟 (𝑥) ≤                                    for 𝑥 > 1 and 𝑟 ≥ 5.
+                   log 3            2     𝑥
+                                1+                                                       (2.28)
+                     3              3    log 𝑥
+Proof. First, from (2.15), with 𝑟 ∈ {3, 4, 5}, 𝛼 = 1 and 𝑥1 = 89 967 803, we
+calculate
+
+ 𝐶0 (3) = −1.165 … 1026,           𝐶0 (4) = −1.171 … 1034,        𝐶0 (5) = −1.123 … 1042.
+
+As these three numbers are negative, from (2.14), for 𝑟 ∈ {3, 4, 5} and 𝑥 ≥ 𝑥1 , we
+have
+                         (
+  𝜋𝑟 (𝑥) ≤
+               𝑥𝑟+1                1               2
+                          1+               +
+           (𝑟 + 1) log 𝑥     (𝑟 + 1) log 𝑥1 (𝑟 + 1)2 log2 𝑥1
+                                                                                     )
+                                            51𝑟4 + 176𝑟3 + 222𝑟2 + 120𝑟 + 191
+                                        +                                                (2.29)
+                                                    24(𝑟 + 1)3 log3 𝑥1
+
+and
+
+   𝜋3 (𝑥) ≤ 0.254                 𝜋4 (𝑥) ≤ 0.203                    𝜋5 (𝑥) ≤ 0.169
+                       𝑥4                             𝑥5                                𝑥6
+                           ,                                and                             .
+                     log 𝑥                          log 𝑥                             log 𝑥
+
+If 𝑝 and 𝑝+ are two consecutive primes, for 𝑟 ≥ 3, it follows from (1.15) that the
+function 𝑡 ↦ 𝑟 𝑡𝑟+1 is decreasing on 𝑡 for 𝑝 ≤ 𝑡 < 𝑝+ . Therefore, to complete the
+              𝜋 (𝑡) log 𝑡
+
+
+
+                                               15
+                                             ≤ 0.271 holds for 673 ≤ 𝑝 ≤ 𝑥1 and we
+                                   𝜋 (𝑝) log 𝑝
+proof of (2.25), one checks that 3 𝑝4
+solve the equation 𝜋3(𝑡) log 𝑡 = 0.271 𝑡 on the interval [661, 673) whose root is
+                                           4
+
+663.35 … The proof of (2.26) and (2.27) are similar.
+    Since the mapping 𝑡 ↦ (log 𝑡)∕𝑡6 is decreasing for 𝑡 ≥ 2, the maximum of
+𝜋5 (𝑥)(log 𝑥)∕𝑥6 is attained on a prime 𝑝. In view of (2.27), calculating 𝜋5 (𝑝)(log 𝑝)∕𝑝6
+for 𝑝 = 5, 7, … , 43 shows that the maximum for 𝑥 ≥ 5 is attained for 𝑥 = 5 and
+is equal to 0.350 … < (log 3)∕3. Let 𝑟 be a number ≥ 5. By applying the trivial
+inequality
+                             𝜋𝑟 (𝑥) ≤ 𝑥𝑟−5 𝜋5 (𝑥), 𝑟 ≥ 5,
+we deduce that 𝜋𝑟 (𝑥) < (log 3) 𝑥𝑟+1 ∕(3 log 𝑥) for 𝑥 ≥( 5, and,
+                                                            ( ) by
+                                                                 ) calculating
+                                                                        𝑟
+                                                                    2       log 3
+𝜋𝑟 (2)(log 2)∕2𝑟+1 = (log 2)∕2 and 𝜋𝑟 (3)(log 3)∕3𝑟+1 =       1+    3         3
+                                                                                  , we ob-
+tain (2.28).
+
+
+3    𝓁-superchampion numbers
+3.1 Definition of 𝓁-superchampion numbers
+
+champion) if there exists 𝜌 > 0 such that, for all integer 𝑀 ≥ 1
+Definition 3.1. An integer 𝑁 is said 𝓁-superchampion (or more simply super-
+
+
+                        𝓁(𝑀) − 𝜌 log 𝑀 ≥ 𝓁(𝑁) − 𝜌 log 𝑁.                            (3.1)
+When this is the case, we say that 𝑁 is a 𝓁-superchampion associated to 𝜌.
+    Geometrically, if we represent log 𝑀 in abscissa and 𝓁(𝑀) in ordinate for all
+𝑀 ≥ 1, the vertices of the convex envelop of all these points represent the 𝓁-
+superchampion numbers (cf. [11, Fig. 1, p. 633]). If 𝑁 is an 𝓁-superchampion,
+the following property holds (cf. [11, Lemma 3]):
+                                   𝑁 = 𝑔(𝓁(𝑁)).                                     (3.2)
+    Similar numbers, the so-called superior highly composite numbers were ﬁrst
+introduced by S. Ramanujan (cf. [22]). The 𝓁-superchampion numbers were also
+used in [19, ?, 16, 15, 17, 20, 7]. Let us recall the properties we will need. For
+more details, cf. [11, Section 4].
+Lemma 3.2. Let 𝜌 satisfy 𝜌 ≥ 5∕ log 5 = 3.11 …. Then, depending on 𝜌, there
+
+𝑗 ≥ 2,
+exists an unique decreasing sequence (𝜉𝑗 )𝑗≥1 such that 𝜉1 > exp(1) and, for all
+
+                                   𝜉𝑗𝑗 − 𝜉𝑗𝑗−1     𝜉1
+                    𝜉𝑗 > 1 and                 =        = 𝜌.               (3.3)
+                                      log 𝜉𝑗     log 𝜉1
+We have also 𝜉 = 𝜉1 ≥ 5 and 𝜉2 ≥ 2.
+
+                                             16
+Definition 3.3. For each prime 𝑝 ∈ , let us deﬁne the sets
+                 {                                }
+            𝑝 =                               ,… ,  =         𝑝 .
+                      𝑝 𝑝2 − 𝑝       𝑝𝑖+1 − 𝑝𝑖              ⋃
+                         ,      ,…,                                                 (3.4)
+                    log 𝑝 log 𝑝        log 𝑝                𝑝∈
+
+Remark 3.4. Note that all the elements of 𝑝 are distinct at the exception, for
+                            and that, for 𝑝 ≠ 𝑞, 𝑝 ∩ 𝑞 = ∅ holds.
+            2       22 − 2
+𝑝 = 2, of        =
+    Furthermore if 𝜌 ∈ 𝑝 , there is an unique 𝑗̂ = 𝑗̂(𝜌) ≥ 1 such that 𝜉𝑗̂ is an
+          log 2      log 2
+
+integer; this integer is 𝑝 and 𝑗̂ is given by
+                        {
+                           1 if 𝜌 = 𝑝∕ log 𝑝
+                           𝑗 if 𝜌 = (𝑝𝑗 − 𝑝𝑗−1 )∕ log 𝑝 (𝑗 ≥ 2).
+                   𝑗̂ =                                                     (3.5)
+
+Proposition 3.5. Le 𝜌 > 5∕ log 5, 𝜉𝑗 = 𝜉𝑗 (𝜌) deﬁned by (3.3) and 𝑁𝜌 , 𝑁𝜌+ deﬁned
+by                         ∏(∏ ) ∏( ∏                      )
+                     𝑁𝜌 =            𝑝 =                𝑝𝑗                   (3.6)
+                               𝑗≥1     𝑝<𝜉𝑗        𝑗≥1   𝜉𝑗+1 ≤𝑝<𝜉𝑗
+
+and                            ∏(∏ ) ∏( ∏    )
+                       𝑁𝜌+ =      𝑝 =     𝑝𝑗                                        (3.7)
+                               𝑗≥1     𝑝≤𝜉𝑗        𝑗≥1   𝜉𝑗+1 <𝑝≤𝜉𝑗
+
+Then,
+   1. If 𝜌 ∉ , 𝑁𝜌 = 𝑁𝜌+ is the unique superchampion associated to 𝜌.
+   2. If 𝜌 ∈ 𝑝 , 𝑁𝜌 and 𝑁𝜌+ are two consecutive superchampions, they are the
+      only superchampions associated to 𝜌, and
+
+                                      𝑁𝜌+ = 𝑝𝑁𝜌 = 𝜉𝑗̂(𝜌)𝑁𝜌 .                        (3.8)
+
+   From (3.3) we deduce that the upper bound for 𝑗 in (3.6) and (3.7) is ⌊𝐽 ⌋ with
+𝐽 deﬁned by
+   2𝐽 − 2𝐽 −1       𝜉                         log 𝜉 + log(2 log 2) − log log 𝜉 log 𝜉
+              =𝜌=              i.e.    𝐽=                                     <       ,
+     log 2        log 𝜉                                    log 2                log 2
+                                                                                    (3.9)
+as 𝜉 ≥ 5 is assumed.
+Definition 3.6. Let us suppose 𝑛 ≥ 7. Depending on 𝑛, we deﬁne 𝜌, 𝑁 ′ , 𝑁 ′′ , 𝑛′ ,
+𝑛′′ , 𝜉, and (𝜉𝑗 )𝑗≥1 .
+   1. 𝜌 is the unique element of  such that
+
+                                      𝓁(𝑁𝜌 ) ≤ 𝑛 < 𝓁(𝑁𝜌+ ).                       (3.10)
+
+                                              17
+   2. 𝑁 ′ , 𝑁 ′′, 𝑛′ , 𝑛′′ are deﬁned by
+
+               𝑁 ′ = 𝑁𝜌 ,    𝑁 ′′ = 𝑁𝜌+    𝑛′ = 𝓁(𝑁 ′ ), and 𝑛′′ = 𝓁(𝑁 ′′ ).      (3.11)
+
+   3. For 𝑗 ≥ 1, 𝜉𝑗 is deﬁned by (3.3) and 𝜉 is deﬁned by 𝜉 = 𝜉1 i.e. log 𝜉∕𝜉 = 𝜌.
+
+Proposition 3.7. Let us suppose 𝑛 ≥ 7, 𝜌, 𝑁 ′ , 𝑁 ′′ , 𝑛′ , 𝑛′′ and 𝜉 deﬁned by Deﬁniton
+3.6. Then
+
+         𝑛′ ≤ 𝑛 < 𝑛′′   and 𝑁 ′ = 𝑔(𝑛′ ) ≤ 𝑔(𝑛) < 𝑁 ′′ = 𝑔(𝑛′′ ) = 𝑝𝑁 ′ .         (3.12)
+
+                        𝓁(𝑁 ′ ) − 𝜌 log 𝑁 ′ = 𝓁(𝑁 ′′ ) − 𝜌 log 𝑁 ′′ .             (3.13)
+                                       𝑁 ′′ ≤ 𝜉𝑁 ′ .                              (3.14)
+                                  𝓁(𝑁 ′′ ) − 𝓁(𝑁 ′ ) ≤ 𝜉.                         (3.15)
+
+Proof.       − (3.12) results of (3.10), (3.11) and (3.8).
+
+   − By applying (3.1) ﬁrst to 𝑀 = 𝑁 ′ , 𝑁 = 𝑁 ′′ and further to 𝑀 = 𝑁 ′′ ,
+     𝑁 = 𝑁 ′ we get (3.13).
+
+   − Equality (3.8) gives 𝑁 ′′ = 𝜉𝑗̂(𝜌) 𝑁 ′ ; with the decreasingness of (𝜉𝑗 ) and the
+     deﬁniton 𝜉 = 𝜉1 we get (3.14).
+
+   − By using (3.13) and (3.14) we have 𝓁(𝑁 ′′ ) − 𝓁(𝑁 ′ ) = 𝜌 log(𝑁ε∕𝑁 ′ )) ≤
+     𝜌 log 𝜉 = 𝜉.
+
+
+    In the array of Fig. (1), for a small 𝑛, one can read the value of 𝑁 ′ , 𝑁 ′′ , 𝜌 and
+𝜉 as given in Deﬁnition 3.6. For instance, for 𝑛 = 45, we have 𝑁 ′ = 60 060,
+𝑁 ′′ = 180 180, 𝜌 = 6∕ log 3 and 𝜉 = 14.667 … We also can see the values of the
+parameter associated to a superchampion number 𝑁. For instance, 𝑁 = 360 360
+is associated to all values of 𝜌 satisfying 4∕ log 2 ≤ 𝜌 ≤ 17∕ log 17.
+    As another example, let us consider 𝑥0 = 1010 + 19, the smallest prime ex-
+ceeding 1010 , and the two 𝓁-superchampion numbers 𝑁0′ and 𝑁0′′ associated to
+𝜌 = 𝑥0 ∕ log 𝑥0 ∈ 𝑥0 . We have
+
+  𝑁0′ = 229 318 512 710 118 138 177 197 236 … 316375 … 715734 … 21142233 … 14593
+             14712 … 69557269593 … 9 999 999 967             and 𝑁0′′ = 𝑥0 𝑁0′ , (3.16)
+
+ 𝜈0 = 𝓁(𝑁0′ ) = 2 220 832 950 051 364 840 = 2.22 … 1018,                𝐽 = 29.165 …
+                                                                                 (3.17)
+
+
+                                             18
+    𝑛                   𝑁                                 𝓁(𝑁)             𝜌              𝜉
+                    12 = 22 ⋅ 3                             7
+  7..11                                                             5∕ log 5 = 3.11       5
+                               2
+                  60 = 2 ⋅ 3 ⋅ 5                             12
+  12..18                                                            7∕ log 7 = 3.60       7
+                           2
+                420 = 2 ⋅ 3 ⋅ 5 ⋅ 7                          19
+  19..29                                                           11∕ log 11 = 4.59      11
+                       2
+             4 620 = 2 ⋅ 3 ⋅ 5 ⋅ 7 ⋅ 11                      30
+  30..42                                                           13∕ log 13 = 5.07      13
+               60 060 = 22 ⋅ 3 … 13                          43
+  43..48                                                          (9 − 3)∕ log 3 = 5.46 14.66
+            180 180 = 22 ⋅ 32 ⋅ 5 … 13                       49
+  49..52                                                          (8 − 4)∕ log 2 = 5.77   16
+                           3           2
+            360 360 = 2 ⋅ 3 ⋅ 5 … 13                         53
+  53..69                                                           17∕ log 17 = 6.00      17
+                               3       2
+            6 126 120 = 2 ⋅ 3 ⋅ 5 … 17                       70
+  70..88                                                           19∕ log 19 = 6.45      19
+                                   3       2
+           116 396 280 = 2 ⋅ 3 ⋅ 5 … 19                      89
+
+                   Figure 1: The ﬁrst superchampion numbers
+
+and, for 2 ≤ 𝑗 ≤ 29, 𝜉𝑗 = 𝑥(0)
+                           𝑗 with
+
+  𝑥(0)
+   2
+       = 69588.8 … , 𝑥(0)
+                      3
+                          = 1468.8 … , 𝑥(0)
+                                        4
+                                            = 220.2 … , 𝑥(0)
+                                                         5
+                                                             = 71.5 …
+                                                                       and 𝑥(0)
+                                                                            29
+                                                                                = 2.0 … (3.18)
+A complete table of values of 𝑥(0) 𝑗 is given in [27].
+   Let 𝑛 be an integer, and 𝜉 = 𝜉(𝑛) (Deﬁnition 3.6). Let us suppose 𝑛 ≥ 𝜈0 =
+𝓁(𝑁0′ ); then, by (3.10), 𝜌 ≥ 𝜌0 , ie 𝜉∕ log 𝜉 ≥ 𝑥0 ∕ log 𝑥0 . So that
+                                                  𝜉 ≥ 𝑥0 .                                (3.19)
+
+3.2 Estimates of 𝜉𝑗 defined by (3.3)
+Lemma 3.8. (i) For 𝜉 ≥ 5 and 𝑗 ≥ 2, we have
+                                                 𝜉𝑗 ≤ 𝜉 1∕𝑗 .                             (3.20)
+(ii) For 2 ≤ 𝑗 ≤ 8 and 𝜉 ≥ 𝜆𝑗 , we have
+                                                    ( )1∕𝑗
+                                               𝜉𝑗 ≤
+                                                     𝜉
+                                                           ,                              (3.21)
+                                                     𝑗
+
+                                                     19
+with 𝜆2 = 80, 𝜆3 = 586, 𝜆4 = 6381, 𝜆5 = 89017, 𝜆6 = 1 499 750, 𝜆7 = 29 511 244,
+
+    (iii) For 𝜉 ≥ 5 and 𝑗 such that 𝜉𝑗 ≥ 𝑥(0)
+                                            𝑗 ≥ 2 (where 𝑥𝑗 is deﬁned in (3.18)),
+𝜆8 = 663 184 075.
+                                                          (0)
+
+we have                    (                )1∕𝑗 ( )1∕𝑗
+                      𝜉𝑗 ≤                      ≤
+                                   𝜉                2𝜉
+                                                            .              (3.22)
+                             𝑗(1 − 1∕𝑥 )(0)          𝑗
+                                                𝑗
+
+                                   𝑗   𝑗−1
+Proof. (i) As the function 𝑡 ↦ 𝑡 log
+                                 −𝑡
+                                     𝑡
+                                       is increasing, it suﬃces to show that
+
+
+                                                             ≥
+                       (𝜉 1∕𝑗 )𝑗 − (𝜉 1∕𝑗 )𝑗−1 𝜉 − 𝜉 (𝑗−1)∕𝑗     𝜉
+                                              =
+                             log(𝜉 1∕𝑗 )        (1∕𝑗) log 𝜉    log 𝜉
+which is equivalent to
+                                           (             )𝑗
+                                   𝜉≥
+                                                   1
+                                               1+             .                 (3.23)
+                                                  𝑗−1
+But the sequence (1+1∕(𝑗 −1))𝑗 decreases from 4 to exp(1) when 𝑗 increases from
+2 to ∞, and 𝜉 ≥ 5 is assumed, which implies (3.23) and (3.20).
+    (ii) Here, we have to prove
+
+                                                  ≥
+                               𝜉∕𝑗 − (𝜉∕𝑗)(𝑗−1)∕𝑗     𝜉
+                                (1∕𝑗) log(𝜉∕𝑗)      log 𝜉
+which is equivalent to
+                                              ≥
+                                        𝜉 1∕𝑗   𝑗 1∕𝑗
+                                                      .                         (3.24)
+                                       log 𝜉 log 𝑗
+For 2 ≤ 𝑗 ≤ 8, we have 𝜆𝑗 > 𝑒𝑗 and, from (1.15), the function 𝜉 ↦ 𝜉 1∕𝑗 ∕ log 𝜉 is
+increasing for 𝜉 ≥ 𝜆𝑗 and its value for 𝜉 = 𝜆𝑗 exceeds 𝑗 1∕𝑗 ∕ log 𝑗 so that inequality
+(3.24) is satisﬁed.
+    (iii) Let us suppose that 𝜉 ≥ 5 and 𝜉𝑗 ≥ 𝑥(0)
+                                               𝑗 ≥ 2 hold. From (3.3) and (3.20),
+we have
+
+                                       ≤               ≤             ≤
+                        𝜉 log 𝜉𝑗                𝜉             𝜉        2𝜉
+            𝜉𝑗𝑗 =
+                    log 𝜉(1 − 1∕𝜉𝑗 )       𝑗(1 − 1∕𝜉𝑗 ) 𝑗(1 − 1∕𝑥 )
+                                                                 (0)    𝑗
+                                                                   𝑗
+
+which proves (3.22).
+
+Corollary 3.9. For 𝑛 ≥ 7, 𝜌 = 𝜌(𝑛), 𝜉=𝜉(𝑛) deﬁned in Deﬁnition 3.6, the powers
+𝑝𝑗 of primes dividing 𝑁 ′ = 𝑁𝜌 or 𝑁 ′′ = 𝑁𝜌+ in (3.6) or (3.7) do not exceed 𝜉.
+
+Proof. This follows from (3.20), (3.6) and (3.7).
+
+
+                                                    20
+3.3 Convexity
+In this paragraph we prove Lemma 3.13 which is used to speed-up the computa-
+tions done in Section 5.5 to prove Inequality (1.14) of Theorem 1.7, and and in
+Section 8.4 to prove Theorem 1.1 (iv).
+                                √
+Lemma 3.10. The function 𝑡 ↦ li−1 (𝑡) is concave for 𝑡 > li(𝑒2 ) = 4.954
+                                                                      √ ….
+    Let 𝑎 ≤ 1 be a real number. Then, for 𝑡 ≥ 31, the function 𝑡 ↦ li−1 (𝑡) −
+𝑎(𝑡(log 𝑡))1∕4 is concave.
+Proof. The proof is a good exercise of calculus: cf. [10, Lemma 2.5].
+Lemma 3.11. Let 𝑢 be a real number, 0 ≤ 𝑢 ≤ 𝑒. The function Φ𝑢 deﬁned by
+                             (                                  )
+                    √             log log 𝑡 − 1    (log log 𝑡)2
+            Φ𝑢 (𝑡) = 𝑡 log 𝑡 1 +                −𝑢                     (3.25)
+                                      2 log 𝑡         log2 𝑡
+is increasing and concave for 𝑡 ≥ 𝑒𝑒 = 15.15 …
+Proof. Let us write 𝐿 for log 𝑡 and 𝜆 for log log 𝑡. One calculates (cf. [27])
+  𝑑 Φ𝑢      1   (                                                       )
+       =    √     2𝐿(𝐿2 − 𝑢𝜆2 ) + 𝐿(𝐿 − 𝜆 + 3) + 𝜆(𝐿2 − 2𝑢) + 6𝑢𝜆(𝜆 − 1)
+   𝑑𝑡    4𝐿2 𝑡𝐿
+
+
+  𝑑 2 Φ𝑢      −1
+         =             (𝐿2 (𝐿2 −2𝑢𝜆2 )+𝐿3 (𝜆−1)+𝐿(2𝐿−3𝜆)+(𝐿4 +11𝐿−22𝑢𝜆)
+   𝑑𝑡2     8𝐿2 (𝑡𝐿)3∕2
+                                                    + 2𝑢(15𝜆2 − 21𝜆 + 8)).
+
+For 𝑡 ≥ 𝑒𝑒 , we have 𝐿 ≥ 𝑒, 𝜆 ≥ 1, 𝐿 = 𝑒𝜆 > 𝑒𝜆 ≥ 𝑢𝜆, so that Φ′𝑢 is positive.
+    In Φ′′𝑢 , 𝐿4 +11𝐿 ≥ (𝑒3 +11)𝐿 ≥ (𝑒3 +11)𝑢𝜆 > 22𝑢𝜆, the trinomial 15𝜆2 −21𝜆+8
+is always positive and the three ﬁrst terms of the parenthesis are also positive, so
+that Φ′′𝑢 is negative.
+Lemma 3.12. Let 𝑛′ = 𝓁(𝑁 ′ ), 𝑛′′ = 𝓁(𝑁 ′′ ) where 𝑁 ′ and 𝑁 ′′ are two consec-
+
+concave function on [𝑛′ , 𝑛′′] such that log 𝑁 ′ ≤ Φ(𝑛′ ) and log 𝑁 ′′ ≤ Φ(𝑛′′ ). Then,
+utive 𝓁-superchampion numbers associated to the same parameter 𝜌. Let Φ be a
+
+
+                        For 𝑛 ∈ [𝑛′ , 𝑛′′],        log 𝑔(𝑛) ≤ Φ(𝑛).
+
+Proof. From (3.2), it follows that 𝑁 ′ = 𝑔(𝑛′ ) and 𝑁 ′′ = 𝑔(𝑛′′ ). Let us set 𝑁 = 𝑔(𝑛)
+so that, from (1.3), we have 𝑛 ≥ 𝓁(𝑁). From the deﬁnition (3.1) of superchampion
+numbers and (3.13), we have
+
+     𝑛 − 𝜌 log 𝑁 ≥ 𝓁(𝑁) − 𝜌 log 𝑁 ≥ 𝑛′ − 𝜌 log 𝑁 ′ = 𝑛′′ − 𝜌 log 𝑁 ′′ .          (3.26)
+
+                                              21
+Now, we may write
+               𝑛 = 𝛼𝑛′ + 𝛽𝑛′′     with     0≤𝛼≤1           and 𝛽 = 1 − 𝛼          (3.27)
+and (3.26) implies
+
+  log 𝑁 ≤ (𝑛 − (𝑛′ − 𝜌 log 𝑁 ′ ))
+         1
+         𝜌
+             1
+           = (𝛼𝑛′ + 𝛽𝑛′′ − 𝛼(𝑛′ − 𝜌 log 𝑁 ′ ) − 𝛽(𝑛′′ − 𝜌 log 𝑛′′ ))
+             𝜌
+                                               = 𝛼 log 𝑁 ′ + 𝛽 log 𝑁 ′′ . (3.28)
+From the concavity of Φ, log 𝑁 ′ ≤ Φ(𝑛′ ) and log 𝑁 ′′ ≤ Φ(𝑛′′ ), (3.28) and (3.27)
+imply
+         log 𝑔(𝑛) = log 𝑁 ≤ 𝛼 Φ(𝑛′ ) + 𝛽 Φ(𝑛′′ ) ≤ Φ(𝛼𝑛′ + 𝛽𝑛′′ ) = Φ(𝑛),
+which completes the proof of Lemma 3.12.
+    For 𝑛 ≥ 2, let us deﬁne 𝑧𝑛 by
+                             (                                    )
+                    √             log log 𝑛 − 1      (log log 𝑛)2
+         log 𝑔(𝑛) = 𝑛 log 𝑛 1 +                 − 𝑧𝑛                .             (3.29)
+                                     2 log 𝑛            log2 𝑛
+Lemma 3.13. Let 𝑁 ′ and 𝑁 ′′ be two consecutive 𝓁-superchampion numbers and
+𝓁(𝑁 ′ ) ≤ 𝑛 ≤ 𝓁(𝑁 ′′).
+   (i) If 𝑛′ ≥ 43 and if 𝑎𝑛′ and 𝑎𝑛′′ (deﬁned by (1.9)) both belong to [0, 1] then
+                                  𝑎𝑛 ≥ min(𝑎𝑛′ , 𝑎𝑛′′ ).
+    (ii) If 𝑛′ ≥ 19 and if 𝑧𝑛′ and 𝑧𝑛′′ (deﬁned by (3.29)) both belong to [0, 𝑒] then
+                                  𝑧𝑛 ≥ min(𝑧𝑛′ , 𝑧𝑛′′ ).
+Proof. From (3.2), it follows that 𝑁 ′ = 𝑔(𝑛′ ) and 𝑁 ′′ = 𝑔(𝑛′′ ). Let us set 𝑁 = 𝑔(𝑛)
+and                         √
+                     Φ(𝑡) =     li−1 (𝑡) − min(𝑎𝑛′ , 𝑎𝑛′′ )(𝑡 log 𝑡)1∕4 .
+From Lemma 3.10, Φ is concave on [𝑛′ , 𝑛′′]. Moreover, from the deﬁnition (1.9)
+of 𝑎𝑛′ and 𝑎𝑛′′ , we have log 𝑁 ′ ≤ Φ(𝑛′ ) and log 𝑁 ′′ ≤ Φ(𝑛′′ ) which, from Lemma
+3.12, implies log 𝑔(𝑛) ≤ Φ(𝑛) and, from (1.9), 𝑎𝑛 ≥ min(𝑎𝑛′ , 𝑎𝑛′′ ) holds, which
+proves (i).
+    The proof of (ii) is similar. We set 𝑢 = min(𝑧𝑛′ , 𝑧𝑛′′ ). From Lemma 3.11, Φ𝑢
+is concave on [𝑛′ , 𝑛′′], log 𝑔(𝑛′ ) ≤ Φ𝑢 (𝑛′ ) and log 𝑔(𝑛′′ ) ≤ Φ𝑢 (𝑛′′ ) so that, from
+Lemma 3.12, we have log 𝑔(𝑛) ≤ Φ𝑢 (𝑛) and, from (3.29), 𝑧𝑛 ≥ 𝑢 holds, which
+completes the proof of Lemma 3.13.
+
+                                            22
+3.4 Estimates of 𝜉2 defined by (3.3)
+                                √
+                                    𝜉 log 𝜉
+By iterating the formula 𝜉2 =     log 𝜉
+                                        2
+                                          + 𝜉2 (cf. (3.3)), for any positive integer 𝐾,
+we get
+                   √ (                          (        ))
+                                           +
+                     𝜉       ∑ 𝛼𝑘
+                             𝐾−1
+                                                     1
+             𝜉2 =        1+           𝑘
+                                                              , 𝜉 → ∞,           (3.30)
+                     2       𝑘=1 log 𝜉            log𝐾 𝜉
+with
+
+        log 2            (log 2)(log 2 + 4)                 (log 2)(log2 2 + 8 log 2 + 8)
+ 𝛼1 = −       ,   𝛼2 = −                    ,        𝛼3 = −
+          2                       8                                      16
+Proposition 3.14. We have the following bounds for 𝜉2 :
+       √ (                ) √ (                )
+                                                   for 𝜉 ≥ 31643
+          𝜉        log 2         𝜉      0.346
+  𝜉2 <        1−           <        1−                                              (3.31)
+          2       2 log 𝜉       2        log 𝜉
+       √ (               )
+                                                   for 𝜉 ≥ 4.28 × 109 .
+          𝜉       0.366
+  𝜉2 >        1−                                                                    (3.32)
+          2       log 𝜉
+
+Proof. Let us suppose 𝜉 ≥ 4 and 𝑎 ≤ 0.4. We set
+                   √ (              ) √ (              )
+                                     ≥
+                      𝜉         𝑎         4       0.4
+      Φ = Φ𝑎 (𝜉) =       1−                   1−         = 1.006 … > 1
+                      2       log 𝜉       2      log 4
+
+and
+                                                       (                  )
+               (Φ2 − Φ) log 𝜉            (log Φ)(log 𝜉) Φ2 − Φ        𝜉
+  𝑊 = 𝑊𝑎 (𝜉) =                − log Φ =                          −
+                     𝜉                         𝜉          log Φ     log 𝜉
+                                                     (                    )
+                                                                  2
+                                      (log Φ)(log 𝜉) Φ2 − Φ 𝜉2 − 𝜉2
+                                    =                          −            .
+                                             𝜉          log Φ    log 𝜉2
+
+As Φ > 1 and 𝑡 ↦ (𝑡2 − 𝑡)∕ log 𝑡 is increasing, we have
+                                                 √ (             )
+                                                    𝜉        𝑎
+            𝑊𝑎 (𝜉) > 0 ⟺ 𝜉2 < Φ(𝜉) =                    1−         .                (3.33)
+                                                    2      log 𝜉
+
+By the change of variable
+
+                                                     log 𝜉 ≥ log 2,
+                                                   1
+                         𝜉 = exp(2𝑡),         𝑡=
+                                                   2
+
+
+
+                                              23
+with the help of Maple (cf. [27]), we get
+                                                   √
+             𝑎2 3                                    2
+ 𝑊 = −𝑎 +      + log 2 + log 𝑡 − log(2𝑡 − 𝑎) − 𝑒−𝑡     (2𝑡 − 𝑎),
+             4𝑡 2                                  2
+         𝑑𝑊         𝑈
+ 𝑊′ =        = 2            with
+          𝑑𝑡   4𝑡 (2𝑡 − 𝑎)
+                           √
+ 𝑈 = −2𝑎(𝑎 + 2)𝑡 + 𝑎3 + 2 2𝑒−𝑡 𝑉 (4𝑡4 − 4(𝑎 + 1)𝑡3 + 𝑎(𝑎 + 2)𝑡2 ),
+        𝑑𝑈
+ 𝑈′ =
+        𝑑𝑡         √
+ = −2𝑎(𝑎 + 2) + 2 2𝑒−𝑡 (−4𝑡4 + 4(𝑎 + 5)𝑡3 − (𝑎2 + 14𝑎 + 12)𝑡2 + 2𝑎(𝑎 + 2)𝑡)
+        𝑑2𝑈      √
+ 𝑈 ′′ =      = 2   2𝑒−𝑡 𝑉
+         𝑑𝑡2
+
+ with 𝑉 = 4𝑡4 − 4(𝑎 + 9)𝑡3 + (𝑎2 + 26𝑎 + 72)𝑡2 − 4(𝑎2 + 8𝑎 + 6)𝑡 + 2𝑎(𝑎 + 2).
+
+The sign of 𝑈 ′′ is the same than the sign of the polynomial 𝑉 that is easy to ﬁnd.
+For 𝑎 ﬁxed and 𝑡 ≥ log 2 (i.e. 𝜉 ≥ 4), one can successively determine, the variation
+and the sign of 𝑈 ′ , 𝑈 and 𝑊 .
+
+For 𝑎 = (log 2)∕2 = 0.346 …
+
+     𝑡            log 2         0.96           2.39   4.23               6.38         ∞
+    𝑈 ′′                    +               +   0   −      −              0      +
+                                              16.09                                  −1.62
+         ′
+     𝑈                      ↗       0       ↗       ↘ 0 ↘                        ↗
+                 −2.79                                                  −10.03
+
+             𝑡      log 2               0.96           1.49     4.23   8.0           ∞
+             𝑈′                 −        0       +            +  0   −     −
+                    −1.76                                       29.6
+             𝑈                  ↘               ↗       0     ↗      ↘ 0 ↘
+                                    −2.18                                            −∞
+         𝑡                  log 2              1.49           5.18      8.0    ∞
+      𝑈 or 𝑊 ′                          −       0       +            +   0   −
+                          −0.036                                       0.021              (3.34)
+              𝑊                         ↘               ↗      0     ↗       ↘
+                                               −0.27                           0
+The root of 𝑊 is 𝑤0 = 5.1811243 … and exp(2𝑤0 ) = 31642.25 …. Therefore,
+(3.31) follows from array (3.34).
+
+
+                                                        24
+For 𝑎 = 0.366
+    𝑡      log 2        0.97       2.39   4.23                 6.39           ∞
+   𝑈 ′′            +            +   0   −      −                0      +
+                                  15.91                                     −1.731
+    𝑈′             ↗     0      ↗       ↘ 0 ↘                          ↗
+          −2.957                                              −10.09
+   𝑡       log 2        0.9797        1.5208          4.231   7.892            ∞
+   𝑈′              −       0      +                 +   0   −       −
+          −1.830                                      29.04
+    𝑈              ↘             ↗         0        ↗       ↘   0   ↘
+                        −2.308                                                −∞
+   𝑡       log 2         1.52         6.37        7.89    11.08               ∞
+   𝑊′               −     0      +              +   0   −       −
+          −0.025                                  0.004
+    𝑊              ↘             ↗     0        ↗       ↘   0   ↘
+                        −0.28                                   −0.019
+                                                                    (3.35)
+The root 𝑤0 of 𝑊 is equal to 11.08803 … and exp(2𝑤0 ) = 4.27505 … × 109 so
+that (3.32) follows from (3.33) and from array (3.35).
+
+Remark 3.15. By solving the system 𝑊 = 0, 𝑈 = 0 on the two variables 𝑡 and 𝑎,
+one ﬁnds
+              𝑎 = 𝑎0 = 0.370612465 … ,              𝑡 = 𝑡0 = 7.86682407 …
+and for 𝑎 = 𝑎0 , 𝑡 = 𝑡0 is a double root of 𝑊𝑎0 . By studying the variation of 𝑊𝑎0 , we
+ﬁnd an array close to (3.35), but 𝑊𝑎0 (𝑡0 ) = 𝑊𝑎′ (𝑡0 ) = 0, so that 𝑊𝑎0 is nonpositive
+for 𝑡 ≥ log 2, which proves
+                                                  0
+
+
+                  √ (               ) √ (                  )
+           𝜉2 ≥                                                 for 𝜉 ≥ 4.
+                    𝜉           𝑎0          𝜉       0.371
+                         1−           >         1−
+                    2         log 𝜉         2        log 𝜉
+Corollary 3.16. If 𝜉 ≥ 𝑥0 = 1010 + 19 holds and 𝜉2 is deﬁned by (3.3), then
+                 (           )                 (             )
+         ≤                     ≤        ≤                      ≤
+     2       2         log 2        1       2          0.75      2.07
+                    1+                            1+                   .   (3.36)
+   log 𝜉 log 𝜉         log 𝜉     log 𝜉2 log 𝜉          log 𝜉     log 𝜉
+Proof. Since 𝜉 ≥ 𝑥0 holds and 𝜉2 is increasing on 𝜉, we have 𝜉2 ≥ 𝑥(0) = 69588.859 …
+(cf. (3.18)) and (3.21) implies 𝜉2 ≤ 𝜉∕2, i.e.
+                                     √                             2
+
+
+                                                     (           )
+                  log 𝜉2 ≤ log 𝜉 − log 2 =
+                          1          1         log 𝜉       log 2
+                                                       1−
+                          2          2           2         log 𝜉
+
+                                           25
+and
+                                                    (              )
+               ≥                           ≥                           ≥
+           1                 2                2            log 2             2
+                                                        1+                       .
+         log 𝜉2 (log 𝜉)(1 − (log 2)∕ log 𝜉) log 𝜉          log 𝜉           log 𝜉
+On the other hand, (3.32) implies
+                                  (          )
+         ≥
+           1         1                0.366
+log 𝜉2       log 𝜉 − log 2 + log 1 −
+           2         2                 log 𝜉
+                                  (           )
+         ≥
+           1         1                0.366
+             log 𝜉 − log 2 + log 1 −
+           2         2                log 𝑥0
+                                   (          )         (          )
+         ≥                                      ≥                    ≥
+           1                 log 𝜉      0.726     log 𝜉     0.726      log 𝜉
+             log 𝜉 − 0.363 =        1−                   1−
+           2                   2        log 𝜉       2       log 𝑥0     2.07
+and by (1.16),
+                                          (                                  )
+       ≤                           ≤
+  1                  2                 2                    0.726
+                                            1+
+log 𝜉2   (log 𝜉)(1 − 0.726∕ log 𝜉) log 𝜉         (log 𝜉)(1 − 0.726∕ log 𝑥0 )
+               (           )         (           )
+       ≤                     ≤                      ≤
+           2         0.75        2         0.75        2.07
+                 1+                    1+                    ,
+         log 𝜉       log 𝜉     log 𝜉      log 𝑥0       log 𝜉
+which completes the proof of (3.36).
+Corollary 3.17. If 𝜉 ≥ 𝑥0 = 1010 + 19 holds and 𝜉2 is deﬁned by (3.3), then
+ √ (               )                                  √ (            )
+                     ≤ 𝜃 (𝜉2 ) =     log 𝑝 ≤ 𝜃(𝜉2 ) ≤
+    𝜉       0.521                ∑                     𝜉       0.346
+        1−               −
+                                                           1−           . (3.37)
+    2        log 𝜉               𝑝<𝜉
+                                                       2       log 𝜉
+                                    2
+
+
+Proof. We have 𝜉2 > 𝑥(0)
+                     2
+                          > 69588 and (2.4), (3.36) and (3.32) imply
+               (              )     (                    )       (            )
+ 𝜃 (𝜉2 ) ≥ 𝜉2 1 −               ≥ 𝜉2 1 −                    ≥ 𝜉2 1 −
+   −                 0.0746                0.0746 × 2.07                0.155
+                     log 𝜉2                     log 𝜉                   log 𝜉
+            √ (                )(            ) √ (                  )
+         ≥                                      ≥
+               𝜉         0.366        0.155           𝜉      0.521
+                   1−             1−                     1−           .
+               2         log 𝜉         log 𝜉          2       log 𝜉
+Similarly, for the upper bound, we use (2.5), (3.36) and (3.31) to get
+                   (                )     (                       )
+    𝜃(𝜉2 ) ≤ 𝜉2 1 +                   ≤ 𝜉2 1 +
+                         0.000079               0.000079 × 2.07
+                           log 𝜉2                      log 𝜉
+                   (                ) √ (                  )(               )
+            ≤ 𝜉2 1 +                  ≤
+                         0.000164         𝜉         log 2          0.000164
+                                               1−             1+
+                            log 𝜉         2        2 log 𝜉           log 𝜉
+                 √ (               )
+            ≤
+                    𝜉       0.346
+                       1−
+                    2        log 𝜉
+which proves the upper bound of (3.37)
+
+                                        26
+Corollary 3.18. Let 𝜉 ≥ 𝑥0 = 1010 + 19 be a real number and 𝜉2 be deﬁned by
+(3.3). Then
+                       (          )
+                                    ≤ 𝜋2− (𝜉2 ) =      𝑝2 ≤ 𝜋2 (𝜉2 )
+                𝜉 3∕2       0.122                 ∑
+              √          1+
+             3 2 log 𝜉      log 𝜉                 𝑝<𝜉2
+                                                    (            )
+                                    ≤ √
+                                             3∕2
+                                           𝜉               0.458
+                                                       1+            . (3.38)
+                                      3 2 log 𝜉            log 𝜉
+
+Proof. First, from (3.3), we observe that
+                   (          )
+                                               + 2 ≥ 𝜉2
+        𝜉23          𝜉22 − 𝜉2      𝜉2       𝜉     𝜉2      𝜉
+              = 𝜉2              + 2 = 𝜉2                      ,                              (3.39)
+      log 𝜉2          log 𝜉2     log 𝜉2   log 𝜉 log 𝜉2  log 𝜉
+
+whence, from (2.24) and (3.36), since 𝜉 ≥ 𝑥0 and 𝜉2 ≥ 𝑥(2)
+                                                       0
+                                                           are assumed,
+                                       (               )                  (              )
+              𝜋2− (𝜉2 ) ≥                                  ≥ 𝜉2
+                              𝜉23             0.248                𝜉             0.496
+                                           1+                                 1+
+                            3 log 𝜉2          log 𝜉2            3 log 𝜉          log 𝜉
+
+and, from (3.32),
+                     (           )(              )
+𝜋2− (𝜉2 ) ≥
+             𝜉 3∕2        0.496          0.366
+            √          1+            1−
+           3 2 log 𝜉       log 𝜉         log 𝜉
+                     (                             )
+             𝜉 3∕2        0.13 0.496 × 0.366
+          = √          1+        −
+           3 2 log 𝜉      log 𝜉        log2 𝜉
+                     (                             )            (          )
+          ≥ √                                        ≥ √
+             𝜉 3∕2        0.13 0.496 × 0.366            𝜉 3∕2        0.122
+                       1+        −                                1+         ,
+           3 2 log 𝜉      log 𝜉    (log 𝑥0 ) log 𝜉    3 2 log 𝜉      log 𝜉
+
+which proves the lower bound of (3.38).
+   To prove the upper bound, as (3.20) implies 𝜉2 ≤                 𝜉 and 𝜉2 ∕ log 𝜉2 ≤ 2 𝜉∕ log 𝜉,
+                                                                   √                     √
+
+from (3.39), we observe that
+
+    𝜉23             𝜉     𝜉2       𝜉      𝜉 2 − 𝜉2      𝜉
+           = 𝜉2        + 2 = 𝜉2         + 2        + 2
+  log 𝜉2          log 𝜉 log 𝜉2   log 𝜉     log 𝜉2     log 𝜉2
+                                                             𝜉 (              )
+                                       (𝜉2 + 1) + 2 ≤
+                                   𝜉                 𝜉                    2
+                               =                                 𝜉2 + 1 + √
+                                 log 𝜉             log 𝜉2 log 𝜉             𝜉
+
+
+
+
+                                                  27
+and, from (3.31) and (3.36),
+                      (            √ (                ))
+             ≤
+         𝜉23     𝜉           2        𝜉        log 2
+                        1+ √ +            1−
+       log 𝜉2 log 𝜉           𝜉       2       2 log 𝜉
+                          (           (          √         √             ))
+                  𝜉 3∕2           1     log 2      2(1 + 2∕ 𝜉) log2 𝜉
+             =√             1−                −          √
+                  2 log 𝜉       log 𝜉     2                 𝜉
+                          (           (          √         √                 ))
+             ≤√
+                                                                       2
+                  𝜉 3∕2
+                                  1     log 2      2(1 + 2∕   𝑥 0
+                                                                  ) log  𝑥 0
+                            1−                −           √
+                  2 log 𝜉       log 𝜉     2                  𝑥0
+                          (           )
+             ≤√
+                  𝜉 3∕2         0.339
+                           1−           .
+                  2 log 𝜉       log 𝜉
+Further, from (3.36), we have 0.385∕ log 𝜉2 ≤ 2.07 × 0.385∕ log 𝜉 ≤ 0.797∕ log 𝜉,
+whence from (2.22),
+                      (           )            (            )(            )
+  𝜋2 (𝜉2 ) ≤                        ≤ √
+                𝜉23        0.385       𝜉 3∕2         0.339         0.797
+                        1+                       1−            1+
+             3 log 𝜉2      log 𝜉2    3 2 log 𝜉        log 𝜉         log 𝜉
+                                                                (           )
+                                                   ≤ √
+                                                        𝜉 3∕2         0.458
+                                                                  1+          ,
+                                                     3 2 log 𝜉        log 𝜉
+which completes the proof of Corollary 3.18.
+
+3.5 The additive excess and the multiplicative excess
+3.5.1 The additive excess
+                                          ∏
+Let 𝑁 be a positive integer and 𝑄(𝑁) =        𝑝∣𝑁 𝑝 be the squarefree part of 𝑁. The
+additive excess 𝐸(𝑁) of 𝑁 is deﬁned by
+                                               ∑          ∑
+       𝐸(𝑁) = 𝓁(𝑁) − 𝓁(𝑄(𝑁)) = 𝓁(𝑁) −                𝑝=    (𝑝𝑣𝑝 (𝑁) − 𝑝).     (3.40)
+                                               𝑝∣𝑁        𝑝∣𝑁
+
+If 𝑁 ′ and 𝑁 ′′ are two consecutive superchampion numbers of common parameter
+𝜌 = 𝜉∕ log 𝜉 (cf. Proposition 3.5), then, from (3.40) and (3.6),
+                                ∑               ∑
+                      𝓁(𝑁 ′ ) =   𝑝 + 𝐸(𝑁 ′ ) =     𝑝 + 𝐸(𝑁 ′ ).        (3.41)
+                              𝑝∣𝑁 ′              𝑝<𝜉
+
+Proposition 3.19. Let 𝑛 be an integer satisfying 𝑛 ≥ 𝜈0 (deﬁned by (3.17)) and 𝑁 ′
+and 𝜉 deﬁned by Deﬁntion 3.6 so that 𝜉 ≥ 𝑥0 = 1010 + 19 holds, then the additive
+excess 𝐸(𝑁 ′ ) satisﬁes
+                   (          )                        (           )
+                                ≤ 𝐸(𝑁 ) ≤ √
+         𝜉 3∕2          0.12                   𝜉 3∕2         0.98
+        √            1+                ′
+                                                         1+          .      (3.42)
+       3 2 log 𝜉        log 𝜉                3 2 log 𝜉       log 𝜉
+
+                                         28
+Proof. With 𝐽 deﬁned by (3.9), from (3.6), we have
+
+                             ∑(                             )     ∑
+                                                                  𝐽
+                                                                              ∑
+                                          𝑣𝑝 (𝑁 ′ )
+                𝐸(𝑁 ) =  ′
+                                      𝑝               −𝑝 =                              (𝑝𝑗 − 𝑝).   (3.43)
+                             𝑝∣𝑁 ′                                𝑗=2      𝜉𝑗+1 ≤𝑝<𝜉𝑗
+
+
+For an asymptotic estimates of 𝐸(𝑁 ′ ) see below (6.13).
+
+The lower bound.     From (3.43), we deduce
+
+                    𝐸(𝑁 ′ ) ≥
+                              ∑      ∑
+                                𝑝2 −    𝑝 = 𝜋2− (𝜉2 ) − 𝜋1 (𝜉2 ).                                   (3.44)
+                                     𝑝<𝜉2              𝑝≤𝜉2
+
+
+As 𝜉2 ≥ 𝑥(0)     > 69588 holds, from (3.21) we have 𝜉22 ≤ 𝜉∕2 and from (2.6),
+𝜋1 (𝜉2 ) ≤ 𝜉2 𝜋(𝜉2 ) ≤ 1.26𝜉22 ∕ log 𝜉2 ≤ 0.63𝜉∕ log 69588 ≤ 0.057𝜉. From (3.44) and
+              2
+
+
+(3.38), it follows that
+                                (             )
+         𝐸(𝑁 ) ≥ √
+              ′        𝜉 3∕2           0.122
+                                   1+            − 0.057𝜉
+                    3 2 log 𝜉           log 𝜉
+                                (             (                   √           ))
+                       𝜉 3∕2              1             0.057 × 3 2 log2 𝜉
+                = √                1+           0.122 −         √
+                    3 2 log 𝜉           log 𝜉                     𝜉
+                                (             (                   √             ))
+                ≥ √
+                                                                          2
+                       𝜉 3∕2              1             0.057 × 3   2 log   𝑥 0
+                                   1+           0.122 −         √
+                    3 2 log 𝜉           log 𝜉                     𝑥0
+                                (             )
+                ≥ √
+                       𝜉 3∕2            0.12
+                                   1+
+                    3 2 log 𝜉          log 𝜉
+
+which proves the lower bound of (3.42).
+
+The upper bound. Let us consider an integer 𝑗0 , 3 ≤ 𝑗0 ≤ 29, that will be ﬁxed
+later; (3.43) implies
+
+
+                                                                           (𝑝𝑗 − 𝑝) ≤ 𝑆1 + 𝑆2 .
+               ∑(              ) ∑
+                                  𝑗0 −1
+                                                                ∑
+                   𝑣𝑝 (𝑁 ′ )
+            ′
+       𝐸(𝑁 ) =   𝑝           −𝑝 +                                                                   (3.45)
+                 𝑝<𝜉𝑗0                                𝑗=2     𝜉𝑗+1 ≤𝑝<𝜉𝑗
+
+
+with
+                              ∑                                             ∑
+                                                                            𝑗0 −1
+                                          𝑣𝑝 (𝑁 ′ )
+                     𝑆1 =             𝑝                 and 𝑆2 =                    𝜋𝑗 (𝜉𝑗 ).
+                             𝑝<𝜉𝑗0                                           𝑗=2
+
+Let 𝜌 = 𝜉∕ log 𝜉 be the common parameter of 𝑁 ′ and 𝑁 ′′ . From (3.6), for 𝑝 < 𝜉𝑗0 ,
+we have 𝑝𝑣𝑝(𝑁 ) ≤ 𝜌(log 𝑝)∕(1 − 1∕𝑝) so that Lemma 2.2 leads to 𝑆1 ≤ 𝜌𝑊 (𝜉𝑗0 ) ≤
+             ′
+
+
+
+
+                                                        29
+𝜔𝜌𝜉𝑗0 with 𝜔 = 1.000014 if 𝑗0 ≤ 10 and 𝜔 = 1.346 if 𝑗0 ≥ 11, since 𝑥(0)   11
+                                                                             =
+                (0)
+6.55 < 7.32 < 𝑥10 = 7.96. In view of applying (3.21) and (3.22), we set 𝛽𝑗 = 𝑗
+for 2 ≤ 𝑗 ≤ 8 and 𝛽𝑗 = 𝑗(1 − 1∕𝑥(0)
+                                𝑗 ) (with 𝑥𝑗 deﬁned by (3.18)) for 9 ≤ 𝑗 ≤ 29.
+                                           (0)
+
+Therefore, from Lemma 2.2, (3.21) and (3.22), we get
+
+                                    ⎛ √                 ⎞
+  𝑆1 ≤ 𝜔      ≤ 1∕𝑗
+            𝜉𝜉𝑗0           𝜔𝜉 1+1∕𝑗0                𝜉 3∕2
+                        = √         ⎜ 3 2 𝜔 log 𝜉 ⎟
+         log 𝜉 𝛽 0 log 𝜉 3 2 log2 𝜉 ⎜ 𝛽 1∕𝑗0 𝜉 1∕2−1∕𝑗0 ⎟
+                𝑗0                  ⎝ 𝑗0                ⎠
+                                                                        ⎛ 3√2 𝜔 log 𝑥 ⎞
+                                                             ≤ √
+                                                                       3∕2
+                                                                𝜉       ⎜               0⎟
+                                                                                            . (3.46)
+                                                                     2 ⎜ 𝛽 1∕𝑗0 𝑥1∕2−1∕𝑗0 ⎟
+                                                              3 2 log 𝜉 ⎝ 𝑗0 0            ⎠
+In view of applying (2.25)–(2.28), we set 𝛼3 = 0.271, 𝛼4 = 0.237, 𝛼5 = 0.226 and,
+for 𝑗 ≥ 6, 𝛼𝑗 = (1 + (2∕3)𝑗 )(log 3)∕3. Therefore, for 3 ≤ 𝑗 ≤ 29, it follows from
+(2.25)–(2.28), (3.21) and (3.22) that 𝜋𝑗 (𝜉𝑗 ) ≤ 𝛼𝑗 𝜉𝑗𝑗+1 ∕ log 𝜉𝑗 , 𝜉𝑗 ≤ (𝜉∕𝛽𝑗 )1∕𝑗 and
+
+
+  𝜋𝑗 (𝜉𝑗 ) ≤ 𝛼𝑗             ≤                                                                      ≤ 𝛾𝑗
+                   𝜉𝑗𝑗+1         𝛼𝑗 (𝜉∕𝛽𝑗 )1+1∕𝑗                   𝑗𝛼𝑗 (𝜉∕𝛽𝑗 )1+1∕𝑗                         𝜉 1+1∕𝑗
+                                                         =
+                  log 𝜉𝑗        (1∕𝑗) log(𝜉∕𝛽𝑗 )             (log 𝜉)(1 − (log 𝛽𝑗 )∕ log 𝜉)                  log 𝜉
+                                                                                                               (3.47)
+with
+                                                             𝑗𝛼𝑗
+                                 𝛾𝑗 =         1+1∕𝑗
+                                                                                 .
+                                             𝛽𝑗       (1 − (log 𝛽𝑗 )∕ log 𝑥0 )
+Further, for 3 ≤ 𝑗 ≤ 𝑗0 − 1, we have
+                  √            √                                                           √
+                                          ≤ 𝛿𝑗
+         𝜉 1+1∕𝑗 3 2 log2 𝜉 3 2𝛾𝑗 log 𝜉                                                   3 2𝛾𝑗 log 𝑥0
+      𝛾𝑗                   =                                           with 𝛿𝑗 =
+         log 𝜉     𝜉 3∕2        𝜉 1∕2−1∕𝑗                                                   𝑥0
+                                                                                              1∕2−1∕𝑗
+
+
+which implies from (3.47)
+
+                                             𝜋𝑗 (𝜉𝑗 ) ≤ √
+                                                         𝛿𝑗 𝜉 3∕2
+                                                                  .                                             (3.48)
+                                                       3 2 log2 𝜉
+From the deﬁnition of 𝑆2 , from (3.38) and from (3.48), one gets
+
+
+  𝑆2 ≤                        𝑝𝑗 ≤
+         ∑
+         𝑗0 −1
+                   ∑                 ∑
+                                     𝑗0 −1
+                                             𝜋𝑗 (𝜉𝑗 )
+         𝑗=2     𝜉𝑗+1 ≤𝑝<𝜉𝑗          𝑗=2
+                                                                   (                 (                          ))
+                                                  ≤ √
+                                                     𝜉 3∕2                     1                   ∑
+                                                                                                   𝑗0 −1
+                                                                    1+                   0.458 +           𝛿𝑗        .
+                                                   3 2 log 𝜉                 log 𝜉                 𝑗=3
+
+
+
+                                                            30
+Finally, from (3.45) and (3.46), we conclude
+                                      √
+                        ⎛          ⎛ 3 2 𝜔 log 𝑥              𝑗0 −1 ⎞⎞
+       𝐸(𝑁 ) ≤ √
+                𝜉 3∕2
+                               1                              ∑
+          ′             ⎜ 1+       ⎜              0
+                                                    + 0.458 +      𝛿𝑗 ⎟⎟
+                        ⎜    log 𝜉 ⎜  1∕𝑗0 1∕2−1∕𝑗0                   ⎟⎟
+              3 2 log 𝜉 ⎝          ⎝ 𝛽𝑗0 𝑥0                   𝑗=3     ⎠⎠
+
+which, by choosing 𝑗0 = 6, completes the proof of (3.42) (cf. [27]).
+
+Remark 3.20. When 𝑛 = 𝜈0 , 𝑁 ′ = 𝑁0′ is given by (3.16) and 𝐸(𝑁0′ ) = 10 517 469 635 602.
+                                       3∕2
+                                      𝑥0     (              )
+                                                   0.632 …
+Observing that 𝐸(𝑁0 ) is equal to √
+                      ′
+                                               1+             shows that the con-
+                                  3 2 log 𝑥0         log 𝑥0
+stant 0.98 in (3.42) cannot be shortened below 0.632.
+
+3.5.2 The multiplicative excess
+                                          ∏
+Let 𝑁 be a positive integer and 𝑄(𝑁) = 𝑝∣𝑁 𝑝 be the squarefree part of 𝑁. The
+multiplicative excess 𝐸 ∗ (𝑁) of 𝑁 is deﬁned by
+                 (         )
+                     𝑁                  ∑           ∑
+     ∗
+   𝐸 (𝑁) = log               = log 𝑁 −      log 𝑝 =     (𝑣𝑝 (𝑁) − 1) log 𝑝. (3.49)
+                   𝑄(𝑁)                 𝑝∣𝑁         𝑝∣𝑁
+
+
+If 𝑁 ′ and 𝑁 ′′ are two consecutive superchampion numbers of common parameter
+𝜌 = 𝜉∕ log 𝜉 (cf. Proposition 3.5), then from (3.6),
+                           ∑                       ∑
+                 log 𝑁 ′ =    log 𝑝 + 𝐸 ∗ (𝑁 ′ ) =   log 𝑝 + 𝐸 ∗ (𝑁 ′ ). (3.50)
+                         𝑝∣𝑁 ′                           𝑝<𝜉
+
+
+Proposition 3.21. Let 𝑛 be an integer satisfying 𝑛 ≥ 𝜈0 (deﬁned by (3.17)) and
+𝑁 ′ and 𝜉 deﬁned by Deﬁnition 3.6 so that 𝜉 ≥ 𝑥0 = 1010 + 19 holds. Then the
+multiplicative excess 𝐸 ∗ (𝑁 ′ ) satisﬁes
+      √ (               )                 √ (          )
+                           ≤ 𝐸 (𝑁 ) ≤                    ≤ 0.72 𝜉.
+         𝜉        0.521                    𝜉     0.305         √
+             1−                  ∗    ′
+                                             1+                         (3.51)
+         2        log 𝜉                    2     log 𝜉
+
+Remark 3.22. When 𝑛 = 𝜈0 , 𝑁 ′ = 𝑁0′ is given by (3.16) and 𝐸 ∗ (𝑁0′ ) = 70954.46 … =
+√
+  𝑥0 ∕2(1 + (0.079385 …)∕ log 𝑥0 ), so that the constant 0.305 in (3.51) cannot be
+shortened below 0.079.
+
+Proof. The lower bound. From (3.49), (3.6) and (3.9), we may write
+
+                               ∑       ∑                            ∑
+                                                                    𝐽
+                𝐸 ∗ (𝑁 ′ ) =                      (𝑗 − 1) log 𝑝 =         𝜃 − (𝜉𝑗 )   (3.52)
+                               𝑗≥2   𝜉𝑗+1 ≤𝑝<𝜉𝑗                     𝑗=2
+
+
+                                              31
+with 𝜃 − (𝑥) = 𝑝<𝑥 log 𝑝. From (3.52), we deduce 𝐸 ∗ (𝑁 ′ ) ≥ 𝜃 − (𝜉2 ) which, from
+               ∑
+(3.37), proves the lower bound of (3.51).
+
+The upper bound. From (3.52) and (3.9), it follows that
+
+
+                                  𝐸 (𝑁 ) ≤
+                                                  ∑
+                                                  𝐽
+                                     ∗     ′
+                                                        𝜃(𝜉𝑗 ).               (3.53)
+                                                  𝑗=2
+
+
+Let us ﬁx 𝑗0 = 26. From (2.2) with 𝜖 = 7.5 × 10−7 , we write
+                              (𝑗 −1          )
+             𝜃(𝜉𝑗 ) ≤ (1 + 𝜖)
+         ∑𝐽
+                               ∑0        ∑
+                                         𝐽
+                                    𝜉𝑗 +   𝜉𝑗 = (1 + 𝜖)(𝑆1 + 𝑆2 ).            (3.54)
+         𝑗=3                      𝑗=3          𝑗=𝑗0
+
+
+   From (3.21) and (3.22) with 𝛽𝑗 = 𝑗 for 3 ≤ 𝑗 ≤ 8 and 𝛽𝑗 = 𝑗(1 − 1∕𝑥(0)
+                                                                      𝑗 ) for
+9 ≤ 𝑗 ≤ 𝑗0 , we get
+
+                 𝑗0 −1 (  )1∕𝑗 √ (              ) 𝑗0 −1 √
+           𝜉𝑗 ≤
+        ∑
+       𝑗0 −1
+                 ∑     𝜉              𝜉      1    ∑        2 log 𝜉
+  𝑆1 =                          =
+       𝑗=3       𝑗=3
+                       𝛽𝑗             2 log 𝜉 𝑗=3 𝛽 𝜉 1∕2−1∕𝑗
+                                                        1∕𝑗
+                                                        𝑗
+           √ (           ) 𝑗0 −1 √                             √ (         )
+         ≤
+               𝜉     1     ∑        2 log 𝑥0                       𝜉   1
+                                               = 0.627703 …                  . (3.55)
+              2 log 𝜉 𝑗=3 𝛽 1∕𝑗 𝑥1∕2−1∕𝑗                           2 log 𝜉
+                                  𝑗    0
+
+Further, from (3.9) and (3.22), since 𝜉𝑗 is decreasing on 𝑗, we have
+
+
+                                         √ (        )⎛      √                 ⎞
+            𝜉𝑗 ≤ 𝐽 𝜉𝑗0 ≤
+       ∑
+       𝐽
+                           (log 𝜉)𝜉 1∕𝑗0  𝜉     1             2 log2 𝜉
+  𝑆2 =                                 =             ⎜                        ⎟
+                                  1∕𝑗0    2   log 𝜉  ⎜          1∕𝑗0 1∕2−1∕𝑗 ⎟
+                         (log 2)𝛽𝑗0                  ⎝ (log 2)𝛽𝑗0 𝜉           ⎠
+       𝑗=𝑗0                                                                 0
+
+
+     √ (          )⎛       √                               √     (       )
+                                          ⎞
+   ≤
+        𝜉      1     ⎜       2 log2 𝑥0    ⎟                   𝜉      1
+                                            = 0.022597 …                    . (3.56)
+        2 log 𝜉 ⎜ (log 2)𝛽 1∕𝑗0 𝑥1∕2−1∕𝑗0 ⎟                   2 log 𝜉
+                     ⎝         𝑗0    0    ⎠
+Finally, from (3.53), (3.37), (3.54), (3.55) and (3.56), we conclude
+                   √ (                                                  )
+        𝐸 (𝑁 ) ≤
+           ∗  ′        𝜉          1
+                          1+         (−0.346 + (1 + 𝜖)(0.6278 + 0.0226))
+                       2       log 𝜉
+                   √ (                )
+                       𝜉       0.305
+                 <        1+
+                       2        log 𝜉
+
+which ends the proof of Proposition 3.21.
+
+                                               32
+3.5.3 The number 𝑠(𝑛) of primes dividing ℎ(𝑛) but not 𝑁 ′
+Let 𝑛 ≥ 7 and 𝑁 ′ , 𝑁 ′′ and 𝜉 deﬁned by Deﬁnition 3.6. Let us denote by 𝑝𝑖0 the
+largest prime factor of 𝑁 ′ . Note, from (3.6), that 𝑝𝑖0 is the largest prime < 𝜉. If 𝜉
+is prime, we have 𝜉 = 𝑝𝑖0 +1 while, if 𝜉 is not prime 𝑝𝑖0 +1 > 𝜉. In both cases, we
+have
+                                    𝑝𝑖0 < 𝜉 ≤ 𝑝𝑖0 +1                            (3.57)
+From the deﬁnition of the additive excess (3.40), we deﬁne 𝑠 = 𝑠(𝑛) ≥ 0 by
+
+      𝑝𝑖0 +1 + … + 𝑝𝑖0 +𝑠 ≤ 𝑛 − 𝓁(𝑁 ′ ) + 𝐸(𝑁 ′ ) < 𝑝𝑖0 +1 + … + 𝑝𝑖0 +𝑠+1 .     (3.58)
+
+Proposition 3.23. If 𝑛 ≥ 𝜈0 (deﬁned by (3.17)) and 𝜉 deﬁned in Deﬁnition 3.6, we
+have
+           √       (            )           √       (          )
+                                  ≤𝑠≤ √
+              𝜉           0.095                𝜉         1.01
+          √           1+                              1+         .        (3.59)
+        3 2 log 𝜉         log 𝜉          3 2 log 𝜉       log 𝜉
+
+Proof. The upper bound. Since 𝑝𝑖0 +1 ≥ 𝜉 and 𝑛 − 𝓁(𝑁 ′ ) < 𝓁(𝑁 ′′ ) − 𝓁(𝑁 ′ ) ≤ 𝜉
+hold (cf. (3.57) and (3.13)), (3.58) and (3.42) imply
+
+                                                 𝜉 3∕2 (            )
+             𝑠𝜉 ≤ 𝑛 − 𝓁(𝑁 ′ ) + 𝐸(𝑁 ′ ) ≤ 𝜉 + √
+                                                              0.98
+                                                           1+
+                                              3 2 log 𝜉       log 𝜉
+                                                  √
+                     𝜉 3∕2 (                     3 2 log2 𝜉 ))
+                ≤ √
+                                    1 (
+                               1+         0.98 +      √
+                  3 2 log 𝜉       log 𝜉                 𝜉
+                                                  √
+                     𝜉 3∕2 (                     3 2 log2 𝑥0 ))
+                ≤ √
+                                    1 (
+                               1+         0.98 +      √
+                  3 2 log 𝜉       log 𝜉                 𝑥0
+                              (          )
+                ≤ √
+                       3∕2
+                     𝜉             1.01
+                               1+                                               (3.60)
+                  3 2 log 𝜉        log 𝜉
+
+which yields the upper bound of (3.59).
+
+
+
+
+                                          33
+The lower bound. First, from (3.60), we observe that
+                              (           )
+           𝑠+1≤ √
+                      𝜉 1∕2          1.01
+                                1+          +1
+                  3 2 log 𝜉         log 𝜉
+                              (            (          √          ))
+                      𝜉 1∕2            1            3 2 log2 𝜉
+               = √              1+           1.01 +     √
+                  3 2 log 𝜉         log 𝜉                 𝜉
+                              (            (          √            ))
+               ≤ √
+                                                             2
+                      𝜉 1∕2
+                                       1            3  2 log   𝑥 0
+                                1+           1.01 +     √
+                  3 2 log 𝜉         log 𝜉                 𝑥0
+                              (            )
+               ≤ √
+                      𝜉 1∕2         1.033
+                                1+           ,                             (3.61)
+                  3 2 log 𝜉          log 𝜉
+
+which implies
+                                          (               )
+                  𝑠+1≤ √
+                                𝜉 1∕2            1.033               √
+                                              1+              < 0.011 𝜉.   (3.62)
+                      3 2 log 𝑥0                 log 𝑥0
+
+From Corollary  2.4, the number of primes between 𝜉 and 𝜉(1 + 0.045∕ log2 𝜉) is
+≥ 0.011 𝜉 > 𝑠 + 1 so that, in (3.58), we have
+         √
+
+             (           )     (                      )   (         )
+ 𝑝𝑖0 +𝑠+1 ≤ 𝜉 1 +          ≤𝜉 1+                        ≤𝜉 1+
+                   0.045                 0.045                0.002
+                                                                      . (3.63)
+                  log2 𝜉             (log 𝑥0 )(log 𝜉)         log 𝜉
+
+From (3.12), we get 𝑛 − 𝓁(𝑁 ′ ) ≥ 0. Therefore, from (3.42), (3.58) and (3.63), we
+have
+          (           )                                             (            )
+                        ≤ 𝐸(𝑁 ) ≤ 𝑛 − 𝓁(𝑁 ) + 𝐸(𝑁 ) ≤ (𝑠 + 1)𝜉 1 +
+   𝜉 3∕2        0.12             ′           ′         ′                  0.002
+ √          1+
+3 2 log 𝜉       log 𝜉                                                      log 𝜉
+
+which yields
+                                                     (            )(            )
+  𝑠+1 ≥ √                            ≥ √
+                𝜉 1∕2 (1 + 0.12∕ log 𝜉)      𝜉 1∕2           0.12        0.002
+                                                       1+            1−
+        3 2(log 𝜉)(1 + 0.002∕ log 𝜉) 3 2 log 𝜉              log 𝜉         log 𝜉
+                 (                              )                (           )
+     ≥ √                                           ≥ √
+         𝜉 1∕2        0.118 0.002 × 0.12               𝜉 1∕2          0.1179
+                   1+        −                                    1+
+       3 2 log 𝜉       log 𝜉   (log 𝑥 0 ) log 𝜉     3 2 log 𝜉          log 𝜉
+
+
+
+
+                                              34
+and
+                   𝜉 1∕2 (             )
+               𝑠≥ √
+                               0.1179
+                            1+           −1
+                 3 2 log 𝜉      log 𝜉
+                           (          (           √         ))
+                   𝜉 1∕2          1              3 2 log2 𝜉
+                = √          1+         0.1179 −    √
+                 3 2 log 𝜉      log 𝜉                 𝜉
+                           (          (           √          ))
+                ≥ √
+                   𝜉 1∕2          1              3 2 log2 𝑥0
+                             1+         0.1179 −    √
+                 3 2 log 𝜉      log 𝜉                 𝑥0
+                           (          )
+                ≥ √
+                     1∕2
+                   𝜉            0.095
+                             1+                                                (3.64)
+                 3 2 log 𝜉      log 𝜉
+
+and the proof of Proposition 3.23 is completed.
+      From (3.63), we deduce for 𝜉 ≥ 𝑥0
+
+                        ≤1+          ≤                      ≤
+         log 𝑝𝑖0 +𝑠+1         0.002            0.002              0.0001
+                                       1 +                    1 +              (3.65)
+            log 𝜉             log2 𝜉       (log 𝑥0 )(log 𝜉)        log 𝜉
+
+and, from (3.61),
+                                    √ (           )(              )
+             (𝑠 + 1) log 𝑝𝑖0 +𝑠+1 ≤ √
+                                      𝜉    1.033          0.0001
+                                        1+           1+
+                                   3 2     log 𝜉           log 𝜉
+                                    √ (                          )
+                                      𝜉    1.0331 0.0001033
+                                  = √   1+         +
+                                   3 2      log 𝜉       log2 𝜉
+                                    √ (                               )
+                                  ≤ √
+                                      𝜉    1.0331      0.0001033
+                                        1+         +
+                                   3 2      log 𝜉    (log 𝑥0 )(log 𝜉)
+                                   √ (           )
+                                  ≤√
+                                     𝜉 1 0.345
+                                         +         .                           (3.66)
+                                     2 3 log 𝜉
+We shall also deduce from (3.64) the following inequality valid for 𝜉 ≥ 𝑥0 :
+                       (√           )            √ (                √           )
+  (𝑠 − 1) log 𝜉 ≥ √
+                                                                            2
+                     𝜉       0.095                𝜉      0.095    3   2 log   𝜉
+                         1+           − log 𝜉 = √     1+        −         √
+                   3 2       log 𝜉              3 2      log 𝜉     (log 𝜉) 𝜉
+               √ (                  √          )     √ (             )
+           ≥ √                                   ≥ √
+                                           2
+                 𝜉       0.095 3 2 log 𝑥0             𝜉      0.0724
+                     1+        −          √              1+            . (3.67)
+              3 2        log 𝜉     (log 𝜉) 𝑥0       3 2       log 𝜉
+
+
+                                           35
+4      Some computational points
+4.1 Enumeration of superchampion numbers
+Let us recall that 𝑚 is said a squarefull integer if, for every prime factor 𝑝 of 𝑚, 𝑝2
+divides 𝑚. Each 𝑛 ≥ 1 may be writen in a unique way 𝑛 = 𝑎𝑏, with 𝑎 squarefull,
+𝑏 squarefree and 𝑎, 𝑏 coprime. In the case where 𝑛 is a superchampion number 𝑁,
+we will say that 𝑎 is the preﬁx1 of 𝑁.
+    Let 𝑁 ≤ 𝑁 ′ be two consecutive superchampions, and 𝐴, 𝐴′ their preﬁxes. In
+most of the cases 𝐴′ = 𝐴 and 𝑁 ′ = 𝑝′ 𝑁 where 𝑝′ is the prime following P+ (𝑁).
+    When this is not the case, 𝑁 ′ = 𝑞𝑁 and 𝐴′ = 𝑞𝐴 where 𝑞 is a prime facteur of
+𝐴, or the prime following P+ (𝐴). In this case, we say that 𝑁 ′ is a superchampion
+of type 2.
+    For example, let us consider the ﬁgure 1. In this table two superchampions are
+of type 2, 180 180 which is equal to 3 times its predecessor, and 360 360 which is
+equal to 2 times its predecessor.
+    The superchampions of type 2 are not very numerous. There are 455059774
+superchampions 𝑁 satisfying 12 ≤ 𝑁 ≤ 𝑁0′ (cf. (3.17)) whose 7265 are of
+type 2. We have precomputed the table TabT2, which, for each of these 7265
+numbers 𝑁, keeps the triplet (𝓁(𝑁), 𝑞, log 𝑁), where 𝑞 is the quotient of 𝑁 by
+its predecessor (which, generally, is not of type 2). For example, entries associ-
+ated to the superchampions 180 180 and 360 360 are the triplets (49, 3, 12.101 …)
+and (53, 2, 12.794 …). With this table it is very fast to enumerate the increasing
+sequence of (𝓁(𝑁), log 𝑁) for all the superchampion numbers. Let us associate
+to each superchampion 𝑁 the quadruple (𝓁(𝑁), log 𝑁, P+ (𝑁), 𝑗), where 𝑗 is the
+smallest integer such that TabT2[𝑗][1] > 𝓁(𝑁).
+    The following function, written in Python’s programming language, computes
+the quadruple associated to the successor of 𝑁.
+
+      def next_super_ch (n, logN , pplusN , j):
+          p =     next_prime ( pplusN )
+          if     n + p <= TabT2[j ][1]:
+                 return (n+p, logN + log (p), p, j)
+          else
+                return (TabT2[j][1] , logN + log ( TabT2[j ][2]) , pplusN , j+1)
+
+
+                   Figure 2: Enumeration of super-champion numbers
+
+   Using a prime generator function, which computes the sequence of successive
+primes up to 𝑛 in time 𝑂(𝑛 log log 𝑛), we wrote a C++ function which computes
+    1 In [11] the term preﬁx is used with a diﬀerent meaning.
+
+
+
+                                                36
+the pairs (𝓁(𝑁), log 𝑁), for all superchampion numbers up to 𝑁0′ , in time about
+22 seconds.
+
+4.2 Computing and bounding 𝑔(𝑛) and ℎ(𝑛) on finite intervals
+4.2.1 Computating an isolate value of log ℎ(𝑛) or log 𝑔(𝑛)
+The computation of an isolate value log ℎ(𝑛) by (1.20) (cf. [8, Section 8]) or
+log 𝑔(𝑛) (by the algorithm described in [11]) is relatively slow. The table below
+shows the time of these computations in ms. for 𝑛 randomly choosen in intervals
+[1, 10𝑗 ] for 𝑗 = 9, 12, 15, 16, 17, 18 (on a MacBook 2016 computer).
+
+                  n          109 1012 1015 1016   1017   1018
+               log h(n)     5.55 5.78 6.74 7.38   8.39   9.80
+               log g(n)     10.1 38.2 221. 589. 2 467. 7 980.
+
+   For 𝑛 > 1016 the computation of an isolate value log 𝑔(𝑛) takes a few seconds,
+and it is impossible to compute more than some thousands of these values.
+
+4.2.2 Bounding by slices
+We will need eﬀectives bounds of log 𝑔(𝑛) or log ℎ(𝑛) on intervals up to 𝜈0 = 2.22⋅
+1018 (cf. (3.17)). It is impossible to compute a lot of these values for ordinary large
+integers 𝑛. Nethertheless, by using next_super_ch, we can enumerate quickly
+the seqence (𝑁, log 𝑁) of superchampions and of their logarithms. If, in the same
+time, we enumerate the values 𝑘(𝓁(𝑁)) (cf. (1.18)), by using lemma 4.1 we get
+good estimates of log ℎ(𝑛) and log 𝑔(𝑛) on the intervals [𝓁(𝑁), 𝓁(𝑁 ′ )], for values
+of 𝓁(𝑁) up to 𝜈0 .
+
+Lemma 4.1. Let 𝑁1 , 𝑁2 be two consecutives superchampion numbers. Let us de-
+ﬁne 𝑛1 = 𝓁(𝑁1 ), 𝑘1 = 𝑘(𝑛1 ), 𝑚1 = 𝑛1 − 𝜎𝑘1 , 𝑛2 = 𝓁(𝑁2 ), 𝑘2 = 𝑘(𝑛2 ), 𝑚2 = 𝑛2 − 𝜎𝑘2
+and 𝑞 as the smalllest prime not smaller than 𝑝𝑘+1 − 𝑚1 . Then
+
+                              log ℎ(𝑛1 ) ≥ 𝜃(𝑝𝑘1 +1 ) − log 𝑞                    (4.1)
+
+
+                          log ℎ(𝑛2 ) ≤ 𝜃(𝑝𝑘2 +1 ) − log(𝑝𝑘2 − 𝑚2 )               (4.2)
+
+Proof. The lower bound for ℎ(𝑛1 ) = 𝑁𝑘1 𝐺(𝑝𝑘1 , 𝑚1) (cf. (1.20)) comes from [11,
+Proposition 8]), applied to 𝐺(𝑝𝑘1 , 𝑚1), and the upper bound for ℎ(𝑛2 ) from the same
+proposition applied to 𝐺(𝑝𝑘2 , 𝑚2 ).
+
+
+
+
+                                            37
+4.2.3 A dichotomic algorithm
+We recall the algorithm ok_rec(n1, n2), presented in ([10, Section 4.9]), which
+we will use several times. Let us suppose that ok(n) is a boolean function with the
+following side eﬀect: when it returns false, before returning, it prints n does not
+satisfy property ok. We suppose that we also have at our disposal a boolean func-
+tion good_interval(n1, n2) such that, when it returns true, the property 𝑜𝑘(𝑛)
+is satisﬁed by all 𝑛 ∈ [𝑛1 , 𝑛2 ]; in other words 𝑔𝑜𝑜𝑑_𝑖𝑛𝑡𝑒𝑟𝑣𝑎𝑙𝑙(𝑛1 , 𝑛2) is a suﬃcient
+condition (most often not necessary) ensuring that 𝑜𝑘(𝑛) is true on [𝑛1 , 𝑛2 ].
+    Then the procedure ok_rec(n1, n2) returns true if and only 𝑜𝑘(𝑛) is true for
+every 𝑛 ∈ [𝑛1 , 𝑛2 ], and, when it return false, before returning, it prints the value
+of the largest 𝑛 in [𝑛1 , 𝑛2 ] which does not satisfy ok(n).
+    This procedure is used in Sections 5.3 (Theorem 1.7), 7.2 (Theorem 1.5 (ii)
+and (iii)), 7.4 (Theorem 1.5 (v)) and 8.3 (Theorem 1.1 (iii)).
+
+
+5    Proof of Theorem 1.7
+5.1 Estimates of 𝜉 in terms of 𝑛
+                             two numbers satisfying 𝑛 > 𝑒6 = 403.42 … and
+1 ≤ 𝛿 ≤ 2. Let us deﬁne 𝑓 ∶ [ 𝑛, 𝑛] ⟶ ℝ by
+Lemma 5.1. Let 𝑛 and 𝛿 be √
+
+                                               √
+                          𝑓 (𝑡) = 𝑓𝑛,𝛿 (𝑡) =    𝑛(2 log 𝑡 − 𝛿).
+            √                        √
+
+    (ii) 𝑓 is increasing and 𝑓 ′ (𝑡) ≤ 1∕2 holds.
+    (i) 𝑓 ([ 𝑛, 𝑛]) is included in ( 𝑛, 𝑛).
+                                                                   √
+    (iii) The equation 𝑡 = 𝑓 (𝑡) has a unique root 𝑅 = 𝑅(𝑛, 𝛿) in ( 𝑛, 𝑛). If 𝑅 <
+𝑡 ≤ 𝑛, then we have 𝑅 < 𝑓 (𝑡) < 𝑡 while, if 𝑛 ≤ 𝑡 < 𝑅, 𝑅 > 𝑓 (𝑡) > 𝑡 holds.
+                                             √
+
+
+Proof. we have 𝑓 ( 𝑛) = 𝑛(log 𝑛 − 𝛿) ≥ 𝑛(log 𝑛 − 2) ≥ 4𝑛 > 𝑛. On
+                     √        √                  √              √        √
+                                     √                √
+the other hand, we have 𝑓 (𝑛) = 𝑛(2 log 𝑛 − 𝛿) < 2𝑛 log 𝑛 and by using the
+inequality log 𝑛 ≤ 𝑛∕𝑒, 𝑓 (𝑛) ≤√( 2∕𝑒)𝑛, which completes the proof of (i).
+                                    √
+                                  𝑛
+    The derivative 𝑓 ′ (𝑡) = √            is clearly positive and we have
+                            𝑡 2 log 𝑡−𝛿
+
+                                √
+                     𝑓 (𝑡) ≤ √ √          ≤√
+                      ′
+                                  𝑛             1        1
+                                                        = ,
+                              𝑛 log 𝑛 − 2   log(𝑒6 ) − 2 2
+
+which proves (ii).
+
+
+
+                                             38
+   From (ii), the
+                √derivative of 𝑡 ↦ 𝑓 (𝑡) − 𝑡 is negative while, from (i), 𝑓 (𝑡) − 𝑡 is
+positive for 𝑡 = 𝑛 and negative for 𝑡 = 𝑛, whence the existence of the root 𝑅 and
+for 𝑛 ≤ 𝑡 ≤ 𝑛, the equivalences
+   √
+
+
+          𝑓 (𝑡) < 𝑡 ⟺ 𝑡 > 𝑓 (𝑡) > 𝑅 and 𝑓 (𝑡) > 𝑡 ⟺ 𝑡 < 𝑓 (𝑡) < 𝑅,
+
+which proves (iii).
+   Let us recall that 𝑘 = 𝑘(𝑛) is deﬁned by (1.18) and let us set
+
+                                   𝑥 = 𝑥(𝑛) = 𝑝𝑘+1                                (5.1)
+
+so that
+                                𝜋1 (𝑥) − 𝑥 ≤ 𝑛 < 𝜋1 (𝑥)                           (5.2)
+holds. Further, 𝑛 ≥ 7 being given, one deﬁnes 𝑁 ′ and 𝑁 ′′ by Deﬁnition 3.6,
+𝜌 = 𝜌(𝑛) is the common parameter of 𝑁 ′ and 𝑁 ′′ (cf. Proposition 3.5) and 𝜉 = 𝜉(𝑛)
+is deﬁned by 𝜌 = 𝜉∕ log 𝜉. If 𝑝𝑖0 denotes the largest prime factor of 𝑁 ′ , from (3.57),
+we have 𝑝𝑖0 < 𝜉 ≤ 𝑝𝑖0 +1 and, from (3.6), 𝓁(𝑁 ′ ) ≥ 𝜋1 (𝑝𝑖0 ). Therefore, from (3.12)
+and (5.2), we get
+
+                      𝜋1 (𝑝𝑖0 ) ≤ 𝓁(𝑁 ′ ) ≤ 𝑛 < 𝜋1 (𝑥) = 𝜋1 (𝑝𝑘+1 ),
+
+which implies 𝑝𝑖0 < 𝑝𝑘+1 , 𝑝𝑖0 +1 ≤ 𝑝𝑘+1 and from (3.57),
+
+                        𝜉 = 𝜉(𝑛) ≤ 𝑝𝑖0 +1 ≤ 𝑝𝑘+1 = 𝑥 = 𝑥(𝑛).                      (5.3)
+
+Note that in 𝑁 ′′ (cf. (3.7)), from Corollary 3.9, all prime powers dividing 𝑁 ′′ do
+not exceed 𝜉, so that 𝑛 < 𝓁(𝑁 ′′ ) ≤ 𝜉𝜋(𝜉) ≤ 𝜉 2 and, with (5.3),
+
+                               log 𝑛 ≤ 2 log 𝜉 ≤ 2 log 𝑥.                         (5.4)
+
+   Proposition 5.2 improves on Lemma 2.8 of [10].
+
+Proposition 5.2. For 𝑛 ≥ 𝜈0 (deﬁned by (3.17)),
+           (                                                  )
+                                                                ≤𝜉≤𝑥
+   √              log log 𝑛 − 1 (log log 𝑛)2        log log 𝑛
+    𝑛 log 𝑛 1 +                −             + 0.38                               (5.5)
+                     2 log 𝑛      8 log2 𝑛            log2 𝑛
+
+while, for 𝑛 ≥ 𝜋1 (𝑥0 ) = 2 220 822 442 581 729 257 = 2.22 … 1018,
+                                (                                   )
+             𝜉 ≤ 𝑥 ≤ 𝑛 log 𝑛 1 +
+                       √              log log 𝑛 − 1 13 (log log 𝑛)2
+                                                   −                  .           (5.6)
+                                         2 log 𝑛     10000 log2 𝑛
+
+
+                                           39
+Proof. The lower bound (5.5). First, from the deﬁnition of 𝜈0 (cf. (3.17)), 𝜉, 𝑁 ′
+and 𝑁 ′′ (cf. Deﬁnition 3.6), it follows that 𝑛 ≥ 𝜈0 implies 𝜉 ≥ 𝑥0 and that, from
+(3.13) and (3.14),
+ 𝑛 < 𝓁(𝑁 ′′ ) = 𝓁(𝑁 ′ ) + 𝓁(𝑁 ′′ ) − 𝓁(𝑁 ′ ) = 𝓁(𝑁 ′ ) + 𝜌 log(𝑁 ′′ ∕𝑁 ′ ) ≤ 𝓁(𝑁 ′ ) + 𝜉
+which, from (3.41) and (3.42), yields
+                                                                              (         )
+ 𝑛 ≤ 𝓁(𝑁 ) + 𝜉 =        𝑝 + 𝐸(𝑁 ) + 𝜉 ≤ 𝜋1 (𝜉) + 𝜉 + √
+                         ∑                               𝜉 3∕2                    0.98
+              ′                         ′
+                                                                               1+
+                    𝑝<𝜉                               3 2 log 𝜉                   log 𝜉
+                     (                    (          ) )
+                           4         3
+                𝜉2      log 𝜉     log 𝜉         0.98
+   = 𝜋1 (𝜉) +                  + √ √ 1+
+              log4 𝜉      𝜉      3 2 𝜉         log 𝜉
+                     (                      (            ))
+   ≤ 𝜋1 (𝜉) +
+                𝜉2      log4 𝑥0    log3 𝑥0         0.98
+                                + √ √         1+
+              log4 𝜉      𝑥0      3 2 𝑥0          log 𝑥0
+
+     ≤ 𝜋1 (𝜉) + 0.0301
+                              𝜉2
+                                   .                                                  (5.7)
+                          log4 𝜉
+Further, as 107∕160 + 0.0301 < 7∕10 holds, it follows from (2.19) and (5.7), that
+
+                    𝑛≤
+                            𝜉2      𝜉2       𝜉2      7 𝜉2
+                                +        +        +          .                        (5.8)
+                         2 log 𝜉 4 log2 𝜉 4 log3 𝜉 10 log4 𝜉
+Let us consider the polynomial
+                     (                  )(                 )
+                       𝑡 𝑡2 𝑡3 7 𝑡4        2
+               𝑃 =      + + +                − 1 − 0.584 𝑡
+                       2 4       4   10    𝑡
+                  = 1 − 0.042 𝑡 + 1.004 𝑡 − 0.846 𝑡4 − 0.4088 𝑡5.
+                               2         3
+
+
+The polynomial 𝑃 − 1 has a double root in 0 and three other roots −2.92 … ,
+0.0434574 … and 0.809 …. Therefore, 𝑃 ≤ 1 holds for 0 ≤ 𝑡 ≤ 1∕ log 𝑥0 =
+0.0434294 … and (5.8) implies
+
+                    𝑛≤                                          𝜉 ≥ 𝑥0 .
+                                     𝜉2
+                                                         for                          (5.9)
+                         2 log 𝜉 − 1 − 0.584∕ log 𝜉
+Therefore, from (5.4), (5.9) yields
+
+                              𝑛≤
+                                               𝜉2
+                                                              ,
+                                   2 log 𝜉 − 1 − 1.168∕ log 𝑛
+which implies
+
+                  𝜉 ≥ 𝑓 (𝜉)
+                                                         √
+                               with 𝑓 (𝑡) = 𝑓𝑛,𝛿 (𝑡) =       𝑛(2 log 𝑡 − 𝛿)          (5.10)
+
+                                             40
+with
+                                                ≤1+        ≤ 1.03.
+                                          1.168     1.168
+                          1<𝛿 =1+                                                 (5.11)
+                                          log 𝑛     log 𝜈0
+                                                              √
+From Lemma 5.1 (ii), the equation 𝑡 = 𝑓 (𝑡) has one root 𝑅 ∈ ( 𝑛, 𝑛). Let us set
+                                   √          (                  )
+                                                   log log 𝑛 − 𝛿
+                            𝑡1 =       𝑛 log 𝑛 1 +                .               (5.12)
+                                                       log 𝑛
+              √
+We have 𝑡1 ∈ ( 𝑛, 𝑛) and
+                  √                                                  log log 𝑛 − 𝛿
+      𝑓 (𝑡1 ) =    𝑛(log 𝑛 + log log 𝑛 + log(1 + 𝑢) − 𝛿)     with 𝑢 =                .
+                                                                         log 𝑛
+                                                                                  (5.13)
+As 𝑛 ≥ 𝜈0 holds, 𝑢 is positive and 𝑓 (𝑡1 )2 − 𝑡21 = 𝑛 log(1 + 𝑢) > 0 so that 𝑓 (𝑡1 ) > 𝑡1
+and, from Lemma 5.1 (iii), the root 𝑅 satisﬁes 𝑅 > 𝑓 (𝑡1 ). But, from (5.10), 𝜉 ≥
+𝑓 (𝜉), which implies
+                                  𝜉 ≥ 𝑅 ≥ 𝑓 (𝑡1 ).                                (5.14)
+By Taylor formula, since the third derivative of 𝑡 ↦ log(1 + 𝑡) is positive, we have
+log(1 + 𝑢) ≥ 𝑢 − 𝑢2 ∕2. For convenience, from now on, we write 𝐿 for log 𝑛, 𝜆
+for log 𝑛, 𝐿0 for log 𝜈0 = 42.244414 …, and 𝜆0 for log log 𝜈0 = 3.743472 … With
+(1.15),
+                            (      ) 𝜆 −1(     )
+                      ≤             ≤            ≤ 0.04
+           𝑢2 (𝜆 − 𝛿)2 𝜆 − 1 𝜆 − 𝛿    0    𝜆−𝛿          𝜆−𝛿
+             =
+           2    2𝐿2     2𝐿     𝐿      2𝐿0   𝐿            𝐿
+
+and
+                                 ≥
+                  log(1 + 𝑢) ≥ 𝑢 −
+                             𝑢2 𝜆 − 𝛿           𝜆−𝛿          𝜆−𝛿
+                                         − 0.04       = 0.96     ,
+                              2       𝐿          𝐿            𝐿
+which, from (5.14) and (5.13), yields
+
+                         𝜉 ≥ 𝑓 (𝑡1 ) = 𝑛(log 𝑛)(1 + 𝑣)
+                                       √
+                                                                                  (5.15)
+
+with
+       (         )                                                 (        )
+                   ≤𝑣=                        ≤
+ 𝜆−𝛿        0.96        𝜆 − 𝛿 log(1 + 𝑢) 𝜆 − 𝛿 𝑢              𝜆−𝛿         1
+         1+                    +                       + =           1+       .
+   𝐿         𝐿            𝐿            𝐿          𝐿       𝐿    𝐿         𝐿
+                                                             √           (5.16)
+For 𝑣 > 0,
+        √by Taylor formula, since the third derivative of 𝑡 ↦ 1 + 𝑡 is positive,
+we have 1 + 𝑣 ≥ 1 + 𝑣∕2 − 𝑣2 ∕8 and we need an upper bound for 𝑣2 ∕8. From
+
+
+
+
+                                                41
+(5.11), we get
+                   (         )               (            (          ))
+ 𝑣2 (𝜆 − 𝛿)2              1 2 (𝜆 − 𝛿)2                 2          1
+    =                1+         =              1+           1+
+ 8        8𝐿2 (           𝐿 (        8𝐿2))            𝐿          2𝐿
+    ≤
+       (𝜆 − 𝛿)2            2         1
+                     1+         1+
+          8𝐿2             𝐿         2𝐿0
+                 2 (            )
+    ≤                             ≤
+       (𝜆 − 𝛿)            2.03      (𝜆 − 1)2 2.03 𝜆2
+                     1  +                       +
+          8𝐿2               𝐿         8𝐿2             8 𝐿3                         (         )
+                                (       )
+                                            ≤
+         2
+       𝜆 − 2𝜆 + 1            𝜆 2.03 𝜆            𝜆 2
+                                                            2𝜆        𝜆        𝜆     2.03 𝜆0
+    =                   +                                −       +        +
+              8𝐿2         8𝐿2       𝐿           8𝐿2 8𝐿2 8𝜆0 𝐿2 8𝐿2                      𝐿0
+
+    ≤                  (−2 + 0.27 + 0.18) ≤
+          2                                          2
+        𝜆          𝜆                              𝜆                𝜆
+               +                                         − 0.19 2 .                       (5.17)
+       8𝐿   2    8𝐿  2                           8𝐿    2         𝐿
+Finally, from (5.15), (5.16), (5.17) and (5.11),
+
+                     ≥       1+𝑣≥1+ −
+           𝜉              √              𝑣 𝑣2
+      √
+         𝑛 log 𝑛                         2       8
+
+                     ≥ 1+
+                               𝜆−𝛿            𝜆−𝛿           𝜆2          𝜆
+                                     + 0.48 2 −                  + 0.19 2
+                                2𝐿              𝐿          8𝐿  2        𝐿
+                     ≥ 1+
+                               𝜆 − 1 1.168                  𝜆 − 1.03     𝜆2           𝜆
+                                     −          +   0.48              −       + 0.19 2
+                                2𝐿      2𝐿   2                  𝐿 2     8𝐿  2         𝐿
+                     ≥ 1+
+                                          2                      (0.584 + 0.48   × 1.03)𝜆
+                               𝜆−1      𝜆                  𝜆
+                                     −         + 0.67 2 −
+                                2𝐿     8𝐿  2              𝐿               𝐿 2 𝜆0
+                     ≥ 1+
+                               𝜆−1      𝜆2        𝜆
+                                     −         + 2 (0.67 − 0.29)
+                                2𝐿     8𝐿  2     𝐿
+                               𝜆−1      𝜆2                 𝜆
+                     = 1+            −         + 0.38 2 ,                                 (5.18)
+                                2𝐿     8𝐿  2              𝐿
+which proves (5.5).
+The upper bound (5.6). We assume 𝑥 ≥ 𝑥0 = 1010 + 19. As
+                     (                     (                )
+                              4 )
+                                  ≥                           ≥
+                                                      4
+  3𝑥 2
+                 𝑥 2
+                       3   log 𝑥       𝑥 2
+                                              3    log  𝑥 0             𝑥2
+          −𝑥 =           −                      −               0.149        ,
+20 log4 𝑥      log4 𝑥 20     𝑥       log4 𝑥 20       𝑥0               log4 𝑥
+(2.20) and (5.2) imply
+
+       𝑛 ≥ 𝜋1 (𝑥) − 𝑥 ≥
+                               𝑥2      𝑥2       𝑥2              𝑥2
+                                   +        +         + 0.149        .                  (5.19)
+                            2 log 𝑥 4 log2 𝑥 4 log3 𝑥         log4 𝑥
+Let us set
+       (                  )(                )
+          𝑡 𝑡2 𝑡3       4    2
+  𝑄=       + + + 0.149 𝑡       − 1 − 0.492 𝑡
+          2 4  4             𝑡
+                      = 1 + 0.004 𝑡2 − 0.075 𝑡3 − 0.272 𝑡4 − 0.073308 𝑡5.
+
+                                              42
+The polynomial 𝑄 − 1 has a double root in 0 and three other roots
+
+                     −3.4052 … , −0.3508 … , 0.04567 … ,
+
+and 𝑄 ≥ 1 holds for 0 ≤ 𝑡 ≤ 1∕ log 𝑥0 = 0.0434294 …,which, from (5.19), proves
+
+                  𝑛≥                                           𝑥 ≥ 𝑥0 .
+                                   𝑥2
+                                                         for
+                       2 log 𝑥 − 1 − 0.492∕ log 𝑥
+
+Further, (5.19) implies 𝑛 ≥ 𝑥2 ∕(2 log 𝑥), whence
+                                          (                  )
+  log 𝑛 ≥ 2 log 𝑥 − log(2 log 𝑥) = (log 𝑥) 2 −
+                                                log(2 log 𝑥)
+                                                    log 𝑥
+                                         (                   )
+                               ≥ (log 𝑥) 2 −
+                                              log(2 log 𝑥0 )
+                                                               = 1.8336 … log 𝑥
+                                                  log 𝑥0
+
+and, as 1.8336 × 0.492 ≥ 0.902,
+
+                  𝑛≥                                     for 𝑛 ≥ 𝜈0
+                                   𝑥2
+                                                                                   (5.20)
+                       2 log 𝑥 − 1 − 0.902∕ log 𝑛
+and
+
+   𝑥 ≤ 𝑓 (𝑥) with 𝑓 (𝑡) = 𝑓𝑛,𝛿 (𝑡) =
+                                       √                                          𝑏
+                                           𝑛(2 log 𝑡 − 𝛿), 𝑏 = 0.902, 𝛿 = 1 +         .
+                                                                                log 𝑛
+                                                                                    (5.21)
+This time, one chooses
+
+                                          ≤1+ 0   ≤ 1.033
+                √                     𝜆−1    𝜆 −1
+          𝑡2 = 𝐴 𝑛 log 𝑛 with 𝐴 = 1 +
+                                       2𝐿     2𝐿0
+
+and one calculates                          √
+                                𝑓 (𝑡2 ) =    𝐵 𝑛 log 𝑛
+with
+                       (        )
+                                  ≤ 𝐵′ = 1 +
+               𝜆−𝛿 2        𝜆−1              𝜆−𝛿 𝜆−1
+         𝐵 =1+    + log 1 +                     +    .
+                𝐿  𝐿         2𝐿               𝐿   𝐿2
+We have
+
+       𝐴2 − 𝐵 ≥ 𝐴2 − 𝐵 ′ =
+                              1                         1
+                                2
+                                  (𝜆2 − 6𝜆 + 5 + 4𝑏) =     (𝜆2 − 6𝜆 + 8.608)
+                             4𝐿                        4𝐿2
+and
+              𝜆2 − 6𝜆 + 8.608 = 0.011𝜆2 + (0.989𝜆2 − 6𝜆 + 8.608).
+
+                                             43
+The roots of the above trinomial are 2.327 … and 3.738 …
+                                                       √< 𝜆0 so that it is positive
+for 𝜆 ≥ 𝜆0 and one gets 𝐴 − 𝐵 ≥ 0.011𝜆 ∕(4𝐿 ), 𝐴 > 𝐵 and
+                           2               2    2
+
+
+
+                         √ ≥        ≥              ≥
+             √        𝐴2 − 𝐵 𝐴2 − 𝐵     0.011𝜆2             𝜆2
+       𝐴−        𝐵=                                  0.0013    ,             (5.22)
+                      𝐴+ 𝐵    2𝐴      4 × 2.066 𝐿2          𝐿2
+
+so that 𝑡2 > 𝑓 (𝑡2 ) holds. By Lemma 5.1, the root 𝑅 of the equation 𝑡 = 𝑓 (𝑡)
+satisﬁes 𝑅 < 𝑓 (𝑡2 ) and (5.21) implies
+
+  𝑥 ≤ 𝑓 (𝑡2 ) =
+                  √           √                √
+                   𝐵 𝑛 log 𝑛 = 𝑛 log 𝑛(𝐴 − (𝐴 − 𝐵))
+                                               ≤ 𝑛 log 𝑛(𝐴 − 0.0013𝜆2∕𝐿2 )
+                                                √
+
+
+which proves (5.6).
+
+Corollary 5.3. For 𝑛 ≥ 𝜈0 ,
+          (                       )                  (                  )
+                                    ≤ 𝜉 ≤ 𝑥 ≤ 𝑛 log 𝑛 1 +
+ √              log log 𝑛 − 1.019            √            log log 𝑛 − 1
+   𝑛 log 𝑛 1 +                                                            .
+                      2 log 𝑛                                2 log 𝑛
+                                                                      (5.23)
+
+Proof. The upper bound follows from (5.6). From (5.5),
+                  (                             )
+  𝜉≥
+       √               log log 𝑛 − 𝑦(log log 𝑛)
+           𝑛 log 𝑛 1 +
+                                2 log 𝑛
+                                        with 𝑦(𝑡) = 1 + (𝑡2 ∕4 − 0.76 𝑡) exp(−𝑡).
+
+The derivative 𝑦′ (𝑡) = (−0.25 𝑡2 +1.26 𝑡−0.76) exp(−𝑡) vanishes for 𝑡 = 0.7005 …
+and 𝑡 = 4.339 … so that, for 𝑡 ≥ 𝜆0 , 𝑦(𝑡) is maximal for 𝑡 = 4.339 … and its value
+is 1.01838 ….
+
+5.2 Proof of the lower bound (1.13) for 𝑛 ≥ 𝜋1(𝑥0 ).
+Let us recall that 𝑥0 = 1010 + 19, and let us suppose ﬁrst that 𝑛 ≥ 𝜋1 (𝑥0 ) =
+2 220 822 442 581 729 257, so that 𝑥 = 𝑥(𝑛) = 𝑝𝑘+1 deﬁned by (5.1) is ≥ 𝑥0 . As
+the function ℎ is nondecreasing, from (2.3) with 𝛼 = 1∕2,
+
+     log ℎ(𝑛) ≥ log 𝑁𝑘 = 𝜃(𝑝𝑘 ) = 𝜃(𝑥) − log 𝑥 ≥ 𝑥 −
+                                                            𝑥
+                                                                 − log 𝑥.    (5.24)
+                                                        2 log3 𝑥
+
+
+
+
+                                         44
+    Inequality (5.24) together with (1.15) and (5.4) yield, by noting 𝐿 for log 𝑛, 𝜆
+for log log 𝑛, 𝐿′0 for log 𝜋1 (𝑥0 ), 𝜆′0 for log log 𝜋1 (𝑥0 ),
+                                               (         4 )
+                   ≥ 1−
+          log ℎ(𝑛)          1      log 𝑥         1 log 𝑥        1
+                                −         =1−      +
+             𝑥                3
+                        2 log 𝑥      𝑥           2      𝑥     log3 𝑥
+                        (             )
+                   ≥ 1−                        ≥1−
+                                 4
+                           1 log 𝑥0        1         0.500029
+                             +
+                           2    𝑥0          3
+                                         log 𝑥         log3 𝑥
+
+                       ≥ 1−          ≥1−             ≥1−
+                              4.0003       4.0003 𝜆      0.026 𝜆
+                                 3
+                              log 𝑛          2   ′ ′
+                                         (log 𝑛)𝜆0𝐿0       𝐿2
+
+and, from (5.5),
+                   (                               )(  )
+            ≥
+  log ℎ(𝑛)                𝜆−1    𝜆2     0.38 𝜆0.026 𝜆
+  √                    1+     −       +                 1−
+    𝑛 log 𝑛                2𝐿   8𝐿  2     𝐿2     𝐿2
+                                                (                   )
+               ≥ 1+
+                    𝜆−1    𝜆2    0.38 𝜆 0.026 𝜆        𝜆     0.38 𝜆
+                        −      +       −          1 +      +
+                     2𝐿   8𝐿2      𝐿2     𝐿2 (        2𝐿       𝐿2       )
+               ≥ 1+
+                                                         ′            ′
+                    𝜆−1    𝜆 2
+                                 0.38 𝜆 0.026 𝜆        𝜆      0.38  𝜆
+                        −      +       −          1 + 0′ +        ′2
+                                                                      0
+                     2𝐿   8𝐿2      𝐿2     𝐿2          2𝐿0       𝐿0
+
+               ≥ 1+
+                         𝜆−1    𝜆2   0.35 𝜆
+                             −     +        ,                                       (5.25)
+                          2𝐿   8𝐿2     𝐿2
+which proves (1.13) for 𝑥 ≥ 𝜋1 (𝑥0 ).
+
+5.3 Proof of the lower bound (1.13) for 𝑛 < 𝜋1(𝑥0 ).
+Let Φ𝑢 deﬁned by (3.25) and 𝑛1 ≤ 𝑛2 such that the following inequality
+
+                                  log ℎ(𝑛1 ) ≥ Φ1∕8 (𝑛2 )                           (5.26)
+
+is true. Then, by the non decreasingness of ℎ and Φ1∕8 , log ℎ(𝑛) ≥ Φ1∕8 (𝑛) is true
+on the whole interval [𝑛1 , 𝑛2 ]. In particular, (1.13) is satisfyed on [𝜎𝑘 , 𝜎𝑘+1 ] if the
+following inequality is true
+
+                           𝜃(𝑝𝑘 ) = log ℎ(𝜎𝑘 ) > Φ1∕8 (𝜎𝑘+1 ),                      (5.27)
+
+By enumerating 𝑝𝑘 , 𝜎𝑘 and 𝜃𝑘 until 𝑝𝑘+1 = 𝑥0 = 1010 + 19 we remark that (5.27)
+is satisfyied for 𝑘 ≥ 𝑘1 = 9 018. This proves that inequality (1.13) is true for
+𝑛 ≥ 𝜎𝑘1 = 398 898 277.
+    It remains to compute the largest 𝑛 in [2, 𝜎𝑘1 ] such that Φ1∕8 (𝑛) ≤ log ℎ(𝑛)
+fails. This is done by dichotomy (cf. Section 4.2.3), calling ok_rec(2, 398 898
+
+                                            45
+277) with 𝑜𝑘(𝑛) which returns true if and and only if log ℎ(𝑛) ≥ Φ1∕8 (𝑛) and
+𝑔𝑜𝑜𝑑_𝑖𝑛𝑡𝑒𝑟𝑣𝑎𝑙(𝑛1 , 𝑛2 ) which returns true if and only if (5.26) is true. This gives
+the largest 𝑛 in [2, 398 898 277], which does not satisfy (1.13), 𝑛 = 373 623 862,
+and this call of ok_rec computes 3577 values of 𝑔𝑜𝑜𝑑_𝑖𝑛𝑡𝑒𝑟𝑣𝑎𝑙 and 2 values of
+𝑜𝑘(𝑛).
+
+5.4 Proof of the upper bound (1.14) for 𝑛 ≥ 𝜈0 .
+For 𝑛 ≥ 𝜈0 (deﬁned by (3.17)), one deﬁnes 𝑁 ′ , 𝑁 ′′ and 𝜉 by Deﬁnition 3.6. The
+inequalities 𝜉 ≥ 𝑥0 and 𝑁 ′′ ≤ 𝜉𝑁 ′ hold (cf. (3.14)). From (3.12), (3.50) and
+(3.51),
+
+     log 𝑔(𝑛) ≤ log 𝑁 ′′ = log 𝑁 ′ + log
+                                           𝑁 ′′ ∑              ∗    ′         𝑁 ′′
+                                               =     log 𝑝 + 𝐸   (𝑁   ) + log
+                                           𝑁′    𝑝<𝜉
+                                                                              𝑁′
+              ≤ 𝜃(𝜉) + 0.72 𝜉 + log 𝜉.
+                           √
+
+
+Further, from (5.23), with our notation 𝐿 = log 𝑛, 𝜆 = log 𝐿, 𝐿0 = log 𝜈0 , 𝜆0 =
+log 𝐿0 ,
+                         (             )              (               )
+  log 𝑔(𝑛) ≤ 𝜃(𝜉) + 𝜉                    ≤ 𝜃(𝜉) + 𝜉 0.72 + √
+                   √             log 𝜉            √            log 𝑥0
+                          0.72 + √
+                                    𝜉                             𝑥0
+                                                       (          )
+            ≤ 𝜃(𝜉) + 0.73 𝜉 ≤ 𝜃(𝜉) + 0.73(𝑛 log 𝑛)1∕4 1 +
+                          √                                 𝜆−1
+                                (           )                4𝐿
+       ≤ 𝜃(𝜉) + 0.73(𝑛 log 𝑛)1∕4 1 + 0         ≤ 𝜃(𝜉) + 0.75(𝑛 log 𝑛)1∕4 . (5.28)
+                                       𝜆 −1
+                                        4𝐿0
+
+Now, we consider two cases, according to 𝜉 ≤ 1019 or not.
+   − If 𝑥0 ≤ 𝜉 ≤ 1019 , then (5.28), (2.1) and (5.6) imply
+                                                               (           )
+            log 𝑔(𝑛) ≤ 𝜉 + 0.75(𝑛 log 𝑛) = 𝜉 + 2 𝑛 log 𝑛
+                                           1∕4      𝜆2 √          0.75𝐿7∕4
+                                                    𝐿              𝑛1∕4 𝜆2
+                                        (             )
+                     ≤ 𝜉 + 2 𝑛 log 𝑛
+                           𝜆2 √
+                                                  7∕4
+                                          0.75𝐿0
+                           𝐿                 1∕4
+                                           𝜈0 𝜆20
+                                (                     (           ))
+                     ≤ 𝑛 log 𝑛 1 +
+                       √               𝜆 − 1 𝜆2 13             −3
+                                             − 2          − 10
+                                        2𝐿       𝐿 104
+                                (                       )
+                       √               𝜆−1         3𝜆2
+                     = 𝑛 log 𝑛 1 +           − 4 2
+                                        2𝐿       10 𝐿
+
+      which proves (1.14) for 𝑥0 ≤ 𝜉 ≤ 1019 .
+
+                                           46
+   − If 𝜉 > 𝑥6 = 1019 , then from (3.6), (3.7) and (2.20),
+
+        𝑛 ≥ 𝓁(𝑁 ′ ) ≥ 𝜋1 (𝜉) − 𝜉 ≥ 𝜉 2 ∕(2 log 𝜉) − 𝜉 ≥ 𝑥26 ∕(2 log 𝑥6 ) − 𝑥6
+                                                                            ≥ 𝜈1 == 1036 .
+                                                                                 𝑑𝑒𝑓
+
+
+
+      From (5.6), by setting 𝐿1 = log 𝜈1 = 82.89 …, 𝜆1 = log 𝐿1 = 4.41 …,
+                     (           ) √          (            )
+       𝜉 ≤ 𝑛 log 𝑛 1 +             ≤ 𝑛 log 𝑛 1 +             ≤ 1.021 𝑛 log 𝑛,
+           √               𝜆−1                      𝜆1 − 1          √
+                             2𝐿                      2𝐿1
+
+      and, from (2.3) with 𝛼 = 0.15 and (5.4),
+
+        𝜃(𝜉) − 𝜉 ≤              ≤           ≤
+                     0.15 𝜉         1.2 𝜉     1.2 × 1.021 𝜆2 √          1
+                                                                𝑛 log 𝑛 2
+                     log3 𝜉            3
+                                    log 𝑛           𝐿 2                𝐿𝜆
+
+                                    ≤                          ≤
+                                             2√                       2 √
+                                      1.23 𝜆              1        8𝜆
+                                                 𝑛 log 𝑛                  𝑛 log 𝑛. (5.29)
+                                         𝐿2              𝐿1 𝜆21 104 𝐿2
+
+      We also have
+                                                (          )
+                      1∕4    𝜆2 √                0.75 𝐿7∕4
+        0.75(𝑛 log 𝑛)       = 2 𝑛 log 𝑛
+                             𝐿                    𝑛1∕4 𝜆2
+                                                (            )
+                            ≤                                    ≤
+                                𝜆2 √                                  9 𝜆2 √
+                                                         7∕4
+                                                  0.75 𝐿1
+                                     𝑛 log 𝑛                                𝑛 log 𝑛. (5.30)
+                                𝐿2                    1∕4
+                                                     𝜈1 𝜆21          108 𝐿2
+
+      Finally, from (5.6), (5.28), (5.29) and (5.30),
+                                                             (        )
+          log 𝑔(𝑛) ≤ 𝜃(𝜉) + 0.75(𝑛 log 𝑛)1∕4 ≤ 𝜉 + 𝑛 log 𝑛 2
+                                                   √      𝜆2   8    9
+                                                                  +
+                              (                           𝐿 104) 108
+                                                 (              )
+                   ≤ 𝑛 log 𝑛 1 +
+                     √               𝜆 − 1 𝜆2 13 − 8 − 0.0009
+                                            − 2
+                                      2𝐿      𝐿        104
+                              (                     )
+                   ≤ 𝑛 log 𝑛 1 +
+                     √               𝜆−1       4 𝜆2
+                                            − 4 2 ,                   (5.31)
+                                      2𝐿      10 𝐿
+
+      which completes the proof of (1.14) for 𝑛 ≥ 𝜈0 .
+
+
+
+
+5.5 Proof of the upper bound (1.14) for 𝑛 < 𝜈0 .
+The inequality (1.14) for 4 ≤ 𝑛 < 𝜈0 will follow from the lemma:
+
+
+                                                47
+Lemma 5.4. For 4 ≤ 𝑛 ≤ 𝜈0 , 𝑧𝑛 deﬁned by (3.29) satisﬁes
+
+    𝑧6 = 3.18 … ≥ 𝑧𝑛 ≥ 𝑧𝜈2 = 0.005 455 048 036 … > 0
+                                            with 𝜈2 = 6 473 549 497 145 122. (5.32)
+Proof. For 4 ≤ 𝑛 ≤ 18, we calculate 𝑧𝑛 and obtain 𝑧12 = 1.73 … ≤ 𝑧𝑛 ≤ 𝑧6 =
+3.18 … For 𝑛 ≥ 19, we compute 𝑧𝓁(𝑁) for all superchampion numbers 𝑁 satisfying
+19 ≤ 𝓁(𝑁) ≤ 𝜈0 . The minimum is attained in 𝜈2 and the maximum is 𝑧19 =
+1.53 …, which, by applying Lemma 3.13 (ii), completes the proof of (5.32). We
+have 𝑧2 = −2.05 … and 𝑧3 = −2.38 … It is possible that 𝑧𝑛 ≥ 𝑧𝜈2 holds for all
+𝑛 ≥ 4 but we have not been able to prove it. We have only proved, from (5.31) and
+(5.32), that 𝑧𝑛 ≥ 0.0004 holds for 𝑛 ≥ 4.
+
+
+6      Study of 𝑔(𝑛)∕ℎ(𝑛) for large 𝑛’s
+6.1 Effective estimates of log 𝑔(𝑛) − log ℎ(𝑛)
+Proposition 6.1. If 𝑛 ≥ 𝜈0 (deﬁned by (3.17)), we have
+  √                (                     )
+    2          1∕4      log log 𝑛 − 11.6
+      (𝑛 log 𝑛)      1+
+   3                         4 log 𝑛
+                                    √                (                     )
+                     ≤ log       ≤
+                           𝑔(𝑛)       2                   log log 𝑛 + 2.43
+                                        (𝑛 log 𝑛)1∕4
+                                                       1+                    . (6.1)
+                           ℎ(𝑛)      3                         4 log 𝑛
+Proof. For 𝑛 ≥ 𝜈0 , we consider the two superchampion numbers 𝑁 ′ and 𝑁 ′′ and
+𝜉 deﬁned in Deﬁnition 3.6. From (3.14), we have 𝑁 ′′ ≤ 𝜉𝑁 ′ and from (3.12),
+𝑁 ′ ≤ 𝑔(𝑛) < 𝑁 ′′ .
+    In view of estimating ℎ(𝑛), we need the value of 𝑘 = 𝑘(𝑛) deﬁned by (1.18).
+For that, we have to convert the additive excess 𝐸(𝑁 ′ ) (cf. (3.40)) in large primes.
+                                                                          ∑
+More precisely, if 𝑝𝑖0 denotes the largest prime factor of 𝑁 ′ and 𝜎𝑖0 = 𝑝≤𝑝𝑖 𝑝 (cf.
+                                          ∑          ∑                          0
+(1.17), from (3.7) and (3.57), we have 𝑝∣𝑁 ′ 𝑝 = 𝑝<𝜉 𝑝 = 𝜎𝑖0 and from (3.41),
+𝓁(𝑁 ′ ) − 𝐸(𝑁 ′ ) = 𝜎𝑖0 so that, from the deﬁnition (3.58) of 𝑠 = 𝑠(𝑛),
+                                    𝜎𝑖0 +𝑠 ≤ 𝑛 < 𝜎𝑖0 +𝑠+1                       (6.2)
+and, from (1.18), 𝑘 = 𝑘(𝑛) = 𝑖0 + 𝑠. As ℎ is nondecreasing on 𝑛, from (1.19), one
+deduces
+                 ℎ(𝜎𝑖0 +𝑠 ) = 𝑁𝑖0 +𝑠 ≤ ℎ(𝑛) ≤ 𝑁𝑖0 +𝑠+1 = ℎ(𝜎𝑖0 +𝑠+1 )
+and
+                                    ≤        ≤      ≤
+                           𝑁′           𝑔(𝑛)   𝑁 ′′   𝜉𝑁 ′
+                                                           .                    (6.3)
+                         𝑁𝑖0 +𝑠+1       ℎ(𝑛) 𝑁𝑖0 +𝑠 𝑁𝑖0 +𝑠
+
+                                             48
+                                                                ∑
+The lower bound. Observing from (3.50) that log 𝑁 ′ =                             ∗  ′
+                                                                   𝑝∣𝑁 ′ log 𝑝 + 𝐸 (𝑁 ) =
+log 𝑁𝑖0 + 𝐸 ∗ (𝑁 ′ ), from (6.3), (3.51) and (3.66), one gets
+
+
+           ≥ log                                  log 𝑝𝑖 ≥ 𝐸 ∗ (𝑁 ′ ) − (𝑠 + 1) log 𝑝𝑖0 +𝑠+1
+      𝑔(𝑛)          𝑁′                      ∑
+                                          𝑖0 +𝑠+1
+                                ∗    ′
+  log                      = 𝐸 (𝑁 ) −
+      ℎ(𝑛)        𝑁𝑖0 +𝑠+1                𝑖=𝑖0 +1
+                  √ (                                 ) √ (                       )
+                ≥
+                      𝜉       0.521 1 0.345                    2𝜉         1.299
+                          1−           − −               =            1−            . (6.4)
+                      2        log 𝜉     3 log 𝜉              3            log 𝜉
+                                       √
+Now, as the third derivative of 𝑢 ↦ 1 + 𝑢 is positive, from Taylor’s formula and
+Corollary 5.3,
+                         (              )
+        𝜉 ≥ (𝑛 log 𝑛)
+     √                         𝑢 𝑢2                        log log 𝑛 − 1.019
+                     1∕4
+                           1+ −               with 𝑢 =                          .     (6.5)
+                               2 8                               2 log 𝑛
+By writing 𝐿 for log 𝑛, 𝜆 for log log 𝑛, 𝐿0 for log 𝜈0 and 𝜆0 for log log 𝜈0 , from
+(1.15),
+                                     ≤                 ≤
+                                                     2
+                 𝑢2 (𝜆 − 1.019)2 (𝜆0 − 1.019)            0.022
+                    =                                          ,
+                  8      4 × 8 𝐿2         4 × 8 𝐿0 𝐿      4𝐿
+
+                           ≥1+
+                  𝑢 𝑢2            𝜆 − 1.019 0.022         𝜆 − 1.041
+              1+    −                       −       =1+
+                  2     8             4𝐿        4𝐿           4𝐿
+so that, from (6.5), one gets 𝜉 ≥ (𝑛 log 𝑛)1∕4 (1 + (𝜆 − 1.041)∕(4𝐿)). Further,
+                               √
+
+from (5.4), 1.299∕ log 𝜉 < 10.392∕(4𝐿) holds and (6.4) implies
+                   √
+                                    (              )(           )
+                ≥
+           𝑔(𝑛)      2          1∕4      𝜆 − 1.041       10.392
+      log              (𝑛 log 𝑛)      1+              1−
+           ℎ(𝑛)     3                       4𝐿             4𝐿
+                   √                (                                  )
+                ≥
+                     2          1∕4      𝜆 − 11.433 10.392(𝜆0 − 1.041)
+                       (𝑛 log 𝑛)      1+            −
+                    3                        4𝐿           (4𝐿0 )(4𝐿)
+                   √
+                                    (             )
+                ≥
+                     2                   𝜆 − 11.6
+                       (𝑛 log 𝑛)1∕4 1 +
+                    3                      4𝐿
+which proves the lower bound of (6.1).
+The upper bound. Similarly, from (6.3), (3.57), (3.51) and (3.67), we have
+
+
+           ≤ log                                   log 𝑝𝑖 ≤ 𝐸 ∗ (𝑁 ′ ) − (𝑠 − 1) log 𝜉
+      𝑔(𝑛)       𝜉𝑁 ′                       ∑
+                                            𝑖0 +𝑠
+                                   ∗  ′
+  log                   = log 𝜉 + 𝐸 (𝑁 ) −
+      ℎ(𝑛)       𝑁𝑖0 +𝑠                    𝑖=𝑖0 +1
+               √ (                              ) √ (                       )
+            ≤
+                 𝜉        0.305 1 0.0724                2𝜉        0.4213
+                      1+         − −               =         1+               . (6.6)
+                 2         log 𝜉   3 3 log 𝜉            3            log 𝜉
+
+                                            49
+Further, by using the inequality 1 + 𝑡 ≤ 1 + 𝑡∕2, it follows from (5.23) and (5.4)
+                                 √
+
+that
+                     √
+                                      (         )(             )
+                  ≤
+             𝑔(𝑛)      2                   𝜆−1         3.3704
+         log             (𝑛 log 𝑛)1∕4 1 +           1+
+             ℎ(𝑛)     3                     4𝐿            4𝐿
+                     √                (                                )
+                  ≤
+                       2          1∕4      𝜆 + 2.3704 3.3704(𝜆0 − 1)
+                         (𝑛 log 𝑛)      1+            +
+                      3                        4𝐿          (4𝐿0 )(4𝐿)
+                     √
+                                      (             )
+                  ≤
+                       2                   𝜆 + 2.43
+                         (𝑛 log 𝑛)1∕4 1 +
+                      3                       4𝐿
+which ends the proof of Proposition 6.1.
+
+6.2 Asymptotic expansion of log 𝑔(𝑛) − log ℎ(𝑛)
+Proposition 6.2. Let 𝑛 be an integer tending to inﬁnity. 𝑁 ′ , 𝑁 ′′ , 𝜉 and 𝜉2 are
+deﬁned by Deﬁnition 3.6. Then, for any real number 𝐾, when 𝑛 and 𝜉 tend to
+inﬁnity, we have
+                        (                 )(        (          ))
+                                  3 log 𝜉
+                                            1 + 𝐾
+                  𝑔(𝑛)                                   1
+              log      = 𝜉2 − li(𝜉2 )                                .       (6.7)
+                  ℎ(𝑛)                𝜉                log𝐾 𝜉
+Proof. The proof follows the lines of the proof of Proposition 6.1. Let 𝐾 be a real
+number as large as we wish. First, from the Prime Number Theorem, for 𝑟 ≥ 0, it
+is easy to deduce
+
+                      𝑝𝑟 = (li(𝑥𝑟+1 ))(1 + (1∕ log𝐾 𝑥)),
+                    ∑
+            𝜋𝑟(𝑥) =                                            𝑥 → ∞.         (6.8)
+                    𝑝≤𝑥
+
+From Proposition 3.14, when 𝜉 → ∞, we know that
+                                    √
+                                𝜉2 ∼ 𝜉∕2                                      (6.9)
+
+and, from Proposition 3.23, that
+                                           √
+                                          𝜉
+                                   𝑠∼ √        .                            (6.10)
+                                     3 2 log 𝜉
+Note that (6.10) implies
+
+                           𝑠 ± 1 = 𝑠(1 + (1∕ log𝐾 𝜉)).                     (6.11)
+
+
+
+                                        50
+By using the crude estimate 𝜋𝑗 (𝜉𝑗 ) ≤ 𝜉𝑗𝑗+1 , from (3.43), (3.20) and (3.9), it follows
+that
+
+
+  𝐸(𝑁 ) ≤           𝜋𝑗 (𝜉𝑗 ) ≤ 𝜋2 (𝜉2 ) +   𝜉𝑗 ≤ 𝜋2 (𝜉2 ) +
+             ∑
+             𝐽
+                                          ∑
+                                          𝐽
+                                             𝑗+1
+                                                            ∑
+                                                            𝐽
+        ′
+                                                              𝜉 1+1∕𝑗
+
+                                     ≤ 𝜋2 (𝜉2 ) + 𝐽 𝜉             = 𝜋2 (𝜉2 ) + (𝜉 4∕3 log 𝜉). (6.12)
+              𝑗=2                         𝑗=3                         𝑗=3
+                                                            4∕3
+
+
+In the same way, from (3.44), one gets 𝐸(𝑁 ′ ) ≥ 𝜋2 (𝜉2 ) + (𝜉) which, together
+with (6.12), (6.8) and (6.9) yields
+
+      𝐸(𝑁 ′ ) = (li(𝜉23 ))(1 + (1∕ log𝐾 𝜉2 )) = (li(𝜉23 ))(1 + (1∕ log𝐾 𝜉)).                (6.13)
+
+From (3.52), similarly, we have
+
+                    𝐸 ∗ (𝑁 ′ ) = 𝜃(𝜉2 ) + (𝐽 𝜉3 ) = 𝜉2 (1 + (1∕ log𝐾 𝜉)).                   (6.14)
+
+It follows from Lemma 2.3 and (6.10) that the number of primes between 𝜉 and
+𝜉(1 + 1∕ log𝐾 𝜉) satisﬁes,
+                 √         for 𝑛 and 𝜉 large enough, 𝜋(𝜉(1 + 1∕ log𝐾 𝜉)) − 𝜋(𝜉) >
+𝜉∕(2 log𝐾+1 𝜉) > 𝜉 > 𝑠 + 1, which, via (3.57), (3.58) and (3.13), implies
+
+                         𝜉 ≤ 𝑝𝑖0 +1 ≤ 𝑝𝑖0 +𝑠+1 ≤ 𝜉(1 + (1∕ log𝐾 𝜉))                          (6.15)
+
+and
+
+             (𝑠 − 1)𝜉 ≤ 𝑝𝑖0 +1 + … + 𝑝𝑖0 +𝑠 − 𝜉 ≤ 𝑛 − 𝓁(𝑁 ′ ) − 𝜉 + 𝐸(𝑁 ′ )
+                        ≤ 𝓁(𝑁 ′′ ) − 𝓁(𝑁 ′ ) − 𝜉 + 𝐸(𝑁 ′ ≤ 𝐸(𝑁 ′ ))
+                        ≤ 𝑛 − 𝓁(𝑁 ′ ) + 𝐸(𝑁 ′ ) ≤ 𝑝𝑖0 +1 + … + 𝑝𝑖0 +𝑠+1
+                        ≤ (𝑠 + 1)𝑝𝑖0 +𝑠+1 ≤ (𝑠 + 1) 𝜉 (1 + (1∕ log𝐾 𝜉)).
+
+From (6.11), it follows that 𝐸(𝑁 ′ ) = 𝑠𝜉(1 + (1∕ log𝐾 𝜉)) and, from (6.13) ,
+                                              (         (            ))
+                                                  1+
+                                   li(𝜉23 )                   1
+                              𝑠=                                            .                 (6.16)
+                                      𝜉                     log𝐾 𝜉
+From (6.4) and (6.6), we have
+
+      𝐸 ∗ (𝑁 ′ ) − (𝑠 + 1) log 𝑝𝑖0 +𝑠+1 ≤ log           ≤ 𝐸 ∗ (𝑁 ′ ) − (𝑠 − 1) log 𝜉,
+                                                   𝑔(𝑛)
+                                                                                              (6.17)
+                                                   ℎ(𝑛)
+which, from (6.11), (6.15), (6.16) and (6.14), proves (6.7).
+
+
+
+                                                   51
+7      Proof of Theorem 1.5
+7.1 Proof of Theorem 1.5 (i).
+We assume that 𝑛 tends to inﬁnity. 𝑁 ′ , 𝑁 ′′ and 𝜉 are deﬁned by (3.12). From
+Proposition 6.2 one deduces
+                                    √                      (                     )
+      𝑔(𝑛)                  log 𝜉     2𝜉                3                  log 𝜉
+  log       ≍ 𝜉2 − li(𝜉23 )       =      𝐹 with 𝐹 = √        𝜉2 − li(𝜉23 )          .
+      ℎ(𝑛)                    𝜉      3                  2𝜉                   𝜉
+                                                                                 (7.1)
+By using (3.30) and (2.13), we get the asymptotic expansion of 𝐹 in terms of
+𝑡 = 1∕ log 𝜉 (cf. [27])
+
+                         2 + 3 log 2    32 + 48 log 2 + 9 log2 2 2
+         𝐹 = 𝐹 (𝑡) = 1 −             𝑡−                         𝑡 +…             (7.2)
+                             6                    72
+     From (3.6), (3.12), (3.14), (3.50) an d (3.51), we have
+
+    𝜃 − (𝜉) ≤ log 𝑁 ′ ≤ log 𝑔(𝑛) ≤ log 𝑁 ′′
+                     ≤ log 𝑁 ′ + log 𝜉 = 𝜃 − (𝜉) + 𝐸 ∗ (𝑁 ′ ) + log 𝜉 = 𝜃(𝜉) + ( 𝜉)
+                                                                                 √
+
+
+so that, from the Prime Number Theorem and (1.6), for any real number 𝐾, we
+have                         √
+                         𝜉 = li−1 𝑛 (1 + 𝐾 (1∕ log𝐾 𝑛))                    (7.3)
+                  √
+that we write 𝜉 ≍ li−1 𝑛. Therefore, from (7.1) and (1.7), we can get the asymp-
+totic expansion of log(𝑔(𝑛)∕ℎ(𝑛)). More precisely, we may use Theorem 2 of [25]
+to get                     √               (                     )
+                    𝑔(𝑛)     2                  ∑ 𝑃𝑗 (log log 𝑛)
+               log       ≍     (𝑛 log 𝑛)1∕4 1 +           𝑗
+                                                                            (7.4)
+                    ℎ(𝑛)    3                   𝑗≥1    log  𝑛
+where 𝑃𝑗 is a polynomial of degree 𝑗 satisfying the induction relation
+                                                   (      )
+                          𝑑                          1
+                             (𝑃𝑗+1 (𝑡) − 𝑃𝑗 (𝑡)) =     − 𝑗 𝑃𝑗 (𝑡).               (7.5)
+                          𝑑𝑡                         4
+For that, one sets 𝑦 = log(li−1 (𝑛)), 𝑛 = li(𝑒𝑦 ), 𝜉 ≍ 𝑒𝑦∕2 and, from (2.13), 𝑛 ≍
+𝑒𝑦 ∑    𝑘!
+𝑦   𝑘≥0 𝑦𝑘 so that, from (7.1),
+
+                                          √
+                                   𝑔(𝑛)    2 𝑦∕4
+                               log      ≍   𝑒 𝐹 (2∕𝑦)
+                                   ℎ(𝑛)   3
+
+
+                                              52
+holds. Finally, we apply the procedure theorem2_part2 of [25, p. 234] with 𝛼 =
+                                                                 ∑
+1, 𝛽 = 1∕4, 𝛾 = 0, 𝐺(𝑡) = 𝐹 (2𝑡) (with 𝐹 deﬁned by (7.2)), 𝑑(𝑡) = 𝑘≥0 𝑘!𝑡𝑘 and
+𝑥 = 𝑛.
+    The values of the polynomials 𝑃𝑗 can be found on the website [27] (cf. [23]
+and [14] for similar results).
+
+7.2 Proof of Theorem 1.5 (ii) and (iii).
+Let us deﬁne 𝛽𝑛 as the unique number such that
+                            √                (                   )
+                     𝑔(𝑛)     2                   log log 𝑛 + 𝛽𝑛
+                log       =     (𝑛 log 𝑛)1∕4
+                                               1+                                   (7.6)
+                     ℎ(𝑛)    3                        4 log 𝑛
+
+An easy computation gives
+                 √            log 𝑔(𝑛) − log ℎ(𝑛)
+           𝛽𝑛 = 6 2(log 𝑛)3∕4                     − 4 log 𝑛 − log log 𝑛.            (7.7)
+                                     𝑛1∕4
+   From the non decreasingness of the functions log, log log, 𝑔 and ℎ we deduce
+from (7.7) the following
+
+Lemma 7.1. Let 𝑛1 ≤ 𝑛2 be two integers. Then, for every 𝑛 ∈ [𝑛1 , 𝑛2],
+
+      𝛽𝑛 ≤ 6 2(log 𝑛2 )3∕4
+            √              log 𝑔(𝑛2 ) − log ℎ(𝑛1 )
+                                      1∕4
+                                                   − 4 log 𝑛1 − log log 𝑛1          (7.8)
+                                    𝑛1
+
+and, if 𝑔(𝑛1 ) ≥ ℎ(𝑛2 ) is satisﬁed
+
+      𝛽𝑛 ≥ 6 2(log 𝑛1 )3∕4
+            √              log 𝑔(𝑛1 ) − log ℎ(𝑛2 )
+                                      1∕4
+                                                   − 4 log 𝑛2 − log log 𝑛2          (7.9)
+                                    𝑛2
+
+     The expensive operations in the computation of the bounds given in (7.8) and
+(7.9) are the computations of 𝑔(𝑛1 ), 𝑔(𝑛2 ), ℎ(𝑛1 ), ℎ(𝑛2 ). In the particular case where
+𝑛1 , 𝑛2 = 𝓁(𝑁1 ), 𝓁(𝑁2 ) for two consecutive superchampions 𝑁1 , 𝑁2 , we will use
+the following lemma to quickly bound 𝛽𝑛 on the slice [𝑛1 , 𝑛2 ].
+
+Lemma 7.2. Let 𝑛1 = 𝓁(𝑁1 ), 𝑛2 = 𝓁(𝑁2 ) where 𝑁1 , 𝑁2 are two consecutive
+superchampions, 𝑘1 = 𝑘(𝑛1 ) (resp. 𝑘2 = 𝑘(𝑛2 )), 𝑚1 = 𝑛1 −𝜎𝑘1 (resp. 𝑚2 = 𝑛2 −𝜎𝑘2 )
+and 𝑞 the ﬁrst prime not smaller than 𝑝𝑘+1 − 𝑚1 . Then, for every 𝑛 in [𝑛1 , 𝑛2 ],
+
+   𝛽𝑛 ≤ 6 2(log 𝑛2)3∕4
+         √             log 𝑁2 − 𝜃(𝑝𝑘1 +1 ) + log 𝑞
+                                  1∕4
+                                                   − 4 log 𝑛1 − log log 𝑛1         (7.10)
+                                 𝑛1
+
+
+                                           53
+and, if log 𝑁1 > 𝜃(𝑝𝑘2 +1 ) − log(𝑝𝑘2 +1 − 𝑚2 )
+
+𝛽𝑛 ≥ 6 2(log 𝑛1 )3∕4
+      √              log 𝑁1 − 𝜃(𝑝𝑘2 +1 ) + log(𝑝𝑘2 +1 − 𝑚2 )
+                                        1∕4
+                                                             − 4 log 𝑛2 − log log 𝑛2 .
+                                     𝑛2
+                                                                               (7.11)
+Proof.    − We get (7.10) from (7.8) by noticing that log 𝑔(𝑛2 ) = log 𝑁2 and by
+      using (4.1) to minimize ℎ(𝑛1 ).
+   − We get (7.11) from (7.9) by noticing that log 𝑔(𝑛1 ) = log 𝑁1 and by using
+     (4.2) to maximize ℎ(𝑛2 ).
+
+
+Proof of Theorem 1.5.(ii). Considering (7.6) we have to prove that 𝛽𝑛 ≤ 2.43
+for 𝑛 > 𝜈5 = 3 997 022 083 662. For 𝑛 > 𝜈0 , it results of Proposition 6.1.
+     We ﬁrst enumerate all the pairs of consecutive superchampions ≤ 𝑁0′ , and for
+each of these pairs we compute the upper bound given by (7.10). It appears that
+for 𝑛 ≥ 𝜈3 = 23 542 052 569 006, 𝛽𝑛 < 2.43. To get the largest 𝑛 which does
+not satisfy Theorem 1.5.ii we use the dichotomic procedure ok_rec described in
+Section 4.2.3 on the interval [2, 𝜈3], choosing the functions 𝑜𝑘(𝑛) which returns true
+if and only if 𝛽𝑛 ≤ 2.43, and the function 𝑔𝑜𝑜𝑑_𝑖𝑛𝑡𝑒𝑟𝑣𝑎𝑙(𝑛1, 𝑛2 ) which returns true
+if and only if the right term of (7.10) is not greater than 2.43. The call ok_rec(2,
+𝜈3 ) gives 𝜈5 as the largest number 𝑛 such that 𝛽𝑛 = 2.430 001 869 … > 2.43. This
+computation generated 2 calls of ok(n). and 5 017 255 calls of good_interval,
+and it took 40h.
+
+Proof of Theorem 1.5.(iii). For 𝑛 > 𝜈0 , it results of Proposition 6.1.
+    As in the previous paragraph, we ﬁrst enumerate all the pairs of consecutive
+superchampions 𝑁1 , 𝑁2 ≤ 𝑁0′ . We have checked that, for 𝓁(𝑁1 ) ≥ 1487, log 𝑁1 >
+𝜃(𝑝𝑘2 +1 ) − log(𝑝𝑘2 +1 − 𝑚2 ), so that (7.11) holds, and then, we verify that for 𝑛 ≥
+𝜈4 = 1 017 810, 𝛽𝑛 > −11.6 holds.
+    Now the call ok_rec(1487, 𝜈4 )with the function 𝑔𝑜𝑜𝑑_𝑖𝑛𝑡𝑒𝑟𝑣𝑎𝑙(𝑛1, 𝑛2 ) which
+returns true if and only if the right term of (7.11) is smaller than −11.6 and the
+function 𝑜𝑘(𝑛) which returns true if and only if 𝛽𝑛 > −11.6, we get 𝑛 = 4 229 as
+the largest 𝑛 sucht that 𝛽𝑛 < −11.6.
+
+
+
+7.3 Proof of Theorem 1.5 (iv).
+The inequality 𝑔(𝑛) ≥ ℎ(𝑛) follows from (1.1) and (1.2). For 𝑛 ≥ 4 230, inequality
+𝑔(𝑛) > ℎ(𝑛) is an easy consequence of point (iii). We end the proof by computing
+𝑔(𝑛) and ℎ(𝑛) for 1 ≤ 𝑛 < 4 230.
+
+                                           54
+7.4 Proof of Theorem1.5 (v).
+Let 𝑑𝑛 deﬁned by
+                                          √ (                   )
+                    log 𝑔(𝑛) − log ℎ(𝑛)     2    log log 𝑛 + 𝛽𝑛
+     𝑑𝑛 = 𝑏𝑛 − 𝑎𝑛 =                     =     1+                  .             (7.12)
+                        (𝑛 log 𝑛)1∕4       3         4 log 𝑛
+
+    For 𝑛 > 𝜈5 , from point (ii), we have
+                   √                (                      )
+                ≤                                            ≤ 0.5 (𝑛 log 𝑛)1∕4 .
+          𝑔(𝑛)       2          1∕4
+                                         log log 𝜈5 + 2.43
+      log              (𝑛 log 𝑛)      1+
+          ℎ(𝑛)      3                         4 log 𝜈5
+
+     By the non-decreasingness of 𝑔 and ℎ, if 𝑛1 ≤ 𝑛2 , 𝑑𝑛 is bounded above on
+[𝑛1 , 𝑛2] by 𝑀(𝑛1 , 𝑛2 ), with
+
+                  𝑀(𝑛1 , 𝑛2) = (log 𝑔(𝑛2 ) − log ℎ(𝑛1 )(𝑛1 log 𝑛1 )1∕4 .        (7.13)
+
+Thus, the inequality
+                                   𝑀(𝑛1 , 𝑛2 ) < 0.62                           (7.14)
+is a suﬃcient condition ensuring that 𝑑𝑛 < 0.62 on the whole interval [𝑛1 , 𝑛2 ].
+    As in paragraph 7.2, for all the pairs 𝑛1 = 𝓁(𝑁1 ), 𝑛2 = 𝓁(𝑁2 ) where 𝑁1 , 𝑁2
+are two consecutive superchampions with 𝓁(𝑁2 ) ≤ 𝜈5 we quickly get an upper
+bound of 𝑀(𝑛1 , 𝑛2 ) by using 𝑔(𝑛2 ) = log(𝑁2 ) and bounding below log ℎ(𝑛1 ) by
+(4.1). It appears that this bound is smaller than 0.62 for 𝑛 ≥ 49 467 083.
+    Now the call ok_rec(2, 49467083) using 𝑜𝑘(𝑛) which returns true if and
+only if 𝑑𝑛 < 0.62059 and 𝑔𝑜𝑜𝑑_𝑖𝑛𝑡𝑒𝑟𝑣𝑎𝑙(𝑛1 , 𝑛2) which returns true if and only
+𝑀(𝑛1 , 𝑛2) < 0.62059, gives us the last value of 𝑑𝑛 which is greater than 0.62059,
+this value is 𝑑2243 = 0.620 665 265 68... Note that 𝑔(2243) is a superchampion
+number associated to 𝜌 = 139∕ log 139 and 149∕ log 149. Finally, by computing
+𝑔(𝑛) and ℎ(𝑛), we checked that 𝑑𝑛 < 0.62 holds for 2 ≤ 𝑛 < 2243.
+
+
+8    Proof of Theorem 1.1
+8.1 Proof of Theorem 1.1 (i).
+For 𝑛 ≥ 2, the point (i) of Theorem 1.1 follows from the deﬁnition (1.9) of 𝑎𝑛 and
+from the point
+           √ (iv), below. For 𝑛 = 1, li (1) = 1.96 … and 𝑔(1) = 1 so that
+                                           −1
+
+log 𝑔(1) < li−1 (1) holds.
+
+
+
+
+                                           55
+8.2 Proof of Theorem 1.1 (ii).
+From now on, the following notation is used : 𝐿 = log 𝑛, 𝜆 = log log 𝑛 = log 𝐿
+and 𝜆0 = log log 𝜈0 .
+   From (1.10), for 𝑛 ≥ 𝜈0 (deﬁned by (3.17)), we have
+                                   𝑔(𝑛)                      √             𝑔(𝑛)
+      log 𝑔(𝑛) = log ℎ(𝑛) + log          = −𝑏𝑛 (𝑛 log 𝑛)1∕4 + li−1 𝑛 + log
+                                   ℎ(𝑛)                                    ℎ(𝑛)
+and, from (1.9), Theorem 1.4 (iii) and Proposition 6.1, one gets
+       √
+          li−1 𝑛 − log 𝑔(𝑛)          log(𝑔(𝑛)∕ℎ(𝑛))
+ 𝑎𝑛 =                        = 𝑏𝑛 −
+            (𝑛 log 𝑛)1∕4               (𝑛 log 𝑛)1∕4
+                             √
+                               2(               )
+    ≥ −𝑐−
+       2         0.23 𝜆                𝜆 + 2.43
+                         −        1+
+       3            𝐿        3
+                             (            4𝐿        √     )
+              √                        √
+         2− 2              𝜆             2 2.43 2∕𝜆
+    =              −𝑐−         0.23 +       +
+             3            𝐿             12         12
+             √              (        √            √       )       √
+    ≥                                                       ≥
+       2− 2              𝜆              2 2.43 2∕𝜆0           2− 2           0.43 𝜆
+                 −𝑐−          0.23 +      +                           −𝑐−           ,
+           3             𝐿            12          12             3             𝐿
+which proves point (ii) for 𝑛 > 𝜈0 .
+Lemma 8.1. For 2 ≤ 𝑛 ≤ 𝜈0 , 𝑎𝑛 deﬁned by (1.9) satisﬁes
+                   𝑎𝑛 ≥ 𝑎6 473 580 667 603 736 = 0.193938608602 … .            (8.1)
+Proof. For 2 ≤ 𝑛 ≤ 42, one checks that 𝑎𝑛 ≥ 0.4. For 43 ≤ 𝑛 < 𝜈0 , by Lemma
+3.13 (i), the minimum is attained in 𝓁(𝑁) with 𝑁 being a superchampion num-
+ber satisfying 43 ≤ 𝓁(𝑁) ≤ 𝜈0 = 𝓁(𝑁0′ ). So, by enumerating (𝑁, log 𝑁) =
+(𝑁, log 𝑔(𝓁(𝑛))) for 𝑁 ≤ 𝑁0′ we check that the minimum is 0.193938602 …, at-
+tained for 𝓁(𝑁) = 6 473 580 667 603 736.
+     For 3 ≤ 𝑛 < 𝜈0 , Lemma 8.1 shows that 𝑎𝑛 ≥ (2 − 2)∕3 − 𝑐 = 0.149 … holds,
+                                                        √
+
+which, as log log 𝑛 is positive, proves point (ii). For 𝑛 = 2, 𝑎2 = 0.91 … and point
+(ii) is still satisﬁed.
+
+8.3 Proof of Theorem 1.1 (iii).
+For 𝐧 > 𝜈𝟎 . From Theorem 1.4 (iv) and Proposition 6.1, we have
+                                               √
+                                                 2(               )
+                            ≤ +𝑐+
+            log(𝑔(𝑛)∕ℎ(𝑛)) 2         0.77 𝜆              𝜆 − 11.6
+𝑎𝑛   = 𝑏𝑛 −                                 −       1+
+              (𝑛 log 𝑛)1∕4     3       𝐿        3          4𝐿
+           √              (       √         √      )        √
+     ≤                                               ≤
+       2− 2            𝜆           2 11.6 2∕𝜆0          2− 2         1.02 𝜆
+                +𝑐+        0.77 −    +                           +𝑐+        .
+          3            𝐿          12        12             3           𝐿
+
+                                         56
+For 𝐧 ≤ 𝜈0 . Let us suppose 16 ≤ 𝑛1 ≤ 𝑛2 .√The non decreasingness of li, 𝑔,
+the positivity of 𝑎𝑛 (cf. (8.1)) and therefore of li−1 (𝑛) − log 𝑔(𝑛) imply that, for
+𝑛 ∈ [𝑛1 , 𝑛2 ],
+               √                                   √
+
+                                    ≤ 𝑅(𝑛1 , 𝑛2) =
+                li−1 (𝑛) − log 𝑔(𝑛)                 li−1 (𝑛2 ) − log 𝑔(𝑛1 )
+       𝑎𝑛 =                                                                    (8.2)
+                  (𝑛 log 𝑛)1∕4                        (𝑛1 log 𝑛1 )1∕4
+Since 𝑛1 ≥ 16, the function log log 𝑛∕ log 𝑛 is decreasing on [𝑛1 , 𝑛2 ], and, in view
+of (8.2),                             √
+                     𝑅(𝑛1 , 𝑛2) ≤
+                                  2− 2               log log 𝑛2
+                                           +𝑐+𝑚                                   (8.3)
+                                     3                 log 𝑛2
+is a suﬃcient condition ensuring that, for all 𝑛 ∈ [𝑛1 , 𝑛2 ],
+                                   √
+                               2− 2              log log 𝑛
+                         𝑎𝑛 <           +𝑐+𝑚                .                     (8.4)
+                                  3                log 𝑛
+In the case 𝑛1 = 𝓁(𝑁1 ), 𝑛2 = 𝓁(𝑁2 ), where 𝑁1 , 𝑁2 are consecutive supercham-
+pions, 𝑔(𝑛1 ) = log(𝑁1 ), and, by enumerating all the pairs of consecutive super-
+champions ≤ 𝑁0′ , we check that, if 𝑚 = 1.02, inequality (8.2) is satisﬁed for
+𝑛 ≥ 5 432 420. To compute the largest 𝑛 which does not satisfy this inequality we
+call ok_rec(2, 5432420) with the boolean fonction 𝑜𝑘(𝑛) which returns true if
+and only if (8.4) is true, and the procedure good_interval(n1, n2) which re-
+turns true if and only (8.3) is satisﬁed. This gives us 19424 as the largest integer
+which does not satisfy point (iii).
+
+8.4 Proof of Theorem 1.1 (iv).
+For 𝑛 ≥ 𝜈0 , from point (ii) it follows that
+                            √
+                 𝑎𝑛 ≥
+                      2− 2              0.43 log log 𝜈0
+                                  −𝑐−                   = 0.11104 …
+                           3                 log 𝜈0
+while, by Lemma 8.1, 𝑎𝑛 ≥ 0.1939 for 𝑛 ≤ 𝜈0 .
+   By computing 𝑎𝑛 for 2 ≤ 𝑛 ≤ 19424, it appears that 𝑎𝑛 < 𝑎2 = 0.9102 …,
+while, for√𝑛 ≥ 19425, by point (iii) and the decreasingness of log log 𝑛∕ log 𝑛,
+     2− 2         1.02 log log 19425
+𝑎𝑛 <         +𝑐+                      = 0.477 …
+         3             log 19425
+
+8.5 Proof of Theorem 1.1 (v).
+The point (v) of Theorem 1.1 follows from the points (ii) and point (iii).
+
+                                          57
+8.6 Proof of Theorem 1.1 (vi).
+From (7.12) and Theorem 1.5 (i), we have
+
+                                                log log 𝑛 + (1)
+                                         √ (                     )
+                        log(𝑔(𝑛)∕ℎ(𝑛))    2
+         𝑏𝑛 − 𝑎𝑛 = 𝑑𝑛 =                =     1+
+                          (𝑛 log 𝑛)1∕4   3           4 log 𝑛
+
+whence, from Theorem 1.4 (vi),
+
+     𝑎𝑛 = 𝑏𝑛 − 𝑑𝑛
+                        log log 𝑛 + (1)                log log 𝑛 + (1)
+          (       )(                      ) √ (                          )
+        ≤
+            2                                    2
+              +𝑐     1+                     −        1+
+            3                4 log 𝑛           3             4 log 𝑛
+                                log log 𝑛 + (1)
+          (     √      )(                        )
+            2− 2
+        =           +𝑐     1+                      ,
+               3                     4 log 𝑛
+
+which proves the upper bound of (vi). The proof of the lower bound is similar.
+Acknowledgements. We thank very much Richard Brent for attracting our atten-
+tion on the problem studied in this article.
+
+
+References
+ [1] M. Abramowitz and I. A. Stegun. Handbook of Mathematical Functions,
+     Dover Publications, Inc. New-York.
+
+ [2] C. Axler. New bounds for the sum of the ﬁrst 𝑛 prime numbers, ArXiv
+     1606.06874.
+
+ [3] C. Axler. New estimates for some functions deﬁned over primes, Integers, 18
+     (2018), Paper No A52, 21 pp.
+
+ [4] K. Broughan. Equivalents of the Riemann Hypothesis, vol. 1. Encyclopedia
+     of Mathematics and its Applications, 164, Cambridge University Press, 2017.
+
+ [5] J. Büthe. An analytic method for bounding 𝜓(𝑥). Math. Comp. 87 (2018), no
+     312, 1991-2009.
+
+ [6] B.C. Berndt. Ramanujan’s Notebooks, Part IV, 126–131. Springer, New
+     York, 1994.
+
+ [7] M. Deléglise and J.-L. Nicolas. Le plus grand facteur premier de la fonction
+     de Landau, Ramanujan J. 27 (2012), 109–145.
+
+
+                                       58
+ [8] Marc Deléglise and Jean-Louis Nicolas. Maximal product of primes whose
+     sum is bounded, Proc. Steklov Inst. Math. 282 (Issue 1, Supplement) (2013),
+     73–102.
+
+ [9] Marc Deléglise and Jean-Louis Nicolas. On the Largest Product of Primes
+     with bounded sums, J. of Integer Sequences 18, (2013), Article 15.2.8.
+
+[10] Marc Deléglise and Jean-Louis Nicolas. An arithmetic equivalence to the
+     Riemann hypothesis, J. Aust. Math. Soc 106 (2019), 235-273.
+
+[11] Marc Deléglise, Jean-Louis Nicolas and Paul Zimmermann. Landau’s func-
+     tion for one million billions, J. Théor. Nombres Bordeaux 20 (2008), 625–
+     671.
+
+[12] P. Dusart. Explicit estimates of some functions over primes, Ramanujan J.
+     45 (2018), 227–251.
+
+[13] E. Landau. Über die Maximalordnung der Permutationen gegebenen Grades,
+     Archiv. der Math. und Phys. 5 (1903), 92–103. Handbuch der Lehre von der
+     Verteilung der Primzahlen, I, 2nd ed., Chelsea, 1953, pp. 222–229.
+
+[14] J.-P. Massias and G. Robin. Bornes eﬀectives pour certaines fonctions con-
+     cernant les nombres premiers, J. de Théorie des Nombres de Bordeaux, 8,
+     1996, 215–242.
+
+[15] J.-P. Massias, J.-L. Nicolas and G. Robin. Évaluation asymptotique de l’ordre
+     maximum d’un élément du groupe symétrique, Acta Arith. 50 (1988), 221–
+     242.
+
+[16] Jean-Pierre Massias. Majoration explicite de l’ordre maximum d’un élément
+     du groupe symétrique, Ann. Fac. Sci. Toulouse Math. 6 (1984), 269–281.
+
+[17] Jean-Pierre Massias, Jean-Louis Nicolas and Guy Robin. Eﬀective bounds
+     for the maximal order of an element in the symmetric group, Math. Comp.
+     53 (188) (1989), 665–678.
+
+[18] W. Miller, The Maximal Order of an Element of a Finite Symmetric Group.
+     Amer. Math. Monthly, 94, (1987), 497–506.
+
+[19] J.-L. Nicolas. Ordre maximum d’un élément du groupe de permutations et
+     highly composite numbers, Bull. Soc. Math. France 97 (1969), 129–191.
+
+[20] J.-L. Nicolas, On Landau’s function 𝑔(𝑛). In R. L. Graham, J. Nešetřil and
+     S. Butler, eds., The Mathematics of Paul Erdős II, Springer-Verlag, 2013,
+     pp. 207–220.
+
+                                       59
+[21] D. J. Platt and T. Trudgian. On the ﬁrst sign change of 𝜃(𝑥) − 𝑥, Math. Comp.
+     85 (2016), no 299, 1539-1547.
+
+[22] S. Ramanujan. Highly composite numbers. Proc. London Math. Soc. Serie 2,
+     14, (1915), 347–409. Collected papers, Cambridge University Press, 1927,
+     78–128. Highly composite numbers, annotated and with a foreword by J.-L.
+     Nicolas and G. Robin, Ramanujan J., 1 (1997), 119–153.
+
+[23] G. Robin. Permanence de relations de récurrence dans certains développe-
+     ments asymptotiques. Publications de l’Institut Mathématique de Beograd,
+     Nouvelle série, 43 (57), 1988, 17–25.
+
+[24] J. Barkley Rosser and Lowell Schoenfeld, Approximate formulas for some
+     functions of prime numbers, Illinois J. Math. 6 (1962), 64–94.
+
+[25] B. Salvy. Fast computation of some Asymptotic Functional Inverses, J. Sym-
+     bolic Computation, 17, 1994, 227–236.
+
+[26] L. Schoenfeld. Sharper bounds for the Chebyshev functions 𝜃(𝑥) and 𝜓(𝑥).
+     II, Math. Comp., 30, 1976, 337–360.
+
+[27] http://math.univ-lyon1.fr/homes-www/nicolas/calculgdenHR.html
+
+Marc Deléglise, Jean-Louis Nicolas,
+Univ. Lyon, Université Claude Bernard Lyon 1, CNRS UMR 5208
+Institut Camille Jordan, Mathématiques, Bât. Doyen Jean Braconnier,
+43 Bd du 11 Novembre 1918, F-69622 Villeurbanne cedex, France.
+m.h.deleglise@gmail.com,
+http://math.univ-lyon1.fr/homes-www/deleglis/
+
+nicolas@math.univ-lyon1.fr,
+http://math.univ-lyon1.fr/homes-www/nicolas/
+
+
+
+
+                                       60
+

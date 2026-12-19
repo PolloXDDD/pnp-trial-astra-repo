@@ -1,0 +1,859 @@
+                                                           PRIMES IN EXPLICIT SHORT INTERVALS ON RH
+
+                                                              ADRIAN W. DUDEK, LOÏC GRENIÉ, AND GIUSEPPE MOLTENI
+
+
+                                                  Abstract. In this paper, on the assumption of the Riemann hypothesis, we give explicit upper
+                                                  bounds on the difference between consecutive prime numbers.
+arXiv:1503.05403v2 [math.NT] 2 Oct 2015
+
+
+
+
+                                                                       To appear in Int. J. Number Theory. 2015.
+
+                                                                           1. General setting and results
+                                             The computation of the maximal prime gaps given by Oliveira e Silva, Herzog and Pardi [9,
+                                          Sec. 2.2] verifies that pk+1 −pk < log2 pk for all primes 11 ≤ pk ≤ 4·1018 . This proves that
+                                          ∀x ∈ [5, 4·1018 ], there is a prime in [x−0.5 log2 x, x+0.5 log2 x]. It is the purpose of this article to
+                                          furnish new explicit upper bounds on the difference between consecutive prime numbers with the
+                                          assumption of the Riemann hypothesis. Specifically, we prove the following theorem.
+                                          Theorem 1.1. Assume RH. Let x ≥ 2 and c := 12 + log2 x . Then there is a prime in (x−
+                                           √            √                     √                    √                √
+                                          c x log x, x+c x log x) and at least x primes in (x−(c+1) x log x, x+(c+1) x log x).
+                                             The mentioned conclusion coming from the computations of Oliveira e Silva et al. is stronger
+                                          than the first part of our result for all x ≤ 4·1018 . This allows one to use c = 0.55 for all x ≥ 5
+                                          when only one prime is needed.
+                                          In a recent paper [3], the first author proved Theorem 1.1 with c = π2 = 0.6366 . . . and an
+                                          asymptotic result in the weaker form c = 0.5+ǫ when x ≥ x(ǫ), without any information on the
+                                          size of x(ǫ).
+                                             In Appendix A we prove the same result with c = 0.6102. This value improves on the one in [3]
+                                          and is stronger than Theorem 1.1 up to 2·108 . Despite its weakness, we believe that its method of
+                                          proof is worthy of interest. Indeed, the conclusion is reached proving that
+                                                                                                                   P the Riemann hypothesis
+                                          implies a (very weak) cancellation in the exponential sum Sα (T ) := |γ|≤T eiαγ , where γ runs
+                                          on the set of imaginary parts of the nontrivial zeros for the Riemann zeta function. Hypotheses
+                                          ensuring the existence of stronger cancellations produce stronger
+                                                                                                       √      conclusions, and in fact one can
+                                          show that for all x there is a prime p such that |p−x| = o( x log x) assuming the Pair correlation
+                                          conjecture [6], and even a prime p with |p−x| ≪ǫ xǫ assuming the stronger Gonek conjecture [4].
+                                          This shows that the method in appendix has a good track record and could represent the main
+                                          path for this kind of results. The third author admits his surprise when we did not manage to
+                                          prove the best constant c = 1/2+ǫ using this method.
+                                             We first consider the setting in which we seek to establish Theorem 1.1. Throughout, we define
+                                          the von Mangoldt function as
+                                                                           log p : n = pm , p is prime, m ∈ N, m ≥ 1
+                                                                        
+                                                               Λ(n) :=
+                                                                           0      : otherwise,
+                                                   P                                                                 P
+                                          ϑ(x) := p≤x log p, where the sum is restricted to primes, and ψ(x) := n≤x Λ(n). It is often
+                                          convenient to work with a smoothed version of ψ, and so we define
+                                                                                   Z x            X
+                                                                         (1)
+                                                                        ψ (x) :=       ψ(u) du =      Λ(n)(x−n)
+                                                                                      0               n≤x
+
+
+
+                                            2010 Mathematics Subject Classification. Primary 11N05.
+                                                                                               1
+2                                     A. DUDEK, L. GRENIÉ, AND G. MOLTENI
+
+
+through partial summation. One can recall the integral representation
+                                     Z 2+i∞ ′
+                       (1)        1          ζ       xs+1
+                     ψ (x) = −                  (s)        ds     ∀x ≥ 1
+                                 2πi 2−i∞ ζ         s(s+1)
+which follows directly from an application of Perron’s formula (see, for example, Ingham’s classic
+text [7, Ch IV, Sec 4]). We let h ∈ R such that 0 < h < x. Then
+                                                           X
+                      ψ (1) (x+h)−2ψ (1) (x)+ψ (1) (x−h) =   Λ(n)K(x−n; h)
+                                                                     n
+
+where K(u; h) := max{h−|u|, 0}; one can verify this by expanding the left hand side of the above
+identity. Note also that K(u; h) is supported on |u| ≤ h, positive in the open set, and has a unique
+maximum at u = 0 with K(0; h) = h.
+From the integral representation one gets the explicit formula
+                                       x2 X xρ+1
+                           ψ (1) (x) =   −             −xr+r′ +R(1) (x)
+                                       2    ρ
+                                               ρ(ρ+1)
+
+where ρ runs on the set of nontrivial zeros of the Riemann zeta-function, r and r′ are constants,
+and |R(1) (x)| ≤ 0.6/x (one can see [5, Lemma 3.3], though this is classical). Noting that
+                                                   
+                                                      0    : j = 0, 1
+                           (x+h)j −2xj +(x−h)j =
+                                                      2h2 : j = 2,
+                                     √
+we thus have that, assuming h ≤ x/ 3,
+                  X                        X (x+h)ρ+1 −2xρ+1 +(x−h)ρ+1 3θ
+                     Λ(n)K(x−n; h) = h2 −                                     +
+                   n                         ρ
+                                                         ρ(ρ+1)                 x
+
+for some θ = θ(x, h) ∈ [−1, 1], for then
+                                     0.6((x+h)−1 +2x−1 +(x−h)−1 ) ≤ 3x−1 .
+We split the sum over the zeros as
+                          X (x+h)ρ+1 −2xρ+1 +(x−h)ρ+1
+                                                                         =: Σ1 +Σ2 ,
+                                 ρ
+                                                    ρ(ρ+1)
+
+with Σ1 and Σ2 representing the sums on zeros with |Im(ρ)| ≤ T and |Im(ρ)| > T , respectively.
+It is not a difficult task to bound Σ2 (here we repeat the argument in [3]). In fact, assuming RH,
+                                                    X          1
+                                 |Σ2 | ≤ 4(x+h)3/2                  ,
+                                                           |ρ(ρ+1)|
+                                                         |Im(ρ)|>T
+            P              1     log T
+and since       |Im(ρ)|>T |ρ|2 ≤ πT      (see [14, Lemma 1 (ii)]), one has
+                                                                 log T
+                                             |Σ2 | ≤ 4(x+h)3/2         .
+                                                                  πT
+Thus
+                           X                                                  log T 3
+                                Λ(n)K(x−n; h) ≥ h2 −|Σ1 |−4(x+h)3/2                − .
+                            n
+                                                                               πT   x
+Now we remove the contribution from prime powers. Recalling that
+                              √                           √      √
+                       0.9986 x ≤ ψ(x)−ϑ(x) ≤ (1+10−6) x+3 3 x
+for every x ≥ 121 (see [13, Th. 6] and [11, Cor. 2]), we get
+         X                          X
+            Λ(n)K(x−n; h) ≤ h            Λ(n)
+            n                            |n−x|<h
+                                          X                                             
+                                  ≤h                log p+(ψ(x+h)−ϑ(x+h))−(ψ(x−h)−ϑ(x−h))
+                                          |p−x|<h
+                            PRIMES IN EXPLICIT SHORT INTERVALS ON RH                                3
+
+                                     X                       √     √          √          
+                                                log p+(1+10−6) x+h+3 x+h−0.9986 x−h
+                                                                    3
+                               ≤h
+                                     |p−x|<h
+                                     X                    √   √     2h 
+                               ≤h               log p+0.002 x+3 3 x+ √
+                                                                      x
+                                     |p−x|<h
+                                                            √
+where for the last inequality we have also used that h ≤ x/ 3. Thus, when x ≥ 121 we have
+                X                1                 log T       √   √     2h 3
+(1.1)                 log p ≥ h− |Σ1 |−4(x+h)3/2         −0.002 x−3 3 x− √ − .
+                                 h                 πhT                    x xh
+              |p−x|<h
+
+It is clear that the positivity of the right hand side guarantees the existence of at least one prime
+in the interval (x−h, x+h).
+   From before, we have that
+                                      X (x+h)ρ+1 −2xρ+1 +(x−h)ρ+1
+                             Σ1 =                                        .
+                                                       ρ(ρ+1)
+                                    |Im(ρ)|≤T
+
+There are essentially two ways to bound Σ1 , both of them appearing already in [3].
+  The first one is based on the Taylor identity
+                                3                   3
+                          (1+ǫ) 2 +iγǫ −2+(1−ǫ) 2 −iγǫ = −4 sin2 (γǫ)+O(γǫ2 ),
+while the second one is based on the identity
+                                                         Z x+h
+                    (x+h)ρ+1 −2xρ+1 +(x−h)ρ+1
+                                              =                  K(x−u; h)uρ−1 du.
+                              ρ(ρ+1)                      x−h
+
+Thus, denoting γ the imaginary part of a nontrivial zero, on the assumption of RH one gets
+                                         X sin2 (γǫ)+O(γǫ2 )
+(1.2)                          |Σ1 | ≤ 4
+                                                      γ2
+                                                 |γ|≤T
+
+from the first one, and
+                                          Z x+h               X           du
+(1.3)                           |Σ1 | ≤           K(x−u; h)           uiγ √
+                                           x−h                              u
+                                                              |γ|≤T
+
+from the second one. As a consequence, the first approach takes advantage of the cancellation
+                                               3
+due to the sum of the three functions (1+ωǫ) 2 ωiγǫ with ω ∈ {0, ±1} for the same zero, while the
+second approach takes advantage of the cancellation coming from the sum of values of the same
+function computed at different zeros.
+The first approach is discussed in Section 2, while the second is discussed in Appendix A.
+
+                                        2. First bound for Σ1
+   Let N (T ) denote the number of nontrivial zeros of ζ(s) with imaginary part in [0, T ], where
+multiplicity is included. We state the estimate of N (T ) done by Trudgian in [15]: let W (T ) :=
+ T       T
+2π log 2πe denote what is essentially the main term of N (T ) and let U (T ) := N (T )−W (T ), then
+the result says that
+                                                         0.2 7
+             |U (T )| ≤ 0.112 log T +0.278 log log T +2.51+ + =: R(T )           T ≥ e.
+                                                         T 8
+Note that U (2π) = 1 because the imaginary part of the first zero is 14.13 . . ., and that dW (T ) =
+     T dT
+log( 2π ) 2π .
+   We introduce the notations
+                                        √
+                                    β x                √
+                                T =          ,   h = c x log x
+                                     c log x
+for suitable β and c.
+4                                A. DUDEK, L. GRENIÉ, AND G. MOLTENI
+
+
+Lemma 2.1. Let 0 ≤ h < x. Then for every γ ∈ R there exists θ ∈ C with |θ| ≤ 1 such that
+                   h  23 +iγ      h  32 +iγ            γh           h2
+                    1+         −2+ 1−           = −4 sin2       +θ(2|γ|+1) 2 .
+                       x               x                    2x            x
+Proof. The proof is straightforward and follows from the Taylor expansion of log(1+u) and some
+elementary inequalities.                                                                     
+    Thus we get an explicit version of (1.2):
+                                        X sin2 γh
+                                                    
+                                   3/2           2x      h2 X 2γ+1
+                        |Σ1 | ≤ 8x                    +2 √         .
+                                              γ2          x    γ2
+                                          0<γ≤T                     0<γ≤T
+                                             P          1  log2 T         P      1     1
+From [14, Lemma 1 (i,iii)], we have that          0<γ<T γ ≤ 4π      and     γ>0 γ 2 ≤ 40 and thus
+
+                                           X sin2 γh  log2 T 1  h2
+                                                       
+(2.1)                     |Σ1 | ≤ 8x3/2             2x
+                                                         +   +    √ .
+                                                 γ2        π   20  x
+                                          0<γ≤T
+
+Let γ1 = 14.13 . . . be the imaginary part of the first non-trivial zero of ζ(s). By partial summation
+we get
+                                    Z T+
+                   X sin2 γh                  sin2 γh
+                                                         
+                                2x                    2x
+                                    =                      dN (γ)
+                             γ2         γ1−        γ2
+                0<γ≤T
+                                      h sin2 γh           i T + Z T h sin2 γh  i′
+                                                2x                            2x
+                                    =               N (γ) − −                       N (γ) dγ
+                                             γ2              γ1    γ1      γ2
+                                                            Z T h 2 γh  i′
+                                      sin2 hT
+                                                  
+                                              2x                  sin 2x
+                                    =               N (T )−                   N (γ) dγ.
+                                            T2                γ1      γ2
+It then follows that
+   X sin2 γh          sin2 hT
+                                            Z T h 2 γh  i′                       Z T h 2 γh  i′
+                                
+               2x            2x                   sin 2x        γ      γ             sin 2x
+                    =              N (T )−                        log        dγ−                  U (γ) dγ
+            γ2            T2                  γ1      γ 2      2π       2πe        γ1     γ2
+ 0<γ≤T
+
+                      sin2 hT               sin2 γ2x
+                                                   1h
+                                                           γ 
+                             2x                                1
+                    =       2
+                                   U (T )+              log
+                          T                    2πγ1          2πe
+                              sin2 γh           γ  dγ Z T h sin2 γh  i′
+                        Z T             
+                                     2x                                2x
+                      +                   log             −                 U (γ) dγ.
+                         γ1       γ2             2π 2π      γ1      γ2
+Recalling the upper bound |U (T )| ≤ R(T ) and noticing that γ1 < 2πe, we get
+   X sin2 γh                  Z T
+                                   sin2 γh          γ  dγ Z T h sin2 γh  i′
+                                            
+               2x     R(T )               2x                             2x
+                    ≤       +                  log         −                   U (γ) dγ
+            γ2         T2      γ 1
+                                       γ2           2π 2π    γ 1
+                                                                      γ2
+ 0<γ≤T
+
+                                   sin2 γh          γ  dγ Z T h sin γh         sin2 γh
+                              Z T                                                          
+                      R(T )               2x                                x            2x
+                    ≤       +                  log         +                   −2             R(γ) dγ.
+                       T2      γ1      γ2           2π 2π    γ1 2x      γ2            γ3
+
+Using the inequality | sin2 v| ≤ 34 |v|, we simplify to get
+   X sin2 γh                   Z T
+                                     sin2 γh          γ  dγ 5h Z T R(γ)
+                                              
+               2x     R(T )                 2x
+                    ≤        +                   log         +            dγ.
+            γ2          T2      γ1       γ2           2π 2π 4x γ1 γ 2
+    0<γ≤T
+        R +∞ R(γ)
+Since    14   γ2dγ ≤ 0.297, we get
+
+     X sin2 γh          Z T
+                            sin2 γh
+                                     
+              2x      1            2x
+                                                T  R(T ) 2.97h
+                   ≤                    dγ log      + 2 +
+           γ2        2π γ1      γ2              2π    T     8x
+    0<γ≤T
+                            Z hT
+                       h      2x   sin2 t         T  R(T ) 2.97h
+                    ≤                     dt log      + 2 +        .
+                      4πx    0       t2           2π    T     8x
+                             PRIMES IN EXPLICIT SHORT INTERVALS ON RH                             5
+
+
+We can bound the integral in the above equation with ease, for
+          Z y                 Z ∞                  Z ∞
+              sin2 t      π       sin2 t       π       1−cos(2t)
+                  2
+                     dt =   −         2
+                                         dt =    −               dt
+           0    t         2    y    t          2    y    2t2
+                                  Z ∞                                 Z ∞
+                          π 1           cos(2t)       π 1 sin(2y)         sin(2t)
+                        = − +                   dt = − −            +             dt
+                          2 2y y          2t2         2 2y     4y 2    y    2t3
+                                π 1 sin(2y)   θ  π 1   θ
+                            =    − −        + 2 = − + 2
+                                2 2y  4y 2   4y  2 2y 2y
+for some θ ∈ [−1, 1]. As such, we can now use R(T ) ≤ 1.5 log T for every T ≥ γ1 to get
+               X sin2 γh
+                               
+                            2x     h  2 x 4 x2            T        log T 2.97h
+                          2
+                                 ≤    1−     +   2   2
+                                                        log       +1.5 2 +
+                        γ          8x    π hT π h T           2π        T      8x
+               0<γ≤T
+
+so that (2.1) becomes
+                     h  2 x 4 x2              T        log T 2.97h   log2 T 1  h2
+      |Σ1 | ≤ 8x3/2      1−     +            log       +1.5      +       +        +      √
+                     8x     π hT π h2 T 2          2π        T2    8x          π    20     x
+               √  2 x 4 x2              T                         √        2          2
+                                                          log T            log T 1 h  
+            = h x 1−        +         log         +12x3/2 2 +2.97h x+             +      √
+                       π hT π h2 T 2         2π            T                  π     20    x
+               √       T  2 √ x            T  4 √ x2           T 
+            = h x log       − h x      log        + h x 2 2 log
+                        2π    π    hT         2π     π     h T       2π
+                      √ log2 T h2         3 log T     h2
+(2.2)         +2.97h x+         √ +12x 2          + √ .
+                             π   x            T2    20 x
+
+                                    3. Proof of Theorem 1.1
+  Substituting (2.2) into (1.1) we get
+    X                    h√       T  2√ x         T  4 √ x2       T 
+            log p ≥ h−     x log      −   x    log      +   x 2 2 log
+                                  2π    π   hT      2π    π  h T       2π
+  |p−x|<h
+
+             √ log2 T h                log T     h i           log T       √    √     2h  3
+      +2.97 x+           √ +12x3/2         2
+                                             + √ −4(x+h)3/2          −0.002 x−3 3 x− √ − .
+                     π     x            hT     20 x             πhT                    x xh
+                                    √                   √
+Recalling that we have set h = c x log x, T = βc logxx (so that hT = βx), and estimating (x+
+h)3/2 ≤ x3/2 (1+2 xh ) (which holds whenever h/x ≤ 1.6), we have that
+     X                 √       T  2 √x          T  4    h √ log T    √
+           log p ≥ h− x log        +         log      − 1+2       x      −3 x
+                               2π      π β        2π    π    x       β
+   |p−x|<h
+                                   √         T  log2 T h
+                                 4 x                             h           √        h   3
+                               −     2
+                                        log       −       √ −12 2 √ log T −3 3 x−2.05 √ − ,
+                                 π β         2π       π    x   β x                     x xh
+or, upon gathering like terms, that
+                                     √
+         X                √         2 x                     √
+(3.1)          log p ≥ h− x log T −       log T −(3−log(2π)) x
+                                    π β
+       |p−x|<h
+                √      √
+     2            x 4 x        T  √        8 log T h log2 T h            log T  h   3
+    − log(2π)       −    2
+                           log      −3 3
+                                         x−         √   −      √  − 2.05+12    2
+                                                                                   √ − .
+     π           β π β          2π           π β      x    π    x            β       x xh
+   For this computation it is convenient to take β = β(x) and diverging as x goes to ∞. To ensure
+the best result we have to set β so that the sum log T + π2 logβ T is minimised. This sum is, up to
+terms of lower order in β,
+                                                   log x
+                                            log β+       .
+                                                    πβ
+6                               A. DUDEK, L. GRENIÉ, AND G. MOLTENI
+
+
+This last sum is minimum when
+                                              1
+                                              β=log x.
+                                              π
+                 1  √
+Thus we have T = πc  x. With this, the lower bound (3.1) becomes
+                     X               1√                        √    √
+                         log p ≥ h−     x log x−(4−log(2cπ 2 )) x+o( x).
+                                     2
+                      |p−x|<h
+
+Using the fact that c ≥ 1/2, which is the best we can do in this setting, in order to have a positive
+lower bound it is sufficient to take
+                                          1     d √
+                                      h≥     +          x log x
+                                            2 log x
+for any d > 4−2 log π = 1.7105 . . ., when x is large enough. Actually, the choice d = 1.72 holds
+only for x ≥ exp(590) ≈ 2·10256 . On the contrary, the choice d = 2 holds for x ≥ 7.5·108. Thus
+the claim asserting the existence of aP  prime when cP= 1/2+2/ log x is proved for x ≥ 7.5·108.
+Moreover, the upper bound log(x+h) |p−x|<h 1 ≥ |p−x|<h log p and (3.1) prove the existence
+   √                        √                √
+of x primes in (x−(c+1) x log x, x+(c+1) x log x) for x ≥ 1.4·105 . Lastly, for x ∈ [2, 1.4·105] it
+                                         √
+is sufficient to check that pk+1 −pk ≤ 2c pk log pk (which gives the claim for x ∈ [pk , pk+1 ]) when
+k ≤ 13010.
+
+                                        4. An application
+                                                                                           √
+   On the Riemann hypothesis, Cramér [2] was the first to prove the bound pn+1 −pn ≪ pn log pn ,
+and he noted the implication that there exists some constant α > 0 such that there will be a prime
+in the interval
+                                            (n2 , (n+α log n)2 )
+for all sufficiently large n. This was intended for comparison to Legendre’s conjecture that there
+is a prime in the interval (n2 , (n+1)2 ) for all n. The following corollary of Theorem 1.1 states that
+one can take α = 1+o(1).
+Corollary 4.1. Assume RH. Then for every integer n ≥ 2 there is a prime in the interval
+                                          (n2 , (n+α log n)2 )
+where
+                                                    2     1
+                                       α := 1+         + 2 .
+                                                  log n log n
+Proof. Let
+                                               n2 +(n+α log n)2
+                                       x :=
+                                                      2            √            √
+be the mid-point of the interval. We will prove that (x−c x log x, x+c x log x) ⊆ (n2 , (n+
+α log n)2 ) with c = 12 + log2 x so that the corollary will be a consequence of the theorem. Let
+                                                 2                                      √
+β := α logn n and observe that x = n2 (1+β+ β2 ). We just need to prove that n2 ≤ x−c x log x. It
+holds if and only if                   √
+                                         x(log x+4) ≤ n2 (2β+β 2 )
+which is equivalent to
+                 r
+                          β2                        β 2                 2
+                    1+β+        2 log n+4+log 1+β+           ≤ 2 log n+4+       +nβ 2 .
+                           2                           2                  log n
+The last inequality is elementary and is true for any n ≥ 2.                                   
+    Now, upon setting n = pk in the above corollary, it follows that there is a prime in the interval
+                                         (p2k , (pk +α log pk )2 )
+for all k ≥ 1. It should be noted, as α = 1+o(1) and the average gap between pk and pk+1 is
+log pk , that something can be said here about the existence of primes in the interval (p2k , p2k+1 );
+                               PRIMES IN EXPLICIT SHORT INTERVALS ON RH                               7
+
+
+this is related to the so-called Brocard conjecture predicting the existence of four primes at least
+in this interval (see for instance Ribenboim [12, p. 248]).
+   It was first proven by Cramér [2], on RH, that the number of n < x such that there is no
+prime in the interval (n2 , (n+1)2 ) is O(x2/3+ǫ ) (improved to O(x1/2+ǫ ) unconditionally and to
+O((log x)2+ǫ ) on RH in [1]), and from this it follows that there is a prime in almost all intervals of
+the form (p2k , p2k+1 ). However, there may still be infinitely many exceptions, though the following
+corollary assures us that the exceptions must occur when the prime gap is essentially less than
+the average gap.
+Corollary 4.2. Assume RH. Suppose that pk and pk+1 are consecutive primes satisfying
+                                                                  α2 log2 pk
+                                       pk+1 −pk ≥ α log pk +
+                                                                     2pk
+                       2
+where α := 1+ log1pk        . Then there is a prime in the interval (p2k , p2k+1 ).
+Proof. First, it follows that
+                                                  2αpk log pk +α2 log2 pk
+                                     pk+1 −pk >                           .
+                                                         pk +pk+1
+It is straightforward to rearrange this so that
+                                            p2k+1 > (pk +α log pk )2
+and, with reference to Corollary 4.1, this completes the proof.                                      
+
+                                  Appendix A. Second bound for Σ1
+                  T
+  Since N (T ) ≤ 2π  log T (see [15, Corollary 1]), from (1.3) one has
+                       2N (T ) x+h                       2h2            h2 T
+                               Z
+               |Σ1 | ≤ √              K(x−u; h) du = √        N (T ) ≤ √     log T,
+                          x−h x−h                        x−h           π x−h
+which is the way this sumPis estimated in [3]. We improve the result by proving the existence of a
+cancellation for the sum |γ|≤T uiγ . The structure of the counting function N (T ) alone, that is
+                       T
+                          log T +O(log T ), is not sufficient to ensure a cancellation in |γ|≤T uiγ for
+                                                                                         P
+the fact that N (T ) = 2π
+every u. To see this, one can consider a set of points generated in this way: in the neighborhood
+of every integer n there is a cloud of π1 log n points which are placed very close to n. Their
+counting function satisfies
+                       P the same formula as N (T ), size of the remainder included. For this
+set, however, one has |γ|≤T uiγ ≫ T log T when u = e2π , and similarly for every u = e2kπ when
+k ∈ N is small with respect to T .
+   Thus, we can furnish a cancellation essentially in two ways: either we assume some hypothesis
+about the distribution of the imaginary parts of the zeroes of ζ(s) (for example the Pair Cor-
+relation Conjecture, as done in [6] and in [8], or the stronger Gonek conjecture [4]), or we try
+to prove a cancellation in some mean sense. The second possibility appears promising since in
+our computation the estimated object appears naturally in an integral and produces a result not
+depending on a further unproved hypothesis.
+In this way we can prove Theorem 1.1 with c = 0.6102.
+Cancellation in mean. We let                              X
+                                             Sα (T ) :=           eiαγ ,
+                                                          |γ|≤T
+keep the notations
+                            √
+                         β x                                     √
+                     T =         ,                          h = c x log x,
+                         c log x
+and introduce
+                       a := log(x−h),                       b := log(x+h),
+8                                      A. DUDEK, L. GRENIÉ, AND G. MOLTENI
+
+                               b−a  1     x+h                               a+b  1
+                     A :=          = log        ,                     B :=        = log(x2 −h2 ).
+                                2   2      x−h                                 2   2
+Notice that A ∼ h/x ≈ T −1 and B ∼ log x as x diverges to infinity.
+Proposition A.1. Assume RH. Suppose β ≥ 1, c ≤ 1 and x ≥ 2. Then
+                     Z b
+                                         1               T 
+                         |Sα (T )|2 dα ≤ 2 F (AT )T log2       +H(A, T )
+                       a                π                 2π
+with                                                   Z yZ y
+                                                  1
+                                       F (y) :=                     | sinc(u−u′ )| du du′
+                                                  y        0   −y
+
+where sinc(x) := sinx x , and
+                     4                         T                 1       
+           H(A, T ) := (2+AT )AT (R(T )+1) log       +8A 1+AT + (AT )2 (R(T )+1)2 .
+                     π                          2π                  3
+Remark. Once the orders of h and T as functions of x are considered, the trivial bound and the
+new bound are respectively
+        Z b                                    Z b
+                           2β      2                               1+o(1)
+                     2
+            |Sα (T )| dα ≤ 2 T log T v.s.          |Sα (T )|2 dα ≤        F (β)T log2 T,
+         a                 π                    a                    π2
+and it is easy to see that the second one improves on the first one for every β > 0 as T → ∞.
+Proof. First, we have the series of equations:
+   Z b                    Z b                                                Z b
+                                                                    X                       ′
+       |Sα (T )|2 dα = Re     |Sα (T )|2 dα = Re                                   eiα(γ−γ ) dα
+       a                       a                               |γ|,|γ ′|≤T    a
+                                                       ′              ′                             ′
+                                                                                                      
+                                   X  eib(γ−γ ) −eia(γ−γ )           X
+                                                                               iB(γ−γ ′ ) sin A(γ−γ )
+                     = Re                                  = 2Re             e
+                                            i(γ−γ ′ )                                         γ−γ ′
+                          |γ|,|γ ′|≤T                            |γ|,|γ ′|≤T
+                           X cos B(γ−γ ′ ) sin A(γ−γ ′ )
+                                                                
+                                                                                X
+                                                                                        | sinc A(γ−γ ′ ) |.
+                                                                                                        
+                     =4                               ′
+                                                                    ≤    4A
+                                                 γ−γ
+                           0<γ≤T                                                                 0<γ≤T
+                          −T ≤γ ′ ≤T                                                            −T ≤γ ′ ≤T
+
+We will use below the following bounds for sinc(x):
+                     k sinc k∞ ≤ 1,               k sinc′ k∞ ≤ 1/2,
+                                                             k sinc′′ k∞ ≤ 1/3.
+                                                                         R1
+These are an immediate consequence of the representation 2 sinc(x) = −1 eixy dy. We thus write
+the double sum on zeros as a Stieltjes integral. Recalling that the imaginary part of the first zero
+exceeds 2π we get
+       Z b                 Z
+           |Sα (T )| dα ≤4A 0<γ≤T | sinc A(γ−γ ′ ) | dN (γ) dN (γ ′ )
+                    2
+                                                      
+           a
+                                     −T ≤γ ′ ≤T
+                                   Z                                                    
+                                                      | sinc A(γ−γ ′ ) |+| sinc A(γ+γ ′ ) | dN (γ) dN (γ ′ ).
+                                                                      
+                          =4A        2π<γ≤T
+                                     2π<γ ′ ≤T
+
+To ease matters, we employ the notation
+                               f (t1 , t2 ) := | sinc(A(t1 −t2 ))|+| sinc(A(t1 +t2 ))|
+which allows us to write that
+   Z b                   Z                                                            Z
+       |Sα (T )|2 dα =4A                  f (γ, γ ′ ) dW (γ) dW (γ ′ )+4A                           f (γ, γ ′ ) dW (γ) dU (γ ′ )
+                            2π<γ≤T                                                     2π<γ≤T
+       a
+                            2π<γ ′ ≤T                                                  2π<γ ′ ≤T
+                               Z                                                       Z
+                         +4A                   f (γ, γ ′ ) dU (γ) dW (γ ′ )+4A                        f (γ, γ ′ ) dU (γ) dU (γ ′ ).
+                                   2π<γ≤T                                                 2π<γ≤T
+                                   2π<γ ′ ≤T                                              2π<γ ′ ≤T
+                                       PRIMES IN EXPLICIT SHORT INTERVALS ON RH                                           9
+
+
+We write the sum of the above four integrals as I+II+III+IV where the order is kept. It thus
+remains to estimate separately the contribution of each integral. The first one produces the main
+term, since
+               4A h                                         T 
+                    Z                               i
+                                        ′         ′       2
+         I≤                    f (γ,  γ   ) dγ dγ     log
+             (2π)2    2π<γ≤T                                 2π
+                     2π<γ ′ ≤T
+               1 h                                               T    1               T 
+                   Z                                         i
+           ≤ 2                    | sinc(u−u′ )| du du′ log2          = 2 F (AT )T log2      .
+             π A      0<u≤AT
+                            ′
+                                                                  2π   π                 2π
+                             −AT ≤u ≤AT
+
+In estimating the integral II, an application of integration by parts gives (note that ∂γ ′ | sinc(A(γ±
+γ ′ ))| has only jump singularities, so the formula still holds)
+          4A T h T                       γ  i
+             Z     Z
+  II =                   f (γ, γ ′ ) log      dγ dU (γ ′ )
+          2π 2π      2π                   2π
+          2A h T                   γ  i          T    2A T h T                       γ  i
+              Z                                            Z  Z
+                           ′                     ′
+       =           f (γ, γ ) log          dγ U (γ ) −             ∂γ ′ f (γ, γ ′ ) log     dγ U (γ ′ ) dγ ′ .
+           π    2π                    2π           2π    π 2π  2π                       2π
+We can estimate it as (recall that U (2π) = 1)
+       2A T                      γ                 2A2 T T                   γ 
+           Z                                             Z Z
+    ≤          2k sinc k∞ log           dγ(R(T )+1)+           2k sinc′ k∞ log     |U (γ ′ )| dγ dγ ′
+        π 2π                       2π                  π 2π 2π                  2π
+       4                     T  2                    T 
+    ≤ AT (R(T )+1) log              + (AT )2 R(T ) log
+       π                        2π    π                 2π
+       2                              T 
+    ≤ (2+AT )AT (R(T )+1) log               .
+       π                                 2π
+The contribution of III equals that of II, for we note the symmetry of the integral under the
+transposition γ ↔ γ ′ . And so, lastly we have
+          Z T hZ T                    i
+ IV =4A             f (γ, γ ′ ) dU (γ) dU (γ ′ )
+            2π          2π
+           Z Th                            T i
+                                                                       Z T hZ T                            i
+     =4A              f (γ, γ ′ )U (γ)           dU (γ ′ )−4A                         ∂γ f (γ, γ ′ ) U (γ) dγ dU (γ ′ )
+            2π                             2π                            2π      2π
+           Z T                                                   Z T
+     =4A          f (T, γ ′ )U (T ) dU (γ ′ )−4A                       f (2π, γ ′ ) dU (γ ′ )
+            2π                                                    2π
+             Z T hZ T                                i
+       −4A                      ∂γ f (γ, γ ′ ) U (γ) dγ dU (γ ′ ),
+                 2π        2π
+
+where a second integration by parts gives
+                               T
+                                    Z T
+ IV =4Af (T, γ ′)U (T )U (γ ′ ) −4A     ∂γ ′ (f (T, γ ′ ))U (T )U (γ ′ ) dγ ′
+                                            2π              2π
+                                       T
+                                                     Z T
+       −4Af (2π, γ ′)U (γ ′ )               +4A             ∂γ ′ (f (2π, γ ′ ))U (γ ′ ) dγ ′
+                                       2π             2π
+          hZ T                   i      T
+                                               Z T hZ T                           i
+                        ′               ′
+       −4A    ∂γ f (γ, γ ) U (γ) dγ U (γ ) +4A          ∂γ ′ ∂γ f (γ, γ ′ ) U (γ) dγ U (γ ′ ) dγ ′ .
+                  2π                                                    2π            2π        2π
+
+Thus, one may establish the bound
+                                Z T
+ IV ≤ 8AR2 (T )+8AR(T ) +4A2        2k sinc′ k∞ R(T )|U (γ ′ )| dγ ′
+                         
+                                                       2π
+                                            Z T
+       + 8AR(T )+8A +4A2                             2k sinc′ k∞ |U (γ ′ )| dγ ′
+                  
+                                                2π
+                 hZ T                           i              Z TZ T
+             2                     ′                         3
+       +4A                 2k sinc k∞ |U (γ)| dγ (R(T )+1)+4A         2k sinc′′ k∞ |U (γ)U (γ ′ )| dγ dγ ′ .
+                      2π                                                                   2π    2π
+10                                              A. DUDEK, L. GRENIÉ, AND G. MOLTENI
+
+
+Estimating the integrals, one has that
+
+ IV ≤8AR2 (T )+8AR(T )+4A2T R2 (T )+8AR(T )+8A+4A2T R(T )
+                                8
+      +4A2 T R(T )(R(T )+1)+ A3 T 2 R2 (T )
+                                3
+                                           1           
+    =8A (R(T )+1) +AT (R(T )+1)R(T )+ (AT )2 R2 (T )
+                     2
+                                            3
+                  1      2
+                            
+                                      2
+    ≤8A 1+AT + (AT ) (R(T )+1) .
+                   3
+Therefore, the contribution of II, III and IV is bounded by
+                2                         T              1    
+              2· (2+AT )AT (R(T )+1) log        +8A 1+AT + (AT )2 (R(T )+1)2 ,
+                π                           2π              3
+which is H(A, T ).                                                                                        
+
+Estimation of Σ1 . We now use the above result on cancellation to estimate the first sum over
+the zeroes. The Cauchy-Schwarz inequality yields the bound
+                      Z x+h           X              du
+              |Σ1 | ≤       K(x−u; h)      eiγ log u √
+                       x−h                             u
+                                                           |γ|≤T
+                               Z log(x+h)                               X
+                          =                      eα/2 K(x−eα ; h)              eiαγ dα
+                                log(x−h)                               |γ|≤T
+                               h Z log(x+h)                       i1/2 h Z log(x+h)              i1/2
+                                                   α   2        α
+                          ≤                       e K (x−e ; h) dα                  |Sα (T )|2 dα     ,
+                                   log(x−h)                                         log(x−h)
+
+and so we have that
+                               hZ h                        i1/2 h Z log(x+h)                i1/2
+                                            2
+                     |Σ1 | ≤            K (u; h) du                            |Sα (T )|2 dα
+                                   −h                               log(x−h)
+                               r
+                                   2 3/2     h Z log(x+h)                  i1/2
+                          =          h                        |Sα (T )|2 dα     .
+                                   3              log(x−h)
+
+We can now apply Proposition A.1 to get the estimate
+                    r                                           1/2
+                      2 3/2  1               2
+                                                T 
+            |Σ1 | ≤     h        F (AT )T log        +H(A,   T )
+                      3       π2                 2π
+                    1 2
+                                 2π 2 H(A, T ) 1/2 √              T 
+                  =     F (AT )+            2            h hT log
+                    π 3             3 T log (T /2π)                   2π
+                                        2                1/2 √
+                    1 2β
+                                   2βπ     H(A, T )                  T 
+(A.1)             =       F (AT )+                          h   x log       .
+                    π 3               3 T log2 (T /2π)                  2π
+     We now proceed to prove the analog of Theorem 1.1.
+                                                           √            √
+First claim. We want to prove that there is a prime in (x−c x log x, x+c x log x) with c =
+0.6102. From (1.1) and the bound (A.1) for Σ1 we get
+
+(A.2)
+                                                                          √
+            X                       2β                2βπ 2 H(A, T ) 1/2 x     T            log T
+     h−1             log p ≥ 1−             F (AT )+            2            log      −4(x+h)3/2 2
+                                        3                3 T log (T /2π)  πh      2π            πh T
+           |p−x|<h
+                                                                                     √     √
+                                                                                      x    3
+                                                                                             x 2      3
+                                                                              −0.002    −3    −√ − 2
+                                                                                     h     h     x xh
+                               PRIMES IN EXPLICIT SHORT INTERVALS ON RH                                           11
+
+
+when x ≥ 121. When x diverges to infinity, Inequality (A.2) becomes
+                            X                 α  2α         log log x
+(A.3)                 h−1         log p ≥ 1− +         +o(1)            ,
+                                               c    c           log x
+                                   |p−x|<h
+                 q
+                   β
+where α := π1               2
+                              
+                   6 F (β)+ β , uniformly for β and c in any compact set of (0, +∞). The minimum
+of α is attained for β = βmin := 2.4934 . . ., and is αmin := 0.61019 . . .. Thus, setting β = βmin
+and c = αmin , the right hand side of (A.3) is positive when x is large enough. Inserting β = 2.493
+and c = 0.6102 directly into (A.2) one obtains an inequality where the function appearing on the
+right hand side is positive whenever x ≥ 16000, so that the claim is proved in this range. Lastly,
+                                                               √
+for x ∈ [2, 16000] it is sufficient to check that pk+1 −pk ≤ 2c pk log pk (which gives the claim for
+x ∈ [pk , pk+1 ]) when k ≤ 2000.
+                                                            √                       √
+Second
+  √        claim. We want to prove that there are at least x primes in (x−(c+1) x log x, x+(c+
+1) x log x) with c = 0.6102. Since
+                                          X                 1+O( log
+                                                                  √ x)
+                                                                    x
+                                                                          X
+                                  h−1             log p ≤      √                   1,
+                                                              c x
+                                        |p−x|<h                          |p−x|<h
+
+from (A.3) we also get that
+                                  X                        log log x √
+                                          1 ≥ c−α+(2α+o(1))              x.
+                                                              log x
+                                |p−x|<h
+
+In particular, setting α = αmin and c = αmin +1 this shows that
+                                          X                √
+                                                       1 ≥ x,
+                                                         √
+                                          |p−x|<(αmin +1) x log x
+
+when x is large enough. Once again, choosing these values directly in (A.3) one gets an explicit
+inequality which can be proved for x ≥ 1500, proving the statement in this range. The claim for
+                                                                              √
+x ∈ [2, 1600] may be checked directly by noticing that pn+⌈√pn ⌉ −pn ≤ 2(c+1) pn log pn (giving
+the claim for x ∈ [pn , pn+⌈√pn ⌉ ]) for n = 1, . . . , 251.
+
+Acknowledgements. All computations have been done using PARI/GP [10].
+We are very grateful to the referee for her/his careful reading and suggestions which improved the
+presentation.
+
+                                                   References
+ [1] D. Bazzanella, Primes between consecutive squares, Arch. Math. (Basel) 75 (2000), no. 1, 29–34.
+ [2] H. Cramér, Some theorems concerning prime numbers, Arkiv för Math. Astr. Fys. 15 (1920), no. 5, 1–33,
+     Collected works I, 138–170, Springer, Berlin–Heidelberger, 1994.
+ [3] A. W. Dudek, On the Riemann hypothesis and the difference between primes, Int. J. Number Theory 11
+     (2015), no. 3, 771–778.
+ [4] S. M. Gonek, An explicit formula of Landau and its applications to the theory of the zeta-function, A tribute to
+     Emil Grosswald: number theory and related analysis, Contemp. Math., vol. 143, Amer. Math. Soc., Providence,
+     RI, 1993, pp. 395–413.
+ [5] L. Grenié and G. Molteni, Explicit smoothed prime ideals theorems under GRH, Math. Comp., electronically
+     published in 2015; DOI http://dx.doi.org/10.1090/mcom3039 (to appear in print).
+ [6] D. R. Heath-Brown and D. A. Goldston, A note on the differences between consecutive primes, Math. Ann.
+     266 (1984), no. 3, 317–320.
+ [7] A. E. Ingham, The distribution of prime numbers, Cambridge University Press, Cambridge, 1990.
+ [8] A. Languasco, A. Perelli, and Zaccagnini A., An extension of the pair-correlation conjecture and applications,
+     to appear in Math. Res. Lett., http://arxiv.org/abs/1308.3934, 2015.
+ [9] T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and com-
+     putation of prime gaps up to 4·1018 , Math. Comp. 83 (2014), no. 288, 2033–2060.
+[10] The PARI Group, Bordeaux, PARI/GP, version 2.6.0, 2013, from http://pari.math.u-bordeaux.fr/.
+[11] D. J. Platt and T. S. Trudgian, On the first sign change of θ(x)−x, to appear in Math. Comp., 2015.
+[12] P. Ribenboim, The new book of prime number records, Springer-Verlag, New York, 1996.
+12                                A. DUDEK, L. GRENIÉ, AND G. MOLTENI
+
+
+[13] J. B. Rosser and L. Schoenfeld, Sharper bounds for the Chebyshev functions θ(x) and ψ(x), Math. Comp. 29
+     (1975), 243–269.
+[14] S. Skewes, On the difference π(x)−li x. II, Proc. London Math. Soc. (3) 5 (1955), 48–70.
+[15] T. S. Trudgian, An improved upper bound for the argument of the Riemann zeta-function on the critical line
+     II, J. Number Theory 134 (2014), 280–292.
+
+     (A. Dudek) Mathematical Sciences Institute, The Australian National University
+     E-mail address: adrian.dudek@anu.edu.au
+
+   (L. Grenié) Dipartimento di Ingegneria gestionale, dell’informazione e della produzione, Università
+di Bergamo, viale Marconi 5, 24044 Dalmine (BG) Italy
+   E-mail address: loic.grenie@gmail.com
+
+     (G. Molteni) Dipartimento di Matematica, Università di Milano, via Saldini 50, 20133 Milano, Italy
+     E-mail address: giuseppe.molteni1@unimi.it
+

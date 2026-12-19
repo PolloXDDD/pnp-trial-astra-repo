@@ -1,0 +1,1120 @@
+Search | arXiv e-print repository
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Search arXiv
+Press Enter to search ·
+Advanced search
+Showing 1–34 of 34 results for title:
+generalized Riemann hypothesis
+Search v0.5.6 released 2020-02-24
+Search term or terms
+Field
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Search
+Show abstracts
+Hide abstracts
+Advanced Search
+All fields
+Title
+Author(s)
+Abstract
+Comments
+Journal reference
+ACM classification
+MSC classification
+Report number
+arXiv identifier
+DOI
+ORCID
+License (URI)
+arXiv author ID
+Help pages
+Full text
+Show abstracts
+Hide abstracts
+25
+50
+100
+200
+results per page
+.
+Sort results by
+Announcement date (newest first)
+Announcement date (oldest first)
+Submission date (newest first)
+Submission date (oldest first)
+Relevance
+Go
+arXiv:2611.38650
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Small Central $L$-Values of Prime Quadratic Twists of Elliptic Curves under the
+Generalized
+Riemann
+Hypothesis
+Authors:
+Zikang Dong
+,
+Haidong Li
+Abstract
+:
+Let $E/\mathbb{Q}$ be an elliptic curve with Hasse--Weil $L$-function $L(s,E)$, normalized so that its central point is $s=\frac12$. Using a long resonator method, we prove that for every fixed $0<c<\sqrt{2}$ and all sufficiently large $X$, there exists a fundamental discriminant $d$ with $X\le |d|\le 2X$ and $|d|$ prime such that the quadratic twist $E_d$ has root number $+1$ and \[ 0 \le L(1/2,E…
+▽ More
+Let $E/\mathbb{Q}$ be an elliptic curve with Hasse--Weil $L$-function $L(s,E)$, normalized so that its central point is $s=\frac12$. Using a long resonator method, we prove that for every fixed $0<c<\sqrt{2}$ and all sufficiently large $X$, there exists a fundamental discriminant $d$ with $X\le |d|\le 2X$ and $|d|$ prime such that the quadratic twist $E_d$ has root number $+1$ and \[ 0 \le L(1/2,E_d) \le \exp\left(-c\sqrt{\frac{\log X\,\log\log\log X}{\log\log X}}\right), \] conditionally on the Generalized Riemann Hypothesis for Dirichlet $L$-functions and for the Hasse--Weil $L$-functions of elliptic curves over $\mathbb{Q}$. As an application, we obtain upper bounds for the orders of Shafarevich--Tate groups of prime quadratic twists of $X_0(49)$ under GRH.
+△ Less
+Submitted
+28 November, 2026;
+originally announced
+November 2026.
+Comments:
+10pages, comments are welcome!
+MSC Class:
+11G05; 11G40; 11F67
+arXiv:2611.38136
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.RT
+On a complete written proof of the
+Generalized
+Riemann
+Hypothesis
+for Dirichlet L-Functions
+Authors:
+Baiying Liu
+Abstract
+:
+In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau's shorter arrangement of the Alpöge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.
+In this paper, we show that every nontrivial zero of any Dirichlet L-function has real part 1/2. The proof follows Sernau's shorter arrangement of the Alpöge construction. We provide a complete written account of the proof, relying solely on results from the existing mathematical literature, without reference to any part of the Lean formalization.
+△ Less
+Submitted
+1 December, 2026;
+v1
+submitted 27 November, 2026;
+originally announced
+November 2026.
+Comments:
+Comments are welcome. This file is a generalization of the v1 file on the Riemann Hypothesis (first posted at https://hexagonmath.org/2611.01134v1), also completed on November 27, 2026 and was first posted at https://hexagonmath.org/2611.01218v1
+arXiv:2610.18491
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Some applications of the quasi-
+Riemann
+hypothesis
+to class groups and small
+generators
+of number fields
+Authors:
+Christopher Frei
+,
+Efthymios Sofos
+,
+Martin Widmer
+Abstract
+:
+We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of OpenAI and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-f…
+▽ More
+We prove an effective version of the Chebotarev density theorem, conditional on the quasi-Riemann hypothesis for the Dedekind zeta function. Drawing on recent breakthroughs of OpenAI and Cureton--Thorner, we make unconditional the Ellenberg--Venkatesh bounds on $\ell$-torsion in class groups of number fields and extend an averaged result of Lemke Oliver--Smith to arbitrary families of degree-$d$-fields. Further applications are given to the least prime splitting and to small generators in number fields.
+△ Less
+Submitted
+14 October, 2026;
+v1
+submitted 13 October, 2026;
+originally announced
+October 2026.
+Comments:
+11 pages; comments welcome; added references and fixed minor typos
+MSC Class:
+11R45; 11R44; 11R42; 11R29
+arXiv:2609.16048
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The Waring-Goldbach problem in short intervals under the
+Generalized
+Riemann
+Hypothesis
+Authors:
+YaoJie Guo
+Abstract
+:
+Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^θ,N+N^θ]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $θ>1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and \[ m>\frac{6k+10θ-6}{2θ-1}. \] Moreover, t…
+▽ More
+Let $N$ be a sufficiently large odd integer, and let $k$ be an odd prime. We study the representation of $mN^k$ as a sum of $m$ $k$-th powers of primes in $[N-N^θ,N+N^θ]$. Assuming the Generalized Riemann Hypothesis (GRH), we prove that for every $θ>1/2$ there is a solution for all sufficiently large $N$, provided $k$ is a sufficiently large odd prime and \[ m>\frac{6k+10θ-6}{2θ-1}. \] Moreover, the number of solutions satisfies \[ I(N)\sim\mathfrak G(Q)(\log N)^{-m} N^{θ(m-1)+1-k}. \] For fixed $θ$, this requires only $m=O_θ(k)$ prime variables, the first bound of linear order in $k$; the previous best was $k(k+1)$. Thus, under GRH, the short-interval Waring--Goldbach problem is solvable with a number of variables linear in $k$, the order predicted by the Hardy--Littlewood circle method for Waring's problem.
+△ Less
+Submitted
+1 December, 2026;
+v1
+submitted 12 September, 2026;
+originally announced
+September 2026.
+Comments:
+51 pages
+MSC Class:
+11P32
+arXiv:2411.05095
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+math.CA
+Fourier optimization and consequences of the
+generalized
+Riemann
+hypothesis
+Authors:
+Emily Quesada-Herrera
+Abstract
+:
+We give an exposition of some connections between Fourier optimization problems and problems in number theory. In particular, we present some recent conditional bounds under the generalized Riemann hypothesis, achieved via a Fourier optimization framework, on bounding the maximum possible gap between consecutive prime numbers represented by a given quadratic form; and on bounding the least quadrat…
+▽ More
+We give an exposition of some connections between Fourier optimization problems and problems in number theory. In particular, we present some recent conditional bounds under the generalized Riemann hypothesis, achieved via a Fourier optimization framework, on bounding the maximum possible gap between consecutive prime numbers represented by a given quadratic form; and on bounding the least quadratic non-residue modulo a prime number. This is based on joint works with Emanuel Carneiro, Andrés Chirre, Micah Milinovich, and Antonio Pedro Ramos.
+△ Less
+Submitted
+7 November, 2024;
+originally announced
+November 2024.
+Comments:
+7 pages, 1 figure. To appear in "Women in Mathematics Latin America" (Springer-Birkhäuser Trends in Mathematics Series)
+MSC Class:
+11M06; 11M26; 42A38; 65K05; 11N05
+arXiv:2409.17708
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Equivalent criteria for the
+Riemann
+hypothesis
+for a
+general
+class of $L$-functions
+Authors:
+Meghali Garg
+,
+Bibekananda Maji
+Abstract
+:
+In 1916, Riesz gave an equivalent criterion for the Riemann hypothesis (RH). Inspired from Riesz's criterion, Hardy and Littlewood showed that RH is equivalent to the following bound: \begin{align*} P_1(x):= \sum_{n=1}^\infty \frac{μ(n)}{n} \exp\left({-\frac{x}{n^2}}\right) = O_ε\left( x^{-\frac{1}{4}+ ε} \right), \quad \mathrm{as}\,\, x \rightarrow \infty. \end{align*} Recently, the authors exten…
+▽ More
+In 1916, Riesz gave an equivalent criterion for the Riemann hypothesis (RH). Inspired from Riesz's criterion, Hardy and Littlewood showed that RH is equivalent to the following bound: \begin{align*} P_1(x):= \sum_{n=1}^\infty \frac{μ(n)}{n} \exp\left({-\frac{x}{n^2}}\right) = O_ε\left( x^{-\frac{1}{4}+ ε} \right), \quad \mathrm{as}\,\, x \rightarrow \infty. \end{align*} Recently, the authors extended the above bound for the generalized Riemann hypothesis for Dirichlet $L$-functions and gave a conjecture for a class of ``nice'' $L$-functions. In this paper, we settle this conjecture. In particular, we give equivalent criteria for the Riemann hypothesis for $L$-functions associated to cusp forms. We also obtain an entirely novel form of equivalent criteria for the Riemann hypothesis of $ζ(s)$. Furthermore, we generalize an identity of Ramanujan, Hardy and Littlewood for Chandrasekharan-Narasimhan class of $L$-functions.
+△ Less
+Submitted
+28 September, 2024;
+v1
+submitted 26 September, 2024;
+originally announced
+September 2024.
+Comments:
+30 pages, 2 tables
+MSC Class:
+Primary 11M06; Secondary 11M26
+arXiv:2408.00187
+[
+pdf
+,
+other
+]
+math.NT
+A method for verifying the
+generalized
+Riemann
+hypothesis
+Authors:
+Ghaith Hiary
+,
+Summer Ireland
+,
+Megan Kyi
+Abstract
+:
+Riemann numerically approximated at least three zeta zeros. According to Edwards, Riemann even took steps to verify that the lowest zero he computed was indeed the first zeta zero. This approach to verification is developed, improved, and generalized to a large class of $L$-functions. Results of numerical calculations demonstrating the efficacy of the method are presented.
+Riemann numerically approximated at least three zeta zeros. According to Edwards, Riemann even took steps to verify that the lowest zero he computed was indeed the first zeta zero. This approach to verification is developed, improved, and generalized to a large class of $L$-functions. Results of numerical calculations demonstrating the efficacy of the method are presented.
+△ Less
+Submitted
+31 July, 2024;
+originally announced
+August 2024.
+Comments:
+28 pages, 3 figures
+MSC Class:
+11M06; 11Y35
+arXiv:2309.03817
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The
+Generalized
+Riemann
+Hypothesis
+from zeros of a single L-function
+Authors:
+William D. Banks
+Abstract
+:
+For each primitive Dirichlet character $χ$, a hypothesis ${\rm GRH}^\dagger[χ]$ is formulated in terms of zeros of the associated $L$-function $L(s,χ)$. It is shown that for any such character, ${\rm GRH}^\dagger[χ]$ is equivalent to the Generalized Riemann Hypothesis.
+For each primitive Dirichlet character $χ$, a hypothesis ${\rm GRH}^\dagger[χ]$ is formulated in terms of zeros of the associated $L$-function $L(s,χ)$. It is shown that for any such character, ${\rm GRH}^\dagger[χ]$ is equivalent to the Generalized Riemann Hypothesis.
+△ Less
+Submitted
+7 September, 2023;
+originally announced
+September 2023.
+Comments:
+11 pages
+MSC Class:
+11M06; 11M26
+arXiv:2303.09510
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The
+Generalized
+Riemann
+Hypothesis
+from zeros of the zeta function
+Authors:
+William D. Banks
+Abstract
+:
+We show that the Generalized Riemann Hypothesis for all Dirichlet L-functions is a consequence of certain conjectural properties of the zeros of the Riemann zeta function. Conversely, we prove that the zeros of $ζ(s)$ satisfy those properties under GRH.
+We show that the Generalized Riemann Hypothesis for all Dirichlet L-functions is a consequence of certain conjectural properties of the zeros of the Riemann zeta function. Conversely, we prove that the zeros of $ζ(s)$ satisfy those properties under GRH.
+△ Less
+Submitted
+7 September, 2023;
+v1
+submitted 16 March, 2023;
+originally announced
+March 2023.
+Comments:
+9 pages; version 3 corrects minor typos, and a dedication has been added
+MSC Class:
+11M06; 11M26
+arXiv:2302.07834
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A
+Generalized
+Riemann
+Hypothesis
+Authors:
+Andre Unterberger
+Abstract
+:
+In this sequel to the preprint arXiv:2208.12937, we prove the Riemann hypothesis for a class of $L$-functions including those associated to Hecke eigenforms for the full unimodular group. Pseudidifferential calculus (the Weyl calculus of operators) is again the key to the discussion.
+In this sequel to the preprint arXiv:2208.12937, we prove the Riemann hypothesis for a class of $L$-functions including those associated to Hecke eigenforms for the full unimodular group. Pseudidifferential calculus (the Weyl calculus of operators) is again the key to the discussion.
+△ Less
+Submitted
+18 November, 2026;
+v1
+submitted 14 February, 2023;
+originally announced
+February 2023.
+Comments:
+In the case of the Riemann zeta function, the last section of arXiv:2208.12937 underwent repeated corrections, which led finally to the conclusion that RH does hold. This propagates to the present preprint, which deals with more general L-functions
+MSC Class:
+11
+arXiv:2211.08844
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+An explicit version of Chen's theorem assuming the
+Generalized
+Riemann
+Hypothesis
+Authors:
+Matteo Bordignon
+,
+Valeriia Starichkova
+Abstract
+:
+We prove that assuming the Generalized Riemann Hypothesis every even integer larger than $\exp(\exp(15.85))$ can be written as the sum of a prime number and a number that has at most two prime factors.
+We prove that assuming the Generalized Riemann Hypothesis every even integer larger than $\exp(\exp(15.85))$ can be written as the sum of a prime number and a number that has at most two prime factors.
+△ Less
+Submitted
+16 November, 2022;
+originally announced
+November 2022.
+Comments:
+23 pages
+MSC Class:
+11P32; 11N36 (Primary); 11N13 (Secondary)
+arXiv:2209.11768
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+The
+Riemann
+Hypothesis
+via the
+generalized
+von Mangoldt Function
+Authors:
+William D. Banks
+,
+Saloni Sinha
+Abstract
+:
+Gonek, Graham, and Lee have shown recently that the Riemann Hypothesis (RH) can be reformulated in terms of certain asymptotic estimates for twisted sums with von Mangoldt function $Λ$. Building on their ideas, for each $k\in\mathbb{N}$, we study twisted sums with the \emph{generalized von Mangoldt function} $$ Λ_k(n):=\sum_{d\,\mid\,n}μ(d)\Big(\log\frac{n}{d}\,\Big)^k $$ and establish similar con…
+▽ More
+Gonek, Graham, and Lee have shown recently that the Riemann Hypothesis (RH) can be reformulated in terms of certain asymptotic estimates for twisted sums with von Mangoldt function $Λ$. Building on their ideas, for each $k\in\mathbb{N}$, we study twisted sums with the \emph{generalized von Mangoldt function} $$ Λ_k(n):=\sum_{d\,\mid\,n}μ(d)\Big(\log\frac{n}{d}\,\Big)^k $$ and establish similar connections with RH. For example, for $k=2$ we show that RH is equivalent to the assertion that, for any fixed $ε>0$, the estimate $$ \sum_{n\leq x}Λ_2(n)n^{-iy} =\frac{2x^{1-iy}(\log x-C_0)}{(1-iy)} -\frac{2x^{1-iy}}{(1-iy)^2} +O\big(x^{1/2}(x+|y|)^ε\big) $$ holds uniformly for all $x,y\in\mathbb{R}$, $x\geq 2$; hence, the validity of RH is governed by the distribution of almost-primes in the integers. We obtain similar results for the function $$ Λ^k:=\mathop{\underbrace{\,Λ\star\cdots\starΛ\,}}\limits_{k\text{~copies}}\,, $$ the $k$-fold convolution of the von Mangoldt function.
+△ Less
+Submitted
+10 March, 2023;
+v1
+submitted 22 September, 2022;
+originally announced
+September 2022.
+MSC Class:
+11M26 (Primary); 11M06 (Secondary)
+arXiv:2208.07596
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Hardy-Littlewood-Riesz type equivalent criteria for the
+Generalized
+Riemann
+hypothesis
+Authors:
+Meghali Garg
+,
+Bibekananda Maji
+Abstract
+:
+In the present paper, we prove that the generalized Riemann hypothesis for the Dirichlet $L$-function $L(s,χ)$ is equivalent to the following bound: Let $k \geq 1$ and $\ell$ be positive real numbers. For any $ε>0$, we have \begin{align*} \sum_{n=1}^{\infty} \frac{χ(n) μ(n)}{n^{k}} \exp \left(- \frac{ x}{n^{\ell}}\right) = O_{ε,k,\ell} \bigg(x^{-\frac{k}{\ell}+\frac{1}{2 \ell} + ε}\bigg), \quad \m…
+▽ More
+In the present paper, we prove that the generalized Riemann hypothesis for the Dirichlet $L$-function $L(s,χ)$ is equivalent to the following bound: Let $k \geq 1$ and $\ell$ be positive real numbers. For any $ε>0$, we have \begin{align*} \sum_{n=1}^{\infty} \frac{χ(n) μ(n)}{n^{k}} \exp \left(- \frac{ x}{n^{\ell}}\right) = O_{ε,k,\ell} \bigg(x^{-\frac{k}{\ell}+\frac{1}{2 \ell} + ε}\bigg), \quad \mathrm{as}\,\, x \rightarrow \infty, \end{align*} where $χ$ is a primitive Dirichlet character modulo $q$, and $μ(n)$ denotes the Möbius function. This bound generalizes the previous bounds given by Riesz, and Hardy-Littlewood.
+△ Less
+Submitted
+16 August, 2022;
+originally announced
+August 2022.
+Comments:
+17 pages, Comments are welcome!
+MSC Class:
+11M06
+arXiv:2206.09134
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A modular relation involving non-trivial zeros of the Dedekind zeta function, and the
+Generalized
+Riemann
+Hypothesis
+Authors:
+Atul Dixit
+,
+Shivajee Gupta
+,
+Akshaa Vatwani
+Abstract
+:
+We give a number field analogue of a result of Ramanujan, Hardy and Littlewood, thereby obtaining a modular relation involving the non-trivial zeros of the Dedekind zeta function. We also provide a Riesz-type criterion for the Generalized Riemann Hypothesis for $ζ_K(s)$. New elegant transformations are obtained when $K$ is a quadratic extension, one of which involves the modified Bessel function o…
+▽ More
+We give a number field analogue of a result of Ramanujan, Hardy and Littlewood, thereby obtaining a modular relation involving the non-trivial zeros of the Dedekind zeta function. We also provide a Riesz-type criterion for the Generalized Riemann Hypothesis for $ζ_K(s)$. New elegant transformations are obtained when $K$ is a quadratic extension, one of which involves the modified Bessel function of the second kind.
+△ Less
+Submitted
+18 June, 2022;
+originally announced
+June 2022.
+Comments:
+To appear in Journal of Mathematical Analysis and Applications
+arXiv:2205.04576
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Towards the
+Generalized
+Riemann
+Hypothesis
+using only zeros of the
+Riemann
+zeta function
+Authors:
+William D. Banks
+Abstract
+:
+For any real $β_0\in[\tfrac12,1)$, let ${\rm GRH}[β_0]$ be the assertion that for every Dirichlet character $χ$ and all zeros $ρ=β+iγ$ of $L(s,χ)$, one has $β\leβ_0$ (in particular, ${\rm GRH}[\frac12]$ is the Generalized Riemann Hypothesis). In this paper, we show that the validity of ${\rm GRH}[\frac{9}{10}]$ depends only on certain distributional properties of the zeros of the Riemann zeta func…
+▽ More
+For any real $β_0\in[\tfrac12,1)$, let ${\rm GRH}[β_0]$ be the assertion that for every Dirichlet character $χ$ and all zeros $ρ=β+iγ$ of $L(s,χ)$, one has $β\leβ_0$ (in particular, ${\rm GRH}[\frac12]$ is the Generalized Riemann Hypothesis). In this paper, we show that the validity of ${\rm GRH}[\frac{9}{10}]$ depends only on certain distributional properties of the zeros of the Riemann zeta function $ζ(s)$. No conditions are imposed on the zeros of nonprincipal Dirichlet $L$-functions.
+△ Less
+Submitted
+31 January, 2023;
+v1
+submitted 9 May, 2022;
+originally announced
+May 2022.
+Comments:
+version 2; 13 pages; a flaw in version 1 has been corrected; paper has been accepted by Research in Number Theory
+MSC Class:
+Primary: 11M06; 11M26; Secondary: 11M20
+arXiv:2106.10228
+[
+pdf
+]
+math.GM
+New
+generating
+and counting Functions of prime numbers applied to approximate Chebyschev 2nd class function and the least action principle applied to find non-trivial roots of the Zeta function and to
+Riemann
+Hypothesis
+Authors:
+Eduardo Stella
+,
+Celso L Ladera
+,
+Guillermo Donoso
+Abstract
+:
+We introduce a new set of prime numbers functions including an exact Generating Function and a Discriminating Function of Prime Numbers neither based on prime number tables nor on algorithms. Instead these functions are defined in terms of ordinary elementary functions, therefore having the advantage of being analytic and readily calculable. Also presented are four applications of our new Prime Nu…
+▽ More
+We introduce a new set of prime numbers functions including an exact Generating Function and a Discriminating Function of Prime Numbers neither based on prime number tables nor on algorithms. Instead these functions are defined in terms of ordinary elementary functions, therefore having the advantage of being analytic and readily calculable. Also presented are four applications of our new Prime Numbers Generating Function, namely: obtaining a new analytic formula for counting prime numbers, obtaining an approximant to Euler product function, obtaining an approximant to Riemann Zeta (sigma,tau) function based on our primes discriminating function, an accurate approximant to the Chebyshev function of second class in terms of our primes generating function, and the application of this approximant in sharp estimates related to the validity of the Riemann Hypothesis. We also apply the variational calculus of classical mechanics to obtain the non-trivial roots of Riemann zeta function in the complex plane, in an original and novel approach. A variational test function based on the modulus squared of Riemann function is defined, and then Hamilton Principle is applied to analytically obtain the non-trivial roots of Riemann zeta in a completely original way. We optimize our analytical procedure by defining a more general test function that depends explicitly on the abscissa variable sigma, and present a procedure to find non-trivial roots along the critical line, as demanded by Riemann Hypothesis, thus confirming it. Our method even allows us to define a function, that behaves analogous to the Riemann zeta function, and that even admits a functional type equation.
+△ Less
+Submitted
+5 September, 2021;
+v1
+submitted 13 June, 2021;
+originally announced
+June 2021.
+Comments:
+36 pages, 27 figures
+MSC Class:
+11 (Primary) 33 (Secondary)
+arXiv:2102.04405
+[
+pdf
+,
+ps
+,
+other
+]
+math.AG
+math.DS
+math.NT
+doi
+10.1007/s11425-024-2363-9
+A dynamical approach to
+generalized
+Weil's
+Riemann
+hypothesis
+and semisimplicity
+Authors:
+Fei Hu
+,
+Tuyen Trung Truong
+Abstract
+:
+Let $X$ be a smooth projective variety over an algebraically closed field of arbitrary characteristic, and $f$ a dynamical correspondence of $X$. In 2016, the second author conjectured that the dynamical degrees of $f$ defined by the pullback actions on étale cohomology groups and on numerical cycle class groups are equivalent, which we call the dynamical degree comparison (DDC) conjecture. It con…
+▽ More
+Let $X$ be a smooth projective variety over an algebraically closed field of arbitrary characteristic, and $f$ a dynamical correspondence of $X$. In 2016, the second author conjectured that the dynamical degrees of $f$ defined by the pullback actions on étale cohomology groups and on numerical cycle class groups are equivalent, which we call the dynamical degree comparison (DDC) conjecture. It contains the generalized Weil's Riemann hypothesis (for polarized endomorphisms) as a special case. To proceed, we introduce the so-called Conjecture $G_r$, which is a quantitative strengthening of the standard conjecture $C$ and holds on abelian varieties and Kummer surfaces. We prove that for arbitrary varieties, Conjecture $G_r$ yields the generalized Weil's Riemann hypothesis. Moreover, Conjecture $G_r$ plus the standard conjecture $D$ imply the so-called norm comparison (NC) conjecture, whose consequences include the DDC conjecture and the generalized semisimplicity conjecture (for polarized endomorphisms). As an application, we obtain new results on the DDC conjecture for abelian varieties and Kummer surfaces, and the generalized semisimplicity conjecture for Kummer surfaces. Finally, we also obtain a similar comparison result for effective finite correspondences of abelian varieties.
+△ Less
+Submitted
+29 November, 2021;
+v1
+submitted 8 February, 2021;
+originally announced
+February 2021.
+Comments:
+36 pages; Title changed; this article is extracted from the last longer version with a focus on Conjecture $G_r$, the norm comparison conjecture, and the dynamical degree comparison conjecture; new results on generalized semisimplicity (for polarized endomorphisms) added; comments very welcome!
+MSC Class:
+14G17; 37P25; 14K05; 14J28; 14C25; 14F20
+Journal ref:
+Sci. China Math. 69 (2026), no. 7, 1767--1796
+arXiv:2003.01925
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Explicit bound for the number of primes in arithmetic progressions assuming the
+Generalized
+Riemann
+Hypothesis
+Authors:
+Anne-Maria Ernvall-Hytönen
+,
+Neea Palojärvi
+Abstract
+:
+We prove an explicit error term for the $ψ(x,χ)$ function assuming the Generalized Riemann Hypothesis. Using this estimate, we prove a conditional explicit bound for the number of primes in arithmetic progressions.
+We prove an explicit error term for the $ψ(x,χ)$ function assuming the Generalized Riemann Hypothesis. Using this estimate, we prove a conditional explicit bound for the number of primes in arithmetic progressions.
+△ Less
+Submitted
+7 February, 2022;
+v1
+submitted 4 March, 2020;
+originally announced
+March 2020.
+arXiv:1903.09470
+[
+pdf
+,
+other
+]
+math.NT
+Cotangent sums, quantum modular forms, and the
+generalized
+Riemann
+hypothesis
+Authors:
+John Lewis
+,
+Don Zagier
+Abstract
+:
+We show that an asymptotic property of the determinants of certain matrices whose entries are finite sums of cotangents with rational arguments is equivalent to the GRH for odd Dirichlet characters. This is then connected to the existence of certain quantum modular forms related to Maass Eisenstein series.
+We show that an asymptotic property of the determinants of certain matrices whose entries are finite sums of cotangents with rational arguments is equivalent to the GRH for odd Dirichlet characters. This is then connected to the existence of certain quantum modular forms related to Maass Eisenstein series.
+△ Less
+Submitted
+22 March, 2019;
+originally announced
+March 2019.
+Comments:
+24 pages, 8 figures
+arXiv:1809.06158
+[
+pdf
+,
+other
+]
+math.NT
+cond-mat.stat-mech
+hep-th
+doi
+10.1088/1742-5468/aaf717
+Generalized
+Riemann
+Hypothesis
+, Time Series and Normal Distributions
+Authors:
+André LeClair
+,
+Giuseppe Mussardo
+Abstract
+:
+$L$ functions based on Dirichlet characters are natural generalizations of the Riemann $ζ(s)$ function: they both have series representations and satisfy an Euler product representation, i.e. an infinite product taken over prime numbers. In this paper we address the Generalized Riemann Hypothesis relative to the non-trivial complex zeros of the Dirichlet $L…
+▽ More
+$L$ functions based on Dirichlet characters are natural generalizations of the Riemann $ζ(s)$ function: they both have series representations and satisfy an Euler product representation, i.e. an infinite product taken over prime numbers. In this paper we address the Generalized Riemann Hypothesis relative to the non-trivial complex zeros of the Dirichlet $L$ functions by studying the possibility to enlarge the original domain of convergence of their Euler product. The feasibility of this analytic continuation is ruled by the asymptotic behavior in $N$ of the series $B_N = \sum_{n=1}^N \cos \bigl( t \log p_n - \arg χ(p_n) \bigr)$ involving Dirichlet characters $χ$ modulo $q$ on primes $p_n$. Although deterministic, these series have pronounced stochastic features which make them analogous to random time series. We show that the $B_N$'s satisfy various normal law probability distributions. The study of their large asymptotic behavior poses an interesting problem of statistical physics equivalent to the Single Brownian Trajectory Problem, here addressed by defining an appropriate ensemble $\mathcal{E}$ involving intervals of primes. For non-principal characters, we show that the series $B_N$ present a universal diffusive random walk behavior $B_N = O(\sqrt{N})$ in view of the Dirichlet theorem on the equidistribution of reduced residue classes modulo $q$ and the Lemke Oliver-Soundararajan conjecture on the distribution of pairs of residues on consecutive primes. This purely diffusive behavior of $B_N$ implies that the domain of convergence of the infinite product representation of the Dirichlet $L$-functions for non-principal characters can be extended from $\Re(s) > 1$ down to $\Re (s) = \frac{1}{2}$, without encountering any zeros before reaching this critical line.
+△ Less
+Submitted
+17 September, 2018;
+originally announced
+September 2018.
+Comments:
+50 pages, 19 figures. Dedicated to Giorgio Parisi on the occasion of his 70th birthday. arXiv admin note: text overlap with arXiv:1803.10223
+Journal ref:
+2019 J. Stat. Mech. 2019 023203
+arXiv:1803.10223
+[
+pdf
+,
+other
+]
+math.NT
+cond-mat.stat-mech
+hep-th
+math-ph
+doi
+10.1088/1742-5468/aac2ff
+Generalized
+Riemann
+Hypothesis
+and Stochastic Time Series
+Authors:
+Giuseppe Mussardo
+,
+Andre LeClair
+Abstract
+:
+Using the Dirichlet theorem on the equidistribution of residue classes modulo $q$ and the Lemke Oliver-Soundararajan conjecture on the distribution of pairs of residues on consecutive primes, we show that the domain of convergence of the infinite product of Dirichlet $L$-functions of non-principal characters can be extended from $\Re(s) > 1$ down to $\Re(s) > \half$, without encountering any zeros…
+▽ More
+Using the Dirichlet theorem on the equidistribution of residue classes modulo $q$ and the Lemke Oliver-Soundararajan conjecture on the distribution of pairs of residues on consecutive primes, we show that the domain of convergence of the infinite product of Dirichlet $L$-functions of non-principal characters can be extended from $\Re(s) > 1$ down to $\Re(s) > \half$, without encountering any zeros before reaching this critical line. The possibility of doing so can be traced back to a universal diffusive random walk behavior $C_N = {\cal O}(N^{1/2})$ of the series $C_N = \sum_{n=1}^N χ(p_n)$ over the primes $p_n$ where $χ$ is a Dirichlet character, which underlies the convergence of the infinite product of the Dirichlet functions. The series $C_N$ presents several aspects in common with stochastic time series and its control requires to address a problem similar to the Single Brownian Trajectory Problem in statistical mechanics. In the case of the Dirichlet functions of non principal characters, we show that this problem can be solved in terms of a self-averaging procedure based on an ensemble $\CE$ of block variables computed on extended intervals of primes. Those intervals, called {\em inertial intervals}, ensure the ergodicity and stationarity of the time series underlying the quantity $C_N$. The infinity of primes also ensures the absence of rare events which would have been responsible for a different scaling behavior than the universal law $C_N = {\cal O}(N^{1/2})$ of the random walks.
+△ Less
+Submitted
+10 May, 2018;
+v1
+submitted 26 March, 2018;
+originally announced
+March 2018.
+Comments:
+20 pages, 3 figures
+Journal ref:
+J. Stat. Mech. (2018) 063205
+arXiv:1602.01799
+[
+pdf
+]
+math.CV
+On the
+generalized
+Riemann
+hypothesis
+II
+Authors:
+Dorin Ghisa
+Abstract
+:
+Some of my previous publications were incomplete in the sense that non trivial zeros belonging to a particular type of fundamental domain have been inadvertently ignored. Due to this fact, I was brought to believe that computations done by some authors in order to show counterexamples to RH were affected of approximation errors. In this paper I illustrate graphically the correctness of those compu…
+▽ More
+Some of my previous publications were incomplete in the sense that non trivial zeros belonging to a particular type of fundamental domain have been inadvertently ignored. Due to this fact, I was brought to believe that computations done by some authors in order to show counterexamples to RH were affected of approximation errors. In this paper I illustrate graphically the correctness of those computations and I fill the gaps in my publications.
+△ Less
+Submitted
+3 February, 2016;
+originally announced
+February 2016.
+Comments:
+12 pages, 2 figures
+MSC Class:
+30C35; 11M26
+arXiv:1511.04603
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+On relations equivalent to the
+generalized
+Riemann
+hypothesis
+for the Selberg class
+Authors:
+Kamel Mazhouda
+,
+Lejla Smajlović
+Abstract
+:
+In this paper we prove that the Generalized Riemann Hypothesis (GRH) for functions in the class $\mathcal{S}^{\sharp\flat}$ containing the Selberg class is equivalent to a certain integral expression of the real part of the generalized Li coefficient $λ_F(n)$ associated to $F\in\mathcal{S}^{\sharp\flat}$, for positive integers $n$. Moreover, we deduce that the GRH is equivalent to a certain expres…
+▽ More
+In this paper we prove that the Generalized Riemann Hypothesis (GRH) for functions in the class $\mathcal{S}^{\sharp\flat}$ containing the Selberg class is equivalent to a certain integral expression of the real part of the generalized Li coefficient $λ_F(n)$ associated to $F\in\mathcal{S}^{\sharp\flat}$, for positive integers $n$. Moreover, we deduce that the GRH is equivalent to a certain expression of $Re(λ_F(n))$ in terms of the sum of the Chebyshev polynomials of the first kind. Then, we partially evaluate the integral expression and deduce further relations equivalent to the GRH involving the generalized Euler-Stieltjes constants of the second kind associated to $F$. The class $\mathcal{S}^{\sharp\flat}$ unconditionally contains all automorphic $L$-functions attached to irreducible cuspidal unitary representations of $GL_N(\mathbb{Q})$, hence, as a corollary we also derive relations equivalent to the GRH for automorphic $L$-functions.
+△ Less
+Submitted
+14 November, 2015;
+originally announced
+November 2015.
+Comments:
+22 pages
+MSC Class:
+11M06; 11M26; 11M36; 11M41
+arXiv:1503.05701
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+doi
+10.5802/jtnb.988
+Two estimates on the distribution of zeros of the first derivative of Dirichlet $L$-functions under the
+generalized
+Riemann
+hypothesis
+Authors:
+Ade Irma Suriajaya
+Abstract
+:
+Zeros of the Riemann zeta function and its derivatives have been studied by many mathematicians. Among, the number of zeros and the distribution of the real part of non-real zeros of the derivatives of the Riemann zeta function have been investigated by Berndt, Levinson, Montgomery, Akatsuka, and the author. Berndt, Levinson, and Montgomery investigated the unconditional case, while Akatsuka and t…
+▽ More
+Zeros of the Riemann zeta function and its derivatives have been studied by many mathematicians. Among, the number of zeros and the distribution of the real part of non-real zeros of the derivatives of the Riemann zeta function have been investigated by Berndt, Levinson, Montgomery, Akatsuka, and the author. Berndt, Levinson, and Montgomery investigated the unconditional case, while Akatsuka and the author gave sharper estimates under the truth of the Riemann hypothesis. In this paper, we prove similar results related to the first derivative of the Dirichlet $L$-functions associated with primitive Dirichlet characters under the assumption of the generalized Riemann hypothesis.
+△ Less
+Submitted
+27 April, 2016;
+v1
+submitted 19 March, 2015;
+originally announced
+March 2015.
+MSC Class:
+11M06
+Journal ref:
+J. Théor. Nombres Bordeaux 29 (2017), no. 2, 471-502
+arXiv:1406.2803
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+An explicit upper bound of the argument of Dirichlet $L$-functions on the
+generalized
+Riemann
+hypothesis
+Authors:
+Takahiro Wakasa
+Abstract
+:
+We prove an explicit upper bound of the function $S(t,χ)$, defined by the argument of Dirichlet $L$-functions. An explicit upper bound of the function $S_1(t)$, defined by the integral of the argument of the Riemann zeta-function, have already been obtained by A. Fujii. Our result is obtained by applying an idea of Fujii's result on $S_1(t)$. The constant part of the explicit upper bound of…
+▽ More
+We prove an explicit upper bound of the function $S(t,χ)$, defined by the argument of Dirichlet $L$-functions. An explicit upper bound of the function $S_1(t)$, defined by the integral of the argument of the Riemann zeta-function, have already been obtained by A. Fujii. Our result is obtained by applying an idea of Fujii's result on $S_1(t)$. The constant part of the explicit upper bound of $S(t,χ)$ in this paper does not depend on a primitive Dirichlet character $χ\pmod {q>1}$.
+△ Less
+Submitted
+25 July, 2014;
+v1
+submitted 11 June, 2014;
+originally announced
+June 2014.
+arXiv:1404.4333
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+On the
+Riemann
+Hypothesis
+and its
+generalizations
+Authors:
+Daniel E. Borrajo Gutiérrez
+Abstract
+:
+A proof for the original Riemann hypothesis is proposed based on the infinite Hadamard product representation for the Riemann zeta function and later generalized to Dirichlet L-functions. The extension of the hypothesis to other functions is also discussed.
+A proof for the original Riemann hypothesis is proposed based on the infinite Hadamard product representation for the Riemann zeta function and later generalized to Dirichlet L-functions. The extension of the hypothesis to other functions is also discussed.
+△ Less
+Submitted
+28 April, 2014;
+v1
+submitted 15 April, 2014;
+originally announced
+April 2014.
+Comments:
+8 pages, 0 figures
+MSC Class:
+11M26
+arXiv:1403.4484
+[
+pdf
+]
+math.NT
+Asymptotic of the
+generalized
+Li's sums which non-negativity is equivalent to the
+Riemann
+Hypothesis
+Authors:
+Sergey K. Sekatskii
+Abstract
+:
+Recently, we have established the generalized Li's criterion equivalent to the Riemann hypothesis, viz. demonstrated that the sums over all non-trivial Riemann function zeroes k_n,b=Sum_rho(1-(1-((rho+b)/(rho-b-1))**n) for any real b not equal to -1/2 are non-negative if and only if the Riemann hypothesis holds true; arXiv:1304.7895 (2013); Ukrainian Math. J., 66, 371 - 383, 2014. (Famous Li's cri…
+▽ More
+Recently, we have established the generalized Li's criterion equivalent to the Riemann hypothesis, viz. demonstrated that the sums over all non-trivial Riemann function zeroes k_n,b=Sum_rho(1-(1-((rho+b)/(rho-b-1))**n) for any real b not equal to -1/2 are non-negative if and only if the Riemann hypothesis holds true; arXiv:1304.7895 (2013); Ukrainian Math. J., 66, 371 - 383, 2014. (Famous Li's criterion corresponds to the case b=0 (or b=1) here). This makes timely the detailed studies of these sums, and in particular also the study of their asymptotic for large n. This question, assuming the truth of RH, is answered in the present Note. We show that on RH, for large enough n, for any real b not equal to -1/2, one has: k_n,b=Sum_rho(1-(1-((rho+b)/(rho-b-1))**n)=0.5*abs(2b+1)*n*ln(n)+0.5*abs(2b+1)*(gamma-1-ln(2*pi/abs(2b+1))*n+o(n), where gamma is Euler-Mascheroni constant.
+△ Less
+Submitted
+18 March, 2014;
+originally announced
+March 2014.
+Comments:
+8 pages; part of a future paper about first applications of generalized Li's criterion to study the Riemann zeta-function zeroes location
+arXiv:1310.5618
+[
+pdf
+]
+math.CV
+On The
+Generalized
+Riemann
+Hypothesis
+Authors:
+Dorin Ghisa
+Abstract
+:
+The study of the global mapping properties of arbitrary Dirichlet L-functions is undertaken. The results are applied to the proof of the Generalized Riemann Hypothesis.
+The study of the global mapping properties of arbitrary Dirichlet L-functions is undertaken. The results are applied to the proof of the Generalized Riemann Hypothesis.
+△ Less
+Submitted
+14 October, 2013;
+originally announced
+October 2013.
+Comments:
+21 pages, 13 figures ref: arXiv:0905.1527v4
+MSC Class:
+30C35; 11M26
+arXiv:1305.5726
+math.GM
+Hilbert-Polya conjecture and
+Generalized
+Riemann
+Hypothesis
+Authors:
+Bertrand Barrau
+Abstract
+:
+Extending a classical integral representation of Dirichlet L-functions associated to a non trivial primitive character we define associated functions B(y,z) which are eigenfunction of a Hermitian operator H. The eigenvalues are the imaginary parts of the L-functions zeros. We prove that if s is a non trivial zero of such a Dirichlet L-function with Re(s)<1/2, then: - the associated eigenfunction B…
+▽ More
+Extending a classical integral representation of Dirichlet L-functions associated to a non trivial primitive character we define associated functions B(y,z) which are eigenfunction of a Hermitian operator H. The eigenvalues are the imaginary parts of the L-functions zeros. We prove that if s is a non trivial zero of such a Dirichlet L-function with Re(s)<1/2, then: - the associated eigenfunction B(z,y) is square integrable. - the operator H is "Hermitian" for this function: <BH,B>=<B,HB>. We deduce from this (using the idea of Hilbert-Polya and finding a contradiction) the Generalized Riemann Hypothesis: the non trivial zeros of a Dirichlet L-function lie on the critical line Re(s)=1/2. This results correspond to a weak form of the Hilbert-Polya conjecture (as for Re(s)=1/2 the eigenfunctions presented here are not square integrable).
+△ Less
+Submitted
+21 September, 2013;
+v1
+submitted 22 May, 2013;
+originally announced
+May 2013.
+Comments:
+16 Pages. Article withdraw as function Bs presented is not square integrable as claimed. (Mistake is on one sub-domain considered: function I2 near y=0)
+MSC Class:
+Primary: 11M06; 11M26; Secondary: 47A75; 47B15
+arXiv:1112.2398
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+Chebyshev's bias and
+generalized
+Riemann
+hypothesis
+Authors:
+Adel Alamadhi
+,
+Michel Planat
+,
+Patrick Solé
+Abstract
+:
+It is well known that $li(x)>π(x)$ (i) up to the (very large) Skewes' number $x_1 \sim 1.40 \times 10^{316}$ \cite{Bays00}. But, according to a Littlewood's theorem, there exist infinitely many $x$ that violate the inequality, due to the specific distribution of non-trivial zeros $γ$ of the Riemann zeta function $ζ(s)$, encoded by the equation…
+▽ More
+It is well known that $li(x)>π(x)$ (i) up to the (very large) Skewes' number $x_1 \sim 1.40 \times 10^{316}$ \cite{Bays00}. But, according to a Littlewood's theorem, there exist infinitely many $x$ that violate the inequality, due to the specific distribution of non-trivial zeros $γ$ of the Riemann zeta function $ζ(s)$, encoded by the equation $li(x)-π(x)\approx \frac{\sqrt{x}}{\log x}[1+2 \sum_γ\frac{\sin (γ\log x)}γ]$ (1). If Riemann hypothesis (RH) holds, (i) may be replaced by the equivalent statement $li[ψ(x)]>π(x)$ (ii) due to Robin \cite{Robin84}. A statement similar to (i) was found by Chebyshev that $π(x;4,3)-π(x;4,1)>0$ (iii) holds for any $x<26861$ \cite{Rubin94} (the notation $π(x;k,l)$ means the number of primes up to $x$ and congruent to $l\mod k$). The {\it Chebyshev's bias}(iii) is related to the generalized Riemann hypothesis (GRH) and occurs with a logarithmic density $\approx 0.9959$ \cite{Rubin94}. In this paper, we reformulate the Chebyshev's bias for a general modulus $q$ as the inequality $B(x;q,R)-B(x;q,N)>0$ (iv), where $B(x;k,l)=li[φ(k)*ψ(x;k,l)]-φ(k)*π(x;k,l)$ is a counting function introduced in Robin's paper \cite{Robin84} and $R$ resp. $N$) is a quadratic residue modulo $q$ (resp. a non-quadratic residue). We investigate numerically the case $q=4$ and a few prime moduli $p$. Then, we proove that (iv) is equivalent to GRH for the modulus $q$.
+△ Less
+Submitted
+11 December, 2011;
+originally announced
+December 2011.
+Comments:
+9 pages
+Journal ref:
+Journal of Algebra, Number Theory: Advances and Applications 8, 1-2 (2013) 41-55
+arXiv:1102.2043
+[
+pdf
+,
+other
+]
+math.NT
+Norm-Euclidean Galois fields and the
+Generalized
+Riemann
+Hypothesis
+Authors:
+Kevin J. McGown
+Abstract
+:
+Assuming the Generalized Riemann Hypothesis (GRH), we show that the norm-Euclidean Galois cubic fields are exactly those with discriminant $Δ=7^2,9^2,13^2,19^2,31^2,37^2,43^2,61^2,67^2,103^2,109^2,127^2,157^2$. A large part of the proof is in establishing the following more general result: Let $K$ be a Galois number field of odd prime degree $\ell$ and conductor $f$. Assume the GRH for $ζ_K(s)$. I…
+▽ More
+Assuming the Generalized Riemann Hypothesis (GRH), we show that the norm-Euclidean Galois cubic fields are exactly those with discriminant $Δ=7^2,9^2,13^2,19^2,31^2,37^2,43^2,61^2,67^2,103^2,109^2,127^2,157^2$. A large part of the proof is in establishing the following more general result: Let $K$ be a Galois number field of odd prime degree $\ell$ and conductor $f$. Assume the GRH for $ζ_K(s)$. If $38(\ell-1)^2(\log f)^6\log\log f<f$, then $K$ is not norm-Euclidean.
+△ Less
+Submitted
+14 April, 2011;
+v1
+submitted 10 February, 2011;
+originally announced
+February 2011.
+MSC Class:
+11A05; 11R04; 11R16 (Primary) 11R80; 11Y40 (Secondary)
+arXiv:0706.0256
+[
+pdf
+,
+ps
+,
+other
+]
+math.GM
+Proof of
+generalized
+Riemann
+hypothesis
+for Dedekind zetas and Dirichlet L-functions
+Authors:
+Andrzej Mcadrecki
+Abstract
+:
+A short proof of the generalized Riemann hypothesis (gRH in short) for zeta functions $ζ_{k}$ of algebraic number fields $k$ - based on the Hecke's proof of the functional equation for $ζ_{k}$ and the method of the proof of the Riemann hypothesis derived in [$M_{A}$] (algebraic proof of the Riemann hypothesis) is given. The generalized Riemann hypothesis for Dirichlet L-functions is an immediate…
+▽ More
+A short proof of the generalized Riemann hypothesis (gRH in short) for zeta functions $ζ_{k}$ of algebraic number fields $k$ - based on the Hecke's proof of the functional equation for $ζ_{k}$ and the method of the proof of the Riemann hypothesis derived in [$M_{A}$] (algebraic proof of the Riemann hypothesis) is given. The generalized Riemann hypothesis for Dirichlet L-functions is an immediately consequence of (gRH) for $ζ_{k}$ and suitable product formula which connects the Dedekind zetas with L-functions.
+△ Less
+Submitted
+2 June, 2007;
+originally announced
+June 2007.
+Comments:
+47 pages
+MSC Class:
+11M26
+arXiv:math/0505453
+[
+pdf
+,
+ps
+,
+other
+]
+math.NT
+A
+general
+strong Nyman-Beurling Criterion for the
+Riemann
+Hypothesis
+Authors:
+Luis Baez-Duarte
+Abstract
+:
+For each $f:[0,\infty)\to\Com$ formally consider its co-Poisson or Müntz transform $g(x)=\sum_{n\geq 1}f(nx)-\frac{1}{x}\int_0^\infty f(t)dt$. For certain $f$'s with both $f, g \in L_2(0,\infty)$ it is true that the Riemann hypothesis holds if and only if $f$ is in the $L_2$ closure of the vector space generated by the dilations $g(kx)$, $k\in\Nat$. Such is the case for example when…
+▽ More
+For each $f:[0,\infty)\to\Com$ formally consider its co-Poisson or Müntz transform $g(x)=\sum_{n\geq 1}f(nx)-\frac{1}{x}\int_0^\infty f(t)dt$. For certain $f$'s with both $f, g \in L_2(0,\infty)$ it is true that the Riemann hypothesis holds if and only if $f$ is in the $L_2$ closure of the vector space generated by the dilations $g(kx)$, $k\in\Nat$. Such is the case for example when $f=χ_{(0,1]}$ where the above statement reduces to the strong Nyman criterion already established by the author. In this note we show that the necessity implication holds for any continuously differentiable function $f$ vanishing at infinity and satisfying $\int_0^\infty t|f'(t)|dt<\infty$. If in addition $f$ is of compact support then the sufficiency implication also holds true. It would be convenient to remove this compactness condition.
+△ Less
+Submitted
+21 May, 2005;
+originally announced
+May 2005.
+Comments:
+10 pages
+arXiv:math/0308001
+[
+pdf
+]
+math.GM
+A Geometric Proof of
+Generalized
+Riemann
+Hypothesis
+Authors:
+Kaida Shi
+Abstract
+:
+Beginning from the resolution of Dirichlet L function, using the inner product formula of infinite-dimensional vectors in the complex space, the author proved the world's baffling problem--Generalized Riemann hypothesis.
+Beginning from the resolution of Dirichlet L function, using the inner product formula of infinite-dimensional vectors in the complex space, the author proved the world's baffling problem--Generalized Riemann hypothesis.
+△ Less
+Submitted
+31 July, 2003;
+originally announced
+August 2003.
+Comments:
+18 pages, 4 figures
+MSC Class:
+11M
+Search v0.5.6 released 2020-02-24
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

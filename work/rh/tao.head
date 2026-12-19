@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:04:00 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+date: Sat, 19 Dec 2026 18:04:01 GMT
+content-type: text/html; charset=UTF-8
+vary: Accept-Encoding,accept, content-type, cookie
+last-modified: Sat, 19 Dec 2026 17:53:05 GMT
+cache-control: max-age=139, must-revalidate
+x-nananana: Batcache-Hit
+x-hacker: Want root?  Visit join.a8c.com/hacker and mention this header.
+host-header: WordPress.com
+link: <https://public-api.wordpress.com/wp-json/?rest_route=/sites/terrytao.wordpress.com>; rel="https://api.w.org/"
+link: <https://wp.me/3qzP>; rel=shortlink
+x-ac: 4.sjc _bur STALE
+alt-svc: clear
+strict-transport-security: max-age=31536000
+server-timing: [redacted]
+x-envoy-upstream-service-time: 68
+

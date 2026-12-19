@@ -1,0 +1,280 @@
+AI for Scientific Research and Discovery | OpenAI
+Skip to main content
+Research
+Products
+Business
+Developers
+Company
+Foundation
+(opens in a new window)
+Log in
+Try ChatGPT
+(opens in a new window)
+Research
+Products
+Business
+Developers
+Company
+Foundation
+(opens in a new window)
+Try ChatGPT
+(opens in a new window)
+Login
+OpenAI
+Accelerating scientific discovery
+Our most advanced AI helps researchers explore new ideas, connect evidence, analyze data, and move from questions to answers faster across mathematics, physics, biology, chemistry, and beyond.
+Pushing the frontiers of theoretical and applied science
+We believe AI should help every researcher make new discoveries. That’s why we work alongside the scientific community to see how our models can contribute to meaningful scientific problems.
+Mathematics: Disproving a longstanding conjecture
+Research
+Physics: Finding a new result in particle theory
+Research
+Chemistry: Improving a reaction used in drug discovery
+Research
+Biology: Reducing the cost of protein production
+Research
+Tools that work across the research process
+Use our models and tools to move between scientific questions, technical workflows, and the practical work that keeps research moving.
+Explore literature and evidence
+Search across papers and public research resources, synthesize findings, evaluate citations, and identify questions worth investigating.
+Analyze data and write code
+Work with complex datasets, write and debug analysis code, build reproducible workflows, and manage research pipelines.
+Model scientific problems
+Explore mathematical ideas, support simulations, investigate molecular structures, and reason across scientific disciplines.
+Connect existing research tools
+Bring in scientific databases, computational notebooks, reference managers, data platforms, and other tools researchers already use.
+Move from ideas to experiments
+Compare hypotheses, investigate potential mechanisms, and develop plans for researchers to evaluate and test.
+Handle the work surrounding science
+Find funding opportunities, prepare grant applications, draft manuscripts, manage citations, and create presentations and other research materials.
+Built with scientists, for the benefit of people
+GPT-Rosalind
+Our purpose-built life-science model helps qualified research organizations reason across biological evidence, scientific data, specialized tools, and complex workflows in areas such as genomics and drug discovery.
+Request access
+Try the Life Sciences plugin
+(opens in a new window)
+GPT-6
+GPT‑6 Astra combines advanced scientific reasoning with state-of-the-art coding and computer use to help researchers tackle demanding problems. With a 98% score on FrontierMath Tier 4, Astra has already helped solve long-standing open problems in mathematics.
+Learn more
+ChatGPT
+Bring papers, files, data, and day-to-day research into one place, and use specialized plugins to connect ChatGPT to the data, literature, and tools relevant to your field. Explore questions, synthesize findings, prepare grant applications, and help research teams move discoveries forward.
+Learn more
+1 of 4
+“
+This has been one of Erdős' favorite problems, I have heard him myself mentioning the problem multiple times in his lectures. I believe it would be fair to say that every mathematician working in Combinatorial Geometry thought about this problem, and lots of mathematicians working in other areas spent at least some time thinking about it… The solution of the problem by the internal model of Open AI is, in my opinion, an outstanding achievement, settling a long-standing open problem. The fact that the correct answer is not
+n
+1
++
+o
+(
+1
+)
+n^{1+o(1)}
+n
+1
++
+o
+(
+1
+)
+is surprising, and the construction and its analysis apply fairly sophisticated tools from algebraic number theory in an elegant and clever way.
+”
+Noga Alon
+“
+There is no doubt that the solution to the unit-distance problem is a milestone in AI mathematics: if a human had written the paper and submitted it to the Annals of Mathematics and I had been asked for a quick opinion, I would have recommended acceptance without any hesitation. No previous AI-generated proof has come close to that.
+”
+Tim Gowers
+“
+The model’s CoT is deeply interesting. It is noteworthy that a significant majority of the thoughts are trying to construct a counterexample to the widely believed upper bound, rather than trying to prove it. This argues that the model has some combination of good intuition, willingness to try approaches considered long-shot by the community, and a predisposition to attempt constructions.… In my opinion this paper demonstrates that current AI models go beyond just helpers to human mathematicians – they are capable of having original ingenious ideas, and then carrying them out to fruition.
+”
+Arul Shankar
+“
+This is a really impressive piece of work, and I would accept it for any journal without hesitation. I actually briefly worked on this problem and tried to make a counterexample, but failed to make progress… It is definitely an intimidating construction to see through even if you know what is going on, and even harder to go play for yourself.
+”
+Jacob Tsimerman
+Noga Alon
+Tim Gowers
+Arul Shankar
+Jacob Tsimerman
+Noga Alon
+Tim Gowers
+Arul Shankar
+Jacob Tsimerman
+ChatGPT for Academic Researchers
+We’re giving researchers across the sciences and mathematics free access to our most advanced models through ChatGPT Pro.
+Apply now
+(opens in a new window)
+Helping researchers move from questions to discoveries
+Scientists and mathematicians are already using AI to investigate difficult problems, explore new approaches, and accelerate their work.
+How GPT-5 helped immunologist Derya Unutmaz solve a 3-year-old mystery
+Applied AI
+Using AI to help physicians diagnose rare genetic diseases affecting children
+Applied AI
+How an astrophysicist uses Codex to help simulate black holes
+Applied AI
+The OpenAI science blog
+Read latest news
+Research
+Research
+Research Index
+Research Overview
+Economic Research
+Latest Advancements
+Latest Advancements
+GPT-6.3 Astra
+GPT-6.2
+GPT-6.1 Sol
+GPT-6 Astra
+Safety
+Safety
+Deployment Safety
+(opens in a new window)
+Security & Privacy
+Trust & Transparency
+Products
+Products
+ChatGPT
+(opens in a new window)
+ChatGPT Business
+(opens in a new window)
+ChatGPT Enterprise
+(opens in a new window)
+ChatGPT for Education
+(opens in a new window)
+Codex
+Dots
+(opens in a new window)
+Release Notes
+API Platform
+API Platform
+Overview
+API Log In
+(opens in a new window)
+Docs
+(opens in a new window)
+Business
+Business
+Overview
+Solutions
+Resources
+Plugins
+Customer Stories
+Partner Network
+Contact Sales
+Developers
+Developers
+Plugins
+(opens in a new window)
+Models
+(opens in a new window)
+Docs
+(opens in a new window)
+Resources
+(opens in a new window)
+Developer Forum
+(opens in a new window)
+Company
+Company
+About Us
+Our Charter
+Careers
+News
+Support
+Support
+Help Center
+(opens in a new window)
+OpenAI Status
+(opens in a new window)
+More
+More
+Stories
+Academy
+Supply Co.
+Livestreams
+Podcast
+RSS
+Terms & Policies
+Terms & Policies
+Terms of Use
+Privacy Policy
+Other Policies
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+(opens in a new window)
+OpenAI © 2015–2026
+Manage Cookies
+shqip
+አማርኛ
+العربية
+հայերեն
+বাংলা
+bosanski
+български
+မြန်မာ
+català
+中文 中国
+中文 中國香港特別行政區
+中文 台灣
+hrvatski
+čeština
+dansk
+Nederlands
+English United States
+eesti
+Filipino
+suomi
+français Canada
+français France
+ქართული
+Deutsch
+Ελληνικά
+ગુજરાતી
+עברית
+हिन्दी
+magyar
+íslenska
+Indonesia
+Gaeilge
+italiano
+日本語
+Jawa
+ಕನ್ನಡ
+қазақ тілі
+한국어
+latviešu
+lietuvių
+македонски
+Melayu
+മലയാളം
+Malti
+मराठी
+монгол
+norsk bokmål
+فارسی
+polski
+português Brasil
+português Portugal
+ਪੰਜਾਬੀ
+română
+русский
+српски
+slovenčina
+slovenščina
+Soomaali
+español España
+español Latinoamérica
+Kiswahili
+svenska
+தமிழ்
+తెలుగు
+ไทย
+Türkçe
+українська
+اردو
+Tiếng Việt
+English
+United States

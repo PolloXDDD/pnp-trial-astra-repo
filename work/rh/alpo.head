@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:02:58 GMT
+server: envoy
+
+HTTP/2 404 
+server: envoy
+content-type: text/html; charset=utf-8
+etag: "6b19a055-239b"
+content-security-policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'
+x-github-request-id: 3B04:254D52:18D5AB:1C4FB7:6B26C6D2
+x-github-edge-region: westus3
+accept-ranges: bytes
+age: 0
+date: Sat, 19 Dec 2026 18:02:58 GMT
+via: [redacted]
+x-served-by: [redacted]
+x-cache: MISS
+x-cache-hits: 0
+x-timer: [redacted]
+vary: Accept-Encoding
+x-fastly-request-id: 58bcb7f6d00496dcebbf052976a26f0178ea13f0
+content-length: 9115
+x-envoy-upstream-service-time: 151
+

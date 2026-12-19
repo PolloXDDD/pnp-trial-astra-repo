@@ -1,0 +1,32 @@
+HTTP/1.1 200 OK
+date: Sat, 19 Dec 2026 18:04:19 GMT
+server: envoy
+
+HTTP/2 404 
+date: Sat, 19 Dec 2026 18:04:21 GMT
+content-type: text/html; charset=utf-8
+age: 0
+cache-control: public, max-age=0, must-revalidate
+nel: [redacted]
+content-security-policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googleadservices.com https://www.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com https://snap.licdn.com https://www.redditstatic.com https://bat.bing.com https://connect.facebook.net https://challenges.cloudflare.com https://*.mktoweb.com https://www.youtube.com https://s.ytimg.com https://player.vimeo.com https://cdn.leandata.com https://cdn1.leandata.com https://api.observablehq.com https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://*.mktoweb.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; font-src 'self' data: https://cdn.openai.com https://cdn.jsdelivr.net; connect-src 'self' https://app.leandata.com https: wss:; media-src 'self' data: blob: https:; frame-src 'self' https://cdn.openai.com https://gpt5-coding-examples.vercel.app https://docs.google.com https://player.twitch.tv https://player.vimeo.com https://vimeo.com https://www.youtube.com https://m.youtube.com https://youtu.be https://www.youtube-nocookie.com https://w.soundcloud.com https://tidal-rush-paradise-gp.skirano.chatgpt.site https://fruup.petergostev.chatgpt.site https://*.mktoweb.com https://challenges.cloudflare.com https://openai-opco.my.leandata.com https:; worker-src 'self' blob:; manifest-src 'self'; form-action 'self' https://*.mktoweb.com; upgrade-insecure-requests
+report-to: [redacted]
+server: envoy
+x-content-type-options: nosniff
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch,accept-encoding
+x-matched-path: /[locale]/[country]/[flags]/[...slug]
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+x-powered-by: Next.js
+x-vercel-cache: MISS
+x-vercel-id: [redacted]
+cf-cache-status: DYNAMIC
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+set-cookie: [redacted]
+cf-ray: [redacted]
+alt-svc: h3=":443"; ma=86400
+x-envoy-upstream-service-time: 2189
+

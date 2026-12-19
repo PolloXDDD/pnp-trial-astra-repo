@@ -1,0 +1,112 @@
+Levent Alpöge
+Levent Alpöge (
+pt&rl, anthropic, pbc
+/
+junior fellow, harvard sof
+, alpoge@fas,
+arXiv
+,
+cv
+,
+minor planet!! :D
+)
+hi im
+levent!!!
+levent!!!
+i think im an old school mathematician
+my first ever work as a kid introduced a brand new language called cuda for gaming hardware to a medical computer vision problem. i also scraped the nyt and tried to make a paul krugman op-ed generator but failed!
+then i saw i could do math and switched! as a freshman all the way up to an appointment at the society of fellows
+then gpt 4 came out and to me it was instantly the most interesting thing humanity had ever created. back to cs!
+hi from anthropic!
+im trying to improve the chance this fundamental change in human history is a positive one as best i can
+back in hs, my hand covering rmem and smem. a hundred gigaflops and certainly no ici!
+alas and of course there's none of my cs work here (besides the really old stuff:)), but there are links below to my math work...!
+the most recent paper is a solution of hilbert's tenth problem (posed in 1900) over all number fields
+the second most recent one solves the problem of: assume whatever conjectures expected to be true you want --- can we then specify an algorithm which solves one of the "original problems" of number theory, namely to find all integral or rational solutions of a polynomial equation in two variables? (paper 15 gives an algorithm in special cases which doesn't assume anything.) i call it literally the world's worst algorithm
+finally, for the third most recent one prob better to just link
+a quanta article
+here's three more quanta articles:
+about the two hilbert ten papers that came out independently
+,
+an interview of Wei's in which she talks about some of our other work
+, and
+an article about new proofs of ultra old theorems, one of which i came up w (funny story which i def omit:)) in undergrad
+2023 Nesin matematik köyündeki "integral points on elliptic curves" hakkında verdiğim
+işkencenin
+kursun öğrencileri (ve ben)
+کور يوسف ضياءالدين پاشا
+aka Pickle
+炙り
+Theses:
+Points on curves
+. (My PhD thesis at Princeton.)
+The average elliptic curve has few integral points
+. (My senior thesis at Harvard.)
+note that the last solo paper of mine to be published in a journal is from the year i finished undergrad. that is certainly deliberate, though it hurt my career. i decided they must be defeated when i was a kid
+Papers:
+Rank stability in quadratic extensions and Hilbert's tenth problem for the ring of integers of a number field
+(with Manjul Bhargava, Wei Ho, and Ari Shnidman).
+Conditional algorithmic Mordell
+(with Brian Lawrence).
+Integers expressible as the sum of two rational cubes
+(with Manjul Bhargava and Ari Shnidman).
+Local systems and Suzuki groups
+(with Nick Katz, Gabriel Navarro, Eamonn O'Brien, and Pham Huu Tiep).
+Un peu d'effectivité pour les variétés modulaires de Hilbert-Blumenthal
+.
+Quadrics in arithmetic statistics
+.
+Note on a theorem of Professor X
+.
+Modularity and effective Mordell I
+.
+A positive proportion of quartic fields are not monogenic yet have no local obstruction to being so
+(with Manjul Bhargava and Ari Shnidman).
+A positive proportion of cubic fields are not monogenic yet have no local obstruction to being so
+(with Manjul Bhargava and Ari Shnidman).
+The second moment of the number of integral points on elliptic curves is bounded
+(with Wei Ho).
+The average number of rational points on odd genus two curves is bounded
+.
+Square-root cancellation for the signs of Latin squares
+.
+Nagell-Lutz, quickly
+.
+The average number of integral points on elliptic curves is bounded
+.
+van der Waerden and the primes
+.
+Analytic number theory and quadratic reciprocity
+.*
+Proof of a conjecture of Stanley-Zanello
+.
+Self-conjugate core partitions and modular forms
+.
+Low-lying zeroes of Maass form L-functions
+(with Steven J. Miller).
+Maass waveforms and low-lying zeros
+(with Nadine Amersi, Geoffrey Iyer, Oleg Lazarev, Steven J. Miller, and Liyang Zhang).
+Decidability and shortest strings in formal languages
+(with Thomas Ang, Luke Schaeffer, and Jeffrey Shallit).
+A vtk-based, CUDA-optimized non-parametric vessel detection method
+(with Alark Joshi, Dustin Scheinost, John Onofrey, Xiaoning Qian, and Xenios Papademetris).
+(My Intel STS project from high school.)
+*: (I once thought I'd discovered a new and "purely analytic" proof of quadratic reciprocity. In fact the argument was known to Dirichlet! So I turned it into a little expository article.
+See the
+fun!!
+section for a non-expository version, which amounts to a few lines.)
+Some talks:
+recent recorded talks
+"Book":
+Math 123 (= Algebra II) notes
+(with Dennis Gaitsgory and Gurbir Dhillon).
+Math 122 (= Algebra I) notes
+(with Dennis Gaitsgory).
+fun!!
+generals
+some amusing math history links
+human languages: english (native), turkish (native), spanish, french, russian, german
+through my own laziness the last four are in varying states of disuse
+i have started making real progress in ottoman and hope to learn (spoken) latin and (spoken) ancient / modern greek!
+i also have character-colour synesthesia!
+this includes numbers and other scripts e.g. cyrillic and greek, though not (yet?) ottoman (script or numbers)...i wonder if that'll change over time!

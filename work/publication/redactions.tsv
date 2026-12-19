@@ -1,0 +1,53 @@
+path	redacted_fields
+work/rh/alp2.head	HTTP metadata 5
+work/rh/alpage.head	HTTP metadata 3
+work/rh/alpo.head	HTTP metadata 3
+work/rh/amap.head	HTTP metadata 2
+work/rh/anews.head	HTTP metadata 2
+work/rh/anth.head	HTTP metadata 2
+work/rh/arxiv.head	HTTP metadata 5
+work/rh/arz.head	HTTP metadata 2
+work/rh/bing.head	HTTP metadata 10 | nonce 1
+work/rh/bing.raw	HTML attributes 23
+work/rh/clay.raw	embedded values 1
+work/rh/claynews.raw	embedded values 1
+work/rh/clayp.raw	embedded values 1
+work/rh/clayst.raw	embedded values 1
+work/rh/cm.raw	embedded values 1
+work/rh/ddg.head	HTTP metadata 1
+work/rh/google.head	HTTP metadata 3 | nonce 1
+work/rh/google.raw	HTML attributes 5
+work/rh/grh.head	HTTP metadata 5
+work/rh/grhb.head	HTTP metadata 5
+work/rh/grhpaper.head	HTTP metadata 4
+work/rh/grhq.head	HTTP metadata 5
+work/rh/lio.head	HTTP metadata 4
+work/rh/liu2.head	HTTP metadata 4
+work/rh/mathoverflow.head	HTTP metadata 6
+work/rh/mathoverflow.raw	embedded values 3
+work/rh/oa.head	HTTP metadata 4
+work/rh/oai.head	HTTP metadata 6
+work/rh/oaiarchives.head	HTTP metadata 9
+work/rh/oaiarticles.head	HTTP metadata 9
+work/rh/oaimath.head	HTTP metadata 9
+work/rh/oair.head	HTTP metadata 9
+work/rh/oairesearch.head	HTTP metadata 9
+work/rh/oaisci.head	HTTP metadata 9
+work/rh/osnews.head	HTTP metadata 6
+work/rh/ospage.head	HTTP metadata 6
+work/rh/ospub.head	HTTP metadata 6
+work/rh/osresearch.head	HTTP metadata 6
+work/rh/ossci.head	HTTP metadata 6
+work/rh/polyg.head	HTTP metadata 1
+work/rh/polyg.raw	form fields 1 | embedded values 1
+work/rh/polylog.head	HTTP metadata 1
+work/rh/polylog.raw	form fields 1 | embedded values 1
+work/rh/recheck.head	HTTP metadata 4
+work/rh/rhquery.head	HTTP metadata 5
+work/rh/tao.head	HTTP metadata 1
+work/rh/tao.raw	form fields 1 | embedded values 2
+work/rh/tapol.head	HTTP metadata 1
+work/rh/tapol.raw	HTML attributes 1 | form fields 2 | embedded values 1
+work/rh/tarticle.head	HTTP metadata 1
+work/rh/tarticle.raw	HTML attributes 1 | form fields 2 | embedded values 1
+work/bib/oko-spr.html	form fields 1
