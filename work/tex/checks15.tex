@@ -1,0 +1,137 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\section{Checks of the finite-width results}\label{app:checks}
+
+\subsection{Scope of the formal proofs}
+The accompanying files use Lean 4.19.0 with the standard library.
+They address the positive simulation in Theorem~\ref{thm:reset}
+and both directions of the classification in
+Theorem~\ref{thm:classification}. They also verify the sharp
+fourth-count bound of Theorem~\ref{thm:caps}.
+A second implementation and small exhaustive tests are described
+below. The analytic proofs in this paper are ordinary mathematical
+proofs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.23\linewidth}p{.715\linewidth}@{}}
+\toprule
+Lean module & Statement checked\\
+\midrule
+\texttt{Projection} &
+The future transformation, the vector invariant, commutation with a
+public update, and correctness of the capped answer.\\[3pt]
+\texttt{Width} &
+Enumeration of $(c+1)^d-c^d$ slots and decoding of a capped histogram
+of known total mass. This includes the identity $2c+1$ at width two.\\[3pt]
+\texttt{Precompute} &
+Factoring the later private tests by variable, including repeated
+occurrences, forbidden answers and the contribution of a reset.\\[3pt]
+\texttt{Bridge} &
+End-to-end equality of the factored simulation and direct counting.
+For raw two-state transitions the required commutations follow
+from the classification of all four maps.\\[3pt]
+\texttt{Cuts} &
+Every assignment occurs exactly once, with zero padding after $m$
+bits. At any fixed cut, a common total mass and list of $2c+1$ codes
+work for all public inputs and both initial states.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the theorem \texttt{Certificate.binary\_projection}
+compares two expressions, one running the simulation and one summing
+over assignments. The theorem
+\texttt{Certificate.width\_two\_every\_cut} supplies the code at
+each cut. The public input is an arbitrary parameter, so the public
+action at a layer may also be a function of that parameter.
+
+\paragraph{The counting theorem.}
+The second group of files starts with affine maps defined by preservation
+of $x+y+z$. The private cube is the function type
+\texttt{Fin} $m\to\texttt{Bool}$. A family of affine equations is
+encoded by repeated intersections with single affine tests. The
+inconsistent system is allowed. The formalization proves the
+following chain of statements.
+\begin{enumerate}
+\item \texttt{BooleanSpace}, \texttt{Fibers} and \texttt{Counts}
+give the basic objects, elimination of a coordinate, parity integration
+over a fiber and a normal form for the integer count of an actual list.
+\item \texttt{Changes} and \texttt{Eliminate} prove the two half-interval
+identities and the sufficiency theorem. The central lemma
+\texttt{AffineCount.projection\_general} allows the entire predicate
+to depend on the public argument under
+\eqref{eq:initial-bit}--\eqref{eq:flat}.
+\item \texttt{Closure}, \texttt{FourBits}, \texttt{Characterization}
+and \texttt{Minimal} prove necessity. Twelve explicitly listed affine
+planes suffice to refute all possible nonempty first exits for the
+common four-bit obstruction. Lean checks this finite certificate by
+reduction. The file \texttt{Minimal} proves that every function on three
+bits has an affine list.
+\item \texttt{Machines} proves equivalence with raw two-state programs
+and transfers the characterization. For each layer the two possible
+actions are arbitrary maps of a Boolean state. The last instruction
+is stored first. The file \texttt{Literal} constructs a counterexample
+with $3m+4$ individual queries. Thus
+\texttt{AffineCount.sharp\_classification} tests preservation on exactly
+this length and four public bits, while
+\texttt{AffineCount.machine\_preservation} supplies the implication
+for arbitrary public dimensions.
+\end{enumerate}
+\paragraph{Completing a plane of counts.}
+The five modules added for Theorem~\ref{thm:caps} work with the
+same machine semantics. The theorem
+\texttt{AffineCount.form\_iff\_machine} in \texttt{Realization}
+proves the converse to the count normal form. In particular a
+formal private split is implemented by testing a private bit,
+putting an affine output on its exit and lifting the realizing
+machine for the residual count. The file \texttt{Forced} proves
+that a public test whose exit misses three corners also misses
+the fourth. At strictly interior nonmidpoint counts this forces
+a private split. The files \texttt{CornerBound} and
+\texttt{PlaneFit} give the extremal obstruction in every larger
+private dimension and the matching construction, respectively.
+
+The combined theorem \texttt{AffineCount.Fourth.cap\_interval}
+in \texttt{CapInterval} has hypotheses
+$d\le m$ and $k\le 2^d<2k$. It proves that all triples of
+counts up to $k$ can be completed by a two-state affine-query
+machine on two public and $m$ private bits, with the same cap
+on all four inputs, if and only if $2^d\le k+3$.
+The companion theorem \texttt{optimal\_corner} constructs a
+machine attaining equality in the extremal example, including
+the precise fourth count. The formal argument uses forced
+offsets and constructions directly. The running time of
+\eqref{eq:fourth}, Lemma~\ref{lem:helly} and the full
+parameter-table classification of Theorem~\ref{thm:joint}
+remain ordinary mathematical proofs.
+
+We rebuilt all 21 modules from source with warnings treated as errors.
+The printed theorem dependencies use only the standard Lean principles
+of propositional extensionality, classical choice and quotient soundness,
+or subsets of these. The formal statements do not bound the run time
+of the constructions. The sharpness arguments for the schedule-preserving
+simulation, the global support estimates and the analytic results
+are outside the preceding verification.
+
+\subsection{Direct and exhaustive evaluations}
+For each of the $16^4$ possible transition choices for the schedule
+$y_1,x_1,y_1,y_2$ in width two, we computed the intermediate vector
+by individual private assignments for both public inputs and compared
+each cut with the factored simulation at caps $1,2,3,4$. We repeated
+the check at caps $1,2,3,32$ for $900$ seeded programs of widths two
+through six on three public and five private bits, including
+noninjective commuting maps. The values agreed in every case.
+
+An independent enumeration used the entire $16$-bit truth table
+of the current state as a vertex for four variables. Start at the
+zero table and close the set under all allowed queries, with either
+of the four maps on each answer. This finite closure includes programs
+of arbitrary length. We obtained $21\,216$ functions for single-bit
+queries. With $n$ public and $4-n$ private bits, the respective numbers
+for separate affine queries were $37\,760$, $30\,912$, $37\,760$ for
+$n=1,2,3$. The two inequalities of Theorem~\ref{thm:support} held in
+all these cases, using exhaustive minimization for the covering
+number. For single-bit queries, every projection of ambiguity at most
+one belonged to the single-bit deterministic closure on the public
+bits. Allowing arbitrary mixed affine tests gave $50\,304$ functions
+on four variables.

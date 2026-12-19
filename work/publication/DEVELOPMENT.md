@@ -34,3 +34,9 @@ Sections 6.4 to 6.7 show that retaining any prescribed parameter set in the defa
 [Clean replay](../replay15/) · [Axiom report](../replay15/proof-log.txt)
 
 Five new modules recover a realizing two-state machine from every abstract count form. They establish the forced-corner obstruction in all dimensions, construct the opposite bound and verify the universal cap criterion for raw affine-query machines. The source-only replay of all 21 modules (3,279 lines) completed with warnings treated as errors. These additional proofs cover the numerical completion theorem. The reduction of arbitrary parameter sets to triples is still an ordinary proof.
+
+## Version 15 · The formal plane theorem
+
+[Paper](../../output/versions/corners-v15.pdf) · [Source](../../output/versions/corners-v15.tex)
+
+Appendix E records the precise dependencies of the formal cap theorem and separates it from the additional mathematical arguments in Section 6. The next problem is to distinguish using one modulus from using one occurrence in the variational problem. A candidate reduction splits any mixed cover according to its relative densities on the target class. This suggests a third term at the small-parameter endpoint.

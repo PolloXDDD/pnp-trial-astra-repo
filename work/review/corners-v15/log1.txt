@@ -1,0 +1,1927 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./corners-v15.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/06/29 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/psdextra.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/se-pdfdoc.def)
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
+No file corners-v15.aux.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+))) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd)
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
+(/usr/share/texmf/tex/latex/lm/ot1lmss.fd)
+
+LaTeX Warning: Reference `sec:boundary' on page 1 undefined on input line 105.
+
+
+LaTeX Warning: Reference `sec:arity' on page 1 undefined on input line 105.
+
+
+LaTeX Warning: Reference `thm:summary' on page 1 undefined on input line 106.
+
+
+LaTeX Warning: Reference `sec:rh' on page 1 undefined on input line 108.
+
+
+LaTeX Warning: Reference `sec:limits' on page 1 undefined on input line 108.
+
+
+LaTeX Warning: Reference `app:checks' on page 1 undefined on input line 110.
+
+
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd) [1{/var/lib/texmf/fonts/map/pdftex/up
+dmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texm
+f/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.e
+nc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/e
+nc/dvips/lm/lm-mathex.enc}]
+No file corners-v15.toc.
+
+[2]
+
+LaTeX Warning: Reference `thm:classification' on page 3 undefined on input line
+ 142.
+
+
+LaTeX Warning: Citation `Chrobak' on page 3 undefined on input line 165.
+
+
+LaTeX Warning: Citation `Okhotin' on page 3 undefined on input line 165.
+
+
+LaTeX Warning: Citation `Petrov' on page 3 undefined on input line 168.
+
+
+LaTeX Warning: Citation `Landau' on page 3 undefined on input line 171.
+
+
+LaTeX Warning: Citation `DN' on page 3 undefined on input line 172.
+
+
+LaTeX Warning: Citation `Czerwinski' on page 3 undefined on input line 174.
+
+
+LaTeX Warning: Reference `thm:reset' on page 3 undefined on input line 183.
+
+
+LaTeX Warning: Reference `thm:support' on page 3 undefined on input line 188.
+
+
+LaTeX Warning: Reference `thm:rank' on page 3 undefined on input line 189.
+
+
+LaTeX Warning: Reference `thm:threshold' on page 3 undefined on input line 190.
+
+
+
+LaTeX Warning: Reference `thm:eliminate' on page 3 undefined on input line 190.
+
+
+
+LaTeX Warning: Reference `prop:NP' on page 3 undefined on input line 194.
+
+
+[3]
+
+LaTeX Warning: Reference `thm:classification' on page 4 undefined on input line
+ 196.
+
+
+LaTeX Warning: Reference `thm:arity' on page 4 undefined on input line 211.
+
+
+LaTeX Warning: Reference `thm:parameter' on page 4 undefined on input line 213.
+
+
+
+LaTeX Warning: Reference `thm:joint' on page 4 undefined on input line 214.
+
+
+LaTeX Warning: Reference `thm:caps' on page 4 undefined on input line 216.
+
+
+LaTeX Warning: Reference `thm:leading' on page 4 undefined on input line 255.
+
+
+LaTeX Warning: Reference `thm:comp' on page 4 undefined on input line 256.
+
+
+LaTeX Warning: Reference `thm:forth' on page 4 undefined on input line 256.
+
+
+LaTeX Warning: Reference `thm:crit' on page 4 undefined on input line 256.
+
+
+LaTeX Warning: Reference `thm:limit' on page 4 undefined on input line 257.
+
+
+LaTeX Warning: Reference `lem:psum' on page 4 undefined on input line 257.
+
+
+LaTeX Warning: Reference `thm:RH' on page 4 undefined on input line 258.
+
+
+LaTeX Warning: Reference `thm:optimal' on page 4 undefined on input line 258.
+
+
+LaTeX Warning: Reference `sec:boundary' on page 4 undefined on input line 268.
+
+
+LaTeX Warning: Reference `sec:support' on page 4 undefined on input line 269.
+
+
+LaTeX Warning: Reference `sec:arity' on page 4 undefined on input line 269.
+
+
+LaTeX Warning: Reference `sec:defs' on page 4 undefined on input line 270.
+
+
+LaTeX Warning: Reference `sec:squares' on page 4 undefined on input line 270.
+
+
+LaTeX Warning: Reference `sec:sharing' on page 4 undefined on input line 272.
+
+
+LaTeX Warning: Reference `sec:sparse' on page 4 undefined on input line 273.
+
+
+LaTeX Warning: Reference `sec:critical' on page 4 undefined on input line 273.
+
+
+LaTeX Warning: Reference `sec:limit' on page 4 undefined on input line 273.
+
+
+LaTeX Warning: Reference `sec:rh' on page 4 undefined on input line 274.
+
+
+LaTeX Warning: Reference `sec:return' on page 4 undefined on input line 276.
+
+
+LaTeX Warning: Reference `thm:critreturn' on page 4 undefined on input line 278
+.
+
+
+LaTeX Warning: Reference `thm:coprime' on page 4 undefined on input line 278.
+
+
+[4]
+
+LaTeX Warning: Citation `BDFP' on page 5 undefined on input line 323.
+
+
+LaTeX Warning: Citation `BDVY' on page 5 undefined on input line 324.
+
+
+LaTeX Warning: Citation `Makita' on page 5 undefined on input line 326.
+
+
+[5]
+
+LaTeX Warning: Reference `eq:capwidth' on page 6 undefined on input line 399.
+
+
+[6]
+
+LaTeX Warning: Reference `eq:invariant' on page 7 undefined on input line 433.
+
+
+LaTeX Warning: Citation `Cook' on page 7 undefined on input line 467.
+
+
+LaTeX Warning: Citation `AB' on page 7 undefined on input line 467.
+
+
+LaTeX Warning: Reference `thm:reset' on page 7 undefined on input line 492.
+
+
+[7]
+
+LaTeX Warning: Reference `eq:sep-output' on page 8 undefined on input line 565.
+
+
+
+[8]
+
+LaTeX Warning: Reference `eq:support' on page 9 undefined on input line 582.
+
+
+LaTeX Warning: Reference `thm:reset' on page 9 undefined on input line 629.
+
+
+[9]
+
+LaTeX Warning: Citation `Edmonds' on page 10 undefined on input line 657.
+
+
+LaTeX Warning: Reference `eq:edmonds' on page 10 undefined on input line 680.
+
+
+LaTeX Warning: Reference `thm:support' on page 10 undefined on input line 686.
+
+
+LaTeX Warning: Reference `thm:support' on page 10 undefined on input line 699.
+
+
+[10]
+[11]
+
+LaTeX Warning: Citation `Barrington' on page 12 undefined on input line 799.
+
+
+LaTeX Warning: Reference `thm:support' on page 12 undefined on input line 817.
+
+
+LaTeX Warning: Reference `eq:lex' on page 12 undefined on input line 836.
+
+
+LaTeX Warning: Reference `thm:support' on page 12 undefined on input line 842.
+
+
+LaTeX Warning: Reference `thm:threshold' on page 12 undefined on input line 861
+.
+
+
+[12]
+
+LaTeX Warning: Reference `thm:support' on page 13 undefined on input line 891.
+
+
+[13]
+
+LaTeX Warning: Reference `lem:flag' on page 14 undefined on input line 954.
+
+
+LaTeX Warning: Reference `thm:threshold' on page 14 undefined on input line 962
+.
+
+
+LaTeX Warning: Reference `cor:cap-reorder' on page 14 undefined on input line 9
+66.
+
+
+LaTeX Warning: Reference `thm:threshold' on page 14 undefined on input line 974
+.
+
+
+LaTeX Warning: Reference `lem:flag' on page 14 undefined on input line 988.
+
+
+LaTeX Warning: Reference `thm:eliminate' on page 14 undefined on input line 990
+.
+
+
+LaTeX Warning: Reference `thm:eliminate' on page 14 undefined on input line 995
+.
+
+
+LaTeX Warning: Reference `lem:flag' on page 14 undefined on input line 1000.
+
+
+[14]
+
+LaTeX Warning: Reference `eq:initial-bit' on page 15 undefined on input line 10
+64.
+
+
+LaTeX Warning: Reference `eq:flat' on page 15 undefined on input line 1064.
+
+
+LaTeX Warning: Reference `eq:initial-bit' on page 15 undefined on input line 10
+72.
+
+
+LaTeX Warning: Reference `eq:flat' on page 15 undefined on input line 1072.
+
+
+LaTeX Warning: Reference `thm:classification' on page 15 undefined on input lin
+e 1110.
+
+
+LaTeX Warning: Reference `lem:flag' on page 15 undefined on input line 1111.
+
+
+[15]
+
+LaTeX Warning: Reference `thm:eliminate' on page 16 undefined on input line 112
+3.
+
+
+LaTeX Warning: Reference `lem:half' on page 16 undefined on input line 1125.
+
+
+LaTeX Warning: Reference `thm:classification' on page 16 undefined on input lin
+e 1135.
+
+
+LaTeX Warning: Reference `thm:reset' on page 16 undefined on input line 1159.
+
+
+LaTeX Warning: Reference `lem:flag' on page 16 undefined on input line 1182.
+
+
+[16]
+
+LaTeX Warning: Reference `eq:badfunction' on page 17 undefined on input line 11
+87.
+
+
+LaTeX Warning: Reference `lem:flag' on page 17 undefined on input line 1192.
+
+
+LaTeX Warning: Reference `ex:bent' on page 17 undefined on input line 1221.
+
+
+[17]
+
+LaTeX Warning: Reference `thm:classification' on page 18 undefined on input lin
+e 1276.
+
+
+LaTeX Warning: Reference `eq:obstruction' on page 18 undefined on input line 12
+83.
+
+
+LaTeX Warning: Reference `lem:flag' on page 18 undefined on input line 1299.
+
+
+LaTeX Warning: Reference `cor:cap-flat' on page 18 undefined on input line 1346
+.
+
+
+[18]
+
+LaTeX Warning: Reference `thm:threshold' on page 19 undefined on input line 134
+9.
+
+
+LaTeX Warning: Reference `eq:lex' on page 19 undefined on input line 1350.
+
+
+LaTeX Warning: Reference `thm:arity' on page 19 undefined on input line 1395.
+
+
+LaTeX Warning: Reference `cor:cap-flat' on page 19 undefined on input line 1397
+.
+
+
+LaTeX Warning: Reference `lem:force-guard' on page 19 undefined on input line 1
+402.
+
+
+[19]
+
+LaTeX Warning: Reference `eq:obstruction' on page 20 undefined on input line 14
+24.
+
+
+LaTeX Warning: Reference `lem:force-guard' on page 20 undefined on input line 1
+429.
+
+
+LaTeX Warning: Reference `lem:triple' on page 20 undefined on input line 1483.
+
+
+LaTeX Warning: Reference `eq:obstruction' on page 20 undefined on input line 14
+87.
+
+
+LaTeX Warning: Reference `eq:badfunction' on page 20 undefined on input line 14
+89.
+
+
+LaTeX Warning: Reference `thm:classification' on page 20 undefined on input lin
+e 1494.
+
+
+LaTeX Warning: Reference `eq:initial-bit' on page 20 undefined on input line 14
+95.
+
+
+LaTeX Warning: Reference `eq:flat' on page 20 undefined on input line 1495.
+
+
+[20]
+
+LaTeX Warning: Reference `eq:obstruction' on page 21 undefined on input line 15
+15.
+
+
+LaTeX Warning: Reference `eq:parameter-obstruction' on page 21 undefined on inp
+ut line 1526.
+
+
+LaTeX Warning: Reference `ex:bent' on page 21 undefined on input line 1527.
+
+
+LaTeX Warning: Reference `eq:parameter-obstruction' on page 21 undefined on inp
+ut line 1530.
+
+
+LaTeX Warning: Reference `thm:classification' on page 21 undefined on input lin
+e 1537.
+
+
+[21]
+
+LaTeX Warning: Reference `eq:parameter-obstruction' on page 22 undefined on inp
+ut line 1594.
+
+
+[22]
+
+LaTeX Warning: Reference `eq:obstruction' on page 23 undefined on input line 16
+95.
+
+
+LaTeX Warning: Reference `eq:fourth' on page 23 undefined on input line 1743.
+
+
+[23]
+
+LaTeX Warning: Reference `lem:triple' on page 24 undefined on input line 1784.
+
+
+LaTeX Warning: Reference `thm:parameter' on page 24 undefined on input line 179
+6.
+
+
+LaTeX Warning: Reference `lem:fourth' on page 24 undefined on input line 1804.
+
+
+LaTeX Warning: Reference `eq:active' on page 24 undefined on input line 1805.
+
+
+[24]
+
+LaTeX Warning: Reference `lem:gate' on page 25 undefined on input line 1817.
+
+
+LaTeX Warning: Reference `eq:active' on page 25 undefined on input line 1828.
+
+
+LaTeX Warning: Reference `lem:helly' on page 25 undefined on input line 1829.
+
+
+LaTeX Warning: Reference `eq:initial-bit' on page 25 undefined on input line 18
+34.
+
+
+LaTeX Warning: Reference `eq:flat' on page 25 undefined on input line 1834.
+
+
+LaTeX Warning: Reference `lem:fourth' on page 25 undefined on input line 1845.
+
+
+LaTeX Warning: Reference `thm:threshold' on page 25 undefined on input line 185
+0.
+
+
+LaTeX Warning: Reference `thm:classification' on page 25 undefined on input lin
+e 1857.
+
+
+LaTeX Warning: Reference `ex:bent' on page 25 undefined on input line 1859.
+
+
+LaTeX Warning: Reference `thm:joint' on page 25 undefined on input line 1864.
+
+
+LaTeX Warning: Reference `eq:four-caps' on page 25 undefined on input line 1880
+.
+
+
+LaTeX Warning: Reference `thm:joint' on page 25 undefined on input line 1881.
+
+
+LaTeX Warning: Reference `eq:fourth' on page 25 undefined on input line 1890.
+
+
+[25]
+
+LaTeX Warning: Reference `eq:four-caps' on page 26 undefined on input line 1918
+.
+
+
+LaTeX Warning: Reference `eq:four-caps' on page 26 undefined on input line 1920
+.
+
+
+LaTeX Warning: Reference `eq:active' on page 26 undefined on input line 1921.
+
+
+LaTeX Warning: Reference `lem:helly' on page 26 undefined on input line 1921.
+
+
+LaTeX Warning: Reference `thm:joint' on page 26 undefined on input line 1936.
+
+
+LaTeX Warning: Reference `app:checks' on page 26 undefined on input line 1947.
+
+
+[26]
+
+LaTeX Warning: Reference `eq:progressions' on page 27 undefined on input line 2
+007.
+
+
+[27]
+
+LaTeX Warning: Reference `eq:progressions' on page 28 undefined on input line 2
+058.
+
+
+LaTeX Warning: Reference `eq:exact' on page 28 undefined on input line 2061.
+
+
+LaTeX Warning: Reference `lem:irred' on page 28 undefined on input line 2064.
+
+
+LaTeX Warning: Reference `eq:exact' on page 28 undefined on input line 2086.
+
+
+LaTeX Warning: Citation `Petrov' on page 28 undefined on input line 2102.
+
+
+LaTeX Warning: Reference `eq:progressions' on page 28 undefined on input line 2
+104.
+
+
+LaTeX Warning: Reference `lem:cycle' on page 28 undefined on input line 2122.
+
+
+[28]
+
+LaTeX Warning: Reference `sec:sharing' on page 29 undefined on input line 2131.
+
+
+
+LaTeX Warning: Reference `sec:limit' on page 29 undefined on input line 2131.
+
+
+LaTeX Warning: Reference `lem:round' on page 29 undefined on input line 2196.
+
+
+[29]
+
+LaTeX Warning: Reference `eq:dual' on page 30 undefined on input line 2214.
+
+
+LaTeX Warning: Reference `eq:cut' on page 30 undefined on input line 2227.
+
+
+LaTeX Warning: Reference `eq:vv' on page 30 undefined on input line 2229.
+
+
+LaTeX Warning: Reference `lem:cut' on page 30 undefined on input line 2240.
+
+
+LaTeX Warning: Reference `lem:proj' on page 30 undefined on input line 2241.
+
+
+LaTeX Warning: Reference `lem:cap' on page 30 undefined on input line 2251.
+
+
+LaTeX Warning: Reference `eq:cut' on page 30 undefined on input line 2262.
+
+
+[30]
+
+LaTeX Warning: Reference `lem:proj' on page 31 undefined on input line 2283.
+
+(/usr/share/texmf/tex/latex/lm/ts1lmr.fd)
+
+LaTeX Warning: Reference `eq:dilate' on page 31 undefined on input line 2316.
+
+
+LaTeX Warning: Reference `eq:dilate' on page 31 undefined on input line 2319.
+
+
+LaTeX Warning: Reference `eq:dual' on page 31 undefined on input line 2323.
+
+
+LaTeX Warning: Reference `eq:payment' on page 31 undefined on input line 2323.
+
+
+LaTeX Warning: Reference `eq:high' on page 31 undefined on input line 2345.
+
+
+LaTeX Warning: Reference `eq:absorb' on page 31 undefined on input line 2346.
+
+
+LaTeX Warning: Reference `lem:preserve' on page 31 undefined on input line 2352
+.
+
+
+[31{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+LaTeX Warning: Reference `lem:cut' on page 32 undefined on input line 2379.
+
+
+LaTeX Warning: Reference `eq:bounds' on page 32 undefined on input line 2386.
+
+
+LaTeX Warning: Reference `lem:round' on page 32 undefined on input line 2401.
+
+
+LaTeX Warning: Reference `eq:scale' on page 32 undefined on input line 2404.
+
+
+LaTeX Warning: Reference `lem:group' on page 32 undefined on input line 2408.
+
+
+LaTeX Warning: Reference `lem:preserve' on page 32 undefined on input line 2409
+.
+
+
+LaTeX Warning: Reference `thm:comp' on page 32 undefined on input line 2412.
+
+
+LaTeX Warning: Reference `lem:cycle' on page 32 undefined on input line 2413.
+
+
+LaTeX Warning: Reference `lem:cut' on page 32 undefined on input line 2413.
+
+
+LaTeX Warning: Reference `prop:upper' on page 32 undefined on input line 2414.
+
+
+LaTeX Warning: Reference `prop:pack' on page 32 undefined on input line 2414.
+
+
+LaTeX Warning: Reference `eq:scale' on page 32 undefined on input line 2416.
+
+
+[32]
+
+LaTeX Warning: Reference `eq:bounds' on page 33 undefined on input line 2466.
+
+
+LaTeX Warning: Reference `eq:scale' on page 33 undefined on input line 2477.
+
+
+LaTeX Warning: Reference `eq:budgets' on page 33 undefined on input line 2486.
+
+
+LaTeX Warning: Reference `eq:budgets' on page 33 undefined on input line 2490.
+
+
+LaTeX Warning: Reference `eq:scale' on page 33 undefined on input line 2492.
+
+
+LaTeX Warning: Reference `eq:low' on page 33 undefined on input line 2495.
+
+
+LaTeX Warning: Reference `thm:comp' on page 33 undefined on input line 2497.
+
+
+LaTeX Warning: Reference `lem:cut' on page 33 undefined on input line 2497.
+
+
+[33]
+
+LaTeX Warning: Reference `eq:series' on page 34 undefined on input line 2514.
+
+
+LaTeX Warning: Reference `lem:cut' on page 34 undefined on input line 2548.
+
+
+LaTeX Warning: Reference `thm:leading' on page 34 undefined on input line 2553.
+
+
+
+LaTeX Warning: Reference `eq:dilate' on page 34 undefined on input line 2561.
+
+
+LaTeX Warning: Reference `thm:comp' on page 34 undefined on input line 2572.
+
+
+LaTeX Warning: Citation `DN' on page 34 undefined on input line 2576.
+
+
+LaTeX Warning: Reference `thm:square' on page 34 undefined on input line 2578.
+
+
+LaTeX Warning: Reference `eq:high' on page 34 undefined on input line 2580.
+
+
+[34]
+
+LaTeX Warning: Reference `prop:upper' on page 35 undefined on input line 2603.
+
+
+LaTeX Warning: Reference `prop:upper' on page 35 undefined on input line 2609.
+
+
+LaTeX Warning: Reference `eq:scale' on page 35 undefined on input line 2627.
+
+
+LaTeX Warning: Reference `eq:square-heavy' on page 35 undefined on input line 2
+629.
+
+
+LaTeX Warning: Reference `lem:proj' on page 35 undefined on input line 2642.
+
+
+LaTeX Warning: Reference `eq:frac' on page 35 undefined on input line 2646.
+
+
+LaTeX Warning: Reference `eq:payment' on page 35 undefined on input line 2646.
+
+
+LaTeX Warning: Reference `eq:h-parts' on page 35 undefined on input line 2654.
+
+
+LaTeX Warning: Reference `eq:payment' on page 35 undefined on input line 2659.
+
+
+[35]
+
+LaTeX Warning: Reference `eq:h-parts' on page 36 undefined on input line 2668.
+
+
+LaTeX Warning: Reference `prop:pack' on page 36 undefined on input line 2668.
+
+
+LaTeX Warning: Reference `eq:dilate' on page 36 undefined on input line 2676.
+
+
+LaTeX Warning: Reference `eq:stability' on page 36 undefined on input line 2692
+.
+
+
+LaTeX Warning: Reference `eq:n-normal' on page 36 undefined on input line 2715.
+
+
+
+LaTeX Warning: Reference `eq:typical' on page 36 undefined on input line 2717.
+
+
+LaTeX Warning: Reference `eq:stability' on page 36 undefined on input line 2725
+.
+
+
+LaTeX Warning: Reference `eq:typical' on page 36 undefined on input line 2731.
+
+
+LaTeX Warning: Reference `lem:proj' on page 36 undefined on input line 2739.
+
+
+[36]
+
+LaTeX Warning: Reference `eq:n-normal' on page 37 undefined on input line 2747.
+
+
+
+LaTeX Warning: Reference `eq:d-normal' on page 37 undefined on input line 2747.
+
+
+
+LaTeX Warning: Reference `eq:n-normal' on page 37 undefined on input line 2760.
+
+
+
+LaTeX Warning: Reference `eq:h-parts' on page 37 undefined on input line 2763.
+
+
+LaTeX Warning: Reference `eq:budgets' on page 37 undefined on input line 2791.
+
+
+[37]
+
+LaTeX Warning: Citation `GT' on page 38 undefined on input line 2820.
+
+
+LaTeX Warning: Reference `eq:partition' on page 38 undefined on input line 2830
+.
+
+
+LaTeX Warning: Reference `lem:bins' on page 38 undefined on input line 2878.
+
+
+[38]
+
+LaTeX Warning: Reference `thm:forth' on page 39 undefined on input line 2917.
+
+
+LaTeX Warning: Reference `thm:square' on page 39 undefined on input line 2918.
+
+
+LaTeX Warning: Reference `thm:shared-upper' on page 39 undefined on input line 
+2919.
+
+
+LaTeX Warning: Reference `lem:cycle' on page 39 undefined on input line 2919.
+
+
+LaTeX Warning: Reference `lem:reflect' on page 39 undefined on input line 2921.
+
+
+
+LaTeX Warning: Reference `lem:reflect' on page 39 undefined on input line 2927.
+
+
+
+LaTeX Warning: Reference `eq:reserve' on page 39 undefined on input line 2935.
+
+
+LaTeX Warning: Reference `lem:reflect' on page 39 undefined on input line 2942.
+
+
+
+LaTeX Warning: Reference `eq:fit' on page 39 undefined on input line 2967.
+
+
+[39]
+
+LaTeX Warning: Reference `eq:slack' on page 40 undefined on input line 2989.
+
+
+LaTeX Warning: Reference `eq:linear' on page 40 undefined on input line 2989.
+
+
+LaTeX Warning: Reference `eq:energy' on page 40 undefined on input line 2991.
+
+
+LaTeX Warning: Reference `eq:base' on page 40 undefined on input line 3000.
+
+
+LaTeX Warning: Reference `prop:pack' on page 40 undefined on input line 3008.
+
+
+LaTeX Warning: Reference `lem:group' on page 40 undefined on input line 3012.
+
+
+LaTeX Warning: Reference `lem:preserve' on page 40 undefined on input line 3024
+.
+
+
+LaTeX Warning: Reference `thm:leading' on page 40 undefined on input line 3044.
+
+
+
+LaTeX Warning: Reference `eq:budgets' on page 40 undefined on input line 3045.
+
+
+[40]
+
+LaTeX Warning: Reference `sec:sparse' on page 41 undefined on input line 3052.
+
+
+LaTeX Warning: Reference `lem:reflect' on page 41 undefined on input line 3054.
+
+
+
+LaTeX Warning: Reference `eq:supply' on page 41 undefined on input line 3102.
+
+
+LaTeX Warning: Reference `eq:demand' on page 41 undefined on input line 3106.
+
+
+LaTeX Warning: Reference `eq:supply' on page 41 undefined on input line 3111.
+
+
+[41]
+
+LaTeX Warning: Reference `eq:critical-b' on page 42 undefined on input line 311
+9.
+
+
+LaTeX Warning: Reference `thm:crit' on page 42 undefined on input line 3145.
+
+
+LaTeX Warning: Reference `thm:shared-upper' on page 42 undefined on input line 
+3148.
+
+
+LaTeX Warning: Reference `eq:h-parts' on page 42 undefined on input line 3151.
+
+
+LaTeX Warning: Reference `eq:critical-b' on page 42 undefined on input line 316
+5.
+
+
+LaTeX Warning: Reference `eq:bounds' on page 42 undefined on input line 3165.
+
+
+LaTeX Warning: Reference `eq:h-parts' on page 42 undefined on input line 3168.
+
+
+LaTeX Warning: Reference `eq:sigma' on page 42 undefined on input line 3172.
+
+
+LaTeX Warning: Reference `thm:shared-upper' on page 42 undefined on input line 
+3178.
+
+
+LaTeX Warning: Reference `eq:sigma' on page 42 undefined on input line 3186.
+
+
+LaTeX Warning: Reference `eq:h-parts' on page 42 undefined on input line 3190.
+
+
+LaTeX Warning: Reference `eq:payment' on page 42 undefined on input line 3190.
+
+
+[42]
+
+LaTeX Warning: Reference `eq:tails' on page 43 undefined on input line 3197.
+
+
+LaTeX Warning: Reference `eq:typical' on page 43 undefined on input line 3199.
+
+
+LaTeX Warning: Reference `eq:critical-b' on page 43 undefined on input line 320
+0.
+
+
+LaTeX Warning: Reference `lem:proj' on page 43 undefined on input line 3202.
+
+
+LaTeX Warning: Reference `eq:max-loss' on page 43 undefined on input line 3228.
+
+
+
+LaTeX Warning: Reference `lem:cover' on page 43 undefined on input line 3235.
+
+
+LaTeX Warning: Reference `eq:max-loss' on page 43 undefined on input line 3238.
+
+
+
+LaTeX Warning: Reference `eq:demand' on page 43 undefined on input line 3246.
+
+
+LaTeX Warning: Reference `eq:stability' on page 43 undefined on input line 3254
+.
+
+
+LaTeX Warning: Reference `eq:n-normal' on page 43 undefined on input line 3255.
+
+
+
+LaTeX Warning: Reference `eq:critical-b' on page 43 undefined on input line 325
+7.
+
+
+LaTeX Warning: Reference `eq:demand' on page 43 undefined on input line 3261.
+
+
+LaTeX Warning: Reference `eq:tails' on page 43 undefined on input line 3267.
+
+
+[43]
+
+LaTeX Warning: Reference `thm:crit' on page 44 undefined on input line 3272.
+
+
+LaTeX Warning: Reference `sec:sparse' on page 44 undefined on input line 3282.
+
+
+LaTeX Warning: Reference `eq:base' on page 44 undefined on input line 3282.
+
+
+LaTeX Warning: Reference `lem:bins' on page 44 undefined on input line 3302.
+
+
+LaTeX Warning: Reference `eq:supply' on page 44 undefined on input line 3303.
+
+
+LaTeX Warning: Reference `eq:demand' on page 44 undefined on input line 3307.
+
+
+LaTeX Warning: Reference `eq:demand' on page 44 undefined on input line 3312.
+
+
+LaTeX Warning: Reference `lem:bins' on page 44 undefined on input line 3315.
+
+
+LaTeX Warning: Reference `eq:cover' on page 44 undefined on input line 3324.
+
+
+[44]
+
+LaTeX Warning: Reference `eq:critical-b' on page 45 undefined on input line 334
+2.
+
+
+LaTeX Warning: Reference `eq:demand' on page 45 undefined on input line 3342.
+
+
+LaTeX Warning: Reference `eq:ufit' on page 45 undefined on input line 3349.
+
+
+LaTeX Warning: Reference `eq:cover' on page 45 undefined on input line 3365.
+
+
+LaTeX Warning: Reference `eq:energy' on page 45 undefined on input line 3391.
+
+
+LaTeX Warning: Reference `eq:ufit' on page 45 undefined on input line 3401.
+
+
+LaTeX Warning: Reference `eq:energy' on page 45 undefined on input line 3405.
+
+
+LaTeX Warning: Reference `thm:forth' on page 45 undefined on input line 3414.
+
+
+LaTeX Warning: Reference `eq:cubecost' on page 45 undefined on input line 3417.
+
+
+
+[45]
+
+LaTeX Warning: Reference `eq:energy' on page 46 undefined on input line 3424.
+
+
+LaTeX Warning: Reference `eq:base' on page 46 undefined on input line 3424.
+
+
+LaTeX Warning: Reference `sec:sparse' on page 46 undefined on input line 3427.
+
+
+LaTeX Warning: Reference `lem:preserve' on page 46 undefined on input line 3430
+.
+
+
+LaTeX Warning: Reference `eq:gamma' on page 46 undefined on input line 3448.
+
+
+LaTeX Warning: Reference `thm:square' on page 46 undefined on input line 3450.
+
+
+LaTeX Warning: Reference `thm:crit' on page 46 undefined on input line 3456.
+
+
+LaTeX Warning: Reference `thm:crit' on page 46 undefined on input line 3465.
+
+
+LaTeX Warning: Reference `eq:gc' on page 46 undefined on input line 3487.
+
+
+[46]
+
+LaTeX Warning: Reference `eq:point-upper' on page 47 undefined on input line 34
+97.
+
+
+LaTeX Warning: Reference `eq:local-cost' on page 47 undefined on input line 349
+9.
+
+
+LaTeX Warning: Reference `eq:largeJ' on page 47 undefined on input line 3501.
+
+
+LaTeX Warning: Reference `thm:deficit' on page 47 undefined on input line 3501.
+
+
+
+LaTeX Warning: Reference `eq:demand' on page 47 undefined on input line 3508.
+
+
+LaTeX Warning: Reference `eq:allocation' on page 47 undefined on input line 352
+8.
+
+
+LaTeX Warning: Reference `eq:constant' on page 47 undefined on input line 3528.
+
+
+
+LaTeX Warning: Reference `eq:spacing' on page 47 undefined on input line 3549.
+
+
+LaTeX Warning: Reference `eq:spacing' on page 47 undefined on input line 3560.
+
+
+LaTeX Warning: Reference `eq:allocation' on page 47 undefined on input line 356
+1.
+
+
+[47]
+
+LaTeX Warning: Reference `eq:spacing' on page 48 undefined on input line 3573.
+
+
+LaTeX Warning: Reference `eq:psibound' on page 48 undefined on input line 3575.
+
+
+
+LaTeX Warning: Reference `eq:constant' on page 48 undefined on input line 3590.
+
+
+
+LaTeX Warning: Reference `eq:smallJ' on page 48 undefined on input line 3593.
+
+
+LaTeX Warning: Reference `lem:dilation' on page 48 undefined on input line 3595
+.
+
+
+LaTeX Warning: Reference `eq:smallJ' on page 48 undefined on input line 3608.
+
+
+[48]
+
+LaTeX Warning: Reference `eq:low-frequency' on page 49 undefined on input line 
+3701.
+
+
+LaTeX Warning: Reference `eq:low-frequency' on page 49 undefined on input line 
+3705.
+
+
+[49]
+
+LaTeX Warning: Reference `def:types' on page 50 undefined on input line 3761.
+
+
+LaTeX Warning: Reference `eq:local-cost' on page 50 undefined on input line 378
+1.
+
+
+[50]
+
+LaTeX Warning: Reference `eq:inv' on page 51 undefined on input line 3820.
+
+
+LaTeX Warning: Reference `eq:remaining' on page 51 undefined on input line 3831
+.
+
+
+LaTeX Warning: Reference `eq:cross' on page 51 undefined on input line 3871.
+
+
+[51]
+
+LaTeX Warning: Reference `lem:reflections' on page 52 undefined on input line 3
+880.
+
+
+LaTeX Warning: Reference `def:types' on page 52 undefined on input line 3884.
+
+
+LaTeX Warning: Reference `eq:local-cost' on page 52 undefined on input line 388
+9.
+
+
+LaTeX Warning: Reference `eq:remaining' on page 52 undefined on input line 3891
+.
+
+
+LaTeX Warning: Reference `eq:average-deficit' on page 52 undefined on input lin
+e 3896.
+
+
+LaTeX Warning: Citation `DN' on page 52 undefined on input line 3908.
+
+
+LaTeX Warning: Citation `Alpoge' on page 52 undefined on input line 3914.
+
+
+LaTeX Warning: Citation `LeanRH' on page 52 undefined on input line 3915.
+
+
+LaTeX Warning: Citation `Banks' on page 52 undefined on input line 3917.
+
+
+LaTeX Warning: Citation `BR' on page 52 undefined on input line 3918.
+
+
+LaTeX Warning: Citation `Clay' on page 52 undefined on input line 3920.
+
+
+LaTeX Warning: Citation `OAI' on page 52 undefined on input line 3922.
+
+
+[52]
+
+LaTeX Warning: Reference `eq:budgets' on page 53 undefined on input line 3954.
+
+
+LaTeX Warning: Reference `eq:alarge' on page 53 undefined on input line 3955.
+
+
+LaTeX Warning: Reference `eq:bounds' on page 53 undefined on input line 3962.
+
+
+LaTeX Warning: Reference `lem:cut' on page 53 undefined on input line 3973.
+
+
+LaTeX Warning: Reference `thm:forth' on page 53 undefined on input line 3973.
+
+
+LaTeX Warning: Citation `MV' on page 53 undefined on input line 3985.
+
+
+LaTeX Warning: Reference `eq:expansion' on page 53 undefined on input line 3992
+.
+
+
+LaTeX Warning: Reference `eq:clean' on page 53 undefined on input line 3994.
+
+
+LaTeX Warning: Reference `eq:zeros' on page 53 undefined on input line 4018.
+
+
+[53]
+
+LaTeX Warning: Citation `Schoenfeld' on page 54 undefined on input line 4026.
+
+
+LaTeX Warning: Citation `DGM' on page 54 undefined on input line 4036.
+
+
+LaTeX Warning: Reference `eq:clean' on page 54 undefined on input line 4062.
+
+
+LaTeX Warning: Reference `eq:linearRH' on page 54 undefined on input line 4064.
+
+
+
+LaTeX Warning: Reference `eq:zeros' on page 54 undefined on input line 4064.
+
+
+LaTeX Warning: Citation `MV' on page 54 undefined on input line 4077.
+
+
+LaTeX Warning: Reference `eq:clean' on page 54 undefined on input line 4094.
+
+
+[54]
+
+LaTeX Warning: Reference `thm:RH' on page 55 undefined on input line 4116.
+
+
+LaTeX Warning: Reference `eq:mellin' on page 55 undefined on input line 4136.
+
+
+LaTeX Warning: Reference `lem:one' on page 55 undefined on input line 4142.
+
+
+LaTeX Warning: Reference `eq:mellin' on page 55 undefined on input line 4155.
+
+
+[55]
+
+LaTeX Warning: Reference `eq:critical-b' on page 56 undefined on input line 417
+9.
+
+
+LaTeX Warning: Reference `eq:zeros' on page 56 undefined on input line 4180.
+
+
+LaTeX Warning: Reference `thm:crit' on page 56 undefined on input line 4180.
+
+
+LaTeX Warning: Reference `lem:psum' on page 56 undefined on input line 4181.
+
+
+LaTeX Warning: Reference `eq:sign' on page 56 undefined on input line 4195.
+
+
+LaTeX Warning: Reference `eq:critical-b' on page 56 undefined on input line 421
+6.
+
+
+LaTeX Warning: Reference `lem:one' on page 56 undefined on input line 4218.
+
+
+LaTeX Warning: Reference `thm:comp' on page 56 undefined on input line 4225.
+
+
+LaTeX Warning: Reference `lem:psum' on page 56 undefined on input line 4225.
+
+
+LaTeX Warning: Citation `Alpoge' on page 56 undefined on input line 4240.
+
+
+LaTeX Warning: Citation `LeanRH' on page 56 undefined on input line 4240.
+
+
+LaTeX Warning: Reference `thm:RH' on page 56 undefined on input line 4252.
+
+
+[56]
+
+LaTeX Warning: Reference `eq:sign' on page 57 undefined on input line 4256.
+
+
+LaTeX Warning: Reference `eq:zeros' on page 57 undefined on input line 4280.
+
+
+LaTeX Warning: Reference `app:numbers' on page 57 undefined on input line 4301.
+
+
+
+LaTeX Warning: Reference `eq:upperwindow' on page 57 undefined on input line 43
+06.
+
+
+LaTeX Warning: Reference `eq:sharper' on page 57 undefined on input line 4311.
+
+
+LaTeX Warning: Reference `thm:optimal' on page 57 undefined on input line 4318.
+
+
+
+LaTeX Warning: Citation `GP' on page 57 undefined on input line 4327.
+
+
+[57]
+
+LaTeX Warning: Reference `eq:ab' on page 58 undefined on input line 4343.
+
+
+LaTeX Warning: Reference `thm:leading' on page 58 undefined on input line 4344.
+
+
+
+LaTeX Warning: Reference `thm:return' on page 58 undefined on input line 4367.
+
+
+LaTeX Warning: Reference `lem:cycle' on page 58 undefined on input line 4374.
+
+
+LaTeX Warning: Reference `lem:cap' on page 58 undefined on input line 4389.
+
+
+LaTeX Warning: Reference `thm:leading' on page 58 undefined on input line 4392.
+
+
+
+[58]
+
+LaTeX Warning: Reference `lem:proj' on page 59 undefined on input line 4420.
+
+
+LaTeX Warning: Reference `def:lp' on page 59 undefined on input line 4427.
+
+
+LaTeX Warning: Reference `eq:ab' on page 59 undefined on input line 4431.
+
+
+LaTeX Warning: Reference `thm:return' on page 59 undefined on input line 4451.
+
+
+[59]
+
+LaTeX Warning: Reference `lem:cut' on page 60 undefined on input line 4479.
+
+
+LaTeX Warning: Reference `eq:fixed-scales' on page 60 undefined on input line 4
+493.
+
+
+LaTeX Warning: Reference `eq:budgets' on page 60 undefined on input line 4503.
+
+
+LaTeX Warning: Reference `thm:square' on page 60 undefined on input line 4510.
+
+
+LaTeX Warning: Reference `thm:return' on page 60 undefined on input line 4517.
+
+
+LaTeX Warning: Reference `lem:cap' on page 60 undefined on input line 4520.
+
+
+LaTeX Warning: Reference `prop:upper' on page 60 undefined on input line 4522.
+
+
+LaTeX Warning: Reference `eq:returnproj' on page 60 undefined on input line 452
+3.
+
+
+LaTeX Warning: Reference `eq:frac' on page 60 undefined on input line 4524.
+
+
+LaTeX Warning: Reference `eq:fixed-scales' on page 60 undefined on input line 4
+537.
+
+
+LaTeX Warning: Reference `eq:harmonic' on page 60 undefined on input line 4546.
+
+
+
+LaTeX Warning: Reference `prop:pack' on page 60 undefined on input line 4548.
+
+
+[60]
+
+LaTeX Warning: Reference `lem:group' on page 61 undefined on input line 4554.
+
+
+LaTeX Warning: Reference `lem:irred' on page 61 undefined on input line 4564.
+
+
+LaTeX Warning: Reference `thm:return' on page 61 undefined on input line 4576.
+
+
+LaTeX Warning: Reference `lem:cut' on page 61 undefined on input line 4600.
+
+
+LaTeX Warning: Reference `lem:group' on page 61 undefined on input line 4611.
+
+
+[61]
+
+LaTeX Warning: Reference `eq:arcs' on page 62 undefined on input line 4639.
+
+
+[62]
+
+LaTeX Warning: Reference `def:types' on page 63 undefined on input line 4738.
+
+
+LaTeX Warning: Reference `eq:gamma' on page 63 undefined on input line 4751.
+
+
+LaTeX Warning: Reference `eq:residue-price' on page 63 undefined on input line 
+4759.
+
+
+LaTeX Warning: Reference `thm:summary' on page 63 undefined on input line 4763.
+
+
+
+[63]
+
+LaTeX Warning: Reference `eq:finite-return' on page 64 undefined on input line 
+4784.
+
+
+LaTeX Warning: Reference `lem:irred' on page 64 undefined on input line 4794.
+
+
+LaTeX Warning: Reference `thm:dense-return' on page 64 undefined on input line 
+4797.
+
+
+LaTeX Warning: Reference `thm:forth' on page 64 undefined on input line 4801.
+
+
+LaTeX Warning: Reference `lem:reflect' on page 64 undefined on input line 4810.
+
+
+
+LaTeX Warning: Reference `lem:psum' on page 64 undefined on input line 4817.
+
+
+LaTeX Warning: Reference `thm:crit' on page 64 undefined on input line 4820.
+
+
+LaTeX Warning: Reference `thm:square' on page 64 undefined on input line 4834.
+
+
+LaTeX Warning: Reference `lem:psum' on page 64 undefined on input line 4834.
+
+
+LaTeX Warning: Reference `eq:returnproj' on page 64 undefined on input line 483
+9.
+
+
+LaTeX Warning: Reference `lem:cut' on page 64 undefined on input line 4847.
+
+
+LaTeX Warning: Reference `eq:returnproj' on page 64 undefined on input line 485
+3.
+
+
+[64]
+
+LaTeX Warning: Reference `eq:finite-return' on page 65 undefined on input line 
+4859.
+
+
+LaTeX Warning: Reference `eq:stability' on page 65 undefined on input line 4869
+.
+
+
+LaTeX Warning: Reference `thm:crit' on page 65 undefined on input line 4871.
+
+
+LaTeX Warning: Reference `eq:extra' on page 65 undefined on input line 4872.
+
+
+LaTeX Warning: Reference `eq:stability' on page 65 undefined on input line 4874
+.
+
+
+LaTeX Warning: Reference `eq:payment' on page 65 undefined on input line 4875.
+
+
+LaTeX Warning: Reference `eq:typical' on page 65 undefined on input line 4876.
+
+
+LaTeX Warning: Reference `eq:n-normal' on page 65 undefined on input line 4880.
+
+
+
+LaTeX Warning: Reference `eq:d-normal' on page 65 undefined on input line 4881.
+
+
+
+LaTeX Warning: Reference `eq:max-loss' on page 65 undefined on input line 4881.
+
+
+
+LaTeX Warning: Reference `sec:sharing' on page 65 undefined on input line 4888.
+
+
+
+LaTeX Warning: Reference `sec:critical' on page 65 undefined on input line 4888
+.
+
+
+LaTeX Warning: Reference `thm:crit' on page 65 undefined on input line 4893.
+
+
+LaTeX Warning: Reference `lem:cylinder' on page 65 undefined on input line 4902
+.
+
+
+[65]
+
+LaTeX Warning: Reference `sec:sharing' on page 66 undefined on input line 4925.
+
+
+
+LaTeX Warning: Reference `lem:proj' on page 66 undefined on input line 4928.
+
+
+LaTeX Warning: Reference `eq:frac' on page 66 undefined on input line 4931.
+
+
+LaTeX Warning: Reference `prop:upper' on page 66 undefined on input line 4951.
+
+
+LaTeX Warning: Reference `sec:sharing' on page 66 undefined on input line 4952.
+
+
+
+LaTeX Warning: Reference `eq:bounds' on page 66 undefined on input line 4961.
+
+
+LaTeX Warning: Reference `thm:crit' on page 66 undefined on input line 4963.
+
+
+LaTeX Warning: Reference `eq:sigma' on page 66 undefined on input line 4974.
+
+
+LaTeX Warning: Reference `thm:crit' on page 66 undefined on input line 4975.
+
+
+LaTeX Warning: Reference `eq:newprice' on page 66 undefined on input line 4978.
+
+
+
+LaTeX Warning: Reference `thm:crit' on page 66 undefined on input line 4981.
+
+
+LaTeX Warning: Reference `eq:max-loss' on page 66 undefined on input line 4981.
+
+
+
+LaTeX Warning: Reference `lem:irred' on page 66 undefined on input line 5000.
+
+
+[66]
+
+LaTeX Warning: Reference `thm:crit' on page 67 undefined on input line 5004.
+
+
+LaTeX Warning: Reference `lem:cylinder' on page 67 undefined on input line 5014
+.
+
+
+LaTeX Warning: Reference `eq:ufit' on page 67 undefined on input line 5031.
+
+
+LaTeX Warning: Reference `eq:costR' on page 67 undefined on input line 5054.
+
+
+LaTeX Warning: Reference `thm:crit' on page 67 undefined on input line 5059.
+
+
+LaTeX Warning: Reference `eq:extra-energy' on page 67 undefined on input line 5
+063.
+
+
+LaTeX Warning: Reference `eq:cubecost' on page 67 undefined on input line 5070.
+
+
+
+LaTeX Warning: Reference `thm:square' on page 67 undefined on input line 5072.
+
+
+LaTeX Warning: Reference `lem:psum' on page 67 undefined on input line 5072.
+
+
+LaTeX Warning: Reference `eq:allocation' on page 67 undefined on input line 507
+6.
+
+
+LaTeX Warning: Reference `lem:dilation' on page 67 undefined on input line 5078
+.
+
+
+LaTeX Warning: Reference `eq:psibound' on page 67 undefined on input line 5080.
+
+
+
+LaTeX Warning: Reference `eq:spacing' on page 67 undefined on input line 5082.
+
+
+LaTeX Warning: Reference `eq:smallJ' on page 67 undefined on input line 5086.
+
+
+[67]
+
+LaTeX Warning: Reference `eq:finite-test' on page 68 undefined on input line 51
+05.
+
+
+LaTeX Warning: Reference `eq:finite-test' on page 68 undefined on input line 51
+52.
+
+
+[68]
+
+LaTeX Warning: Reference `eq:gamma' on page 69 undefined on input line 5170.
+
+
+LaTeX Warning: Reference `eq:supply' on page 69 undefined on input line 5172.
+
+
+LaTeX Warning: Reference `eq:allocation' on page 69 undefined on input line 517
+6.
+
+
+LaTeX Warning: Reference `eq:env' on page 69 undefined on input line 5177.
+
+
+LaTeX Warning: Reference `eq:allocation' on page 69 undefined on input line 519
+3.
+
+
+LaTeX Warning: Reference `eq:separate-small' on page 69 undefined on input line
+ 5198.
+
+
+LaTeX Warning: Reference `eq:finite-test' on page 69 undefined on input line 52
+00.
+
+
+LaTeX Warning: Reference `eq:separate-small' on page 69 undefined on input line
+ 5207.
+
+
+LaTeX Warning: Reference `eq:finite-test' on page 69 undefined on input line 52
+10.
+
+
+LaTeX Warning: Reference `eq:separate-small' on page 69 undefined on input line
+ 5215.
+
+
+LaTeX Warning: Reference `thm:critreturn' on page 69 undefined on input line 52
+22.
+
+
+LaTeX Warning: Reference `thm:optimal' on page 69 undefined on input line 5227.
+
+
+
+[69]
+
+LaTeX Warning: Reference `ex:failure' on page 70 undefined on input line 5240.
+
+
+LaTeX Warning: Reference `ex:two' on page 70 undefined on input line 5241.
+
+
+LaTeX Warning: Reference `thm:limit' on page 70 undefined on input line 5244.
+
+
+LaTeX Warning: Reference `thm:deficit' on page 70 undefined on input line 5244.
+
+
+
+LaTeX Warning: Reference `thm:reset' on page 70 undefined on input line 5259.
+
+
+LaTeX Warning: Reference `thm:eliminate' on page 70 undefined on input line 526
+2.
+
+
+LaTeX Warning: Reference `prop:NP' on page 70 undefined on input line 5268.
+
+
+LaTeX Warning: Reference `thm:return' on page 70 undefined on input line 5270.
+
+
+LaTeX Warning: Reference `thm:joint' on page 70 undefined on input line 5274.
+
+
+LaTeX Warning: Reference `thm:critreturn' on page 70 undefined on input line 52
+85.
+
+
+LaTeX Warning: Reference `eq:separate-small' on page 70 undefined on input line
+ 5286.
+
+
+LaTeX Warning: Reference `thm:limit' on page 70 undefined on input line 5296.
+
+
+[70]
+
+LaTeX Warning: Reference `thm:optimal' on page 71 undefined on input line 5319.
+
+
+
+LaTeX Warning: Reference `def:types' on page 71 undefined on input line 5355.
+
+
+LaTeX Warning: Reference `thm:limit' on page 71 undefined on input line 5374.
+
+
+LaTeX Warning: Reference `eq:cover' on page 71 undefined on input line 5377.
+
+
+[71]
+
+LaTeX Warning: Reference `eq:gamma' on page 72 undefined on input line 5398.
+
+
+LaTeX Warning: Reference `lem:irred' on page 72 undefined on input line 5435.
+
+
+LaTeX Warning: Reference `tab:values' on page 72 undefined on input line 5454.
+
+
+LaTeX Warning: Reference `eq:exact' on page 72 undefined on input line 5455.
+
+
+LaTeX Warning: Reference `eq:exact' on page 72 undefined on input line 5459.
+
+
+[72]
+
+LaTeX Warning: Reference `thm:reset' on page 73 undefined on input line 5481.
+
+
+LaTeX Warning: Reference `thm:classification' on page 73 undefined on input lin
+e 5483.
+
+
+LaTeX Warning: Reference `thm:caps' on page 73 undefined on input line 5484.
+
+
+[73]
+
+LaTeX Warning: Reference `eq:initial-bit' on page 74 undefined on input line 55
+38.
+
+
+LaTeX Warning: Reference `eq:flat' on page 74 undefined on input line 5538.
+
+
+LaTeX Warning: Reference `thm:caps' on page 74 undefined on input line 5556.
+
+
+LaTeX Warning: Reference `eq:fourth' on page 74 undefined on input line 5579.
+
+
+LaTeX Warning: Reference `lem:helly' on page 74 undefined on input line 5579.
+
+
+LaTeX Warning: Reference `thm:joint' on page 74 undefined on input line 5580.
+
+
+LaTeX Warning: Reference `thm:support' on page 74 undefined on input line 5607.
+
+
+
+[74]
+
+LaTeX Warning: Reference `thm:classification' on page 75 undefined on input lin
+e 5620.
+
+
+LaTeX Warning: Reference `thm:arity' on page 75 undefined on input line 5663.
+
+
+LaTeX Warning: Reference `thm:joint' on page 75 undefined on input line 5671.
+
+
+[75]
+
+LaTeX Warning: Reference `lem:cylinder' on page 76 undefined on input line 5703
+.
+
+
+LaTeX Warning: Reference `eq:finite-test' on page 76 undefined on input line 57
+10.
+
+
+[76]
+[77] (./corners-v15.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `corners-v15.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
+pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></us
+r/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/pu
+blic/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/share/texmf/fonts/type1/public/lm
+/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/
+fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pf
+b></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type
+1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/sha
+re/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/
+lm/lmss10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/te
+xmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lms
+y7.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/font
+s/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on corners-v15.pdf (77 pages, 873675 bytes).
+Transcript written on corners-v15.log.

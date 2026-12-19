@@ -2,7 +2,7 @@
 
 This repository preserves the research workspace for an English mathematical manuscript on upper bounds motivated by P versus NP. The principal results concern restricted verifiers. **The manuscript does not resolve P versus NP.** It is a research draft generated with OpenAI ChatGPT. It has not undergone independent peer review.
 
-[Latest compiled checkpoint](output/versions/triples-v14.pdf) · [Single-file LaTeX source](output/versions/triples-v14.tex) · [All checkpoints](output/versions/)
+[Latest compiled checkpoint](output/versions/corners-v15.pdf) · [Single-file LaTeX source](output/versions/corners-v15.tex) · [All checkpoints](output/versions/)
 
 ## Where to start
 
@@ -14,7 +14,7 @@ This repository preserves the research workspace for an English mathematical man
 
 A complete source is present alongside each PDF in [output/versions](output/versions/). Run pdfLaTeX three times on one of these `.tex` files in an empty build directory. No external bibliography is required.
 
-[work/lean](work/lean/) contains the proof development. Use Lean 4.19.0 with its standard library and run `sh replay.sh` from that folder. [work/replay1](work/replay1/) preserves a separate clean build and its [axiom report](work/replay1/proof-log.txt). The replay script selects the proof modules. Other `.lean` files and diagnostic logs are experimental material, including unsuccessful checks.
+[work/lean](work/lean/) contains the proof development. Use Lean 4.19.0 with its standard library and run `sh replay.sh` from that folder. [work/replay15](work/replay15/) preserves a separate clean build and its [axiom report](work/replay15/proof-log.txt), including the sharp completion criterion on an affine plane. [work/replay1](work/replay1/) contains the previous replay. The replay script selects the proof modules. Other `.lean` files and diagnostic logs are experimental material, including unsuccessful checks.
 
 [work/tests](work/tests/) contains computational checks. The proofs distinguish formal results, ordinary mathematical arguments and finite experiments. The machine checks cover only the statements identified in the manuscript.
 
