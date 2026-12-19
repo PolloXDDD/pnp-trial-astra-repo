@@ -1,0 +1,58 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\begin{figure}[htbp]
+\centering
+\begingroup
+\footnotesize
+\begin{tikzpicture}[x=1.95cm,y=3.15cm,line cap=round,line join=round]
+  \begin{scope}
+    \draw[->] (0,0) -- (3.22,0) node[right] {$s$};
+    \draw[->] (0,0) -- (0,1.09) node[above] {$M_L(s)$};
+    \foreach \x in {1,2,3} {
+      \draw (\x,0.013)--(\x,-0.013) node[below] {$\x$};
+    }
+    \foreach \y/\t in {1/1,0.5/{\frac12}} {
+       \draw (.025,\y)--(-.025,\y) node[left] {$\t$};
+    }
+    \draw[thin,dotted] (0.666667,0)--(0.666667,0.33333);
+    \node[below] at (0.61,-0.016) {$\frac23$};
+    \draw[dashed,semithick] (0.666667,0.333333)--(1,0)--(3,0);
+    \draw[thick] (0,1)--(0.666667,0.333333)--(1.2,0.2)
+          --(1.714286,0.142857)--(2.222222,0.111111)
+          --(2.727273,0.090909)--(3,0.083333);
+    \fill (0.666667,0.333333) circle (1.25pt);
+    \draw[thick] (1.16,0.88)--(1.55,0.88) node[right] {$L=\infty$};
+    \draw[dashed,semithick] (1.16,0.70)--(1.55,0.70) node[right] {$L=1$};
+  \end{scope}
+  \begin{scope}[xshift=7.65cm,y=10.5cm]
+    \fill[black!13] (0.666667,0)
+        plot[domain=0.666667:1,samples=48] (\x,{(0.75*\x-0.5)/(\x*\x*\x)})
+        plot[domain=1:1.2,samples=25] (\x,{(0.5-\x/4)/(\x*\x*\x)})
+        plot[domain=1.2:1.714286,samples=30] (\x,{(1/3-\x/9)/(\x*\x*\x)})
+        plot[domain=1.714286:2.222222,samples=25] (\x,{(1/4-\x/16)/(\x*\x*\x)})
+        plot[domain=2.222222:2.727273,samples=25] (\x,{(1/5-\x/25)/(\x*\x*\x)})
+        plot[domain=2.727273:3,samples=12] (\x,{(1/6-\x/36)/(\x*\x*\x)})
+        --(3,0)--cycle;
+    \draw[->] (0,0)--(3.22,0) node[right] {$s$};
+    \draw[->] (0,0)--(0,0.327);
+    \node[above right] at (-.07,.321) {$(M_\infty(s)-M_1(s))/s^3$};
+    \foreach \x in {1,2,3} {
+       \draw (\x,0.004)--(\x,-0.004) node[below] {$\x$};
+    }
+    \draw (.025,.25)--(-.025,.25) node[left] {$\frac14$};
+    \draw[thin,dotted] (0,.25)--(1,.25)--(1,0);
+    \draw[thick] (0,0)--(0.666667,0)
+        plot[domain=0.666667:1,samples=48] (\x,{(0.75*\x-0.5)/(\x*\x*\x)})
+        plot[domain=1:1.2,samples=25] (\x,{(0.5-\x/4)/(\x*\x*\x)})
+        plot[domain=1.2:1.714286,samples=30] (\x,{(1/3-\x/9)/(\x*\x*\x)})
+        plot[domain=1.714286:2.222222,samples=25] (\x,{(1/4-\x/16)/(\x*\x*\x)})
+        plot[domain=2.222222:2.727273,samples=25] (\x,{(1/5-\x/25)/(\x*\x*\x)})
+        plot[domain=2.727273:3,samples=12] (\x,{(1/6-\x/36)/(\x*\x*\x)});
+    \node[below] at (0.61,-.005) {$\frac23$};
+  \end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{The first change from one copy to two occurs at $s=2/3$.
+The right panel shows the integrand of $I_\infty-I_1$ up to $s=3$.
+Its integral over the full positive axis is $\zeta(2)-3/2$.}
+\label{fig:envelope}
+\end{figure}

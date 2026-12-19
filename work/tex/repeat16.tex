@@ -1,0 +1,156 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\section{The value of repeated covering classes}\label{sec:repetitions}
+The two endpoint estimates in Theorem~\ref{thm:limit} can be obtained
+using just one ordinary class per type. This raises a natural question.
+Does one class suffice at all intermediate values of $b$? We give a
+negative answer and quantify the difference as $b\downarrow0$.
+The first step eliminates mixed lists entirely.
+
+\subsection{Reduction of the covering condition}
+For $L\ge1$ let $\mathcal J_{\le L}$ be the value with all lists
+of length at most $L$. Let $\mathcal J^{[L]}$ additionally require
+that all entries of each list be equal. The symbol $L=\infty$
+removes the bound on length but still requires finite types and
+a finite family in each admissible solution.
+
+\begin{lemma}[Repeated copies suffice]\label{lem:repeated}
+For every $b>0$,
+\[
+ \mathcal J^{[\infty]}(b)=\mathcal J(b),\qquad
+ \mathcal J^{[L]}(b)\le\mathcal J_{\le L}(b)
+                   \le\mathcal J^{[2^{L-1}]}(b)
+                          \quad (L\in\N).
+\]
+The same assertions hold for each of the three return problems.
+\end{lemma}
+\begin{proof}
+Fix a cube type and residues witnessing its cover. On writing an
+element of $a\Z$ as $a x$, each nonempty covering class induces
+one congruence in $x$ of modulus $d_i=h_i/\gcd(a,h_i)$.
+Delete redundant classes until each has a private point, meaning
+a point of $\Z$ covered by just that class. By averaging,
+$\sum_i1/d_i\ge1$. Take coefficients
+$0\le\lambda_i\le1/d_i$ of sum one. Split the measure on this
+type into fractions $\lambda_i$ and on each fraction use $d_i$
+copies of $h_i$, retaining the same $a$. Such a list covers because
+$a\Z$ visits exactly $d_i$ residues modulo $h_i$. The new demand
+from entry $i$ is at most its old demand, since
+$\lambda_i d_i\le1$. Supply and gain are unchanged. This argument
+respects every restriction on $h_i$ and every price depending on
+$a$ in Section~\ref{sec:residue}.
+
+For the finite bound fix $i$ and a private point. Work modulo
+the least common multiple of the induced moduli $d_j$, in
+prime-power coordinates written in ordinary base-$p$ digits.
+For each digit specified by $d_i$, change just that digit to
+one of the $p-1$ other values. All these points fail class $i$,
+so must lie in other classes. No single other class can cover
+two of them. It misses the private point and therefore prescribes
+some digit different from the one at that point. A change of
+one digit can meet this prescription in only one way. Hence
+\[
+          \sum_{p\mid d_i}\nu_p(d_i)(p-1)\le L-1,
+          \qquad d_i\le 2^{L-1},
+\]
+using $p\le2^{p-1}$. This proves the bound after splitting.
+\end{proof}
+
+This proof is a fractional substitution in the space of measures.
+It does not claim that a particular congruence cover contains a
+one-entry subcover. In particular, for a repeated label $h$ in the
+unrestricted problem it suffices to consider the number of copies
+$d=h/\gcd(h,a)$, a divisor of $h$. For $v=z/\sqrt b\ge1$ we
+may replace $a$ by $h/d$ since the price increases with $a\ge1$.
+This replacement keeps the same $d$.
+
+\subsection{The third term at the small endpoint}
+Write $\varepsilon=\sqrt b$, $A=a_\infty=\zeta(2)^{1/4}$
+and retain $a_j,B_j$ of Lemma~\ref{lem:dilation}. Use the allocation
+$F_h^\circ=B_h-B_{h+1}$ of that lemma on $w\ge1$. Define
+\begin{align}
+ K_{<}&=\int_0^1\left(\min_{a\ge1,\ a\in\N}
+                  \left(av^3+\frac1{av}\right)-2v\right)\dd v,\notag\\
+ K_{\ge}&=\int_1^\infty\sum_{h\ge1} F_h^\circ(w)
+               \left(\frac{w^3}h+\frac{h^2}w-2w\right)
+                                      \frac{\dd w}{w^4},\qquad
+ K_*=K_{<}+K_{\ge}.\label{eq:nextK}
+\end{align}
+Both integrands are nonnegative. In the first, taking
+$a=\lceil v^{-2}\rceil$ gives an integrable bound. In the second,
+$h\asymp w$ on the support, so the tail is $O(w^{-2})$.
+The inequalities are strict on sets of positive measure.
+
+\begin{theorem}[A uniform expansion]\label{thm:third}
+Uniformly in $L\in\N\cup\{\infty\}$, as $b\downarrow0$,
+\begin{align}
+ \mathcal J^{[L]}(b)
+    &=C_*\sqrt b-K_* b+A^3 I_L\, b^{3/2}+O(b^2),
+                   \label{eq:third}\\
+ I_L&=\frac12+\frac12\sum_{1\le j<L}\frac1{j^2(j+1)^2},
+        \qquad I_\infty=\zeta(2)-1.\label{eq:IL}
+\end{align}
+In particular
+\[
+ \mathcal J(b)-\mathcal J_{\le1}(b)
+    =\zeta(2)^{3/4}\big(\zeta(2)-\tfrac32\big)b^{3/2}+O(b^2).
+\]
+For every fixed $L<\infty$,
+$\mathcal J(b)-\mathcal J_{\le L}(b)\asymp_L b^{3/2}$.
+\end{theorem}
+
+The leading and second terms use the same continuous allocation.
+The third term comes from target positions $w$ of order
+$b^{-1/2}$ and larger. At these positions the number of copies
+affects the optimal gain per unit of target measure.
+
+\paragraph{The allocation with multiplicity.}
+First separate $v<1$ by the proof of \eqref{eq:separate-small}
+at $r=1$. The upper bound there uses the pointwise optimum and
+the lower construction uses only singleton lists, so for every $L$
+this portion contributes
+$\varepsilon-\varepsilon^2 K_{<}+O(\varepsilon^8)$, with the
+remainder $v\ge1$ optimized separately. On $v\ge1$ let $r_{h,d}(v)$
+be the source density with respect to $\dd z$ for $d\mid h$,
+$d\le L$, and put
+\[
+     w=hv,\qquad F_{h,d}(hv)=d h^2v^4 r_{h,d}(v).
+\]
+Here and below all densities are nonnegative and $F_{h,d}(w)=0$
+for $w<h$. By the same substitution as in
+\eqref{eq:allocation}, the constraints become
+\begin{equation}\label{eq:repeat-constraints}
+    \sum_{h,d}F_{h,d}(w)\le1,\qquad
+    \sum_{h,d}\frac{F_{h,d}(hv)}{d h^2}\le v^4 .
+\end{equation}
+The second is automatic for $v\ge A$, since the first bounds
+$\sum_d F_{h,d}(hv)$ by one for each $h$. The image condition
+$w\ge\sqrt b$ is automatic here for $b\le1$.
+
+The value from $v\ge1$, divided by $\varepsilon$, is the supremum of
+\begin{equation}\label{eq:repeat-value}
+ \int_1^\infty\sum_{h,d}\frac h d\,
+            G_{h,d}(w/h)F_{h,d}(w)\frac{\dd w}{w^4},
+\qquad
+ G_{h,d}(v)=\min(1,2\varepsilon v)+
+      \pos{1-\varepsilon\left(\frac h d v^3+\frac d{hv}\right)} .
+\end{equation}
+Indeed a repeated label has optimal $a=h/d$ here. A square is
+also covered by the formula, since it is dominated by $d=1$ with
+the same $h$. Conversely each term of the formula is available.
+Allowing countably many labels with the indicated constraints
+gives the same supremum, by truncating nonnegative integrals.
+
+For a nonnegative price $\psi_\varepsilon$ on sources define the
+target price
+\begin{equation}\label{eq:targetprice}
+ \Lambda(w)=\max\left(0,\
+    \max_{\substack{h\le w,\ d\mid h\\d\le L}}
+          \frac h d\big(G_{h,d}(w/h)-\psi_\varepsilon(w/h)\big)\right).
+\end{equation}
+An upper bound on \eqref{eq:repeat-value} is
+\[
+  \int_1^\infty\psi_\varepsilon(v)\dd v+
+  \int_1^\infty\Lambda(w)\frac{\dd w}{w^4}.
+\]
+This is weak duality directly from \eqref{eq:repeat-constraints}
+after changing variables in the subtracted term.

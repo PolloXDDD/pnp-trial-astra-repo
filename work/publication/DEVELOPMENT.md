@@ -40,3 +40,9 @@ Five new modules recover a realizing two-state machine from every abstract count
 [Paper](../../output/versions/corners-v15.pdf) · [Source](../../output/versions/corners-v15.tex)
 
 Appendix E records the precise dependencies of the formal cap theorem and separates it from the additional mathematical arguments in Section 6. The next problem is to distinguish using one modulus from using one occurrence in the variational problem. A candidate reduction splits any mixed cover according to its relative densities on the target class. This suggests a third term at the small-parameter endpoint.
+
+## Version 16 · The cost of restricting covers
+
+[Paper](../../output/versions/multiplicities-v16.pdf) · [Source](../../output/versions/multiplicities-v16.tex) · [Coefficient enclosures](../tests/third.txt) · [Integer arithmetic](../tests/verify_third.py)
+
+A fractional splitting argument reduces arbitrary lists to repeated equal moduli. Theorem 20.2 shows that using one occurrence changes the third term at zero. A complementary price enforces the old assignment on an initial interval of targets. On the tail, an envelope of straight lines selects the best number of copies. The analytic estimates and the resulting coefficient inequalities are ordinary proofs. No claim of a resolution of P versus NP is made.

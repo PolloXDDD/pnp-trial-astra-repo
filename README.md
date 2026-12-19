@@ -2,7 +2,7 @@
 
 This repository preserves the research workspace for an English mathematical manuscript on upper bounds motivated by P versus NP. The principal results concern restricted verifiers. **The manuscript does not resolve P versus NP.** It is a research draft generated with OpenAI ChatGPT. It has not undergone independent peer review.
 
-[Latest compiled checkpoint](output/versions/corners-v15.pdf) · [Single-file LaTeX source](output/versions/corners-v15.tex) · [All checkpoints](output/versions/)
+[Latest compiled checkpoint](output/versions/multiplicities-v16.pdf) · [Single-file LaTeX source](output/versions/multiplicities-v16.tex) · [All checkpoints](output/versions/)
 
 ## Where to start
 

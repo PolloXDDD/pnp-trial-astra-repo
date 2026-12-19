@@ -1,0 +1,110 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{An exact price on the initial range of targets}
+Discard for the moment the positive-part cutoff and take a single
+copy. The resulting linear expression for the value at a target is
+\begin{equation}\label{eq:linear-score}
+ P_h(w)=h+\varepsilon\left(2w-\frac{w^3}h-\frac{h^2}w\right).
+\end{equation}
+It can be negative. For $j\ge2$ put
+\begin{align*}
+ D_j(v)&=\frac{P_j(jv)-P_{j-1}(jv)}j
+       =\frac1j+\varepsilon\left(
+          \frac{jv^3}{j-1}-\frac{2j-1}{j^2v}\right),
+ \\
+ \psi_\varepsilon(v)&=
+ \begin{cases}
+ D_j(v)& a_{j-1}\le v<a_j,\ j\ge2,\\
+ 0&v\ge A .
+ \end{cases}
+\end{align*}
+Here $D_j(v)$ is a price difference local to this proof. In
+particular $\psi_0$ is the price of Lemma~\ref{lem:dilation}.
+For $1\le v<A$,
+\begin{equation}\label{eq:psi-tight}
+  \tfrac52(1-v/A)\le\psi_0(v)\le\psi_\varepsilon(v)
+                    \le\psi_0(v)+4\varepsilon .
+\end{equation}
+Indeed \eqref{eq:spacing} implies $1-v/A\le1/(4j-3)$ on
+the $j$th interval, and $(4j-3)/j\ge5/2$. The other inequalities
+follow from the formula and $A<6/5$. For fixed $v\ge1$, $D_j(v)$
+decreases with $j$ when $0<\varepsilon<1/2$. In fact
+$j/(j-1)$ decreases and
+$(2j-1)/j^2=2/j-1/j^2$ has successive decreases at most
+$2(1/j-1/(j+1))$.
+
+For each $w\ge1$ choose $j$ largest with $w\ge j a_{j-1}$.
+Put $v_j=w/j$ and
+\[
+   p_\varepsilon(w)=P_j(w)-j\psi_\varepsilon(v_j).
+\]
+When $j\ge2$ one has $w/(j-1)>A$ by \eqref{eq:spacing}.
+The only possible indices in $F_h^\circ(w)$ are $j$ and $j-1$.
+Both occur only for $v_j<a_j$, in which case
+$p_\varepsilon(w)=P_{j-1}(w)$ by definition. Wherever
+$v_j\ge a_j$ and $j\ge2$, the same comparison gives
+$p_\varepsilon(w)\ge P_{j-1}(w)$ by monotonicity of $D_j$
+or by the vanishing source price. The allocation saturates every
+source with positive price. Consequently, including the tail where
+linear scores need not be optimal,
+\begin{equation}\label{eq:linear-base}
+ \int_1^\infty\psi_\varepsilon(v)\dd v+
+ \int_1^\infty p_\varepsilon(w)\frac{\dd w}{w^4}
+       = C_*-1-\varepsilon K_{\ge}.
+\end{equation}
+This is the exact value of the \emph{specified} allocation with
+linear scores. The identity uses only its support, the tie just
+proved, and the saturation verified in Lemma~\ref{lem:dilation}.
+
+\begin{lemma}[Stability of the maximizing labels]\label{lem:stability-labels}
+Fix $\eta=10^{-3}$. For $1\le w\le\eta/\varepsilon$ and every
+copy limit $L$, the actual target price in \eqref{eq:targetprice}
+satisfies $\Lambda(w)=p_\varepsilon(w)$. Every index used by
+$F_h^\circ(w)$ attains this maximum with $d=1$ and the actual
+gain agrees with the linear expression there.
+\end{lemma}
+\begin{proof}
+Write $p_0$ for the price at $\varepsilon=0$. By
+Lemma~\ref{lem:dilation} this is the maximum of
+$h(1-\psi_0(w/h))$ over $1\le h\le w$. We have
+$p_0\ge w/(2A)$. For $w\ge A$ take $h=\lfloor w/A\rfloor$,
+and for $1\le w<A$ take $h=1$. As $w/j<2A$,
+\eqref{eq:linear-score} and \eqref{eq:psi-tight} give
+\[
+       p_\varepsilon\ge p_0-10\varepsilon w^2>p_0/2.
+\]
+In particular every label with $d\ge2$ has score at most
+$p_0/2$, since $G_{h,d}\le1$ and
+$\psi_\varepsilon\ge\psi_0$. A square scores at most
+$2\varepsilon w<p_0/2$. For $d=1$ the actual unpriced score
+is the maximum of $\min(h,2\varepsilon w)$ and $P_h(w)$.
+This follows directly from the positive part in
+\eqref{eq:repeat-value}, using the arithmetic--geometric mean
+inequality when $2\varepsilon w\ge h$. It thus suffices to
+compare the linear scores.
+
+As a function of real $h\in[1,w]$, $P_h$ has positive derivative
+$1+\varepsilon(w^3/h^2-2h/w)$. This deals with all $h<j$ by
+the comparison with $P_{j-1}$. For $h\ge j-1$ and $j\ge2$ the
+derivative is at most $1+16\eta$ since $w/(j-1)<3A<4$.
+If $j=1$ then $w<2$ and there is nothing else to check.
+
+Suppose $h>j$ and $v_j<A$. By \eqref{eq:psi-tight},
+\[
+ h\psi_\varepsilon(w/h)\ge \tfrac52(h-w/A)
+      \ge\tfrac52(h-j)
+      >(1+16\eta)(h-j+1).
+\]
+Thus the competing score is below $P_{j-1}$. If $v_j\ge A$,
+then $p_\varepsilon=P_j$. For $h=j+1$ we have $w/h<a_j$,
+so $\psi_\varepsilon(w/h)\ge D_{j+1}(w/h)$ when this index
+is available. Its score is then at most $P_j$. For
+$h\ge j+2$, use $w<(j+1)A$ to obtain
+\[
+ h\psi_\varepsilon(w/h)\ge\tfrac52(h-j-1)
+                  >(1+16\eta)(h-j).
+\]
+This proves the comparison in every case. Since every assigned
+linear score after subtraction equals $p_\varepsilon$ and the
+square alternative is strictly worse, the cutoff does not affect
+any assigned value.
+\end{proof}

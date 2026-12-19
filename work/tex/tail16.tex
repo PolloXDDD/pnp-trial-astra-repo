@@ -1,0 +1,146 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{What happens at the distant targets}
+Set
+\begin{equation}\label{eq:tailenvelope}
+ s=\varepsilon A^2w,\qquad
+ M_L(s)=\max_{1\le d\le L}\frac1d(1-s/d)_+ .
+\end{equation}
+The maximum is over integers. It exists even for $L=\infty$,
+since the sequence tends to zero and has positive terms.
+For $s\le2/3$ the maximum is given by $d=1$. We will show that
+the normalized correction to \eqref{eq:linear-base} is an integral
+of $M_L(s)-(1-s)$.
+
+\begin{lemma}[Tail comparison]\label{lem:tail-L}
+On $w\ge\eta/\varepsilon$, as $\varepsilon\downarrow0$,
+\begin{align}
+ \frac{p_\varepsilon(w)}w&=\frac{1-s}A+O(\varepsilon),\label{eq:tail-price}\\
+ \frac{\Lambda(w)}w&\le\frac{M_L(s)}A+2\varepsilon .
+ \label{eq:tail-upper}
+\end{align}
+Moreover, there is an assignment of all these targets using only
+sources $v\ge A$ with unpriced value per unit of target at least
+$w(M_L(s)/A-O(\varepsilon))$. All constants are independent of
+$L$ and $w$.
+\end{lemma}
+\begin{proof}
+At any index $h$ used by $F_h^\circ(w)$ we have
+$h=w/A+O(1)$. This follows from
+$h a_{h-1}\le w<(h+1)a_h$ and \eqref{eq:spacing}.
+Thus $v=w/h=A+O(1/w)$ and
+$\psi_\varepsilon(v)=O(1/w+\varepsilon)$, since for $v<A$
+the band index is at least $h$ when $h\ge2$. Dividing the
+linear score by $w$ yields
+\[
+         \frac{P_h(w)}w=\frac1v-\varepsilon wv+
+                   \varepsilon(2-1/v^2)=\frac{1-s}A+O(\varepsilon).
+\]
+Here $1/w\le\varepsilon/\eta$. This proves \eqref{eq:tail-price}
+even for the unpriced linear score at any used label.
+
+For the upper bound put $t=\varepsilon w/d$. Since $h=w/v$,
+the score in \eqref{eq:targetprice} divided by $w$ is at most
+\[
+      2\varepsilon+
+             \frac{(1-tv^2)_+-\psi_\varepsilon(v)}{dv}.
+\]
+For $v\ge A$ the second term is at most
+$(1-tA^2)_+/(dA)$ by monotonicity. For $1\le v<A$ only the
+case $tv^2<1$ needs checking. In this case
+\[
+ \psi_\varepsilon(v)\ge\tfrac52(1-v/A)
+                  \ge(1-v/A)(1+tAv),
+\]
+since $1+tAv<1+A/v<5/2$. Rearranging gives
+$(1-tv^2-\psi_\varepsilon(v))/v\le (1-tA^2)/A$.
+Taking a maximum gives \eqref{eq:tail-upper}.
+
+For the assignment, when $M_L(s)>0$ take a maximizing $d$.
+We may take $d\le2s+1$ since $1/d-s/d^2$ decreases past $2s$.
+In particular $d/w=O(\varepsilon)$ throughout this range.
+Take
+\[
+              h=d\left\lfloor\frac{w}{dA}\right\rfloor .
+\]
+For small $\varepsilon$ this is positive and gives
+$A\le v=w/h\le A+O(d/w)$. Use $F_{h,d}(w)=1$. Since $s/d<1$,
+the expression $(1-tv^2)/(dv)$ differs from
+$M_L(s)/A$ by $O(1/w)$. More explicitly its derivative in $v$
+has absolute value at most $(1/v^2+t)/d$, uniformly $O(1/d)$.
+In \eqref{eq:repeat-value} the omitted reciprocal part of the
+cube price costs at most $\varepsilon/(vw)$ after this
+normalization. This proves the lower estimate.
+If $M_L(s)=0$ choose $d=1$ and $h=\lfloor w/A\rfloor$,
+using nonnegativity of the gain. The choices can be made measurably
+by breaking ties in favor of the least integer. They all satisfy
+$v\ge A$, where the source constraint is automatic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:third}]
+For the upper bound apply the two lemmas to the target price and
+subtract \eqref{eq:linear-base}. For a lower bound use
+$F_h^\circ$ with $d=1$ below $\eta/\varepsilon$ and the new
+assignment above it. Removing the old tail only loosens constraints
+at $v<A$. At $v\ge A$ the constraint is automatic even after the
+new assignment. By Lemma~\ref{lem:stability-labels} the initial
+range has exactly its old linear value. In subtracting the old
+tail one may use \eqref{eq:tail-price} for the unpriced score at
+each used index. Thus the upper and lower estimates for the change
+in normalized value agree up to
+$O(\varepsilon\int_{\eta/\varepsilon}^\infty w^{-3}\dd w)
+=O(\varepsilon^3)$. Their common main term is
+\begin{align*}
+ \frac1A\int_{\eta/\varepsilon}^{\infty}
+       \big(M_L(\varepsilon A^2w)-(1-\varepsilon A^2w)\big)
+                                  \frac{\dd w}{w^3}
+   &=\varepsilon^2 A^3 I_L,\\
+ I_L&=\int_0^\infty\big(M_L(s)-(1-s)\big)\frac{\dd s}{s^3}.
+\end{align*}
+We used $\eta A^2<2/3$ to extend the integral down to zero.
+
+The lines $1/j-s/j^2$ and $1/(j+1)-s/(j+1)^2$ intersect at
+$s_j=j(j+1)/(2j+1)$. These crossings increase strictly and
+precede $j$, so every successive line appears on the upper
+envelope. At $s_j$ its slope increases by
+$1/j^2-1/(j+1)^2$. For finite $L$ there is a final increase
+of $1/L^2$ at $s=L$ when the envelope reaches zero. Each slope
+increase $\Delta$ at $s_0$ contributes
+$\Delta\int_{s_0}^\infty(s-s_0)s^{-3}\dd s=\Delta/(2s_0)$.
+Consequently for finite $L$,
+\[
+ I_L=\frac1{2L^3}+\frac12\sum_{j<L}
+       \frac{(2j+1)^2}{j^3(j+1)^3}
+   =\frac12+\frac12\sum_{j<L}\frac1{j^2(j+1)^2}.
+\]
+The identity follows by subtracting the telescoping difference
+$1/j^3-1/(j+1)^3$ in each term. Monotone convergence and
+$\sum_{j\ge1}1/(j^2(j+1)^2)=2\zeta(2)-3$ give the infinite
+case. Multiplying the normalized value by $\varepsilon$ and
+adding the contribution of $v<1$ proves \eqref{eq:third}.
+
+Finally apply Lemma~\ref{lem:repeated}. With $R=2^{L-1}$ the
+lower and upper limits of the difference for general lists satisfy
+\[
+ 0<A^3(I_\infty-I_R)
+ \le\liminf_{b\downarrow0}\frac{\mathcal J(b)-\mathcal J_{\le L}(b)}{b^{3/2}}
+ \le\limsup_{b\downarrow0}\frac{\mathcal J(b)-\mathcal J_{\le L}(b)}{b^{3/2}}
+ \le A^3(I_\infty-I_L).
+\]
+For $L=1$ the two constants coincide, and the uniform error in
+\eqref{eq:third} gives the stated remainder.
+\end{proof}
+
+\begin{corollary}[Growth of the required list length]\label{cor:length-growth}
+Suppose $\mathcal J(b)-\mathcal J_{\le L(b)}(b)=O(b^2)$ as
+$b\downarrow0$. Then
+\[
+         L(b)\ge\tfrac16\log_2(1/b)-O(1).
+\]
+A sufficient length bound, even for repeated identical labels, is
+$L(b)=\lceil b^{-1/6}\rceil$.
+\end{corollary}
+\begin{proof}
+The tail in \eqref{eq:IL} is comparable to $L^{-3}$ by integral
+comparison. Use the uniform remainder in \eqref{eq:third}, first
+with $2^{L(b)-1}$ for necessity and then with $L(b)$ for sufficiency.
+\end{proof}

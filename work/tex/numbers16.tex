@@ -1,0 +1,72 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{An integer enclosure of the new constants}\label{app:third}
+We describe the numerical verification of Theorem~\ref{thm:third}.
+With $S_j=\sum_{i\le j}i^{-2}$ and $B(x)=x\log x-x+1$ we have
+\begin{align}
+ K_{<}&=-\frac12+\frac12\sum_{j\ge2}\frac{\log j}{j^2-1},
+      \label{eq:less-sum}\\
+ K_{\ge}&=-\frac34+
+ \sum_{j\ge2}\left(
+ \frac{\log j}{j(j-1)}+
+ \frac{j(B(S_j)-B(S_{j-1}))}{4(j-1)}
+ +\frac{2j-1}{4j^2}\log\frac{S_j}{S_{j-1}}\right).
+ \label{eq:greater-sum}
+\end{align}
+For the first identity the minimizing integer is $j$ between
+$v=(j(j+1))^{-1/4}$ and $v=(j(j-1))^{-1/4}$, with upper
+endpoint one for $j=1$. Integration of $jv^3$ contributes
+$(1+\sum_{j\ge1}1/(j(j+1)))/4=1/2$ by telescoping.
+Integration of $1/(jv)$ gives
+$\sum_{j\ge1}\log(j(j+1))/(4j(j+1))$ and the remaining
+integral is $-1$.
+
+For the second identity, on $w\ge1$ telescope the differences
+$F_h^\circ=B_h-B_{h+1}$ from Lemma~\ref{lem:dilation}. This gives
+\[
+ \sum_h\frac{F_h^\circ}h=
+    \sum_{j\ge2}\frac{1-B_j(w)}{j(j-1)},\qquad
+ \sum_h h^2 F_h^\circ=1+\sum_{j\ge2}(2j-1)B_j(w).
+\]
+For $j\ge2$ the function $B_j(w)$ is the distribution function
+of $W_j=jU_j^{1/4}$ for $U_j$ uniform on $[S_{j-1},S_j]$.
+The two integrals against $w^{-1}\dd w$ and $w^{-5}\dd w$ use
+$\mathbb E\log W_j$ and $\mathbb E W_j^{-4}/4$, respectively.
+Substitute the two moments and include the integral of
+$w^{-5}-2w^{-3}$ to obtain \eqref{eq:greater-sum}. All
+interchanges of nonnegative sums and integrals are justified
+by monotone convergence.
+
+For the tail beyond $N\ge3$ set $H(x)=(1+\log x)/x$.
+The omitted part of \eqref{eq:less-sum} lies between
+$H(N+1)/2$ and $(1+N^{-2})H(N)/2$ by integral comparison.
+For \eqref{eq:greater-sum} its lower and upper bounds are
+\[
+ H(N)+\frac{\log S_N}{4N},\qquad
+ H(N)+\frac{\log S_N+1/N}{4N}+\frac{5}{4N^2}.
+\]
+Indeed $\int_{j-1}^j x^{-2}\dd x=1/(j(j-1))$ and
+$0\le\log j-\log x\le1/N$ there for $j>N$. Also
+$\log S_N\le\log U_j\le\log S_N+1/N$ and
+$\sum_{j>N}(2j-1)\mathbb E W_j^{-4}/4\le1/(4N^2)$.
+
+The script \texttt{verify\_third.py} takes $N=120\,000$ and
+scale $Q=10^{32}$. For logarithms it removes powers of two,
+then uses
+\[
+   \log x=2\sum_{i\ge0}\frac{z^{2i+1}}{2i+1},
+       \qquad z=(x-1)/(x+1),\quad 1\le x\le2.
+\]
+After $38$ terms the geometric tail is below $1/Q$. Starting
+with $\lfloor Qz\rfloor$ and rounding down at each multiplication
+by $z^2$ leaves error at most $9/8$ units in each scaled power,
+since $z^2\le1/9$. Rounding each quotient down, the total
+shortfall is below $6\cdot38+2$ units per reduced logarithm.
+One may stop when the scaled power vanishes because the subsequent
+rounded powers remain zero. Using these bounds, the rounded sums
+for $S_j$ as above and
+$S_N+1/(N+1)\le\zeta(2)\le S_N+1/N$ gives
+\begin{align*}
+   0.6444134604 &< K_* < 0.6444134610,\\
+   0.9367564436 &< A^3 I_\infty < 0.9367564439,\\
+   0.2105144199 &< A^3(I_\infty-I_1)<0.2105144201 .
+\end{align*}
