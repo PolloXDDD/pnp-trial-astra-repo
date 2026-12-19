@@ -1,0 +1,182 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{Classification on every promised range}
+
+For each parameter let
+\[
+       J_p=\{j\in\{1,\ldots,k\}:q_p(j)\ne a(p)\}.
+\]
+Call a set $B$ of at most three distinct parameters
+\emph{simultaneously active} under the following finite test. For
+$|B|\le2$ each $J_p$ for $p\in B$ must be nonempty. For
+$B=\{p_1,p_2,p_3\}$ require
+\begin{equation}\label{eq:active}
+       \exists t_i\in J_{p_i}\quad T_m(t_1,t_2,t_3)\le k .
+\end{equation}
+The empty set passes the test.
+
+\begin{theorem}[Partial parameter tables]\label{thm:joint}
+For $1\le k\le2^m$, the operation $q_p(N_f(p,x))$ preserves the
+affine list class for every $f$ satisfying $N_f\le k$ if and only if
+\begin{enumerate}
+\item the joint changes below $k$ are extendible as in
+Lemma~\ref{lem:triple}, and
+\item $\mathsf{Keep}_a(B)$ holds for every simultaneously active
+$B$ of size at most three.
+\end{enumerate}
+Both the decision and the elimination of a promised block take
+polynomial time in the explicit table size, $m$, and the input
+list size including its variables. A failure of the second
+condition can always be witnessed using at most two public bits
+in addition to the parameters. Two are sometimes necessary.
+\end{theorem}
+\begin{proof}
+Necessity of the first condition follows from the joint plane
+construction in Theorem~\ref{thm:parameter}. All four indices are
+below $k$, so the verifier obeys the promise even before substitution
+of the parameter values.
+
+Consider the second condition. If the empty set fails, the constant
+zero count witnesses failure. Otherwise take a simultaneously active
+set $B$. A singleton can use a constant separating count. For a pair
+use an affine bit on $P$ separating the two points and the two-count
+construction before Lemma~\ref{lem:fourth}. For a triple, choose
+the counts in \eqref{eq:active} and a minimizing list for $T_m$.
+The three distinct parameter points are affinely independent over
+$\mathbb F_2$, so there is an affine map from the parameter space
+to the public plane taking the prescribed values $00,01,10$ there.
+Pull the list back by this map. In every case the resulting count
+$N(p)$ lies in $[0,k]$ on \emph{all} parameters, and
+\[
+             B\subseteq A=\{p:q_p(N(p))\ne a(p)\}.
+\]
+Add two tests before the list that return zero if $z_1=0$ or
+$z_2=0$. Its count is now $z_1z_2N(p)$ in the integers. The
+quantified output is $a(p)+[p\in A]z_1z_2$. Preservation and
+Lemma~\ref{lem:gate} imply $\mathsf{Keep}_a(A)$ and therefore
+$\mathsf{Keep}_a(B)$.
+
+Conversely, fix an actual verifier $f$ on $(p,x,y)$ and put
+\[
+   A_f=\{p:\exists x,\ N_f(p,x)\in J_p\}.
+\]
+Every subset of $A_f$ with at most three points is simultaneously
+active. For a triple, choose witnessing inputs $(p_i,x_i)$ and
+parametrize the plane through them by $00,01,10$ and the remaining
+corner. The affine restriction of $f$ still obeys the promise at
+the fourth corner, proving \eqref{eq:active}.
+Lemma~\ref{lem:helly} therefore supplies a list for $a$ keeping
+$A_f$. Use it until its default region. All earlier exits are
+correct independently of $x$. On the default region the initial
+bit is affine. Extend it affinely and take any affine extension of
+the joint changes. Elimination under
+\eqref{eq:initial-bit}--\eqref{eq:flat} now supplies a single
+continuation. For the empty default no continuation is needed.
+
+Here are the effective details. On an explicitly tabulated baseline
+one can test $\mathsf{Keep}_a(B)$ greedily. If the current restriction
+is affine, stop. Otherwise take any proper nonempty hyperplane exit
+disjoint from $B$ with affine output. Its use is harmless because
+any successful list restricts to the other half. If none exists,
+the first exit of a successful normalized list would be impossible.
+There are fewer than $2|P|$ hyperplanes per step and at most
+$\log_2|P|$ steps. Enumerate all triples of table positions and
+apply Lemma~\ref{lem:fourth}. For the change condition compute the
+affine hull by row reduction and check its intersection with the
+given domain. These procedures are polynomial in the stated inputs.
+For a particular $f$, membership in $A_f$ can be tested after fixing
+$p$ by subtracting the two threshold counts at $j$ and $j+1$ for
+each $j\in J_p$, using Theorem~\ref{thm:threshold}. Run the greedy
+construction on $A_f$ and continue as above.
+
+Finally take two parameter bits with $a(p)=p_1p_2$ and a single
+joint change at index zero for every parameter, with $k=1$.
+Each parameter can be activated at count one. Three already violate
+the second condition, but every function of those two bits and at
+most one additional bit has a list by Theorem~\ref{thm:classification}.
+With two new bits the output $p_1p_2+z_1z_2$ is excluded by
+Example~\ref{ex:bent}.
+\end{proof}
+
+\subsection{A sharp boundary for the simpler default test}
+
+Theorem~\ref{thm:joint} still appears to require many different
+checks of the default region. We determine exactly which caps permit
+one universal replacement by $\mathsf{Keep}_a(D_k)$, where
+$D_k=\{p:J_p\ne\varnothing\}$.
+
+\begin{theorem}[The four largest caps in each dyadic interval]\label{thm:caps}
+Let $d=\lceil\log_2 k\rceil\le m$. Every triple of counts from
+$[0,k]\cap\Z$ is simultaneously realizable on a plane with fourth
+count at most $k$ if and only if
+\begin{equation}\label{eq:four-caps}
+                              k\ge 2^d-3 .
+\end{equation}
+More precisely, if $d\ge3$, then
+\[
+               \max_{0\le t_1,t_2,t_3\le k}T_m(\mathbf t)=2^d-3 .
+\]
+Under \eqref{eq:four-caps} the second condition in
+Theorem~\ref{thm:joint} is equivalent to $\mathsf{Keep}_a(D_k)$.
+At every other cap there is a preserving partial table with just
+two parameter bits and extendible changes for which
+$\mathsf{Keep}_a(D_k)$ fails.
+\end{theorem}
+\begin{proof}
+The values at $d=0,1$ follow from the recursion, with
+$T_0=T_1=0$. For $d=2$, endpoints or two midpoints give zero.
+With all entries in $\{1,2,3\}$ use the balanced offset one to
+get $T_2\le1$. Directly from \eqref{eq:fourth}, $T_2(1,1,3)=1$.
+In every subsequent dimension some endpoint offset $H\mathbf e$
+is feasible, so with $M_d=\max_{\mathbf t}T_d(\mathbf t)$ on
+the full cube of counts,
+\[
+                     M_d\le2^{d-1}+M_{d-1}\le2^d-3
+                         \qquad(d\ge3).
+\]
+For $m>d$ prepend private exits of output zero, which shows that
+$T_m\le T_d$ on the smaller cube.
+
+For sharpness let $U=2^{d-2}$ and prescribe
+$\mathbf t=(U-1,U+1,2U+1)$. All entries are at most $k$.
+At dimensions above $d$ only a zero offset is possible, since
+the largest entry is below the half size, the smallest is below
+the balanced offset and there is no public exit. At dimension
+$d$ the only first offset is $(0,0,2U)$. It costs $2U$ at
+the fourth corner. At the next dimension, up to permutation,
+the residual triple is $(1,U-1,U+1)$. When $d=3$ this is
+$(1,1,3)$, giving total $5$. When $d\ge4$ the only next offset
+is $(0,0,U)$, leaving $(1,1,U-1)$ up to permutation.
+For every $j\ge3$ the same forced step gives
+\[
+ T_j(1,1,2^j-1)=2^{j-1}+T_{j-1}(1,1,2^{j-1}-1).
+\]
+All these forced steps exclude the balanced option by the
+smallest entry and the public option by the absence of endpoints
+and midpoints. The base value $T_2(1,1,3)=1$ proves the claimed
+equality. Thus \eqref{eq:four-caps} is sharp.
+
+When \eqref{eq:four-caps} holds, every triple in $D_k$ passes
+\eqref{eq:active}. Apply Lemma~\ref{lem:helly}. For the converse
+take $k<2^d-3$, so $d\ge4$. On two parameter bits in the order
+$00,01,10,11$ put
+\[
+ (v_{00},v_{01},v_{10},v_{11})=(U-1,U+1,2U+1,4U-1),
+ \qquad q_p(j)=p_1p_2+[j=v_p]\quad\text{in }\mathbb F_2.
+\]
+The joint changes extend. Indeed the four even integers $v_p-1$
+have bitwise exclusive-or zero, so their digits are affine in
+$p$. Adjoin the free least significant bit, giving both $v_p-1$
+and $v_p$, and intersect with the allowed indices. This gives
+exactly the specified changes, including when $v_p=k$.
+The fourth parameter is inactive and the other three can be
+activated only at the prescribed sharp triple. Hence they are
+never simultaneously active. Every pair can be kept in the default
+of the two-bit baseline. Theorem~\ref{thm:joint} gives preservation,
+whereas the three active parameters span the whole plane on which
+the baseline is nonaffine.
+\end{proof}
+
+At $k=9$ this last example has prescribed counts $3,5,9$.
+The fourth corner would require at least $13$. The classification
+depends on a constraint on four counts of one verifier, even though
+every one of the nine positive counts is individually available.

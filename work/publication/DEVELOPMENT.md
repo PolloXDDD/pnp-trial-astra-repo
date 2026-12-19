@@ -22,3 +22,9 @@ The test enumerated 41,478 cylinder specifications on 1,172 supported pairs and 
 [Parameter tables](../tests/parameter_tables.py) · [Independent tests](../tests/check_parameter_tables.py) · [Results](../tests/parameter-tables.txt)
 
 Three counts suffice for testing the default region of a parameter table once the change set is extendible. An early candidate for a forbidden triple, (1, 3, 5) at cap 5, is feasible. A balanced private exit contributes one to each count after the first offset. The triple (3, 5, 9) at cap 9 instead forces fourth count at least 13. The tests cover all four-corner profiles for up to six private bits and compare the default-region reduction with all 65,536 truth tables on four parameter bits.
+
+## Version 14 · Joint changes and the least fourth count
+
+[Paper](../../output/versions/triples-v14.pdf) · [Source](../../output/versions/triples-v14.tex)
+
+Sections 6.4 to 6.7 show that retaining any prescribed parameter set in the default region of an affine decision list reduces to subsets of size at most three. On the public plane the least possible fourth count is determined by a recursion with at most 27 triples per level. This yields polynomial-time decision and elimination for explicit parameter tables, and a sharp description of the caps where the universal default test suffices. The new proofs in this edition are mathematical arguments. Appendix E distinguishes them from the previously checked Lean theorems.

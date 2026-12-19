@@ -1,0 +1,159 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{How many parameters must be active at once?}\label{sec:three}
+We now remove the common separating count assumption. There are two
+distinct issues. Which parameter values must be kept in the default
+region of the list for $a$? Which of them can require a nondefault
+answer on inputs to the \emph{same} verifier? Limiting the first
+question to triples will allow us to answer the second on an affine
+plane.
+
+Let $P$ be the parameter space. For $A\subseteq P$ write
+$\mathsf{Keep}_a(A)$ if $a$ admits an affine list whose default
+region contains $A$. This is equivalent to requiring exactly the
+affine hull of $A$, since the list may test its equations in the
+old default region, with the same affine output at every new exit.
+Use the empty-default convention when $A=\varnothing$. In particular
+$\mathsf{Keep}_a(\varnothing)$ says that $a$ has a list.
+
+\begin{lemma}[Three prescribed points]\label{lem:helly}
+The condition $\mathsf{Keep}_a(A)$ holds if and only if it holds
+for every subset of $A$ of size at most three. The number three
+cannot be decreased.
+\end{lemma}
+\begin{proof}
+The condition is hereditary. Suppose there is an inclusion-minimal
+failure $A$ of size at least four. Among all such examples choose one
+of least ambient dimension. Write $p_1,p_2,p_3,p_4$ for four of its
+points. The function $a$ is nonaffine. No affine hyperplane disjoint
+from $A$ has an affine restriction of $a$. Indeed, on its complementary
+half every proper subset of $A$ still admits a list by restriction.
+Failure there would contradict minimal dimension, and success would
+allow us to prepend the discarded half as an exit.
+
+For $i=1,2,3$ take the first nonconstant test $\ell_i$ of a normalized
+list keeping $A\setminus\{p_i\}$. Since its exit has affine output,
+it must include $p_i$. Thus $\ell_i(p_j)=[i=j]$ for $1\le j\le4$.
+
+The three tests have independent linear parts, as seen on the
+differences from $p_4$. Use them as the first three affine
+coordinates. On the three hyperplanes $H_i=\{\ell_i=1\}$ the
+function $a$ agrees with a single affine bit $g$. Indeed the
+affine restrictions on $H_1,H_2$ agree on their intersection,
+hence extend to a common affine bit. To see this, extend the
+first restriction arbitrarily. Its discrepancy on $H_2$ vanishes
+when $\ell_1=1$, so it is a constant multiple of $1+\ell_1$.
+Correct by that multiple. The two intersections of $H_3$ with
+$H_1,H_2$ span $H_3$, giving agreement there as well.
+
+Take $p_0$ with $a(p_0)\ne g(p_0)$. All three tests vanish there.
+On the affine span of $p_0,p_1,p_2,p_3$ they are coordinates, and
+$a+g$ is the indicator of the origin. A list keeping the three
+unit vectors would either be affine on the whole space or have
+a first exit on the plane complementary to their affine hull.
+That exit contains the origin, and its indicator has odd weight on
+the plane. Both possibilities fail. Restricting a list keeping
+$\{p_1,p_2,p_3\}$ and adding $g$ would give just such a list.
+This contradicts minimality. For sharpness take $a=p_1p_2$ on two
+bits. Any pair lies on a line that can serve as the default, but
+three distinct points span the whole plane.
+\end{proof}
+
+\begin{lemma}[A public gate]\label{lem:gate}
+Let $A\subseteq P$. On two additional public bits $z_1,z_2$ put
+\[
+                G(p,z)=a(p)+[p\in A]z_1z_2 .
+\]
+If $G$ has an affine list, then $\mathsf{Keep}_a(A)$ holds.
+\end{lemma}
+\begin{proof}
+If $A$ is empty, restrict to $z=0$. Otherwise keep the two bits
+free as long as the list exits only on parameter tests. Each such
+exit avoids $A$ because at any point of $A$ the function of $z$
+is nonlinear. On the exit, setting $z=0$ gives an affine output
+for $a$. A first exit involving $z$ has an affine section over
+the entire remaining parameter space with $z_1z_2=0$. Set the bit
+other than one with nonzero coefficient to zero and solve for that
+one bit. Restriction to this section shows that $a$ is affine on
+the remaining parameter space. Use it as the default. A wholly
+affine termination gives the same conclusion by setting $z=0$.
+\end{proof}
+
+\subsection{The least possible fourth count}\label{sec:fourth}
+For $m\ge0$ and $\mathbf t=(t_1,t_2,t_3)\in\{0,\ldots,2^m\}^3$
+let $T_m(\mathbf t)$ be the minimum possible $N_f(11)$ over
+$f\in\mathcal F_{2+m}$ subject to
+\[
+                (N_f(00),N_f(01),N_f(10))=\mathbf t.
+\]
+These prescribed values are always attainable. On the three
+affinely independent corners prescribe the $m$ digits of
+$\min(t_i,2^m-1)$ as affine bits and the remaining unit
+$[t_i=2^m]$ as another affine bit. Use the groups of sizes
+$2^{m-1},\ldots,1,1$ from the proof of \eqref{eq:obstruction}.
+The same construction works for any two counts on a line.
+The function $T_m$ is symmetric by affine changes of coordinates.
+
+\begin{lemma}[Four-corner recursion]\label{lem:fourth}
+We have $T_0=0$. For $m\ge1$ put $H=2^{m-1}$ and define
+\[
+ P_m(\mathbf t)=
+ \begin{cases}
+ 0 & \text{some $t_i\in\{0,2H\}$, or at least two $t_i=H$},\\
+ H & \text{otherwise, if some $t_i=H$},\\
+ +\infty & \text{otherwise}.
+ \end{cases}
+\]
+The following minimum omits terms whose recursive arguments are
+outside $\{0,\ldots,H\}^3$. Its last term requires $H\ge2$.
+\begin{align}
+ T_m(\mathbf t)=\min\Big\{&P_m(\mathbf t),\notag\\
+ &\min_{\mathbf e\in\{0,1\}^3}
+  \big(H(e_1\oplus e_2\oplus e_3)
+             +T_{m-1}(\mathbf t-H\mathbf e)\big),\notag\\
+ &H/2+T_{m-1}\big(\mathbf t-(H/2)\mathbf 1\big)\Big\}.
+ \label{eq:fourth}
+\end{align}
+Here $\oplus$ denotes binary exclusive-or. At most $27$ argument
+triples per level suffice to compute a given value and recover
+a realizing list.
+\end{lemma}
+\begin{proof}
+With no private bits every Boolean function of the two public
+bits is available. In positive dimension a first public exit uses
+a line of two corners. Its affine output has either endpoint counts
+$0,2H$ chosen independently at the two corners, or midpoint count
+$H$ at both. On the other line any two counts are possible. Pairing
+a prescribed endpoint with the fourth corner, or two prescribed
+midpoints with each other, allows fourth count zero. A single
+midpoint with no endpoints must be paired with the fourth corner
+if the other two are not midpoints. These are exactly the cases
+of $P_m$. A fully affine output is also covered.
+
+At a private test the exiting half contributes $H$ times an affine
+public bit, or contributes $H/2$ everywhere when a private
+coordinate remains and the output varies on it. In the first
+case the fourth value of the bit is the sum of the three
+prescribed values in $\mathbb F_2$. The continuing half has
+$m-1$ private bits in affine coordinates. Conversely, choose
+the first private bit as the test, put the specified output on
+its exit and place any realizing list on the other half.
+This proves both directions of \eqref{eq:fourth}.
+
+Along every path reaching a recursive call of dimension $j\ge1$,
+all subtracted offsets are multiples of $2^{j-1}$. Each argument
+is in $[0,2^j]$ and hence has at most three possible values there
+for its prescribed residue. At level zero there are only eight
+triples. Storing previous answers gives $O(m+1)$ operations on
+integers of $O(m+1)$ bits with a constant number of options per
+entry. Following minimizing choices gives at most $m+2$ nontrivial
+tests after normalization.
+\end{proof}
+
+For example, $T_3(1,3,5)=5$. Reading only the ordinary binary
+digits and allowing one last adjustable unit at each corner
+would give at least six at the fourth. Instead the first private
+half contributes $(0,0,4,4)$, and the next half contributes
+$(1,1,1,1)$ by a balanced output. On the last private bit use
+an output independent of that bit with count two only at the
+second corner. The recursion gives the matching minimum. A larger
+example is $T_4(3,5,9)=13$.
