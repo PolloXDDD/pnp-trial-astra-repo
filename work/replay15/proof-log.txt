@@ -1,0 +1,77 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+Projection.lean
+'Certificate.projection' depends on axioms: [propext, Quot.sound]
+
+Width.lean
+'Certificate.width_certificate' depends on axioms: [propext, Quot.sound]
+'Certificate.binary_bound' depends on axioms: [propext, Quot.sound]
+
+Precompute.lean
+'Certificate.grouped_count' depends on axioms: [propext, Quot.sound]
+'Certificate.group_forecast' depends on axioms: [propext, Quot.sound]
+'Certificate.group_incoming' depends on axioms: [propext, Quot.sound]
+
+Bridge.lean
+'Certificate.count_correct' depends on axioms: [propext, Quot.sound]
+'Certificate.suffix_slots' depends on axioms: [propext, Quot.sound]
+'Certificate.binary_projection' depends on axioms: [propext, Quot.sound]
+
+Cuts.lean
+'Certificate.words_exact' depends on axioms: [propext, Quot.sound]
+'Certificate.words_nodup' depends on axioms: [propext, Quot.sound]
+'Certificate.cut_composition' does not depend on any axioms
+'Certificate.width_two_every_cut' depends on axioms: [propext, Quot.sound]
+
+BooleanSpace.lean
+
+Fibers.lean
+'AffineCount.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Counts.lean
+'AffineCount.form_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Changes.lean
+'AffineCount.translated_flat' depends on axioms: [propext, Quot.sound]
+
+Eliminate.lean
+'AffineCount.projection_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Closure.lean
+'AffineCount.missing_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FourBits.lean
+'AffineCount.core_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Characterization.lean
+'AffineCount.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.all_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Minimal.lean
+'AffineCount.three_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Machines.lean
+'AffineCount.machine_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.machine_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Literal.lean
+'AffineCount.literal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.sharp_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Realization.lean
+'AffineCount.form_iff_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Forced.lean
+'AffineCount.Fourth.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CornerBound.lean
+'AffineCount.Fourth.machine_corner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PlaneFit.lean
+'AffineCount.Fourth.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CapInterval.lean
+'AffineCount.Fourth.optimal_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineCount.Fourth.cap_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

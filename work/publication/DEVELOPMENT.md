@@ -28,3 +28,9 @@ Three counts suffice for testing the default region of a parameter table once th
 [Paper](../../output/versions/triples-v14.pdf) · [Source](../../output/versions/triples-v14.tex)
 
 Sections 6.4 to 6.7 show that retaining any prescribed parameter set in the default region of an affine decision list reduces to subsets of size at most three. On the public plane the least possible fourth count is determined by a recursion with at most 27 triples per level. This yields polynomial-time decision and elimination for explicit parameter tables, and a sharp description of the caps where the universal default test suffices. The new proofs in this edition are mathematical arguments. Appendix E distinguishes them from the previously checked Lean theorems.
+
+## Version 15 formalization
+
+[Clean replay](../replay15/) · [Axiom report](../replay15/proof-log.txt)
+
+Five new modules recover a realizing two-state machine from every abstract count form. They establish the forced-corner obstruction in all dimensions, construct the opposite bound and verify the universal cap criterion for raw affine-query machines. The source-only replay of all 21 modules (3,279 lines) completed with warnings treated as errors. These additional proofs cover the numerical completion theorem. The reduction of arbitrary parameter sets to triples is still an ordinary proof.
