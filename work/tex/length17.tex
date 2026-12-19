@@ -1,0 +1,186 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\section{The length needed when labels may differ}\label{sec:length}
+We close the gap in Corollary~\ref{cor:length-growth}. Two
+observations enter the proof. A cover of length $L$ cannot use
+an essential residue coordinate of prime size greater than $L$.
+Conversely, when a large number of copies factors as $ij$, two
+types at related targets can often be merged into a list of
+length $i+j-1$. The merge must preserve the demand at both targets.
+
+\begin{theorem}[The length transition]\label{thm:length}
+Let $L\to\infty$ through integers and $b\downarrow0$. Then
+\begin{equation}\label{eq:long-gap}
+ \mathcal J(b)-\mathcal J_{\le L}(b)
+    =\left(\frac{\zeta(2)^{3/4}\zeta(6)}{5}+o_L(1)\right)
+           \frac{b^{3/2}}{L^5\log L}+O(b^2).
+\end{equation}
+The term $o_L(1)$ is bounded in absolute value by a function of
+$L$ alone tending to zero, and the last error has an absolute
+constant. The leading expression is therefore an asymptotic
+equivalent when $\sqrt b\,L^5\log L\to0$.
+For an arbitrary positive integer function $L(b)$ the following
+two conditions are equivalent.
+\begin{align*}
+ &\mathcal J(b)-\mathcal J_{\le L(b)}(b)=O(b^2),\\
+ &L(b)\gg b^{-1/10}(\log(1/b))^{-1/5}.
+\end{align*}
+If only one distinct label per type is allowed, the corresponding
+necessary and sufficient order is $L(b)\gg b^{-1/6}$.
+\end{theorem}
+
+\subsection{Missing lines in the target price}
+Retain $\varepsilon=\sqrt b$, $A=\zeta(2)^{1/4}$ and
+$s=\varepsilon A^2w$. Write
+\[
+  Q_d(s)=1/d-s/d^2,\qquad
+  s_d=\frac{d(d+1)}{2d+1},\qquad s_0=0,\qquad
+  E_d=(s_{d-1},s_d).
+\]
+Except at ties, $M_\infty(s)=Q_d(s)$ on $E_d$. The intervals
+have length less than one and $|d-2s|<1$ on $E_d$.
+For any set of integers $\mathcal D$ containing one, put
+$M_{\mathcal D}=\sup_{d\in\mathcal D}(Q_d)_+$. Denote the value
+for repeated labels with permitted numbers of copies in
+$\mathcal D$ by $J(\mathcal D)$, with the convention that a cube
+uses exactly $h/\gcd(h,a)$ copies. Squares use one copy. The
+upper estimates of Lemmas~\ref{lem:stability-labels}
+and~\ref{lem:tail-L} imply, uniformly in $\mathcal D$,
+\begin{equation}\label{eq:remove-lines}
+ \mathcal J(b)-J(\mathcal D)
+ \ \ge\ \varepsilon^3 A^3\int_0^\infty
+       (M_\infty(s)-M_{\mathcal D}(s))\frac{\dd s}{s^3}
+       -O(\varepsilon^4).
+\end{equation}
+Indeed every upper comparison there was pointwise in $d$,
+and $d=1$ is available on the initial range. Thus one can
+replace $M_L$ by the smaller envelope on the tail. The small
+source interval retains the same upper bound.
+
+Let $\mathcal P_L=\{d:\text{some prime }p>L\text{ divides }d\}$.
+By the digit argument in Lemma~\ref{lem:repeated}, every induced
+modulus in an irredundant cover of length at most $L$ lies outside
+$\mathcal P_L$. The splitting in that lemma therefore gives
+$\mathcal J_{\le L}\le J(\N\setminus\mathcal P_L)$.
+
+\begin{lemma}[Cost of a single omission]\label{lem:one-miss}
+For $d\ge2$,
+\[
+  w_d:=\int_{E_d}
+    \big(Q_d(s)-\max(Q_{d-1}(s),Q_{d+1}(s))\big)\frac{\dd s}{s^3}
+       =\frac1{d^2(d^2-1)^2}.
+\]
+Deleting any set of lines with indices $d\ge2$ costs at least
+the sum of their $w_d$ in the integral in \eqref{eq:remove-lines}.
+\end{lemma}
+\begin{proof}
+When only $d$ is omitted, the two neighboring lines exchange
+at $s=(d^2-1)/(2d)$. All other intervals are unchanged.
+More generally, consecutive indices $i<j$ in an envelope
+exchange at $ij/(i+j)$. The slope contribution to the integral
+used in \eqref{eq:IL} is then
+\[
+       \frac12\left(\frac1{i^3}-\frac1{j^3}
+                                 +\frac{j-i}{i^2j^2}\right).
+\]
+Subtract the contribution of $(d-1,d+1)$ from the sum for
+$(d-1,d)$ and $(d,d+1)$. Cancellation gives the claimed $w_d$.
+On $E_d$ any further deletion only increases the loss there.
+The intervals are disjoint, proving the last assertion.
+\end{proof}
+
+By the prime number theorem and partial summation,
+\begin{equation}\label{eq:large-factor-sum}
+ \sum_{d\in\mathcal P_L}w_d
+    \sim\zeta(6)\sum_{p>L}p^{-6}
+    \sim\frac{\zeta(6)}{5 L^5\log L}.
+\end{equation}
+To justify the first comparison, replace $w_d$ by $d^{-6}$
+with relative error $O(L^{-2})$. Counting $d=mp$ once per
+prime divisor $p>L$ gives the middle expression. The overcount
+is bounded by $\zeta(6)(\sum_{p>L}p^{-6})^2$ by summing over
+pairs of distinct prime divisors. Equations~\eqref{eq:remove-lines}
+and \eqref{eq:large-factor-sum} give the required lower estimate
+for the loss.
+
+\subsection{Shortening a list at two targets}
+Let
+\[
+ \mathcal B_L=\{1,\ldots,L\}\ \cup\
+   \{ij: 2\le i\le j,\quad i+j-1\le L\}.
+\]
+We describe the additional condition that makes a factored size
+usable. On the tail $w\ge\eta/\varepsilon$ of
+Lemma~\ref{lem:tail-L}, choose a positive integer $d=d(s)$
+measurably, or leave that target empty. We impose the following
+rules away from the null set of ties.
+\begin{enumerate}
+\item If $s\in E_i$ for $i\le L$, use $d=i$.
+\item Any other chosen $d$ has $Q_d(s)>0$ and $d=O(s+1)$ with a
+fixed bound. For $d>L$ specify a factorization $d=ij$ as in
+$\mathcal B_L$ such that
+\begin{equation}\label{eq:compat}
+                            s/j\in E_i .
+\end{equation}
+\end{enumerate}
+Use $P(s)=Q_{d(s)}(s)$ at chosen targets and zero at empty targets.
+Set $P(s)=M_\infty(s)$ below the tail. The constants below use
+only the fixed bound on $d/(s+1)$.
+
+\begin{lemma}[Merging two repeated types]\label{lem:merger}
+Under these rules lists of length at most $L$ suffice for the estimate
+\begin{equation}\label{eq:merger}
+ \mathcal J(b)-\mathcal J_{\le L}(b)
+ \le\varepsilon^3 A^3\int_0^\infty
+        (M_\infty(s)-P(s))\frac{\dd s}{s^3}+O(\varepsilon^4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First ignore the length requirement and use the construction of
+Lemma~\ref{lem:tail-L}. At every chosen target take
+\[
+ a=\lfloor w/(dA)\rfloor,\qquad h=da,\qquad v=w/h .
+\]
+Use $d$ copies of label $h$ with cube parameter $a$. The unpriced
+score divided by $w$ is at least $Q_d(s)/A-O(\varepsilon)$
+by the same derivative estimate, since $s/d<1$ and
+$d/w=O(\varepsilon)$. For the initial range and $v<1$ use the
+constructions of Theorem~\ref{thm:third}. Comparing the tail to the
+full envelope as in that theorem gives \eqref{eq:merger}, provided
+we can shorten the lists.
+
+When $d=ij>L$, pair the target $w$ with $w'=w/j$.
+By \eqref{eq:compat} the latter has exactly $i$ copies and is
+itself in the tail since $i\ge2$. Its cube parameter is
+$\lfloor w'/(iA)\rfloor=a$, its label is $ia$ and its source
+coordinate is the same $v$. A new list uses $i-1$ copies of $ia$
+and $j$ copies of $ija$. It covers $a\Z$. On division by $a$,
+take every nonzero residue modulo $i$, then the $j$ residues
+modulo $ij$ that are zero modulo $i$.
+
+We verify the transfer at the level of densities. On the set
+where these integers are fixed, write
+\[
+                      \lambda(v)=\frac1{j(ija)^2v^4}.
+\]
+By \eqref{eq:repeat-constraints}, the source density of the large
+repeated type is $\lambda/i$. Remove all of it. Remove also
+$(i-1)\lambda/i$ from the type at $w'$, and put density $\lambda$
+on the mixed list. Supply is unchanged. The demand at the larger
+label is $j\lambda$ before and after, and at the smaller it is
+$(i-1)\lambda$ in both cases. All three types have the same $a$,
+hence exactly the same gain per unit source.
+
+At $w'$ the required fraction of its original density
+$1/(i(ia)^2v^4)$ is $(i-1)/j^3$. For fixed $w'$ the smaller
+index $i$ is prescribed by its interval, and each $j\ge i$
+specifies just one possible larger target. The sum of required
+fractions is at most
+\[
+ (i-1)\sum_{j\ge i}j^{-3}\le(i-1)(i^{-3}+1/(2i^2))<1 .
+\]
+The smaller indices are at most $L$ and thus never themselves
+require shortening. All transfers are compatible. Truncation of
+the resulting nonnegative measures to finitely many labels
+preserves feasibility and approaches their value. This proves
+the lemma.
+\end{proof}

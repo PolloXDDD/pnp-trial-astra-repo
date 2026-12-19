@@ -46,3 +46,9 @@ Appendix E records the precise dependencies of the formal cap theorem and separa
 [Paper](../../output/versions/multiplicities-v16.pdf) · [Source](../../output/versions/multiplicities-v16.tex) · [Coefficient enclosures](../tests/third.txt) · [Integer arithmetic](../tests/verify_third.py)
 
 A fractional splitting argument reduces arbitrary lists to repeated equal moduli. Theorem 20.2 shows that using one occurrence changes the third term at zero. A complementary price enforces the old assignment on an initial interval of targets. On the tail, an envelope of straight lines selects the best number of copies. The analytic estimates and the resulting coefficient inequalities are ordinary proofs. No claim of a resolution of P versus NP is made.
+
+## Version 17 · The length transition
+
+[Paper](../../output/versions/length-v17.pdf) · [Source](../../output/versions/length-v17.tex) · [Checks](../tests/check_multiplicities.py) · [Run](../tests/multiplicities.txt)
+
+Section 21 identifies the leading loss for a growing length budget. A repeated list of length ij can be replaced by i−1 copies of one label and j copies of a second one if the price at the smaller target permits the transfer. The obstruction comes from prime multiples. Separating isolated multiples fixes the constant in the asymptotic. Only ordinary mathematical proofs are claimed for this section. The exact calculations include 59,962 intervals and 39,674 pairs.

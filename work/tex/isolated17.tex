@@ -1,0 +1,141 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{The exceptional sizes}
+
+Let $B=\lfloor L/2\rfloor$ and
+$\mathcal C_L=\N\setminus\mathcal B_L$. In particular
+$\mathcal P_L\subseteq\mathcal C_L$. Call $d\in\mathcal C_L$
+isolated if both adjacent integers are outside $\mathcal C_L$.
+
+\begin{lemma}\label{lem:thin}
+For every fixed $R>1$, as $L\to\infty$,
+\begin{enumerate}
+\item all but $O_R(1)$ elements of $\mathcal C_L$ up to $RL$
+belong to $\mathcal P_L$,
+\item the number of nonisolated elements of $\mathcal C_L$ up to
+$RL$ is $o_R(L/\log L)$,
+\item uniformly for $R\ge1$ and large $L$,
+\[
+  \sum_{\substack{d\in\mathcal C_L\\ d>RL}}d^{-4}
+      \ll\frac1{R L^3\log L}+L^{-9/2}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $L<d\le B^{3/2}$ and all prime factors are at most $B$, we
+can split $d$ into two factors at most $B$. A prime in $[d/B,B]$
+suffices. Otherwise multiply prime factors until the product first
+reaches $d/B$. It is then less than $(d/B)^2\le B$, also giving
+a split. Thus $d\in\mathcal C_L$ in this range implies $d=mp$
+with $p>B$ prime. For $d\le RL$ we have $m=O_R(1)$. If $p\le L$
+and $m\ge2$, then for large $L$ the pair $m,p$ gives a split
+unless $p>L+1-m$. There are only $O_R(1)$ exceptional products,
+and $m=1$ cannot yield an exception. This proves part 1.
+
+For part 2 it suffices to bound the number of primes
+$p\le (R+1)L$ such that
+\[
+                     m p\pm1=m' q,\qquad p,q>B
+\]
+for another prime $q$ and fixed $m,m'=O_R(1)$.
+Choose any finite set of primes $\ell>2$ not dividing $mm'$.
+For large $L$ the prime $p$ avoids one specified nonzero class
+modulo each $\ell$, since $q$ exceeds all these primes.
+By the prime number theorem in fixed arithmetic progressions
+\cite{MV} and the Chinese remainder theorem, the limit superior
+of the proportion of possible $p$ among primes up to $(R+1)L$
+is bounded by
+\[
+                   \prod_{\ell}\left(1-\frac1{\ell-1}\right)
+\]
+over the chosen set. Let the finite set increase. Divergence of
+the prime reciprocal sum makes this bound tend to zero. The
+order of limits requires no uniformity in the progression modulus.
+
+Finally the integers greater than $B^{3/2}$ contribute
+$O(B^{-9/2})$. Up to this cutoff, use the preceding factorization
+and $d^{-4}\le (RL)^{-1}d^{-3}$ for $d>RL$. The bound
+$\sum_{p>B}p^{-3}\ll B^{-2}/\log B$ by partial summation and the
+convergent sum of $m^{-3}$ give part 3.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:length}]
+It remains to match the lower estimate for the loss.
+We give a choice for Lemma~\ref{lem:merger}. Take $L$ sufficiently
+large. For $s>B^2/16$ leave the target empty. This costs at most
+$O(L^{-6})$ in the integral of that lemma, since
+$M_\infty(s)\le1/(4s)$ by continuous maximization.
+For smaller $s$ with $s\in E_d$ proceed as follows.
+
+\paragraph{An available size.}
+If $d\in\mathcal B_L$, use $d$. For any factorization in that
+definition the condition $s/j\in E_i$ follows from
+\[
+        \frac{d-1}{2d-1}<\frac sd<\frac{d+1}{2d+1}.
+\]
+Indeed these intervals about $1/2$ shrink with $d$,
+and $d=ij\ge i$.
+
+\paragraph{An isolated missing size.}
+Choose the better of $d-1,d+1$ in the envelope. Write $d'$
+for the chosen integer. When it requires a split $d'=ij$,
+we have $i\le\sqrt{d'}$. Since $d>L$,
+\[
+       \left|\frac s{d'}-\frac12\right|
+           <\frac1{d'}<\frac1{4i+2}
+\]
+for large $L$. This implies $s/j\in E_i$. The cost over the
+whole interval $E_d$ is exactly $w_d$ by
+Lemma~\ref{lem:one-miss}. A partial interval costs at most this.
+
+\paragraph{Consecutive missing sizes.}
+Here $s>s_L>L/2\ge B$. Set $i=\lceil4s/B\rceil$ and take $j$
+so that $s/i\in E_j$. We have
+\[
+ 4s/B\le i\le5s/B,\qquad
+ 2B/5\le2s/i\le B/2,\qquad |j-2s/i|<1 .
+\]
+Since $i\le B/4+1$, this gives $2\le i\le j\le B$ for large
+$L$. Take $d'=ij$. The interval inclusion above applied first at
+$j$ and then at $i$ yields $s/j\in E_i$. In particular
+$Q_{d'}(s)>0$ and $d'\asymp s$. As $|d'-2s|<i=O(s/L)$,
+\[
+ 0\le M_\infty(s)-Q_{d'}(s)
+ \le\frac1{4s}-Q_{d'}(s)=\frac{(d'-2s)^2}{4s(d')^2}
+                    \ll\frac1{s L^2}.
+\]
+The contribution on $E_d$ after applying the weight $s^{-3}$
+is $O(d^{-4}/L^2)$.
+
+In all three cases the rules of Lemma~\ref{lem:merger} hold,
+with a common constant in $d'/(s+1)$ when a substitute is used.
+For each fixed $R>1$, isolated omissions up to $RL$ cost at most
+$\sum_{d\in\mathcal P_L}w_d+O_R(L^{-6})$ by
+Lemma~\ref{lem:thin}(1). Consecutive omissions up to $RL$
+cost $o_R(L^{-5}/\log L)$ by part 2, since $d>L$.
+All omissions beyond $RL$ have total cost
+\[
+ \ll L^{-2}\sum_{\substack{d\in\mathcal C_L\\d>RL}}d^{-4}
+           \ll\frac{1}{R L^5\log L}+L^{-13/2},
+\]
+apart from the initial $O(L^{-6})$ truncation.
+For isolated omissions this uses $w_d\ll d^{-6}$.
+First let $L\to\infty$, then $R\to\infty$. In view of
+\eqref{eq:large-factor-sum}, the integral in \eqref{eq:merger}
+is bounded above by $(\zeta(6)/5+o_L(1))/(L^5\log L)$.
+This proves \eqref{eq:long-gap}.
+
+If the loss is $O(b^2)$ then $L(b)\to\infty$ by
+Theorem~\ref{thm:third}. Equation~\eqref{eq:long-gap} now gives
+the necessary and sufficient condition
+$L^5\log L\gg b^{-1/2}$. Monotonicity yields the stated equivalent
+order by direct substitution. For repeated identical labels
+use $I_\infty-I_L\asymp L^{-3}$ in \eqref{eq:third}.
+\end{proof}
+
+The distinction between the two length scales comes from
+composite multiplicities. Using two labels lets the construction
+simulate most large composite sizes near $L$. Missing primes and
+their multiples have the smaller aggregate weight in
+\eqref{eq:large-factor-sum}. The result concerns the variational
+coefficient after passage to the state-count limit. It does not
+supply a uniform rate in the original number of states.

@@ -1,0 +1,21 @@
+2000 one-line omissions integrated exactly
+L 64 two-size 51 isolated 13 consecutive 0 merge pairs 51
+L 65 two-size 50 isolated 13 consecutive 0 merge pairs 50
+L 96 two-size 145 isolated 39 consecutive 8 merge pairs 150
+L 127 two-size 275 isolated 65 consecutive 29 merge pairs 286
+L 128 two-size 285 isolated 65 consecutive 34 merge pairs 299
+L 256 two-size 1258 isolated 305 consecutive 229 merge pairs 1316
+L 500 two-size 4868 isolated 1193 consecutive 1252 merge pairs 5070
+L 777 two-size 11592 isolated 2850 consecutive 3599 merge pairs 11944
+L 1024 two-size 19919 isolated 4973 consecutive 6852 merge pairs 20508
+Exact subdivided intervals 59962 merge pairs 39674
+Large-prime sum times L^5 log L 64 0.184968170
+Large-prime sum times L^5 log L 128 0.184185706
+Large-prime sum times L^5 log L 512 0.178176250
+Large-prime sum times L^5 log L 2048 0.197357043
+Large-prime sum times L^5 log L 8192 0.199538350
+Large-prime sum times L^5 log L 32768 0.200625637
+Large-prime sum times L^5 log L 131072 0.199839592
+Asymptotic constant 0.203468612
+Interior price comparisons 9145656 max numerical residual 0.0
+All checks passed.
