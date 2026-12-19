@@ -58,3 +58,14 @@ Section 21 identifies the leading loss for a growing length budget. A repeated l
 [Paper](../../output/versions/three-v18.pdf) · [Source](../../output/versions/three-v18.tex) · [Checks](../tests/check_three.py) · [Run](../tests/three.txt)
 
 Section 22 finds the coefficient 739/1152 after normalization by the factor A³. A cover of induced moduli (2, 4, 4) consumes one eighth of the available target mass at half the principal position. Its contribution must be adjusted for the fact that the weighted measure is four times as large there. This recovers exactly three quarters of the improvement from three equal entries to four. The nonconvex optimal price has a negative slope change at 12/5. The proof and the independent rational checks include denominators in the original ratios.
+
+## Version 19 · Sharp prices for every fixed cover length
+
+[Full manuscript, 96 pages](../../output/versions/duality-v19.pdf) · [Single-file source](../../output/versions/duality-v19.tex) · [Certificates](../tests/cover_prices.py) · [Rational LP](../tests/price_grid.py) · [Results](../tests/cover-prices.txt)
+
+The starting point was version 18 at `a12220b42841a46e58ed5977bc1e9b9ac036145d`. Sections 2–22 and their proofs are retained. The abstract, guide, outline, questions and Appendix E are updated. Section 23 starts on page 82.
+
+* Theorems 23.1 and 23.2 identify the exact third coefficient for every fixed length cap. A finite family of dilation constraints has a minimizing measurable price and a maximizing density allocation. The proof clips excess loads at all preimages and realizes the allocation using multiples of the least common denominator of each profile.
+* Theorem 23.3 gives an explicit rational approximation error using mean-one dilations. Corollary 23.4 derives the large-length asymptotic of the exact costs. Whether a finite rational price attains every optimum is still open at this checkpoint. The new proofs are analytic, outside Lean.
+* The new verifier enumerates reduced profiles, checks a price at rational breakpoints and integrates a step allocation independently. It reproduces 739/1152. The grid constructor verifies feasible prices at lengths one through three. Run `python3 -B work/tests/price_grid.py --export 3 8` for an exact LP instance. This constructs the constraints and objective. It makes no claim about a floating-point LP solution.
+* Before extending the paper we checked the original manifest, reproduced the 91-page text of version 18 with three pdfLaTeX passes, and compared the output of `check_three.py`, `check_multiplicities.py`, `check_parameter_tables.py`, `verify_third.py` and `check_residues.py` with their archived logs. All five matched byte for byte. The 21 selected modules replayed from source in a clean folder with Lean 4.19.0 and warnings as errors. The axiom report matched `work/replay15/proof-log.txt`. These checks do not certify the entire prior manuscript or external results.

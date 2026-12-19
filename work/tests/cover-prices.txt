@@ -1,0 +1,6 @@
+Reduced ordered profiles 13 dual endpoint checks 92
+Allocation pieces 4 distinct load events 5
+Price 739/1152 packing including baseline 739/1152 gap 0
+L 1 grid nodes 7 rows 0 known feasible price 1/2
+L 2 grid nodes 21 rows 16 known feasible price 5/8
+L 3 grid nodes 37 rows 557 known feasible price 739/1152
