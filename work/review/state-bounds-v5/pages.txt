@@ -1,0 +1,2269 @@
+    Upper bounds for eliminating nondeterminism
+                in unary automata
+     Two ambiguity scales and a criterion for the Riemann hypothesis
+
+                                      OpenAI ChatGPT
+
+                          Research draft 5 · 19 December 2026
+
+
+                                              Abstract
+         We study how the number of successful certificates affects the cost of deterministic
+     simulation in a finite-state model. Let D(n, k) be the largest deterministic state count
+     required by an n-state unary automaton P with√at most
+                                                        √ k accepting paths per word. For
+     fixed k let y be the largest prime with p≤y p ≤ nk. We prove
+                                              X               √      √
+                              log D(n, k) =         log p + 54 y + o( y).
+                                              p≤y
+
+     The coefficient includes a contribution from primes that occur in many cycles. We
+     determine the leading transition for growing k and a second transition in the correction
+     term. The second admits a variational description by coverings of arithmetic progressions.
+     A weighted prime sum then gives an eventual upper bound equivalent to the Riemann
+     hypothesis. We also determine the leading effect of one deterministic return over the
+     input. The cost measured here is finite memory. We give a verifier comparison to identify
+     the obstruction to extending this simulation to the uniform time question P versus NP,
+     which remains open.
+
+
+1    Introduction
+Consider a verifier that may make choices at every input letter but has at most one successful
+sequence of choices on each word. How much information must a deterministic simulator keep
+about the unsuccessful alternatives? Even on a one-letter alphabet the number of possible
+states grows faster than any polynomial in the number of verifier states. The arithmetic
+difficulty is that two cycles may share a prime factor to prevent simultaneous acceptance.
+The same prime can also increase the period of the language. Accounting for just one of these
+uses misses the first correction to the logarithm of the state count.
+
+Model. Use a one-way nondeterministic finite automaton with one initial state, a set of
+final states, no empty transitions and alphabet {a}. Transitions may be missing. A path
+reads exactly one letter per step. The automaton is k-ambiguous if every word has at most k
+accepting paths. Let D(n, k) be the maximum, over such automata on at most n states, of
+the number of states of the minimal complete deterministic automaton for the same language.
+All logarithms are natural, N = {1, 2, . . .}, and p in a prime sum ranges over primes.
+
+Context. Chrobak [2] studied unary determinization. Okhotin [11] gave an exact analysis
+of the unambiguous case and introduced the maximum least common multiple with disjoint
+arithmetic progressions. For this Landau–Okhotin function, Petrov [12] proved the sharp
+
+
+                                                     1
+Determinizing unary automata with bounded ambiguity                                          2
+
+
+first term (n log2 n/4)1/3 on the logarithmic scale. We build on the density argument in that
+work. The unconstrained arithmetic problem is Landau’s maximal permutation order [9].
+Deléglise and Nicolas [5] studied its prime-power correction and its relation to zeros of the
+zeta function. Recent work of Czerwiński et al. [4] treats operations and decision problems
+on unary automata. We focus on deterministic description size. Our claims concern the
+estimates proved here. We do not assert priority for the elementary reductions or claim that
+the literature search is exhaustive.
+
+1.1   Principal results
+Two scales govern the answer. Put
+
+               X=      n log n,    Mn = X/ log X,        κn = n1/5 (log n)−4/5 .
+                     p
+
+
+The function θ(y) = p≤y log p is Chebyshev’s first function. The following statements
+                       P
+
+summarize the results proved below.
+
+Theorem 1.1 (Summary). Let n → ∞ and allow k = k(n) ≥ 1.
+
+  1. For k = o(Mn ) one has log D(n, k) ∼ (nk log2 (nk)/4)1/3 . For k/Mn → r > 0 the
+     leading term is C(r)X, where C is explicit, strictly concave up to 1 and equal to 1
+     thereafter.
+
+  2. For k = O(κn ) let y be as in the abstract. Then
+
+                                       1                                √
+                                                                          
+                  log D(n, k) = θ(y) +   + J (5/3)2/3 (k/κn )−5/6 + o(1) y.
+                                       4
+
+     The continuous function J has limits 0 at zero and 1 at infinity. For p k/κn → ∞ a
+     prime-power relaxation determines the log state count to an error o( log D(n, k)).
+                              R √               √                                     √
+  3. Fix k and define U by 2U t dt/ log t = nk. The statement log D(n, k) ≤ U + 0.78 U
+     for all sufficiently large n is equivalent to the Riemann hypothesis.
+
+Location of the proofs. Part 1 is Theorem 8.1. Part 2 combines Theorems 3.2, 11.1, 12.2
+and 13.1 with Lemma 14.1, by passing to convergent subsequences of k/κn . Part 3 is
+Theorem 14.2.
+
+   The centering at θ(y) in part 2 matters. The first term in part 1 has a much larger error
+      √
+than y. The coefficient 1/4 comes from the choice between a prime and its square. For
+                                                                                 √
+small ambiguity there is room for one more power of nearly every prime up to y, which
+contributes the additional unit.
+
+Outline. Section 2 places the model relative to polynomial-time verification. Sections 4–9
+reduce the problem to arithmetic progressions and give the first transition. The main proof for
+fixed k occupies Sections 10 and 11. Sections 12 and 13 analyze the intermediate coefficient.
+Section 14 turns the prime sum into a smooth upper bound and proves an unconditional
+oscillation theorem. Section 15 tests the argument on a machine that makes one additional
+pass.
+Determinizing unary automata with bounded ambiguity                                               3
+
+
+2     What the simulation measures
+For a unary automaton a path is a certificate. Fix an ordering of the outgoing edges at each
+state. A block of fresh bits selects one outgoing edge by its index, rejecting out-of-range
+indices. Use a common fixed block length large enough for the maximum outdegree and a
+unique code for every edge. The resulting verifier has exactly as many successful certificates
+as accepting paths at each length. The verifier never revisits a certificate bit. Its finite control
+repeats the same rule at every letter.
+    It matters that the cost in this paper is charged for retaining a state between successive
+letters. Given an explicit n-state automaton and a word of length N , one can propagate
+the set of reachable states in O((N + 1)n2 ) time. The question about D(n, k) asks how few
+possible internal states suffice for a single deterministic machine that must work at all lengths.
+Even when the answer is very large, the run-time bound just given remains polynomial. The
+following comparison makes the other important restriction, the treatment of certificates,
+precise.
+Proposition 2.1 (Certificate access). Consider deterministic layered branching programs
+of polynomial length and width at most three. Each layer reads one designated public input
+bit or one designated certificate bit and updates the state. Constant updates are allowed. A
+polynomial-time generator given 1n specifies the entire program, including its query schedule,
+for public input length n. Project away the certificate by existential quantification.
+    1. If each certificate bit is queried at most once, every projected language is in P.
+    2. If the certificate bits are read once in order and then once in a prescribed permutation,
+       the projected languages are precisely NP. Public input queries may be interspersed. The
+       representation can preserve the number of accepting certificates of the original verifier.
+Proof. In the first case, propagate a set of possible states. At a private query both outgoing
+updates are possible independently of every earlier choice. Induction over the layers proves
+exactness. In the second case membership in NP follows by guessing the certificate once and
+evaluating the program with the same bits at both occurrences.
+    Conversely, take a polynomial-time verifier with fixed polynomial certificate length. Use
+the standard uniform circuit simulation of deterministic computation and the local gate
+constraints of the Cook–Levin construction [3, 1]. In detail, unroll the verifier for its
+polynomial time bound, with a separate bit for each circuit gate value. For each gate of fan-in
+at most two, exclude each forbidden local input-output tuple by a clause false exactly on
+that tuple. Require the circuit output to be one. For a fixed public input and certificate the
+acyclic circuit uniquely determines all gate bits. If a certificate bit would be unused, include
+a tautology containing it. Thus each accepting certificate has exactly one extension.
+    Give every occurrence of a nonpublic variable in these clauses its own private bit. In the
+first pass visit occurrences in clause order. The three states mean that the current clause
+is still unsatisfied, that it has been satisfied, or that a previous clause failed. A constant
+update at the end of the clause resets a successful test and permanently rejects a failed one.
+In the second pass visit the occurrence bits grouped by their original variable. Two live states
+remember the first bit of each group, and the third is the absorbing failure state. Use the
+first query in a group to overwrite the remembered bit and reject subsequent disagreements.
+This is a permutation of the first private schedule. All occurrences are now consistent, and
+each satisfying assignment corresponds to exactly one accepted occurrence string. All layers
+and their order can be generated in polynomial time from the public length.
+
+   Consequently, polynomial-time decision for every projected family in part 2 is equivalent
+to P = NP. The proposition is a normal form for the familiar verifier characterization, not
+Determinizing unary automata with bounded ambiguity                                           4
+
+
+a claim of priority. The distinction also holds under uniqueness of the accepting certificate
+if one replaces NP by the class UP of unambiguous polynomial time. In particular a small
+bound on successes alone does not supply the independence used in part 1. The arithmetic
+arguments below rely on the stronger fact that a successful unary run can be reduced to a
+simple path and repetitions of one cycle.
+
+
+3    Arithmetic formulation and the comparison theorem
+For integers n, k ≥ 1 let G(n, k) be the maximum of lcm(m1 , . . . , mℓ ) over lists of positive
+integers satisfying
+            ℓ
+                                                    sup #{i : z ≡ fi   (mod mi )} ≤ k.     (3.1)
+            X
+                  mi ≤ n,    ∃f1 , . . . , fℓ ∈ Z
+            i=1                                     z∈Z
+
+The empty list has least common multiple one. We write h(n) for the maximum number
+of distinct primes p
+                   whose sum is at most n, and K = min{k, h(n)}. By the prime number
+theorem, h(n) ∼ 2 n/ log n.
+   In what follows n ≥ 3. Let
+                                   Z = (nK log2 n)1/3 .
+The symbol H stands for either log D(n, k) or log G(n, k). We use the same estimates for
+both, without assuming an exact equality.
+Definition 3.1 (Two relaxations). For each prime p ≤ n one may choose at most one pair
+(q, d), where q = pa ≤ n, a ∈ N, and d is an integer in [1, n]. The pair has value log q, state
+cost qd and density cost 1/d. Allow a probability distribution at each prime over these pairs
+and an option of zero value and zero costs. Subject to the two sums of expected costs being at
+most n and K, write V + for the maximum expected total value. Let V denote the analogous
+maximum with only a = 1 allowed.
+Theorem 3.2 (State comparison). Uniformly in k ≥ 1, as n → ∞,
+                                                    √
+                                   V ≤ V + = V + O( Z),   V ≍ Z,                           (3.2)
+                                                        √
+                         V − O(Z log Z) ≤ H ≤ V + O( Z).
+                          +      1/3  2             +
+                                                                                           (3.3)
+                                               √
+If k/(n1/5 (log n)−4/5 ) → ∞, then H = V + + o( Z).
+   The reciprocal cost is the density after certain prime powers have been removed. This is a
+relaxation. Classes modulo 2 and 3 always meet, although 1/2 + 1/3 < 1. A realization of a
+near optimum will require changing the denominators.
+
+
+4    Cycles, transients and the least period
+We first give an exact reduction with our conventions on initial states and missing transitions.
+The freedom to delete redundant moduli will be useful in all the constructions.
+Lemma 4.1 (Irredundant moduli). From any list in (3.1) one may delete entries without
+changing the least common multiple, so that the union of the remaining classes has least
+eventual period equal to that least common multiple.
+Proof. Delete entries while the least common multiple stays the same. If the list becomes
+empty, the union has least period one. Otherwise each remaining modulus mj has a prime pj
+at which its exponent is strictly larger than in every other entry. The pj are distinct.
+Determinizing unary automata with bounded ambiguity                                              5
+
+
+   Let R > 0 lack some factor of the least common multiple, and choose i with mi ∤ R. Take
+                                                                       νp (mj )
+z ≡ fi (mod mi ). For each j ̸= i, the highest digit of z modulo pj j       remains free, since
+νpj (mi ) < νpj (mj ). Avoid the at most one digit that would make z + R match class j at
+that prime power. The Chinese remainder theorem permits these choices simultaneously at
+arbitrarily large z. The shift also misses class i, so R cannot be an eventual period. Deleting
+entries only decreases overlap.
+
+Theorem 4.2 (Exact state count). With G(0, k) = 1 and n, k ≥ 1,
+
+                              D(n, k) = max        n − l + G(l, k) .                         (4.1)
+                                                   
+                                         0≤l≤n−1
+
+Consequently G(n, k)/n ≤ D(n, k) ≤ n + G(n, k).
+
+Proof. Discard states lying on no accepting path. The empty language is immediate. Every
+strongly connected component containing a cycle is a simple directed cycle. Indeed, two
+internal outgoing edges at a vertex would give closed walks starting with different edges.
+Repeating each to a common length produces two choices for each of arbitrarily many blocks.
+Fixed entrance and exit paths turn these choices into arbitrarily large ambiguity. A strongly
+connected component with internal outdegree one at every vertex is a cycle.
+   An accepting path cannot visit two cyclic components. If it did, one could allocate an
+arbitrary number of blocks of length the least common multiple of the two cycle lengths
+between them, obtaining different exit times from the first component at a fixed total length.
+Let l be the sum of all cycle lengths mi and a the number of acyclic states, so a + l ≤ n. An
+accepting path with no cycle has length less than a. Removing full turns from an accepting
+path visiting cycle i leaves a simple path of length f ≤ a + mi − 1. Conversely one can insert
+any number of turns there. The progression f + mi Z≥0 therefore agrees with its full residue
+class from length a on, since f − mi < a.
+   Choose one such reduced accepting path through each cycle. If k + 1 of the corresponding
+classes intersect, adding multiples of their common period produces arbitrarily large lengths
+accepted on k + 1 distinct paths. This proves (3.1). Thus a transient states and a cycle of
+length at most G(l, k) suffice. When l = n, the initial state lies on a cycle and no other cycle
+can be useful, so at most n states suffice. This is covered by the l = 0 term of (4.1).
+   Conversely choose a list attaining G(l, k) and apply Lemma 4.1. Use a chain of a = n−l ≥ 1
+states, entering one separate cycle per retained modulus on the ath letter. Place one final
+state on each cycle to realize the specified class for lengths at least a. At length a − 1, set the
+acceptance bit to the opposite of the union’s periodic extension. Earlier states may reject.
+This uses at most n states and preserves the ambiguity bound. For an empty list there is no
+transition out of the last chain state. Every complete deterministic automaton has a cycle
+length divisible by G(l, k) by the lemma. Its cycle cannot begin by length a − 1, as then that
+length and its shift by the cycle length would agree. This gives a + G(l, k) states. Finally
+dropping one modulus if necessary reduces the budget n to n − 1 and loses a factor at most
+n.
+
+Corollary 4.3 (Using a list of denominators). Suppose qi are pairwise coprime positive
+integers and classes modulo ei have overlap at most k. If i qi ei ≤ n − 1 then G(n, k) and
+                                                            P
+
+D(n, k) are at least i qi . More generally any divisor of lcmi (qi ei ) gives a lower bound.
+                    Q
+
+
+Proof. Refine each given class to any single class modulo qi ei . The overlap cannot increase.
+Apply (4.1) with l = n − 1. This also explains why no coprimality between qi and ej is
+needed.
+
+Lemma 4.4 (Removing the ambiguity cap). For n ≥ 3, G(n, k) = G(n, K).
+Determinizing unary automata with bounded ambiguity                                           6
+
+
+Proof. Split each mi > 1 into the maximal powers of its distinct prime divisors. The sum
+does not increase, since ab ≥ a + b for integers a, b ≥ 2. Keep just the largest power of each
+prime in the list. The least common multiple is unchanged, and there are at most h(n) entries.
+This suffices when k ≥ h(n). For k < h(n) no change is needed.
+
+   The next observation is a bounded-overlap version of the density argument used for disjoint
+progressions by Petrov [12].
+Lemma 4.5 (Projection). Suppose a sublist in (3.1) has factorizations mi = qi di such that
+gcd(mi , mj ) = gcd(di , dj ) for i ̸= j. Then i 1/di ≤ k on this sublist.
+                                              P
+
+Proof. The generalized Chinese remainder theorem says that a system of congruences is
+consistent precisely when each pair of residues agrees modulo the greatest common divisor of
+the corresponding moduli. For sufficiency, choose a congruence with maximal exponent for
+each prime and combine the resulting prime powers. Thus every subfamily that intersects
+after projection also intersected before it. Average the overlap of the classes modulo di over a
+common period.
+
+Example 4.6 (Why the power relaxation needs a correction). The disjoint classes 0 mod 6
+and 1 mod 8 have period 24. With one initial state and the initial bit chosen as in Theorem 4.2
+                                                             √
+they give D(15, 1) ≥ 25. On the other hand, log q ≤ (2/e) q by differentiation. Applying
+Cauchy–Schwarz with the fractional masses as weights gives
+                                                 √
+                             V + (15, 1) ≤ (2/e) 15 < log 25.
+Thus the linear program alone is not an upper bound. A factor of two in the common divisors
+of the moduli supplies separation and is also part of the period. The size of the missing term
+will be the main question in Sections 10–13.
+
+
+5     The two prices and a prime cutoff
+The following standard fact about linear programming will also be useful when converting
+fractional choices to actual cycles.
+Lemma 5.1 (Two fractional groups). In a product of finitely many probability simplices
+intersected with two closed half-spaces, a linear objective on a nonempty feasible set has a
+maximizer with at most two nonintegral components of the product.
+Proof. Take an extreme maximizer. If three groups each have at least two positive coordinates,
+within each such group shift mass between two of them. A nonzero combination of the three
+shifts preserves both linear forms. Both signs of a small multiple are feasible, contrary to
+extremality.
+
+    For u > 0, t ≥ 0 define
+              wt (u) = min(ud + t/d),      dt (u) = min{d ∈ N : d(d + 1) ≥ t/u}.
+                       d∈N
+
+Comparing successive costs shows that dt (u) is the smaller minimizer in case of a tie. Every
+minimizer satisfies
+                        q                     √                     √
+                    |d − t/u| ≤ 1,    2 (u + tu) ≤ wt (u) ≤ u + 2 tu.
+                                      1
+                                                                                         (5.1)
+The lower estimate uses both
+                         p ud ≥ u and the arithmetic–geometric mean inequality. For the
+upper estimate take d = ⌊ t/u⌋ + 1. In particular wt is increasing, and
+                                         √
+                             wt (cu) ≥ 41 c wt (u) (c ≥ 1).                       (5.2)
+Determinizing unary automata with bounded ambiguity                                                7
+
+
+Lemma 5.2 (Cutoff and scale). For either relaxation, denoted by W , there are prices λ > 0,
+µ = λt ≥ 0 such that
+
+                  W = λ(n + tK) +                  σp = max (log q − λwt (q))+ ,               (5.3)
+                                      X
+                                            σp ,
+                                                           q
+                                      p≤n
+
+where q ranges over allowed powers of p. For sufficiently large n there is a unique x > e3
+                                              √
+with λwt (x) = log x. Writing s = t/x, A = 1 + s and θ(z) = p≤z log p, one has
+                                                              P
+
+                                          √
+                x ≍ Z,       W = θ(x) + O( x),     V = θ(x) + O(log x) if W = V,               (5.4)
+               n ≍ Ax / log x,
+                         2
+                                      K ≍ x/(A log x).                                         (5.5)
+
+Every positive-mass nonzero option at a primal optimum has q ≤ x and d minimizing qd + t/d.
+Every prime in (e3 , x) has total nonzero mass one.
+Proof. First V ≫ Z. Take the m primes at most cZ, each with denominator ⌈m/K⌉. Their
+state cost is O(c2 Z 2 / log Z + c3 Z 3 /(K log2 Z)), at most n for a sufficiently small absolute
+c > 0, since K ≤ h(n) and log Z ≍ log n. The prime number theorem gives the claim. For the
+reverse inequality discard at most two fractional groups by Lemma 5.1, losing at most 2 log n.
+For the m integral nonzero groups, Cauchy–Schwarz and the prime number theorem give
+                                     q             X√           √
+                                 m3/2 log(2m) ≪          qi ≤       nK.
+                                                    i
+
+Thus m = O(Z/ log n), by treating m < n1/4 separately. Hence V + = O(Z).
+    Finite linear programming duality gives prices λ, µ ≥ 0 for the two constraints, with the
+residual value in each group equal to the maximum of 0 and log q − λqd − µ/d over its options.
+If λ = 0, taking every prime with d = n respects the density constraint and gives the dual
+lower bound θ(n), contradicting W = O(Z). Put t = µ/λ. If t ≥ n2 /4, each minimizing d
+                        √
+in [1, n] has d ≥ n/(4 q) by comparing consecutive costs. Complementary slackness would
+then force each used option to cost at least n/4 states, giving W ≤ 4 log n. Thus t < n2 /4,
+so the unrestricted minimum in wt (q) is available, proving (5.3).
+    On a linear piece of wt (u), its logarithmic derivative with respect to u is ud2 /(ud2 +t) ≥ 1/3,
+using t ≤ ud(d + 1). Accordingly wt (u)/ log u is strictly increasing on (e3 , ∞), including
+across breakpoints by continuity. Some used q > e3 has nonnegative surplus since W ≫ Z.
+The crossing must be below n, since selecting all primes strictly between e3 and n would
+violate the state constraint. Complementary slackness gives the asserted cutoff rules.
+                                                     √
+    The elementary bound a≥2 θ(x1/a ) = O( x) follows from θ(y) = O(y) and O(log x)
+                               P
+
+nonempty terms. This and the cutoff        √ rules imply (5.4) by the prime number theorem. In
+particular a power optimum loses O( Z) if all its higher powers are discarded. This proves
+(3.2).
+    Since λ > 0, the state budget is tight. Each used option has qd = O(Ax), and all primes in
+(x/2, x) use q = p and d ≍ A. This gives the estimate for n. Every used denominator is ≫ A,
+with d ≍ A on the same interval. The estimate for K follows if t > 0 by tightness. When
+t = 0, we have A = 1 and K ≤ h(n) = O(x/ log x), which supplies the missing direction.
+
+
+6    An upper bound from overlapping supports
+Fix dual data for W = V + as in Lemma 5.2. The difficulty with applying Lemma 4.5 to every
+prime at once is that a prime can occur in many moduli. We separate moduli containing
+several remaining primes from those containing just one. The former have a large enough
+product to compensate for projecting only a fraction of them at a time.
+Determinizing unary automata with bounded ambiguity                                            8
+
+                                               √               √
+Proposition 6.1. We have log G(n, k) ≤ V + + O( x). When A = o( x) the error on the
+           √
+right is o( x).
+Proof. Take an optimizing list of overlap at most K by Lemma 4.4. Write L = log G(n, k),
+and let q(p) be the highest power of p in the least common multiple. Fix 0 < ϵ, δ < 1/2 and
+          √
+set T = ϵ x. We will let n grow with these parameters fixed. The primes p ≤ T contribute
+                            √
+at most π(T ) log n = O(ϵ x) to L, with an absolute constant for sufficiently large n.
+    For each prime p > T present, choose a modulus divisible by q(p) as its representative.
+Keep just these moduli, without duplicating indices. There are at most L/ log T of them.
+Each contains at most h = 8 distinct primes above T , since T 8 > n for all sufficiently large n
+by (5.4). Define
+                                                          δT
+                                  M = (8h)2 ,      U=        .
+                                                         4hM
+Mark every prime above T occurring in more than U representatives. Their total contribution
+is at most
+                                    hL                    √
+                                          log n = Oϵ,δ (L/ x).                              (6.1)
+                                  U log T
+The remaining primes above T will be called active. Discard representatives that represent
+no active prime. In each surviving modulus mi write mi = Qi di with Qi its full active part.
+A singleton contains one distinct active prime, a multiple contains at least two. Distinct
+singletons have different active primes, since each must represent its only active prime. Call
+a singleton isolated if its prime occurs in no multiple.
+    Join two multiples when they share an active prime. This graph has maximum degree at
+most hU , so greedy coloring uses at most B = ⌈hU ⌉ + 1 colors. All singletons form one family
+with disjoint active supports. Each color class together with the isolated singletons also has
+disjoint active supports. Apply Lemma 4.5 to each of these families. Give weight 1 − δ to the
+singleton family and δ/B to each family from a color class, including empty colors. Thus
+                                                
+                                                1       isolated singleton,
+                                                
+                                                
+                      X γi
+                                ≤ K,     γi =    1−δ     other singleton,                  (6.2)
+                           di                   
+                       i
+                                                         multiple.
+                                                
+                                                δ/B
+
+Together with the state budget this gives
+
+                               Pi ≤ λ(n + tK),       Pi = λ(mi + tγi /di ).                (6.3)
+                           X
+
+                           i
+
+   For an active p, put q = q(p) and Rp = min{log q, λwt (q)}. Then log q ≤ σp + Rp . Assign
+Rp to its representative, with one exception. If the representative is a nonisolated singleton
+and q = p, assign Rp to any multiple containing p. In every case the recipient contains the
+entire power q.
+   • An isolated singleton satisfies Pi ≥ λwt (q) ≥ Rp .
+
+   • In a multiple, Qi /q ≥ T for any assigned power q. Set b = ⌈B/δ⌉, so b ≤ T /M for large
+     n. Using the integer denominator bdi , we obtain
+
+                                       Pi ≥ λwt (Qi /b) ≥ 2hλwt (q)
+
+      by (5.2). There are at most h assignments to this modulus.
+
+   • A nonisolated singleton retaining an assignment has q ≥ p2 and Pi ≥ (1 − δ)λwt (q). If
+           √
+     p ≥ 64 x, this is at least 8 log x by (5.2), more than log n for large n. For smaller p its
+                                                                                       √
+     possible deficit is at most δ log n. Summed over these primes the deficit is O(δ x).
+Determinizing unary automata with bounded ambiguity                                               9
+
+
+By (5.3) and (6.3),                            √             √
+                            L ≤ V + + O((ϵ + δ) x) + Oϵ,δ (L/ x).                             (6.4)
+Taking ϵ = δ = 1/4 and absorbing the last term first gives L = O(x) and then the first
+assertion.
+   For the sharper assertion we count only representatives incident to a different prime above
+T from a prime they represent. Fix 0 < η < 1. The number of representatives that can be
+assigned a represented prime at most ηx is at most π(ηx). All others containing two distinct
+primes above T have state cost at least ηxT . Their number is at most
+                                     n           √
+                                        = Oϵ,η (A x/ log x).
+                                    ηxT
+Representatives containing only one prime above T contribute at most one incidence per
+marked prime. Hence the number of marked primes is at most h(π(ηx) + n/(ηxT ))/(U − 1).
+              √
+When A = o( x), first letting x → ∞ and then η ↓ 0 shows that the marked contribution is
+      √
+oϵ,δ ( x). Use this in place of (6.1) and let ϵ, δ ↓ 0 in (6.4).
+
+
+7    Realizing the prime powers
+For an accurate converse one must simultaneously control the rounding of the denominators,
+the overlap, and the least period of the union. Corollary 4.3 takes care of the last issue.
+
+Lemma 7.1 (Grouping). Let b be a positive integer and let m positive integers ri ≤ n satisfy
+  i 1/ri ≤ bK. After deleting at most m(1 + log n)/(bK) indices, there are ri ≤ ri among the
+P                                                                           ′
+
+original values and congruence classes modulo bri′ of overlap at most K.
+
+Proof. Sort the ri in nondecreasing order. Form a group of r consecutive indices where r is
+the first ri still available. Repeat, permitting a shorter final group. In each group set ri′ = r. A
+full group with first and last values r and r′ contributes at least r/r′ to i 1/ri , losing at most
+                                                                            P
+
+1−r/r′ ≤ log(r′ /r) from one. The losses sum to at most log n by the ordering. Including a last
+partial group, the number J of groups is at most bK +log n+1. If J > bK, discard the J −bK
+smallest groups by cardinality. This removes at most (J − bK)m/J ≤ m(1 + log n)/(bK)
+indices.
+    Take K copies of the b classes modulo b. Assign each surviving group to a different copy
+of a class, and give its members distinct refinements modulo br. For a fixed integer at most
+one member in each of the K copies can match.
+
+Proposition 7.2 (Rounding the multipliers). For either choice of H, H ≥ V + −O(x1/3 log2 x)
+with x from Lemma 5.2 for V + .
+
+Proof. Set R = ⌈x1/3 ⌉ and b = max{1, ⌊A/R⌋}. Allow all positive integer multiples of b as
+denominators.
+   For each used d, choose the neighboring allowed values a ≤ d ≤ c. If b > 1, then d/b ≫ R
+by (5.1). For b = 1 each d is already allowed. Thus c − a = O(d/R), taking a = c = d
+whenever possible. Randomly replace d by e ∈ {a, c} with E(1/e) = 1/d. Then
+
+                                          (d − a)(c − d)
+                             E(e) − d =                  = O(d/R2 ).                          (7.1)
+                                                d
+Indeed, for a < c the mass on a is a(c − d)/(d(c − a)). The density cost is unchanged, and
+the state cost increases by a relative O(R−2 ). Transfer a fraction C/R2 of all nonzero mass
+to the zero option for a sufficiently large constant C. The resulting costs are at most n − 1
+and K, since n/R2 → ∞. The value loss is O(x/R2 ).
+Determinizing unary automata with bounded ambiguity                                                             10
+
+
+  Maximize over just the rounded options and the zero option with these new budgets.
+Apply Lemma 5.1 and discard the at most two fractional groups, at cost O(log x). There are
+m ≤ π(x) remaining indices with integer denominators bri , so by (5.5),
+                                             m
+                                               = O(A/b) = O(R).
+                                            bK
+Apply Lemma 7.1, losing O(R log2 x) in value. The state cost can only decrease. Corollary 4.3
+finishes the proof.
+
+Conclusion of Theorem 3.2. Combine Theorem 4.2 and Lemma 5.2 with Propositions 6.1
+and 7.2. Passing from G to n + G increases its logarithm by at most log(n + 1). Finally, (5.5)
+and x ≍ Z give                       √                      1/6
+                             A         x              n
+                                               
+                             √ ≍            ≍                    .
+                              x    K log x       K 5 log4 n
+                                                                           √
+As h(n) ∼ 2 n/ log n, the stated growth condition is equivalent to A = o( x).
+            p
+
+
+
+8    The transition as ambiguity increases
+          √
+Put X =        n log n and Mn = X/ log X. For s ≥ 0 set
+
+                                                   du
+          Z 1                               Z 1
+ a(s) =         uds (u) du,       b(s) =                 ,        c(s) = (2a(s))−1/2 ,       ρ(s) = c(s)b(s). (8.1)
+           0                                 0    ds (u)
+
+These integrals retain the integer in the definition of ds . Replacing it by a real minimizer
+changes the leading answer in the transition range.
+
+Theorem 8.1 (Leading terms). The function ρ(s) decreases continuously from 1 to 0 as s
+increases from 0 to infinity. Define C(ρ(s)) = c(s), C(0) = 0, and C(r) = 1 for r ≥ 1. Then
+                                                                                       1/3
+                                   k                                      nk
+                                                                                      
+                                      −→ 0                =⇒     H∼          log2 (nk)     ,                  (8.2)
+                                   Mn                                      4
+                        k
+                           −→ r ∈ (0, ∞]                  =⇒     H ∼ C(r)X.                                   (8.3)
+                        Mn
+Here and below C(∞) = 1.
+
+Proof. For j ≥ 1 let zj = min{1, s/[j(j + 1)]}. The event ds (u) > j has length zj and is an
+initial interval, up to endpoints. Telescoping gives
+                                                                                   zj
+                              2a(s) = 1 +                      b(s) = 1 −                                     (8.4)
+                                            X                               X
+                                                  zj2 ,                                  .
+                                            j≥1                             j≥1
+                                                                                j(j + 1)
+
+On every bounded interval in s the sums converge uniformly. The first is strictly increasing
+and the second strictly decreasing by the unsaturated terms. As s → ∞,
+                                         √
+                                a(s) ∼ 23 s,             2
+                                                 b(s) ∼ 3√ s
+                                                                                        (8.5)
+
+by (5.1). This proves the assertions about ρ.
+   Take dual data for either relaxation. On any sequence with s → s0 in [0, ∞], we claim
+
+                                         x2                             x
+                                   n∼         a(s),              K∼         b(s).                             (8.6)
+                                        log x                         log x
+Determinizing unary automata with bounded ambiguity                                                   11
+
+                                  √
+Indeed, outside primes p ≤ x and a possible boundary prime, all primes up to x appear
+at full mass with q = p. Each group costs at most O(Ax) and O(1/A) respectively. The
+exceptional groups are negligible on the scales of (5.5). On u = p/x in [η, 1] for fixed η > 0,
+the prime number theorem gives the uniform limiting measure du after scaling counts by
+(log x)/x. For finite s0 , ds (u) is eventually constant locally away from the finitely many ties
+in this interval. Neighborhoods of these ties can have arbitrarily small limiting measure. For
+                                                                                             √
+s0 = ∞, the normalized costs uds (u)/A and A/ds (u) both converge uniformly there to u,
+even for either tie choice. The omitted interval u < η contributes O(η) to the normalized
+sums as η ↓ 0. Complementary slackness proves (8.6) if t > 0. If t = 0, the first relation
+gives x ∼ X, and the used density is asymptotic to Mn ∼ h(n), so K is squeezed between
+asymptotically equal quantities.
+    For finite s0 , the first relation in (8.6) gives x/X → c(s0 ), and the second gives K/Mn →
+ρ(s0 ). If s0 = ∞, then x/X → 0 by (5.5) and K/Mn → 0. Since h(n) ∼ Mn , this determines
+every subsequential limit of s from the limit of k/Mn . In the last case K = k eventually and
+nk ∼ 4x3 /(9 log2 x), which inverts to (8.2). Finally H ∼ x for either choice of dual data by
+Theorem 3.2 and Lemma 5.2.
+
+Corollary 8.2 (Integer transitions). For an integer j ≥ 0 write l = j + 1 and κj =
+ i>j 1/(i (i + 1) ). When j(j + 1) ≤ s ≤ (j + 1)(j + 2), one has
+P        2       2
+
+
+            c = (l + κj s2 )−1/2 ,       r = c(1/l − κj s),           (c/l − r)2 = κj (1 − lc2 ),   (8.7)
+
+where r = ρ(s), c = C(r). The function C is strictly concave on (0, 1) and continuously
+differentiable there. Its second derivative jumps at every interior junction.
+
+Proof. Separate the first j terms in (8.4). Within each open arc,
+
+                                        s                                     l
+                         C ′ (r) =           ,       C ′′ (r) = −                      .
+                                     l + s/l                        κj c3 (l + s/l)3
+
+At s = j(j + 1) with j ≥ 1, l + s/l = 2j + 1 on both sides. The first derivatives agree, while
+l/κj strictly increases on passing to the next index. Only finitely many junctions occur in
+any compact subinterval of (0, 1).
+
+
+9    The contribution of prime squares
+Define
+                                   ws (z 2 )
+                         Z 1                     !
+                Φ(s) =         1−2                   dz   (0 ≤ s < ∞),            Φ(∞) = 14 ,       (9.1)
+                          0        ws (1)        +
+
+with ws (0) interpreted by continuity. For a sequence with k/Mn → r ∈ [0, ∞], let sr solve
+ρ(sr ) = r in the interior, with s0 = ∞ and sr = 0 for r ≥ 1.
+
+Theorem 9.1 (Correction to the prime relaxation). If k/Mn → r, then
+                                                     √
+                            V + − V = (Φ(sr ) + o(1)) V .
+
+Consequently, if also k/(n1/5 (log n)−4/5 ) → ∞, then
+                                                                    √
+                                     H = V + Φ(sr ) + o(1)               V.                         (9.2)
+
+  √ all other sequences with the same limiting r, the right side gives a lower estimate up to
+For
+o( V ).
+Determinizing unary automata with bounded ambiguity                                           12
+
+
+Proof. At any dual prices from Lemma 5.2, let E be the increase in the dual objective from
+permitting all powers in the maxima σp . Evaluating both dual problems at the two optima
+shows that V + − V lies between E at a power optimum and E at a prime optimum. For
+both, x ∼ V and s → sr by the proof of Theorem 8.1.
+   Primes p ≤ x1/3 contribute O(x1/3 ) to E. Higher powers above x give no surplus, so the
+                                                                   √
+remaining change comes only from squares, with x1/3 < p ≤ x. At such primes the increase
+is                                                            
+                                    log p − λwt (p2 ) + λwt (p) .
+                                                                 +
+                                                                                    √
+By (5.2), λwt (p) = O(x−1/4 log x) uniformly there. Also wt (p2 )/wt (x) = ws ((p/ x)2 )/ws (1).
+     √           √
+On η x ≤ p ≤ x the term divided by log x converges uniformly to (1/2 − wsr (z 2 )/wsr (1))+
+           √                                                       √                     √
+at z = p/ x. At infinity interpret the ratio as z, using 2 su ≤ ws (u) ≤ u + 2 su. By
+                                                                      √
+the prime number theorem the scaled counting measure (log x)/ x times the prime count
+                                                              √
+converges to 2 dz. The omitted primes contribute O(η x) for each fixed η > 0 as x → ∞.
+Letting η ↓ 0 yields the same limit for both prices. The rest follows from Theorem 3.2.
+                           R 1/√2                 √
+   At saturation, Φ(0) = 0        (1 − 2z 2 ) dz = 2/3, as in the leading correction for Landau’s
+                                                       R 1/2
+function [5, Theorem 1.5]. At the opposite end 0 (1 − 2z) dz = 1/4. Theorem 9.1 gives
+the latter coefficient for the actual automata when k/Mn → 0 and k/κn → ∞. For fixed k
+the high-incidence term in (6.1) has the same scale as this correction. We next show that it
+changes the coefficient.
+
+
+10     How often can a prime be shared?
+In the regime of small ambiguity a prime can serve two purposes. It may divide many
+denominators used to separate progressions, and an additional power of it may enlarge the
+period. We bound the total contribution of such extra factors. We continue to use x, t, A, λ
+                                                   √
+from a power optimum. Write L = log G(n, k), P = x, ℓ = log x and m = x/ℓ. The symbols
+P and m in this section denote scales, not necessarily integers.
+Theorem 10.1 (Cost of sharing). If s = t/x → ∞, then
+
+                                    L ≤ V + + (1 + o(1))P.
+
+Proof. The proof has three steps. We first charge all but one power at each frequently
+occurring prime by the argument of Proposition 6.1. We then use near equality to locate most
+of the density. Finally, a second projection bounds the total size of the frequently occurring
+primes.
+
+Retaining repeated powers. Fix 0 < ϵ, δ < 1/2 and keep the representative list, T = ϵP ,
+U and h of Proposition 6.1, before any representatives are discarded. Write H for the primes
+above T occurring in more than U representatives, and B for those whose squares occur
+in more than U representatives. We know L = O(x), so the list has O(m) members and
+|H| = Oϵ,δ (P/ℓ). In fact
+                                      |B| = oϵ,δ (P/ℓ).                                (10.1)
+To see this, a prime occurs in at most one modulus as the prime whose representative
+was chosen for it. Count the other incidences of squares. For fixed η > 0, at most π(ηx)
+representatives represent a prime at most ηx. Each remaining incidence of p2 with a modulus
+representing another prime costs at least T 2 ηx states at that modulus. Hence
+                                                          n
+                                                              
+                              (U − 1)|B| ≤ h π(ηx) +      2
+                                                              .
+                                                         T ηx
+Determinizing unary automata with bounded ambiguity                                           13
+
+
+By (5.5), A = O(x/ℓ) and n = O(x3 /ℓ2 ). Divide by m, let n → ∞ and then let η ↓ 0 to get
+(10.1).
+   Ignore primes at most T and those in B, at total cost O(ϵP ) + oϵ,δ (P ) in L. For other
+primes let βp = 1 on H and βp = 0 elsewhere. In each modulus mi form Qi by keeping
+                                            (νp (mi ) − βp )+
+copies of each nonignored prime p, where νp denotes its exponent. Put di = mi /Qi . The
+power to be represented at p is now q(p)/pβp . Drop trivial powers and all representatives no
+longer needed. Each prime occurs in at most U of the Qi . Disjoint supports of the Qi still
+imply the gcd condition in Lemma 4.5. Indeed, for each nonignored prime the smaller of its
+two exponents then does not exceed βp , so taking the gcd is unaffected by truncation.
+   Use (6.2) and (6.3) with these new Qi , defining singletons and multiples from their supports.
+The same assignment of the Rp works with the reduced powers in place of q(p). It gives
+
+                          L≤V++             log p + O((ϵ + δ)P ) + oϵ,δ (P ).             (10.2)
+                                      X
+
+                                     p∈H
+
+Here and in what follows the coefficient of (ϵ + δ)P is absolute. The sum in (10.2) is Oϵ,δ (P )
+by the cardinality bound.
+
+Stability of the density estimate. We detail the precision needed from near equality.
+With Pi as in (6.3), put Ri∗ = Rp over powers assigned to i, and Ei = (Pi − Ri∗ )+ . The
+                                  P
+
+total negative part of Pi − Ri∗ is O(δP ) by the singleton estimate. Keeping the unused density
+and the positive parts in the preceding proof gives
+                                                  !
+                                            γi /di +           Ei = Oϵ,δ (P ).            (10.3)
+                                       X                  X
+                             λt K −
+                                        i                  i
+
+Indeed these quantities can be added to the left side of (10.2), and Proposition 7.2 gives
+L ≥ V + − o(P ). Both terms are nonnegative.
+   By our choice M = (8h)2 in the definition of U , for a multiple Pi ≥ 2Ri∗ , so the sum of Pi
+over multiples is Oϵ,δ (P ). Nonisolated singletons assigned no power have the same bound.
+Any remaining singleton whose assigned power has exponent at least two has p ≤ 64P or
+Pi ≥ 2 log n for large n, by (5.2). The former contribute O(π(64P ) log n + Ei ) = Oϵ,δ (P ),
+                                                                              P
+
+and in the latter case Pi ≤ 2Ei . Thus all these rows together have total price Oϵ,δ (P ). Their
+number is oϵ,δ (m) as well. Indeed, every retained modulus represents at least one reduced
+prime power above T and
+                                  Pi ≥ 2λ tγi Qi ≫ϵ,δ x−1/4 ℓ.
+                                         p
+
+For this
+      √ last bound use Qi ≥ T , γi ≥ 1/2 on singletons, Qi ≥ T , γi ≫ϵ,δ 1/T on multiples,
+                                                                 2
+
+and λ t ∼ ℓ/(2P ) when s → ∞.
+   Consider the isolated singletons with reduced power p to exponent one. Those with p ∈ H
+have total price Oϵ,δ (P ) by their number and (10.3). All others have mi = pdi . For a fixed
+0 < η < 1/4 retain only
+                                                      q                q
+                             ηx ≤ p ≤ 2x,         1
+                                                  2       t/p ≤ di ≤ 2 t/p.               (10.4)
+Call this set of rows I. We claim
+          |I| ≤ (1 + o(1))m,    #{original representatives outside I} ≤ O(ηm) + oϵ,δ,η (m),
+
+                                                                                          (10.5)
+                                            
+         1/di ≥ K 1 − O(η 3/2 ) − oϵ,δ,η (1) .                                            (10.6)
+   X
+
+   i∈I
+Determinizing unary automata with bounded ambiguity                                               14
+
+
+To verify these estimates, p < ηx accounts for at most π(ηx) rows and has total assigned
+value    Rp ≤ π(ηx)λwt (ηx) = O(η 3/2 x). For each fixed ξ > 0, primes p ≥ (1        √ + ξ)x have
+      P
+
+λwt (p) − log p ≫ξ ℓ, by monotonicity of wt (p)/ log p and wt ((1 + ξ)x)/wt (x) → 1 + ξ. They
+therefore account for only Oϵ,δ,ξ (P/ℓ) rows and Oϵ,δ,ξ (P ) total price. This also proves the first
+bound in (10.5) by letting ξ ↓ 0. In the indicated prime  p range, a failure of the denominator
+condition in (10.4) costs ≫η ℓ in Ei , since for y = di / t/p one has
+                                    √                               √
+                      pdi + t/di = tp(y + 1/y),          wt (p) ≤ 2 tp + p.
+Rows removed before assigning prices could only have represented primes in H. This proves
+the counting bounds. For the density bound use (10.3), λtK ≍ x, and λtγi /di ≤ Pi on all
+omitted priced rows. The constants multiplying the displayed powers of η are absolute.
+                                                                  √
+Projecting a shared prime. For i ∈ I, (10.4) gives di ≤ 2A/ η = o(T 2 ). Each such di
+is divisible by at most one prime in H, and then only once. Write Ip = {i ∈ I : p | di } for
+p ∈ H. These sets are disjoint. After removing the private prime from each row of I, for any
+nonempty Ip we may either keep its rows as they stand or keep only one row, projecting out
+p as well. These choices can be made independently, since the extra primes removed are now
+private to the selected rows. Lemma 4.5 yields
+                                                                                
+
+                                     d−1               p max d−1 −           d−1
+                               X              X                        X
+                         K−           i ≥                          i           i
+                                                                                  
+                                                            i∈Ip
+                               i∈I            p∈H                      i∈Ip           +
+                                              Ip ̸=∅
+                                              √ X
+                                               η
+                                          ≥          (p − |Ip |)+ .
+                                              2A p∈H
+                                                   Ip ̸=∅
+
+By (10.5), (10.6) and AK ≍ m, this gives
+                                         p ≤ (1 + O(η) + oϵ,δ,η (1))m.
+                                 X
+
+                                p∈H
+                                Ip ̸=∅
+                                                                                          √
+A set of distinct primes of sum at most Y has logarithmic product at most (1    √  + o(1))  Y log Y .
+For example, use the monotonicity of (log u)/u for u > e with cutoff Y log Y and the
+prime number theorem, adding O(1) for the prime 2. Hence the last display bounds the
+corresponding log product by (1 + O(η) + oϵ,δ,η (1))P .
+    Primes in H with Ip = ∅ use more than U incidences outside I. By (10.5) their total log
+product is Oϵ,δ (ηP ) + oϵ,δ,η (P ). First let η ↓ 0 after taking the limit superior in n. Then let
+ϵ, δ ↓ 0 in (10.2).
+
+
+11     Attaining the extra term at small ambiguity
+                                                                             √
+The preceding upper bound allows one more power of each prime up to about x. Can all
+those powers coexist? The following theorem answers this question when k grows sufficiently
+slowly, in particular for every fixed positive k.
+Theorem 11.1 (Small ambiguity). If k = o(n1/5 (log n)−4/5 ), then
+                                      √                      √
+                 H = V + + (1 + o(1)) V = V + 45 + o(1)           V.                          (11.1)
+
+   We give details of the construction. The precision in this result is relative to the finite
+prime optimum V . Replacing that optimum by a first-order asymptotic would obscure the
+entire correction.
+Determinizing unary automata with bounded ambiguity                                            15
+
+
+11.1    Two scales of primes
+In this section use the cutoff x of the prime optimum V and let
+       √                                   X√
+  P = x, ℓ = log x, m = x/ℓ, S =                p, T0 = S/k, D0 = T0 /P,           B0 = D0 /P.
+                                           p≤x
+
+By (8.6) and the prime number theorem, D0 ∼ 2x/(3kℓ), B0 → ∞, K = k and
+                                    √
+              V = θ(x) + O(ℓ), S ≤ nk + O(P ), T02 k ≤ n(1 + O(ℓ/x)).                      (11.2)
+
+Indeed Cauchy–Schwarz bounds√the sum of the square roots of the selected primes counted
+with their fractional masses by nk. Only a possible boundary prime and primes at most e3
+need to be added. For an item of value log q, with q a prime or prime square, the desired
+                         √
+denominator will be T0 / q.
+   We use a consequence of the prime number theorem in almost all short intervals. We state
+the needed form to clarify how little uniformity is required.
+
+Lemma 11.2 (Partition estimate). Fix 0 < a < b. For a partition of [aY, bY ] into O(Y 3/5 )
+intervals J, with endpoints assigned consistently, one has
+                                               |J|
+                                 #{p ∈ J} −         = o(Y / log Y ).                       (11.3)
+                            X
+
+                             J
+                                              log Y
+
+The same holds for disjoint intervals in this range and, with the appropriate integral, for
+counts weighted by a fixed continuous function of p/Y .
+
+Proof. For y in this range outside a set of measure o(Y ), the number of primes in (y, y + y 3/8 ]
+is (1 + o(1))y 3/8 / log Y . This follows from the prime number theorem in almost all short
+intervals [7, Theorem 1.1(ii) and the discussion after Table 1]. In passing from the von
+Mangoldt sum to the prime count, the higher powers contribute O(log2 Y ) on each√such
+interval. For each exponent at least two the spacing of consecutive powers there is ≫ Y .
+     For each J integrate this count divided by y 3/8 over good starting points with the short
+interval inside J. Each prime in J contributes at most 1 + o(1), since y/p = 1 + O(Y −5/8 )
+whenever it contributes. The total length removed at right endpoints is O(Y 3/5+3/8 ) = o(Y ).
+Thus the sum of the deficits in (11.3) is o(Y / log Y ). The ordinary prime number theorem on
+the entire range gives the same estimate for the surpluses. Extra intervals may be added to
+fill gaps. For the weighted assertion approximate the weight uniformly by a step function,
+splitting at its fixed breakpoints, and then let the approximation error tend to zero.
+
+Lemma 11.3 (Assignment of primes). Fix a sufficiently small 0 < ε < 1/10. For all
+sufficiently large n one can choose a set P of primes p with vp = p2 /x ∈ [ε2 , 1 − ε], integers
+bp and disjoint sets Jp of p − 1 primes q each, with the following properties.
+
+                                         / log p ≤ O(εP ) + oε (P ) with an absolute constant
+                                 P
+   1. The omitted primes have      p≤P, p∈P
+      in the first term.
+
+   2. There is a power of two b0 → ∞ with b0 = o(B0 ). All bp are multiples of b0 of order
+      ≍ε B0 . The primes with any one bp = b can be partitioned into groups of b/b0 primes.
+      Moreover p∈P 1/bp ≤ (1 − cε )k for some cε > 0.
+                P
+
+
+   3. Put up = (B0 /bp )2 /vp . Then up and vp belong to a common interval [a, b] ⊂ [ε2 , 1 − ε]
+      with b/a ≤ 1 + ε2 . All q ∈ Jp have q/x in this interval and
+
+                                        |q/x − up | ≤ 2x−3/10 .
+Determinizing unary automata with bounded ambiguity                                         16
+
+                                           √            √
+Proof. Take b0 a power of two between B0 /2 and B0 . Partition [ε2 , 1 − ε] into finitely
+many intervals [a, b] √as in the statement, with 1/4 among the endpoints. Work in one such
+interval. Round B0 / ab to a nearest multiple g of b0 . For v = p2 /x in [a, b] set bp = g and
+map
+                                                 (B0 /g)2
+                                      v 7−→ u =           .
+                                                    v
+In the limit this map exchanges the endpoints. Discard the primes that map outside the
+interval, losing oε (P/ℓ) primes by the ordinary prime number theorem and (B0 /g)2 → ab.
+   Divide the target interval in u into cells E with lengths between x−3/10 and 2x−3/10 . The
+number of available primes q with q/x ∈ E is m|E| up to errors whose absolute sum is oε (m)
+by Lemma 11.2 with Y = x. Count demand in each cell by summing p over primes mapped
+there. Apply the weighted version of the lemma with Y = P to the inverse images in p/P .
+There are Oε (P 3/5 ) such intervals. The substitution v = (p/P )2 gives the limiting density
+m dv, since P 2 / log P = 2m. Thus the demand in each cell is
+
+                                                        (B0 /g)2
+                                  Z
+                              m       1[a,b] (B0 /g)2 /u            du
+                                  E                        u2
+
+up to errors with total absolute value oε (m). The integrand is bounded by 1 + 2ε2 for large n.
+   Whenever a cell has too much demand, remove whole primes p until enough primes q
+are available. The overshoot per cell is at most P . Over all intervals the total removed
+demand is at most 2ε2 m + oε (m), since P x3/10 = o(m). Each removed prime is at least εP ,
+so the log product lost here is O(εP ) + oε (P ). In each original interval discard fewer than
+g/b0 = Oε (B0 /b0 ) further primes to form complete groups. This costs oε (P ) in log product
+since B0 = O(P/ℓ). The two ends omitted from (0, 1] also cost O(εP ) + oε (P ) by the prime
+number theorem. We can now assign p − 1 distinct available primes to each retained p.
+   Finally, for q ∈ Jp ,        √
+                            bp p q q
+                                   = (q/x)/up = 1 + Oε (x−3/10 ).                        (11.4)
+                              T0
+                                                                           √
+Thus p (p − 1)/(bp p) is at most ((1 − ε)3/2 + oε (1))k, by summing q/T0 over primes
+      P
+                                                                              √
+q ≤ (1 − ε)x. The remaining sum p 1/(bp p) is O(k/P ), since 1/(bp p) = up /D0 ≤ 1/D0
+                                     P
+
+and |P| ≤ π(P ).
+
+11.2    Using a prime in both the denominator and the period
+Proof of Theorem 11.1. The upper estimate follows from Theorems 9.1 and 10.1, Theorem 4.2
+and the fact that B0 → ∞ puts us at sr = ∞. For the converse fix√ε as in Lemma 11.3. Start
+with one item per prime up to x, remove the primes at most P/ ℓ, and remove
+
+                                          ⌈(1/4 + ε)P/ℓ⌉                                (11.5)
+
+of the largest primes. These last primes exceed (1 − ε)x for large n, so the assignment in
+Lemma 11.3 remains available. For each p ∈ P with p ≤ P/2, replace its item q = p by
+                                                                          √
+q = p2 . Keep q = p at the other members of P. If S ′ denotes the sum of q over all these
+items, then
+                          S − O(x/ℓ) ≤ S ′ ≤ S − (ε + oε (1))x/ℓ.                   (11.6)
+Indeed p≤P/2 p ∼ x/(4ℓ), while the largest primes removed in (11.5) are all (1 + o(1))x.
+        P
+
+The small primes removed cost o(x/ℓ) in the square-root sum.
+Determinizing unary automata with bounded ambiguity                                              17
+
+
+Assigning congruences. Take k copies of all the classes modulo b0 . For a group of b/b0
+primes with bp = b, allocate a single class in one copy and split it into b/b0 classes modulo b,
+one for each p. There are enough classes by Lemma 11.3. For this p refine its class into p
+classes modulo bp p, giving p − 1 to the primes in Jp . The remaining class is used as follows.
+
+   • If p ≤ P/2, assign it to the item q = p2 with denominator e = bp p. Its eventual modulus
+     qe = bp p3 contains a cube.
+
+   • If p > P/2, split it further into f = ⌈ε−2 ⌉ classes modulo e = f bp p. One goes to q = p
+     and gives the modulus f bp p2 . Assign the other f − 1 classes to distinct previously
+     unused primes q with q/x ∈ [a/f 2 , b/f 2 ], where [a, b] is the interval of the group. For
+     fixed ε, these are fixed positive intervals below ε2 , and each supplies ≫ε m primes.
+     Only Oε (P/ℓ) such primes are needed.
+
+For large n these assignments are all disjoint within each copy. In the preceding description a
+denominator e still means a class to be refined to a single class modulo qe.
+
+                                                                    √
+Balancing the two costs. For each assigned pair put w =                 q/T0 . The identity
+
+                                     qe    1        (1 − ew)2
+                                         +   − 2w =                                           (11.7)
+                                     T02   e            e
+
+makes the necessary accuracy explicit. Let J be the set of assigned items and K1 = J 1/e =
+                                                                                          P
+
+ p∈P 1/bp . Equation (11.4) bounds the relative error |1 − ew| for every q ∈ Jp by Oε (x
+P                                                                                        −3/10 ).
+                               q
+At a cube, ew = bp p2 /T0 = vp /up , within O(ε2 ) of one. The same relative bound holds for
+the f −1 extra primes, by their choice. On the one class assigned to q = p for p > P/2, we have
+ew = Oε (x−1/4 ), and its fraction of the final class is 1/f ≤ ε2 . Since p∈P 1/(bp p) = O(k/P )
+                                                                         P
+
+with an absolute constant,
+                               X (1 − ew)2
+                                              ≤ O(ε2 k/P ) + oε (k/P ),                       (11.8)
+                               J
+                                       e
+
+                                   (1/e − w) = Oε (kx−3/10 ).                                 (11.9)
+                               X
+
+                               J
+
+For the first estimate use x−6/10 = o(1/P ) on the ordinary assigned primes. For the second
+use the absolute relative errors directly.
+    There remains capacity K2 = k − K1 ≥ cε k, an integer multiple of 1/b0 . On the remaining
+                                      √                   P √
+items take real denominators e = T2 / q with T2 = (S ′ − J q)/K2 , so their total density is
+K2 . By (11.6) and (11.9), T2 /T0 = 1 + Oε (x−3/10 ). Their contribution to the right of (11.7)
+is oε (k/P ). Summing that identity now gives
+
+                                      (2ε + oε (1))x
+                      P
+                          qe
+                               ≤k−                   + O(ε2 k/P ) + oε (k/P ).
+                       T02                 ℓT0
+
+As x/(ℓT0 ) ∼ 3k/(2P ), for every sufficiently small fixed ε the state cost is at most n(1 − cε/P )
+for some absolute c > 0, by (11.2).
+
+Rounding on the unused classes. Round only the remaining items. Use R = ⌈x1/3 ⌉
+and a power of two b∗ with D0 /(2R) ≤ b∗ ≤ D0 /R. It is a multiple of b0 for large n,
+since D0 /(Rb0 ) → ∞. Each remaining real denominator satisfies e/b∗ ≫ R. The grid and
+reciprocal interpolation of Proposition 7.2 leave density unchanged and increase state cost
+Determinizing unary automata with bounded ambiguity                                                  18
+
+
+by O(n/R2 ) = o(n/P ). This fits within the slack, reserving one initial state. As before,
+maximize the retained value over these rounded choices and a zero option, and discard at
+most two fractional groups. Lemma 7.1 now applies with b∗ K2 available classes modulo b∗ ,
+obtained by refining all unused classes modulo b0 . Its proof uses only the number of available
+classes. Since m/(b∗ K2 ) = Oε (R), the total loss at rounding and grouping is Oε (Rℓ2 ) = oε (P )
+in log product.
+
+Verifying the period. Refine each assigned class modulo e to a single class modulo qe.
+The least common multiple contains every item q. At each p ∈ P it also contains one
+additional factor p because the denominator already contains p. Since all the underlying
+primes are distinct, the product of their indicated powers divides the least common multiple.
+By Corollary 4.3 this suffices for both G(n, k) and D(n, k), even if some classes must be
+deleted to achieve the full period.
+   The logarithm of this product is at least
+                 θ(x) − (1/4 + ε + oε (1))P +         log p +           log p − oε (P )
+                                                X                X
+
+                                                p∈P              p∈P
+                                                                p≤P/2
+
+                       ≥ V + 5/4 − O(ε) − oε (1) P.
+                                                    
+
+Here the two positive sums contribute P and P/2 up to O(εP ) + oε (P ), respectively. Letting
+ε ↓ 0 proves the theorem.
+
+
+12     The intermediate scale for the correction term
+                                                                              √
+Suppose that k/κn → α ∈ (0, ∞). For either optimum, put P =                       x, ℓ = log x, m = x/ℓ.
+Theorem 8.1 and (8.6) give
+                        √
+                                     5                  2P
+                                     2/3
+                           t
+                             −→ b =        α−5/6 ,  k∼      .                                     (12.1)
+                         x           3                  3bℓ
+In particular s → ∞. The quantities T0 , D0 , B0 from Section 11 satisfy T0 /x = B0 → b
+when defined from the prime optimum. In this range the factors bp used in Lemma 11.3
+would remain bounded on compact intervals of p/P . Rounding them can change the limiting
+answer.
+
+12.1    An extremal problem on the positive real line
+A prime p = zP that occurs often can appear in an ordinary denominator hp with h ∈ N.
+For near equality in the price bound, an ordinary prime q assigned to this denominator must
+have
+                                q                        b2
+                                  ≈ uh (z),    uh (z) = 2 2 .
+                                x                       h z
+There are p possible digits modulo p. A special digit used to record p3 needs room in those
+ordinary classes. We express the condition by a covering of a residue class.
+Definition 12.1 (Types and admissible measures). There are two kinds of types τ .
+  1. A square type consists of one positive integer h, with list Hτ = (h).
+  2. A cube type consists of a ∈ N and a finite nonempty list Hτ = (h1 , . . . , hd ) of positive
+     integers, with repetitions allowed. There must exist residues ri for which
+                                                d
+                                                      (ri + hi Z).                                (12.2)
+                                                [
+                                        aZ ⊆
+                                                i=1
+Determinizing unary automata with bounded ambiguity                                             19
+
+
+       A translated class on the left is equivalent by translation.
+For z > 0 define
+                         ga (z) = z 3 a/b + b/(za),               ga (z) ≥ 2z,               (12.3)
+                                                         0                   for a square,
+                                                     (
+                        Γτ (z) = min(1, 2z) +                                                (12.4)
+                                                         (1 − ga (z))+       for a cube.
+Let ντ be finite nonnegative Borel measures on (0, ∞), one per type, with only finitely many
+nonzero. Require
+                       ντ ≤ dz,         uh (z) ≤ 1       (ντ -almost everywhere, h ∈ Hτ ),   (12.5)
+                X
+
+                   τ
+                XZ                                          Z 1
+                         2z          φ(uh (z)) dντ (z) ≤           φ(u) du                   (12.6)
+                              X
+
+                   τ          h∈Hτ                            0
+
+for every nonnegative continuous φ on [0, 1]. The inequality between measures in (12.5) uses
+Lebesgue measure. Define                       Z
+                                       J (b) = sup            Γτ (z) dντ (z)
+                                                     X
+
+                                                     τ
+over these measures. In (12.6), repeated entries count separately.
+   An interpretation of the normalization is useful. Each prime near zP has mass ℓ/(2P ) in
+(12.5). A full set of p ordinary primes occupies p/m = 2z · ℓ/(2P ) of the supply of primes
+near x. The term min(1, 2z) credits an additional factor p and subtracts the ordinary square
+benefit already present in V + . For a cube, ga (z) is the price of the distinguished class in
+units of ℓ/2.
+Theorem 12.2 (Intermediate coefficient). With (12.1), one has
+                                     √                       √
+             H = V + + J (b) + o(1) V = V + 41 + J (b) + o(1) V .
+This is a variational characterization. It does not require that the supremum be attained by a
+finite list of types.
+
+12.2     From a list of progressions to admissible measures
+Lemma 12.3 (Finite covers). Fix d0 , a0 ∈ N. Among unions of at most d0 residue classes
+and target classes modulo a ≤ a0 , the density of the uncovered part of the target, if positive, is
+bounded below by a positive constant depending only on d0 , a0 . Moreover, whenever the target
+is covered there is a subcover using only moduli at most a constant depending only on d0 , a0 .
+Proof. Otherwise take a contradicting sequence. On a subsequence the target and list length
+are fixed, and each class either is fixed or has modulus tending to infinity. The latter classes
+have total density tending to zero. The fixed classes must cover the target, since any nonempty
+periodic remainder has positive density. This contradicts either a positive uncovered part or
+the absence of a bounded subcover.
+Upper estimate in Theorem 12.2. Use the power optimum and the representatives, prices,
+and sets H, B, I in the proof of Theorem 10.1. All estimates in that proof still apply. We
+first localize z = p/P to a fixed compact interval [r, R] with 0 < r < 1 < R. For primes in
+H \ B outside this interval the sum of log p in (10.2) is bounded by
+                               O((r + 1/R)P ) + Oϵ,δ (ηP ) + oϵ,δ,η,r,R (P ).                (12.7)
+Use θ(rP ) at the lower end and the sum bound on primes with Ip ̸= ∅ at the upper end.
+Empty sets Ip were estimated at the end of that proof. Take ϵ < r.
+Determinizing unary automata with bounded ambiguity                                           20
+
+
+A more precise charge. For primes in this compact interval,
+                                        ℓ
+                                 σp =     1 + (1 − 2z)+ + o(1)                            (12.8)
+                                                               
+                                        2
+uniformly, by (12.1), (5.1) and the cutoff. Indeed the linear power costs o(ℓ) in dual price,
+the square costs (z + o(1))ℓ, and the cube is beyond the cutoff. In (10.2) we may replace the
+charge log p at each such frequent prime by (ℓ/2)(Γp + o(1)) up to the error specified below.
+If its full exponent is at most two, take Γp = min(1, 2z), since even the entire contribution
+2 log p minus (12.8) is at most this charge. No row price is needed for this prime.
+    For exponent at least three, write its representative as p3 a. If a exceeds a sufficiently
+large constant a0 = a0 (r, R, b), then λp3 a ≥ h log n, with h = 8 the incidence bound in
+Theorem 10.1. Such a row pays the entire log powers of all its assigned primes. We can still
+use the square charge for p. For bounded a the row is a singleton with reduced power p2 ,
+and no other power is assigned to it. Its price satisfies
+             Pi ≥ λ(p3 a + t/(pa)) − δλt/(pa) ≥ (ℓ/2) ga (z) − Or,R,b (δ) − o(1) .
+                                                                                 
+
+Subtracting this and (12.8) from 3 log p gives the charge Γp = min(1, 2z) + (1 − ga (z))+ , up
+to Or,R,b (δ) + o(1) in units of ℓ/2. Use the cube designation only when ga (z) < 1. Thus we
+have refined (10.2) using the same price sum (6.3). There is no double counting, since the
+bounded-a rows used in this refinement pay only their own power. The additional error is
+Or,R,b (δP ) + or,R,b (P ) by the prime number theorem.
+
+Choosing a digit. Omit the primes with Ip = ∅, at the cost already allowed in (12.7).
+For every remaining frequent prime in the compact interval, write di = phi on Ip . For fixed
+ϵ, η, r, b all the hi are bounded, by (10.4) and (12.1). Project the private prime out of each
+row of I. Also include, for each cube designation, its special row p3 a projected onto pa.
+Lemma 4.5 applies, since each ordinary private prime occurs just once in this subfamily and
+each special p occurs elsewhere to exponent at most one. All hi and a here are coprime to all
+these frequent primes for sufficiently large n.
+    For a fixed p and residue j modulo p, let Fpj (y) be the number of its projected ordinary
+classes matching digit j and the remaining coordinate y modulo their hi . Write Fpj      ∗ for
+
+the same count including the special projected class, if any. Write Ey for the mean over a
+common period in the other coordinates. The digits modulo the different p can be chosen
+independently for each y, by the Chinese remainder theorem. All other ordinary rows in I
+are independent of these digits. It follows that
+                                          
+                   ∗        1X
+          Ey max Fpj (y) −     Fpj (y) ≤ K −     1/di ≤ (O(η 3/2 ) + o(1))k.            (12.9)
+       X                                       X
+
+        p
+               j            p j                i∈I
+
+Include in the period for y the denominators of ordinary rows outside the selected Ip as well.
+These are coprime to the selected primes.
+    Choose a uniform digit for each p. Its list consists of the hi from the ordinary rows at
+                                                                                              √
+that digit. For a square, retain just one entry if possible. An empty list loses at least cr,b η
+                                                                              √
+in the corresponding mean deficit of (12.9), since Ip ̸= ∅ and hi = Or,b (1/ η). For a cube,
+the uncovered density of its special residue class modulo a in the chosen list is at most the
+corresponding mean deficit. The expected total list length is p |Ip |/p ≤ (1 + o(1))m/(rP ).
+                                                                 P
+
+Discard lists longer than d0 . In units of mass ℓ/(2P ) their total expected loss is O(1/(rd0 )).
+By Lemma 12.3, for the remaining lists the expected mass lost by discarding noncovers and
+empty lists tends to zero as η ↓ 0 after n → ∞, with d0 , r, R, ϵ, δ fixed. This follows from
+(12.9) since k ≍ P/ℓ. Translate the special class to zero and keep a covering sublist. For each
+fixed η only finitely many types can now occur.
+Determinizing unary automata with bounded ambiguity                                          21
+
+
+Passing to measures. Give each retained type at z = p/P mass ℓ/(2P ) times its selection
+probability. Along a subsequence attaining the upper limit take weak limits of these finitely
+many measures on [r, R]. Their sum is dominated by dz by the prime number theorem. To
+verify (12.6), each row of Ip contributes at most
+
+                                          ℓ   1  1
+                                            2z =
+                                         2P   p  m
+
+to the image measure at uhi (z). Except for o(m) rows, the ordinary prime q in the row satisfies
+q/x = uhi (z) + o(1). More explicitly, for every fixed tolerance the number   p of violations is
+o(m). Indeed (10.3) and the identity involving y + 1/y after (10.5) force di / t/q to approach
+one in this sense, since q/x ≥ η, t/x → ∞ and di = phi . Use (12.1) to conclude. The q are
+distinct and only o(m) can exceed (1 + ξ)x for any fixed ξ > 0. The prime number theorem
+now bounds the limiting image measure by Lebesgue measure on [0, 1]. This proves both the
+support condition and (12.6).
+    The gains are continuous on the compact interval, so the retained normalized gain is at
+most J (b) in the limit. First send η to zero and d0 to infinity, then ϵ, δ to zero with r, R
+fixed. Finally let r ↓ 0, R → ∞ in (12.7). This proves lim sup(L − V + )/P ≤ J (b).
+
+12.3    From admissible measures to cycles
+Lower estimate in Theorem 12.2. Fix any finite family of admissible measures. We may
+restrict it to a compact interval [r, R] ⊂ (0, ∞) and to uh (z) ∈ [c, 1 − c] for some c > 0, at
+arbitrarily small loss. Indeed there are finitely many entries h and the measures are absolutely
+continuous. If a cube has ga (z) ≥ 1, replace it there by a square with just one of its entries.
+This preserves the gain and can only decrease demand. Fix a small σ > 0 and multiply all
+remaining measures by 1 − σ, retaining the notation ντ . Use x, P, ℓ, m, T0 , D0 , B0 from the
+prime optimum as in Section 11. In particular (11.2) still holds and B0 → b.
+
+Discretization. Choose disjoint sets of primes Qτ so that, with δz denoting a unit point
+mass, we have weak convergence
+                                      ℓ X
+                                            δ   −→ ντ .
+                                     2P p∈Q p/P
+                                            τ
+
+
+For each occurrence of h ∈ Hτ we also assign p − 1 distinct ordinary primes q with
+
+                                  q    B2
+                                    − 2 0 2 ≤ 2x−3/10 .                                 (12.10)
+                                  x h (p/P )
+
+All ordinary primes are used at most once. To prove this, partition the target u range
+[c/2, 1 − c/2] into cells of length between x−3/10 and 2x−3/10 . Split [r, R] by a grid of
+that mesh and by the inverse images of all cell endpoints under the finitely many maps
+z 7→ B02 /(h2 z 2 ). In each resulting interval I request ⌊(2P/ℓ)ντ (I)⌋ primes for each type.
+There are O(x3/10 ) intervals. Lemma 11.2 with Y = P , and (12.5), allow all requests with at
+most o(P/ℓ) deletions. The rounding errors are also o(P/ℓ).
+    The demand of each target cell, divided by m, is bounded by the left side of (12.6) on the
+cell with b replaced by B0 , up to errors whose absolute sum tends to zero. In fact p/m is
+(ℓ/(2P )) 2z, and replacing z within each source interval incurs only the mesh error. Replacing
+b by B0 dilates all target positions by the same factor (B0 /b)2 = 1 + o(1). Thus by the slack
+in (12.6) the cell bounds are at most (1 − σ/2) times their lengths, up to the stated errors.
+Reserve a fraction σ/4 of the ordinary primes in every cell, rounded down. Lemma 11.2 with
+Determinizing unary automata with bounded ambiguity                                                22
+
+
+Y = x gives at most o(m) total unmet demand. Delete whole selected p until it fits. Each
+deletion removes at least rP − 1 requests in the affected cell and overshoots by O(P ) at most,
+since the lists have bounded length. The total number deleted is o(P/ℓ). This proves the
+asserted discretization and leaves a positive supply on every fixed interior subinterval. Primes
+outside the target range are also unused at this stage.
+
+Fitting the congruences. For each chosen p, fix residues ri witnessing (12.2) for its type,
+using residue zero for a square. We allow a common translation of all these classes and of the
+target class at that p. Let B be a common multiple of all the hi and a in the finite family.
+For each type distribute the translations evenly among the B residues modulo B, up to a
+discrepancy of one in the counts. Consequently, at every integer the sum of the indicators of
+the translated ordinary classes differs by O(1) from their mean
+                                       K1 =                 1/h.
+                                               X   X
+
+                                               p h∈Hτ (p)
+
+The constant here depends on the finite family. We have K1 ≤ (1 − σ/2)k for large n. Indeed
+                         K1
+                                           Z
+                             −→ 3b               1/h dντ (z) ≤ 1 − σ,
+                                     X       X
+                          k            τ    h∈Hτ
+                                   √
+by (12.1) and (12.6) with φ(u) = u. The unused multiplicity at each residue modulo B is
+therefore a nonnegative integer. It gives exactly B(k − K1 ) available classes modulo B, with
+copies allowed.
+   For each chosen p, refine every translated class modulo h by the digit modulo p. Use the
+p − 1 nonzero digits for the primes in (12.10), one prime per class with denominator e = hp.
+For digit zero perform the following operations.
+   • For a cube, the ordinary classes cover the translated class modulo a. Subdivide the
+     ordinary classes modulo B. On each of the residues of the translated target remove one
+     covering copy. Together the removed copies have exactly the indicator of the target.
+     Use in their place the single target class with digit zero, denominator e = ap and item
+     q = p2 . Fill the other copies with fresh ordinary primes of denominator Bp.
+   • For a square with entry h, refine the zero digit into f = ⌈σ −2 ⌉ classes of denominator
+     f hp. Use one for q = p and the rest for fresh ordinary primes.
+This preserves the indicator sum pointwise before the final refinements modulo qe. In
+particular no assumption of disjointness between the classes in (12.2) is needed. In both
+                                                                                       √
+operations a fresh ordinary prime of denominator jp can be chosen to satisfy |jp q/T0 −1| ≤ σ.
+Indeed the target B02 /(j 2 z 2 ) stays in a compact subinterval of (0, 1) for fixed parameters, since
+j is a multiple of an ordinary entry and the family is finite. Every interval of the required
+fixed relative width contains ≫σ m available primes, with constants also depending on the
+fixed family. This follows by a finite subdivision and the reserved supply. Only Oσ (P/ℓ)
+primes are needed. We may keep a fixed interval just below 1 unused.
+                                                                                       √
+The exact cost of a cube. Start from primes up to x excluding primes up to P/ ℓ.
+Write C for the chosen cube primes, S for the chosen square primes, and U for the unchosen
+primes left up to P/2. Use a squared item at every member of U and C, and a linear item at
+all others. The set U is handled by the ordinary rounding, without sharing its primes. Set
+zp = p/P and
+                                                                                        
+                                                            1X
+         ga,n (z) = z 3 a/B0 + B0 /(za),       N =       +              (zp ) + σP/ℓ
+                                                        X
+                                                       zp        g                   .
+                                                  
+                                                  p∈U      2 p∈C a(p),n             
+Determinizing unary automata with bounded ambiguity                                           23
+
+
+Remove the N largest primes, which are still available since N = O(P/ℓ). For a cube the
+penalty in (11.7) obeys the exact formula
+
+                                   T0 (1 − ap2 /T0 )2  P
+                              p+                      = ga,n (zp ).                      (12.11)
+                                   2        ap         2
+This is the reason for the factor 1/2 in N .
+                                                                                        √
+    Here are details to verify both budgets. For the assigned items the total of |1/e − q/T0 |
+is Oσ (kx−3/10 + k/P ), using (12.10) on the ordinary digits and bounded relative errors on
+the zero digits. The latter occupy total density O(k/P ), since the types are finite and
+p ≍ P . Apart from the cubes, the total penalty in (11.7) on assigned items is at most
+O(σ 2 k/P ) + oσ (k/P ). Here the constant on σ 2 depends on the fixed compact range and the
+original family, independently of σ. Each square’s exceptional item has only a 1/f fraction of
+                        √
+its zero digit, and f hp p/T0 = oσ (1).
+    The total square-root sum differs from S by O(x/ℓ). Assign real denominators proportional
+      √
+to 1/ q on all remaining items to fill density k − K1 ≥ σk/2. As in the proof of Theorem 11.1,
+the proportionality constant is T0 (1 + Oσ (x−3/10 )). This adds oσ (k/P ) to the penalty. If S ′
+denotes the new square-root sum and E the total penalty, (12.11) implies
+                                    T0
+                         S′ − S +      E ≤ −(σ − O(σ 2 ) − oσ (1)) x/ℓ.
+                                    2
+Indeed a squared item increases the square-root sum by at most p, the deleted large primes
+remove (1 + o(1))N P , and T0 k/P ≍ x/ℓ. Equation (11.7) and (11.2) now give a state cost at
+most n(1 − c′ σ/P ) for small fixed σ and some c′ > 0. Apply the rounding on unused classes
+in Section 11 with a multiple of B between D0 /(2⌈x1/3 ⌉) and D0 /⌈x1/3 ⌉ as base. This is
+possible since D0 ≍ P . The additional state cost is o(n/P ) and the loss in log product is
+o(P ). By Corollary 4.3, every item contributes its full power and every chosen p contributes
+one more factor p through its denominator.
+
+Value. Relative to θ(x) the log product gains log p for every p ∈ U ∪ C and another log p for
+every p ∈ C ∪ S, and loses N ℓ + o(P ). If all primes up to P/2 were upgraded without sharing,
+                                                                   R 1/2
+the normalized gain after the charge ℓ p≤P/2 zp would tend to 0 (1 − 2z) dz = 1/4. The
+                                         P
+
+changes from this reference gain at each chosen prime, in units of ℓ/2, are
+
+                          1 − (1 − 2z)+ + o(1)              for a square,
+                        (
+
+                          2 − ga (z) − (1 − 2z)+ + o(1)     for a cube.
+
+These are exactly (12.4) up to o(1) on the retained types. The removed small primes contribute
+o(P ) and θ(x) = V + O(ℓ). Using weak convergence and Theorem 9.1 proves
+
+                                     H −V+ X
+                                                     Z
+                             lim inf      ≥              Γτ dντ − σ.
+                                       P    τ
+
+Let σ ↓ 0, remove the compact restrictions, and take the supremum. This proves Theorem 12.2.
+
+
+
+13     A solvable limit of the variational problem
+The variational problem is nontrivial even when the covering constraint is omitted. In one
+limit it reduces to a simpler allocation problem with an exact solution. All limits in this
+section concern J after the limit in Theorem 12.2.
+Determinizing unary automata with bounded ambiguity                                                 24
+
+
+Theorem 13.1. The function J is continuous on (0, ∞), with 0 < J (b) < 1. It satisfies
+          1 − O(1/b) ≤ J (b) ≤ 1 − Ω(1/b2 )                                          (b → ∞),   (13.1)
+          √                       √
+        C∗ b − O(b) ≤ J (b) ≤ C∗ b                                                   (b ↓ 0),   (13.2)
+                                                                     1/4
+                                                             j
+                        4X       aj
+                   C∗ =                          aj =             i−2                         (13.3)
+                                                             X
+                                       ,                                     .
+                        3 j≥1 j(j + 1)                       i=1
+
+In particular 1.391767283 < C∗ < 1.391767284.
+
+13.1    Continuity and the large-parameter limit
+Proof of continuity and (13.1). Let ν = τ ντ . Then ν ≤ dz and 2z dν ≤ 1. Thus
+                                               P                                         R
+
+ν((0, ∞)) ≤ 1, by filling the interval at the origin first, or by integrating 1 = z + (1 − z). The
+gains are in [0, 1] by (12.3). For a parameter change b 7→ cb, send z to cz and multiply the
+transported mass by min(c, 1/c). This preserves the constraints, since uh is unchanged. As
+c → 1 each gain changes by O(|c−1|) uniformly. Indeed the first term in ga is multiplied by c2 ,
+and only bounded values matter after taking the positive part. Applying the comparison in
+both directions proves continuity. A single square type on a small interval where 0 < uh < 1,
+with sufficiently small positive density, proves positivity.
+   Let Γ(z) be the pointwise supremum of the gains, allowing every integer a. Then
+                                                 Z 1
+                                  J (b) ≤ 12 +         (Γ(z) − z)+ dz.
+                                                  0
+
+For 0 < z < 1/2, Γ(z) < 1 unless b/z 2 is an integer, since equality requires ga (z) = 2z.
+This proves strictness. On [1/4, 1/3] the deficit 1 − Γ(z) is bounded below by a constant
+times dist(b/z 2 , Z)2 /b2 for large b. Indeed ga (z) − 2z = z(y − 1)2 /y with y = az 2 /b. Outside
+1/2 ≤ y ≤ 2 the deficit for that choice is bounded away from zero. The substitution v = b/z 2
+gives an integral of the squared distance bounded below by a positive constant, since the
+interval in v has length 7b and the Jacobian is of order 1/b. Also Γ(z) ≥ z there. This gives
+the upper estimate.
+   For the converse put v = z 2 . For each integer j ≥ ⌈b⌉ + 1 use the band
+                                       b        b(j + 1/2)
+                                            ≤v≤            .
+                                    j + 1/2         j2
+It lies in the disjoint range [b/(j + 1/2), b/(j − 1/2)] and is mapped onto itself by v 7→ b2 /(j 2 v).
+Take the cube type a = j, Hτ = (j), of density (1 + 1/(2j))−2 in z there. The image of
+2z dz = dv has density at most (1 + 1/(2j))2 , so this is feasible. The loss in gain per unit
+mass is O(1/j √ ) by
+                2      the formula for ga − 2z above. The missing length in z between successive
+bands is O( b j −5/2 ), by subtracting their squared endpoints and dividing by the sum of
+their square roots. The gap to 1 is O(1/b), as is the sum of the interior gaps. Taking longer
+finite lists of bands gives the lower estimate in (13.1).
+
+13.2    An allocation over integer dilations
+Drop√all but one h from each list and replace its gain by one for an upper bound. Set
+z = b v and w = hv so uh = b/w2 . If rh (v) denotes the corresponding density with respect
+to dz, then h rh (v) ≤ 1. In (12.6) the
+                                      √ supply and target measures become 2bv dv and
+             P
+
+2bw−3 dw. Ignoring the restriction w ≥ b gives the following extremum, independent of b.
+Write Fh (hv) = h2 v 4 rh (v). Then
+                                                                   X Fh (hv)
+                       Fh ≥ 0,             Fh (w) ≤ 1,                                          (13.4)
+                                     X
+                                                                                 ≤ v4.
+                                     h≥1                           h≥1
+                                                                           h2
+Determinizing unary automata with bounded ambiguity                                             25
+
+
+The normalized value is
+                          XZ ∞                        Z ∞
+                                       rh (v) dv =          w−4       hFh (w) dw.
+                                                                  X
+
+                           h   0                       0          h
+
+Here and below measurable functions and constraints up to null sets suffice. The portion
+v < 1 is at most one and is attained by F1 (w) = w4 for w < 1. On v ≥ 1 only h ≤ w can
+occur. There is therefore no conflict with the preceding assignment.
+
+Lemma 13.2 (Exact allocation). The supremum for (13.4) is C∗ in (13.3).
+
+Proof. Put a0 = 0 and a∞ = (           i≥1 i )
+                                            −2 1/4 . For j ≥ 1,
+                                   P
+
+
+                                   a∞ /aj ≤ 1 + 1/(4j) < 1 + 1/j                             (13.5)
+
+by the integral bound on the tail of                 and concavity. For w ≥ 1 define
+                                             P −2
+                                               i
+                                   
+                                   0                             w < jaj−1 ,
+                                   
+                                   
+                      Bj (w) = j 2 ((w/j)4 − a4j−1 )              jaj−1 ≤ w < jaj ,
+                              
+                                   1
+                                   
+                                                                  w ≥ jaj .
+
+In particular B1 (w) = 1 on this range. Use Fj = Bj − Bj+1 . For each w the Bj decrease
+from one to zero with at most one fractional term, so these fractions are nonnegative and
+sum to one. For 1 ≤ v < a∞ , (13.5) gives Bj+1 (jv) = 0 for every j. If ar−1 ≤ v < ar , the
+sum of Fj (jv)/j 2 is thus a4r−1 + (v 4 − a4r−1 ) = v 4 . For v ≥ a∞ the constraint is automatic.
+   Here is a dual verification of optimality. Put ψ(v) = 1/r for ar−1 ≤ v < ar with r ≥ 2,
+and ψ(v) = 0 for v ≥ a∞ . For 1 ≤ v < a∞ ,
+
+                                            ψ(v) ≥ 2(1 − v/a∞ )                              (13.6)
+                                       R∞
+by (13.5) at j = r − 1. Charge         1    ψ(v) dv to the last constraint in (13.4). The remaining
+integrand is bounded by
+                                       w−4 max h(1 − ψ(w/h)),
+                                             1≤h≤w
+                                   P R∞
+since the charge subtracted is h 1 ψ(v)Fh (hv)/(h2 v 4 ) dv. The constructed solution satu-
+rates every positively priced source.
+   We check that it uses only maximizing indices. Take j largest with w ≥ jaj−1 . If w/j < aj ,
+the solution mixes j and j − 1. Here j ≥ 2, and both score j − 1, since w/(j − 1) > a∞ by
+(13.5). If aj ≤ w/j < a∞ , the pure choice j scores at least j − 1. In both cases h > j scores
+at most 2w/a∞ − h < 2j − h ≤ j − 1 by (13.6). Finally if w/j ≥ a∞ , the pure choice j scores
+j. Since w < (j + 1)aj , index j + 1, when available, has ψ(w/(j + 1)) ≥ 1/j and scores at
+most j. For h ≥ j + 2 the score is at most 2(j + 1) − h ≤ j. Smaller indices never improve
+these choices. This proves equality with the dual bound.
+   For w ≥ 1 the assigned mean index is j≥1 Bj (w). Index one contributes 1/3 after
+                                              P
+
+integration against w−4 dw. For j ≥ 2, integration by parts on the increasing piece gives
+                                                    dw  4
+                               Z ∞
+                                           Bj (w)      = (aj − aj−1 ).
+                                   1                w4  3j
+
+Adding the value one from v < 1 and telescoping gives (13.3).
+                                                                       √
+Completion of Theorem 13.1. The relaxation implies the upper bound √ C∗ b for every b.
+For the converse use the allocation of Lemma 13.2 restricted to w ≥ b and associate to
+index h the cube type with Hτ = (h) and a = h. For v < 1 we have h = 1 and can
+Determinizing unary automata with bounded ambiguity                                         26
+
+                                                                            √
+instead use a = ⌈v −2 ⌉, since one class modulo 1√covers any
+                                                          √ class. For v ≥ b this uses only
+finitely many
+         √     a for fixed b. The
+                               √ portion w < b costs b in normalized   √     value. At v < 1,
+ga (z) = b(av + 1/(av)) ≤ 3 b, so replacing unit gain costs at most 3 b there. At v ≥ 1 the
+              3
+
+allocation
+       √ uses   v ≤ 3 whenever
+                            √    Fh (hv) > 0, since hv < (h + 1)ah . The shortfall
+                                                                               √ in  gain is at
+                                                                                   R ∞ −2
+most b(v w + 1/w) ≤ 10 b w. In normalized units its integral is at most 10 b 1 w dw,
+           2
+
+using h ≤ w. Truncating the list of indices and then taking the supremum proves (13.2).
+    For the numerical statement use the equivalent sum 43 j≥1 (aj − aj−1 )/j. Its tail after N
+                                                          P
+
+terms is at most 1/(3N (N + 1)) by concavity and i>N i−2 ≤ 1/N . An integer calculation
+                                                     P
+
+with N = 105 is given in the appendix.
+
+
+14     An upper bound equivalent to the Riemann hypothesis
+For fixed ambiguity the finite linear program can be removed altogether. This makes it
+possible to compare the state bound with a smooth function of n. The precision of the
+comparison is sensitive to prime number fluctuations. There is precedent for this phenomenon
+at the opposite end of the ambiguity range, in the work of Deléglise and Nicolas on Landau’s
+function [5]. Here the relevant weight is a square root, and the sign of the main correction is
+different.
+    Put
+           X√                  √                 Z y                                   √
+                                 y
+  S(y) =       p,     w(y) =        ,    F (y) =     w(v) dv,     U = U (n, k) = F −1 ( nk).
+          p≤y
+                              log y               2
+
+
+The unindexed w in this section is a smooth function, distinct from√the discrete minimum wt
+used earlier. Write y = y(n, k) for the largest prime with S(y) ≤ nk when nk is large.
+Lemma 14.1 (A prime sum in place of the relaxation). If k = O(κn ), then V = θ(y)+O(log y)
+and y ∼ U ∼ V . In particular, for k = o(κn ),
+                                               √      √
+                                  H = θ(y) + 54 y + o( y).                            (14.1)
+                                                                        √
+Proof. Use the prime optimum with cutoff x. Here K = k, t > 0, A ≫ x and x ∼ U ∼ y,
+the last assertions following from the prime number theorem, (8.6) and (8.5). Let S∗ be the
+        √                                                                        √
+sum of p weighted by the nonzero masses in the optimum. Then S∗ = S(x) + O( x). Both
+constraints are tight. For every used denominator,
+                                   √    p    q          √
+                       pd + t/d − 2 tp = (d − t/p)2 = O( tp/A2 )
+                                        d
+by (5.1). Thus Cauchy–Schwarz and the arithmetic–geometric mean inequality give
+                                    √   n + tk
+                             S∗ ≤         √ ≤ S∗ (1 + O(A−2 )).
+                                        nk ≤
+                                         2 t
+                       √       √                            √
+Consequently S(x) = nk + O( x). The gap from S(y) to nk is at most the square root
+                       √
+of the next prime, O( y) by the prime number theorem. Each prime between the cutoffs
+                         √                            √
+therefore accounts for ≍ y in a difference of order O( y). Only O(1) primes separate them.
+Apply Lemma 5.2 and Theorem 11.1.
+
+  For
+   √ example, for fixed k an unconditional expansion in elementary functions follows. With
+R = nk, L = log R and l = log L,
+
+                                 2(l − 1) 2(l − 2)/3 − (l − 1)2 /9
+                                                                               !!
+                                                                          l3
+            H = (RL)   2/3
+                              1+         +                         +O               .    (14.2)
+                                    3L              L2                    L3
+Determinizing unary automata with bounded ambiguity                                                27
+
+
+Indeed the classical prime number theorem   √ with de la Vallée Poussin error [10] and partial
+summation give H = U + O(U exp(−c log U )) for some c > 0. To see the inversion,
+         R 3/2
+F (U ) = 2U3/2 dv/ log v. Three integrations by parts give, at the upper endpoint s, the
+expansion s(log s)−1 (1 + 1/ log s + 2/ log2 s + O(1/ log3 s)). Substitution and the mean value
+theorem yield U 3/2 = R(L + l − 1 + (l − 2)/L + O(l2 /L2 )). Expanding the power 2/3 proves
+(14.2). The error in any fixed truncation of this expansion is too large to identify the term of
+       √
+order y in (14.1).
+
+Theorem 14.2 (Smooth upper bound). Fix an integer k ≥ 1 and take H = log D(n, k) or
+H = log G(n, k). The following three statements are equivalent.
+
+   1. The Riemann hypothesis holds.
+                                                         √
+   2. For all sufficiently large integers n, H ≤ U + 0.78 U .
+                                                         √
+   3. For all sufficiently large integers n, H ≥ U + 0.72 U .
+
+More precisely, under the Riemann hypothesis,
+
+                              H −U  3 1 X U i Im ρ
+                               √   = −               + o(1),                                    (14.3)
+                                 U  4 2 ρ ρ(ρ + 1/2)
+
+where the sum is over the nontrivial zeros of ζ, with multiplicity. If there is a zero of real
+part greater than β > 1/2, then (H − U )/U β is unbounded in each direction.
+
+14.1    The implication under the Riemann hypothesis
+Proof of (14.3) and the two inequalities under RH. Use the weighted error
+                                                                   Z y
+          A(y) = w(y)(θ(y) − y) − S(y) + F (y) = −2w(2) +                w′ (v)(θ(v) − v) dv.
+                                                                    2
+
+The second equality is partial summation, including the prime two. On RH the classical
+                       √
+estimate θ(y) − y = O( y log2 y) holds [13]. Thus S(y) − F (y) = O(y log y), so |U − y| =
+   √                                 √
+O( y log2 y) since S(y) = F (U ) + O( y). Taylor’s theorem gives
+
+                                           A(y)
+                                     θ(y) − U =   + O(log4 y).                      (14.4)
+                                           w(y)
+                                                             √     √
+   Let ψ(v) = pa ≤v log p, with a ≥ 1. Then ψ(v) − θ(v) = v + o( v) by the prime number
+             P
+
+theorem. Use the classical integrated explicit formula, for example [6, Section 1],
+
+                                                            v ρ+1
+                            Z v
+                                  (ψ(u) − u) du = −                + O(v).
+                                                      X
+                             2                        ρ   ρ(ρ + 1)
+
+Integrate against w′ by parts. On every compact interval the displayed series converges
+absolutely and uniformly, so the integration of the primitive can be performed term by term.
+                         √
+The O(v) term costs O( y) after integration by parts, using w′′ (v) = O(v −3/2 / log v) for
+large v. For each zero one obtains
+                                                                                   !
+                                     y ρ+1/2
+                  Z y
+                        ′                                              y
+                     w (v)v dv = ρ
+                                                  +O                                   .
+                   2             2(ρ + 1/2) log y               |ρ + 1/2| log2 y
+Determinizing unary automata with bounded ambiguity                                             28
+
+
+Indeed integrate v ρ−1/2 once, differentiating 1/(2 log v) − 1/ log2 v. The bound uses ℜρ = 1/2
+and is uniform in the zero.  The additional factor 1/ρ from the explicit formula makes the
+                           Ry ′ √
+errors summable. Finally 2 w (v) v dv ∼ y/(2 log y). It follows that
+
+                              A(y)   1 1 X y i Im ρ
+                                 √ =− −               + o(1).
+                             w(y) y  2 2 ρ ρ(ρ + 1/2)
+
+Now (14.1) contributes 5/4. Absolute convergence and y/U → 1 permit replacing y by U in
+the oscillating terms. Together with (14.4) this proves (14.3).
+   On RH the absolute size of the oscillating term is at most
+
+                                     |ρ|−2 = 12 (2 + γE − log(4π)) < 0.024,
+                                 X
+                             1
+                             2
+                                 ρ
+
+where γE is Euler’s constant. For the identity take the difference of the logarithmic derivatives
+of the completed entire function ξ(s) = 12 s(s − 1)π −s/2 Γ(s/2)ζ(s) at 1 and 0. Its Hadamard
+product gives ρ 1/(ρ(1 − ρ)) and the functional equation gives 2ξ ′ (1)/ξ(1) = 2 + γE − log(4π),
+             P
+
+by the Laurent expansion at 1 [10]. On RH ρ(1 − ρ) = |ρ|2 . Both inequalities follow.
+
+14.2    The converse and the direction of the inequalities
+A two-sided Taylor expansion with the preceding error would require information on the
+zeros. For the converse we instead use two different one-sided comparisons.
+
+Lemma 14.3 (One-sided transfer). Fix 1/2 ≤ β < 1. If H − U ≤ CU β eventually for some
+C > 0, then A(Y ) ≤ C ′ Y β+1/2 for all sufficiently large real Y . The same assertion holds
+with both signs reversed.
+
+Proof. For the upper bound choose n = ⌈S(Y )2 /k⌉. Then S(Y ) √≤ F (U ) = S(Y ) +
+Ok (1/S(Y )), U ∼ Y and θ(Y ) ≤ θ(y(n, k)). By (14.1), θ(Y ) ≤ H + O( Y ). The function F
+is convex on the interval between Y and U for large Y . Thus F (U ) − F (Y ) ≥ w(Y )(U − Y )
+and
+                          A(Y ) ≤ w(Y )(θ(Y ) − U ) + Ok (1/S(Y )).
+This proves the claim.
+   For the lower bound, use n = ⌊F (Y )2 /k⌋, so U = Y + o(1) and S(y(n, k)) ≤ F (Y ). For
+large Y , the quantity w(Y )θ(z) − S(z) is maximized at z = Y . Each prime p contributes
+(w(Y ) − w(p)) log p, nonnegative up to Y and nonpositive thereafter, since w eventually
+increases to infinity. Putting z = y(n, k) gives
+                                                                        √
+             A(Y ) ≥ w(Y )(θ(z) − Y ) + F (Y ) − S(z) ≥ w(Y )(H − Y − O( Y )).
+
+This proves the second assertion.
+
+Proof of the converse in Theorem 14.2. For ℜs > 3/2 set
+                        Z ∞                                      Z ∞
+                                         −s−1
+               B(s) =            A(y)y          dy,   Z0 (s) =         (θ(y) − y)y −s−1/2 dy.
+                         2                                       2
+
+The equality A′ = w′ (θ − y) almost everywhere, integration by parts, and two derivatives in
+s yield                                    ′′
+                           sB(s) − 2−s A(2) = − 12 Z0′ (s) − Z0 (s).                  (14.5)
+Determinizing unary automata with bounded ambiguity                                              29
+
+
+In fact w′ (y) = y −1/2 (1/(2 log y) − 1/ log2 y), so the derivatives remove both logarithmic
+denominators. With v = s − 1/2, the Euler product gives
+                                                            
+                                 1   ζ ′ (v)   X log p    21−v
+                         Z0 (s) = −         −         −      .
+                                 v   ζ(v) p, a≥2 pav      v−1
+
+The double sum is holomorphic for ℜv > 1/2. The pole at v = 1 cancels. Hence the right
+side of (14.5) is meromorphic for ℜs > 1, holomorphic near every real s > 1 since ζ has no
+real zero in (0, 1), and has a double pole at s = ρ + 1/2 whenever ℜρ > 1/2. Integrating
+twice along the real axis therefore continues B analytically near every real s > 1.
+     Suppose either one-sided bound of Lemma 14.3 holds. On a sufficiently large tail, one of
+C ′ y β+1/2 ± A(y) is nonnegative. Its Mellin integral against y −s−1 continues analytically near
+every real s > β + 1/2 by the preceding paragraph. It must converge throughout that half-
+plane. To see this, a finite abscissa of convergence of a nonnegative Mellin integral is singular
+on the real axis. Otherwise expand at a real point just to its right. For a displacement to the
+left the Taylor terms integrate the nonnegative terms of exp(h log y) for h > 0. Monotone
+convergence then gives convergence beyond the abscissa, a contradiction.
+     Subtract the transform of the pure power and restore the finite initial interval. Thus B is
+holomorphic on ℜs > β + 1/2. Identity (14.5) rules out a zero with ℜρ > β. Taking β = 1/2
+and using the functional equation proves both converses. For β > 1/2 the same argument
+proves the claimed two-sided unboundedness if a zero lies farther to the right.
+
+14.3    An unconditional change of sign
+There is a consequence for variable ambiguity which does not assume the Riemann hypothesis.
+It uses both the combinatorial correction and the analytic one.
+
+Theorem 14.4. For α > 0 let kn = max(1, ⌊ακn ⌋) and put Un = U (n, kn ). There exists
+α∗ ∈ ((5/3)4/5 , 200) such that at α = α∗ ,
+
+                               H(n, kn ) − Un               H(n, kn ) − Un
+                     lim inf       √          < 0 < lim sup     √          .
+                      n→∞            Un               n→∞         Un
+This holds for both H = log D and H = log G with the same α∗ . At α = 200, the eventual
+upper bound H(n, kn ) < Un is equivalent to the Riemann hypothesis.
+
+Proof. First assume RH. With b as in (12.1), the proof of (14.3), using Theorem 12.2 and
+Lemma 14.1, gives
+
+    H(n, kn ) − Un                                                       X exp(iv Im ρ)
+        √          = J (b) − 14 + W (log Un ) + o(1),     W (v) = − 12                    .   (14.6)
+          Un                                                             ρ   ρ(ρ + 1/2)
+
+In particular |W | < 0.024. At the left endpoint in the theorem b = 1. The square with h = 1
+and density z −4 on z ≥ 1 satisfies both constraints, √since u = z has | du| = 2z dz. Hence
+                                                                  −2               −3
+
+J (1) ≥ 1/3. At α = 200, b < 0.02 and J (b) ≤ C∗ b < 0.20. Continuity gives a choice of α∗
+with J (b) = 1/4, independently of RH. At α = 200 equation (14.6) gives the asserted strict
+upper estimate.
+   For the sign changes under RH, the zero series is real and uniformly convergent. Its mean
+on [0, T ] tends to zero, since all frequencies are nonzero. Its mean square tends to a positive
+number, the sum of the squared absolute coefficients after equal frequencies are grouped.
+Indeed the assertions hold for the finite sums by integration, and uniform convergence allows
+passage to the limit. At least one coefficient is nonzero since nontrivial zeros exist and equal
+Determinizing unary automata with bounded ambiguity                                          30
+
+
+ordinates on RH contribute with the same phase. A bounded function of zero limiting mean
+with positive limiting mean square must have positive upper limit and negative lower limit.
+Otherwise the means of both its positive and negative parts would tend to zero, forcing the
+mean square to vanish. The series is uniformly continuous, and log Un increases eventually to
+infinity with gaps tending to zero. Sampling therefore preserves the two strict signs.
+    If RH fails, a zero has real part greater than some β > 1/2.
+                                                               √ We check the only change in
+the converse argument for variable √   kn . The numbers Rn = nkn increase eventually, with
+relative jumps O(1/kn ) = O(log Un / Un ) by (12.1), since successive kn differ by at most one
+for large n. For the upper comparison in Lemma 14.3 take the first n with Rn ≥ S(Y ), and for
+the lower comparison the last with Rn ≤ F (Y ). In either case Un ∼ Y and the overshoot or
+undershoot
+       √     in the square-root budget is O(Y ), using F (Y ) ≍ Y 3/2 / log Y . This corresponds
+                                                                                           √
+to O( Y log Y ) = o(Y β ) in the inverse variable. Moreover H(n, kn ) = θ(y(n, kn )) + O( Un )
+unconditionally by Theorem 3.2 and Lemma 14.1. The one-sided bounds on A(Y ) and
+the Mellin argument thus still apply at this β. They rule out an eventual bound of either
+sign of order Unβ . This proves the sign assertion in the remaining case and the converse for
+α = 200.
+
+
+15     One deterministic return over the public input
+We test how robust the upper bounds are under a second traversal. This section changes
+only access to the public word. The verifier still has no way to consult earlier choices. The
+general relation between two-way unary machines and space complexity has been studied,
+for example, by Geffert and Pighizzini [8]. We analyze a restricted machine and charge the
+simulator for one-way deterministic states.
+    The forward pass is a unary nondeterministic automaton. A partial function maps its
+terminal state at the right end to a state of a separate deterministic unary return machine.
+Undefined means rejection. The return machine takes exactly one step per letter back to the
+left and tests a final set there. Count both sets of states in a total budget n, and allow at
+most r return states, 1 ≤ r < n. Ambiguity at most k applies to successful complete runs.
+Write D2 (n, r, k) for the largest minimal complete one-way deterministic state count in this
+model.
+    For a nonempty finite set Q of positive integers put
+                                                  1
+                                 βQ (d) =                    .
+                                            maxa∈Q lcm(a, d)
+
+Define CQ by (8.1) and the parametrization in Theorem 8.1, replacing ds (u) by the smallest
+minimizer of ud + sβQ (d) and replacing 1/ds (u) by βQ of that minimizer. Thus the saturation
+point is 1/ max Q. Set CQ = 1 from that point on, and CQ (0) = 0.
+                                          √
+Theorem 15.1 (One return). With X = n log n and Mn = X/ log X, the following leading
+terms hold.
+
+  1. If kr = o(Mn ), then log D2 (n, r, k) ∼ (nkr log2 (nkr)/4)1/3 .
+
+  2. If r → ∞ and kr/Mn → ρ ∈ (0, ∞], then log D2 (n, r, k) ∼ C(ρ)X.
+
+  3. If r is fixed and k/Mn → λ ∈ (0, ∞], then
+
+                                log D2 (n, r, k) ∼ X     max         CQ (λ).
+                                                       P Q̸=∅
+                                                         a∈Q
+                                                               a≤r
+Determinizing unary automata with bounded ambiguity                                            31
+
+
+15.1    The upper estimates
+Proof of the upper bounds in Theorem 15.1. Let Q be the set of distinct cycle lengths of the
+deterministic return. It has sum at most r. From word length n on, the outcome at a fixed
+return start depends on the length modulo one a ∈ Q.
+   Every forward component visited on a successful run of length at least n is acyclic or
+a simple cycle. To apply the branching argument of Theorem 4.2 at a visited state, use
+paths within its component to and from a branching vertex and two closed walks of equal
+length there. Repeat the resulting equal-length blocks a multiple of the return period. The
+terminal forward state and the successful return are preserved. The same length adjustment
+excludes visits to two distinct cycles. Thus the relevant forward cycles have lengths mi of
+total sum at most the forward state budget, and each supplies one successful congruence of
+modulus lcm(mi , ai ) with ai ∈ Q. Choose it from a long successful path by recording both
+residues. All sufficiently large lengths in the class have the specified path and return. The
+chosen classes have overlap at most k by arbitrarily large simultaneous realizations. The full
+acceptance sequence from length n on is periodic with period dividing lcm({mi } ∪ Q), by the
+same argument for all reduced paths and all successful return residues.
+   Splitting moduli into prime powers as in Lemma 4.4 bounds this period by the ordinary
+Landau maximum of budget n, whose logarithm is (1 + o(1))X. This last bound also follows
+from Theorem 8.1 for√G(n, h(n)). It suffices to consider kr = O(Mn ).
+   Put Y = (nkr)1/4 log n. Mark all primes at most Y and all primes in the return cycles.
+                              √
+The latter have at most O( r) distinct prime factors by splitting into prime powers and
+summing distinct integers. In any subfamily of forward moduli mi = qi di with disjoint
+supports of their entire unmarked parts qi , project the combined classes to moduli lcm(di , ai ).
+Lemma 4.5 applies since no unmarked prime occurs on the return. It gives
+                                                1
+                           βQ (di ) ≤                                1/di ≤ kr.            (15.1)
+                     X                  X                        X
+                                                          ≤ k,
+                       i                i
+                                            lcm(di , ai )        i
+
+Every mi initially has at most three unmarked factors, counted with multiplicity. From
+those with at least two,
+                       √choose a maximal subfamily with disjoint   unmarked supports. Its
+                                                               P√
+cardinality is at most nkr/Y by Cauchy–Schwarz applied to           qi . Mark all primes in
+these supports. Maximality removes at least one unmarked factor from every qualifying
+modulus. Repeat once to leave at most one unmarked factor in any forward modulus. Choose
+one modulus per remaining prime. These choices satisfy (15.1). All marked primes together
+contribute at most
+                              √    √
+                   O (π(Y ) + r + nkr/Y ) log n = o (nkr log2 n)1/3
+                                                                       
+
+to the log period. The transient of at most n adds at most log(n + 1). The constraint with
+kr now bounds the remaining log product by V (n, kr), using that an integral list has at most
+h(n) distinct primes. This gives the first two upper bounds.
+    For fixed Q use the sharper constraint in (15.1). We justify both the parametrizationp and
+the bound. For wQ,t (v) = mind (vd + tβQ (d)),p  each minimizing d satisfies d ≍Q 1 + t/v by
+1/(rd) ≤ βQ (d) ≤ 1/d and comparison with ⌊ t/v⌋ + 1. As t/v increases, the optimizing d
+increases in steps and its βQ (d) decreases. On any compact interval of ratios only finitely many
+choices matter, and there are jumps at arbitrarily large ratios. Consequently the analogues
+aQ (s), bQ (s) of the integrals in (8.1) are continuous by dominated convergence. They are
+strictly increasing and strictly decreasing, respectively. Indeed for any s2 > s1 choose a jump
+                                                                                   √          √
+at a ratio R > s2 and consider s1 /R < u < s2 /R. Their orders as s → ∞ are s and 1/ s,
+respectively. This proves the parametrization, including the value bQ (0) = 1/ max Q.
+    Below saturation let x = CQ (λ)X, s the parameter for λ and t = sx. Use prices L =
+log x/wQ,t (x) and Lt. Since vd/wQ,t (v) ≫Q 1 on every linear piece, the ratio wQ,t (v)/ log v
+Determinizing unary automata with bounded ambiguity                                           32
+
+
+is strictly increasing beyond a constant depending only on Q. The dual upper estimate for
+the remaining primes is therefore at most
+                                                           
+
+                          θ(x) + L n + tk −         wQ,t (p) + OQ (1).
+                                               X
+
+                                               p≤x
+
+The bounded initial primes affect this estimate by OQ (1) since LwQ,t (p) = o(1) for fixed p.
+By the prime number theorem as in (8.6), the sum is asymptotic to x2 (aQ (s) + sbQ (s))/ log x,
+as is n + tk. The parenthetical error times L is o(x). At saturation use the Landau estimate.
+There are finitely many choices of Q at fixed r.
+
+15.2    Matching constructions
+Proof of the remaining direction in Theorem 15.1. For fixed Q in part 3 and below satura-
+tion, keep the primes in [εx, (1 − ε)x] for x = CQ (λ)X, with the minimizing d in the preceding
+estimate. Choose a ∈ Q attaining the best lcm(d, a). The same prime number estimates give
+strict slack in the state and density budgets after truncation. There are only boundedly many
+pairs (d, a) for fixed ε, Q. Group items with the same pair into groups of lcm(d, a), dropping
+incomplete groups. Each group uses all residues of its combined modulus and costs one unit
+of overlap. Realize each residue by the corresponding residues modulo d and a. For prime p,
+use a forward cycle of length pd, checking the prescribed residue modulo d and zero modulo p.
+Only its matching position can start a return. One shared return cycle of length a with one
+final position checks any specified residue modulo a by choice of start. Use one such cycle for
+each a ∈ Q. The prime p is private, so the highest-digit argument of Lemma 4.1 proves that
+the product of these primes divides every eventual period. Let ε ↓ 0. If λ ≥ 1/ max Q, use
+d = 1 and a = max Q with the same truncation at X.
+    For the first two parts use a single return cycle of length r′ . When r is fixed take r′ = r.
+On subsequences with r → ∞ choose a prime r′ ≤ min(r, Mn ) asymptotic to min(r, Mn ),
+which exists by the prime number theorem. These two kinds of subsequence suffice. Write
+N = n − r′ − 1, K ′ = kr′ . We shall form K ′ copies of a disjoint family of classes, meaning
+that the families placed in different copies may differ. Assign these copies to the r′ possible
+return residues, k copies per residue. If the forward denominators are coprime to r′ , every
+assigned class then has a simultaneous realization with its return residue.
+    When K ′ /Mn has a positive limit below one, use the ordinary prime optimum for (N, K ′ ),
+retaining primes in [εx, (1 − ε)x] as above. Here r′ → ∞ in part 2, so its prime value is
+coprime to the bounded denominators. Group by d in full groups of size d and allocate one
+copy to each group. If lim inf K ′ /Mn ≥ 1, the same truncation with d = 1 at X suffices. This
+covers part 2, including ρ = ∞ since lim inf K ′ /Mn ≥ 1 then. A possible prime dividing r′
+may be dropped.
+    Finally let K ′ = o(Mn ). Take an extreme prime optimum for (N, K ′ ) and discard fractional
+choices. Let m′ be the number of retained primes. By Lemma 5.2, m′ ∼ x/ log x, K ′ = o(m′ ),
+and every used denominator satisfies di ≫ m′ /K ′ . Choose b coprime to r′ with
+                                  √              √
+                                    m′ ≤ bK ′ ≤ m′ + O(K ′ ).
+
+This is possible since gaps between positive integers coprime to r′ are bounded on the fixed
+or prime subsequence. Round di /b down to the largest integer li coprime to r′ . This changes
+the ratio by a relative o(1) uniformly since m′ /(bK ′ ) → ∞. Thus i 1/li ≤ (1 + o(1))bK ′ .
+                                                                     P
+
+The grouping proof of Lemma 7.1 now gives (1 + o(1))bK ′ + O(log n) groups. Removing the
+smallest excess groups costs o(m′ ) primes. Use the resulting classes of denominators bli′ in
+the K ′ copies. All are coprime to r′ .
+Determinizing unary automata with bounded ambiguity                                          33
+
+                         √
+   There are at most 1 + 2m′ distinct group sizes, since the distinct full sizes sum to at most
+m′ and there is at most
+                    √ one partial group. Discard primes dividing any group denominator
+or r , losing O((1 + m′ ) log n) = o(x) in log product. All remaining primes are private and
+    ′
+
+the simultaneous classes can be realized by the forward and return cycles described above.
+The extra losses are o(x) and N ∼ n, K ′ ∼ kr in this case. This proves part 1.
+
+Example 15.2 (Two return states). For r = 2 a single return cycle of length two dominates
+all alternatives. An even d is dominated by d − 1, since 2(d − 1) ≥ d. Thus after normalizing
+the density budget to 2k, only odd denominators remain. There is a strict loss relative to
+C(ρ) at every 0 < ρ = lim 2k/Mn < 1. Indeed at the unrestricted dual parameter s > 0,
+some even denominator uniquely minimizes ud + s/d on a positive-length subinterval of (0, 1),
+by taking a sufficiently large even denominator. Restricting the surplus maximum to odd
+denominators decreases the dual bound by Ωs (X) on a closed subinterval away from ties and
+from 1, where the unrestricted surplus is strictly positive.
+    For ρ = 1/2 both curves lie on their first arc. In (8.7) the unrestricted coefficient is
+κ0 = π 2 /3 − 3. On the odd grid the jumps have size two and occur at s/(j(j + 2)) for odd
+j. The corresponding coefficient is j odd 2/(j 2 (j + 2)2 ) = π 2 /8 − 1, by telescoping and the
+                                    P
+
+Basel sum. In either case the constant is
+                                     ρ+       κ(1 + κ − ρ2 )
+                                          p
+                                                             .
+                                               1+κ
+Substitution gives 0.81328 for unrestricted denominators and 0.79393 for the return model,
+rounded to five decimals. The implied parameters are below the respective first breakpoints 2
+and 3. This difference quantifies an obstruction to simply multiplying the allowed ambiguity
+by the number of return states.
+
+
+16     Limits of the method and open questions
+The estimates for D, G and D2 are unconditional. The smooth inequality of Theorem 14.2
+is presented as an equivalence. Neither it nor the verifier comparison proves the Riemann
+hypothesis or decides P versus NP. Three points delimit the argument.
+
+Simultaneous successes. The pumping argument uses a bound independent of word
+length. Even polynomial growth of ambiguity with length permits two cycles in sequence. A
+path may spend i steps on a first self-loop, cross one edge, and spend N − 1 − i steps on a
+second self-loop. There are N accepting paths on length N ≥ 1. The single-cycle description
+of a run already fails in this example.
+
+Density and divisibility. Example 4.6 rules out a direct upper bound by V + , and
+Example 15.2 shows that a real-valued capacity can also overestimate the true cost. The
+coefficient J includes covers with several entries. The proof of Theorem 13.1 discards all but
+one entry only for a bound that is sharp as b tends to zero.
+
+Question 16.1. Does restricting every list Hτ to length one leave J (b) unchanged for every
+b > 0? Even a cover of aZ by two residue classes of modulus 2a has no subcover of length
+one. A positive answer would require a reassignment of resources across types.
+
+Time and certificate consistency. A machine reading fresh choices can merge histories
+that reach the same current state. With repeated queries, two histories at that state can
+prescribe different future answers. For instance, store a first bit, erase the state, and later
+Determinizing unary automata with bounded ambiguity                                          34
+
+
+check that same bit against a public bit. Treating the later query as fresh loses the constraint
+imposed by the earlier check. The path-count restriction leaves this logical issue untouched.
+Proposition 2.1 identifies the strength of allowing arbitrary reordered second readings. The
+extra pass of Theorem 15.1 sees only the public input length, so it has no such consistency
+requirement.
+
+Question 16.2. What is the first correction to the leading upper bound in Theorem 15.1
+when the return length is fixed? The leading proof marks every prime in a return cycle and
+compresses all other multiplicities into one density constraint. At the next order, a shared
+prime can interact with the prescribed return congruence at the distinguished digit. The
+unrestricted residue assignments of Section 12 do not directly settle that case.
+
+
+A     Integer check of the limiting constant
+For P
+    reproducibility the following Python code uses integer arithmetic. With Q = 1022 and
+s = i≤j ⌊Q/i2 ⌋, one has s ≤ Qa4j ≤ s + j. Two consecutive integer square roots give a floor
+fourth root. The output interval is contained strictly in the decimal interval of Theorem 13.1.
+from math import isqrt
+N, Q = 100000, 10**22
+s = lo = hi = old_l = old_h = 0
+for j in range(1, N + 1):
+    s += Q // (j*j)
+    l = isqrt(isqrt(s * Q**3))
+    h = isqrt(isqrt((s+j) * Q**3)) + 1
+    lo += 4 * (l-old_h) // (3*j)
+    hi += (4 * (h-old_l) + 3*j-1) // (3*j)
+    old_l, old_h = l, h
+hi += (Q + 3*N*(N+1) - 1) // (3*N*(N+1))
+assert 1391767283*Q < lo*10**9 <= hi*10**9 < 1391767284*Q
+print(lo, hi)
+
+The two numerators over 1022 are 13917672833019243041932 and 13917672833352573187559.
+
+
+B     Finite bounds for the intermediate coefficient
+One might worry that Definition 12.1 trades an asymptotic limit for an inaccessible supremum.
+There is a finite approximation with an explicit error. The point is that a small common
+dilation of all positions z moves every image coordinate by the same factor, independently of
+its integer label.
+
+Proposition B.1. For rational b > 0 and any positive rational tolerance, one can bound
+J (b) from both sides to that tolerance by finite rational linear programs.
+
+Proof. Choose rational 0 < r < 1 < R and integer H0 ≥ 1. Restrict z to [r, R] and all entries
+h to h ≤ H0 . The total possible loss is at most
+
+                                            1   b2
+                                      r+      + 3 2.                                      (B.1)
+                                           2R 2r H0
+
+The first two terms follow from the mass bounds in the proof of Theorem 13.1. A type
+containing some h > H0 consumes weight at least 2r per unit mass in the target interval
+[0, b2 /(H0 r)2 ]. Types with a > b/r3 may be replaced by squares. In testing (12.2), duplicate
+copies of the same residue modulo the same h can be deleted. Thus at most h occurrences of
+Determinizing unary automata with bounded ambiguity                                            35
+
+
+each h are needed, leaving finitely many types. Their covering condition can be checked over
+a common period.
+   Let 0 < d ≤ 1/4 be rational, D = 1 + d and E = 1 + d2 . Divide the target interval up to 1
+at E −2j for integers j ≥ 0, stopping just below b2 /(H0 R)2 if the latter is at most one. If it
+exceeds one, the restricted value is zero. Partition [r, R] geometrically with endpoint ratios
+at most E, inserting all inverse images bE j /h of the target cuts. This uses only rational
+endpoints.
+   On each source cell I = [l, u] allow masses mτ I for types admissible on its interior. Their
+sum is at most |I|. For each h in the type, assign 2lmτ I to the target cell containing the
+image of the interior. Require total assigned weight at most the length of each target cell and
+total source mass at most one. Maximize τ,I Γτ (u)mτ I and write W for the result. Every
+                                             P
+
+restricted measure yields such a feasible assignment, because endpoint sets have zero mass.
+A dilation by a factor in [1, 1 + t] for 0 < t ≤ 1/4 changes each gain by at most 5t. Indeed
+the change of the first term of (12.4) is at most t, and the ratio of the two values of ga is
+between (1 + t)−1 and (1 + t)3 . Thus W + 5d2 bounds the restricted value from above.
+   Conversely put the LP masses at the right endpoints u, and spread each of them by the
+same rule u 7→ uλ for λ uniform on [1, D]. All target coordinates remain at most one. The
+source density at z is at most
+                                            D        1
+                                                       
+                                      L1 =       1−       .
+                                            d       DE
+Indeed the contributing right endpoints lie in [z/D, z], so their cells have total length at
+most z − z/(DE), and the density per unit mass is at most D/(dz). For an individual target
+coordinate y0 the new coordinate is y0 /λ2 and its weight is multiplied by λ. At y the density
+per unit of original target weight is at most D2 /(2dy). Contributing y0 lie in [y, D2 y], so
+their assigned cells lie in [y/E 2 , D2 E 2 y]. Passing from the left to the right source endpoint
+increases weights by at most E. Thus target density is at most
+                                          ED2 2 2
+                                   L2 =       (D E − E −2 ).
+                                           2d
+After division by max(1, L1 , L2 ) both constraints are satisfied. In particular
+                      W − 5d                                  1   b2
+                                     ≤ J (b) ≤ W + 5d2 + r +    + 3 2.
+                    max(1, L1 , L2 )                         2R 2r H0
+Here 0 ≤ W ≤ 1 and L1 , L2 → 1 as d ↓ 0. Choose the truncations first and then the mesh to
+obtain the stated precision.
+
+
+C     Finite checks of the period model
+These checks are independent of the asymptotic arguments. We enumerated all increasing
+irredundant lists of integers at least two with sum at most 60, including the empty list.
+Lemma 4.1 justifies the restriction. Every sublist of an irredundant list is irredundant, so a
+redundant prefix cannot lead to a missed example.
+    To reproduce the enumeration, start with an empty list, period L = 1 and no residues.
+Append a larger modulus m if the new sum fits and deleting any entry changes the new
+least common multiple. For each append operation it suffices to take the new residue from
+{0, . . . , gcd(L, m) − 1}. Indeed the translations preserving all previous residues are the
+multiples of L, and these give exactly one orbit for each residue modulo gcd(L, m). Update
+L to lcm(L, m). Evaluate every prefix as well as every terminal list.
+    The enumeration gave 8 026 lists and 19 683 residue assignments up to translation. Over
+204 939 739 positions taken across their individual periods, direct overlap agreed in every case
+Determinizing unary automata with bounded ambiguity                                         36
+
+
+with the maximum size of a subfamily passing the pairwise gcd tests. The least period of each
+union equaled the least common multiple. These are finite consistency checks, not evidence
+for a particular asymptotic constant. Table 1 gives a sample of the resulting maxima. In
+particular the maximizing budget in (4.1) can be strictly less than n − 1.
+
+
+                Table 1: Selected exact values. The state counts use (4.1).
+                                   G(n, k)                   D(n, k)
+                   n     k=1      k=2     k=3         k=1    k=2       k=3
+                  10         12      21      30         11      21        21
+                  20         42     120     280         42     121       212
+                  30        120     440    1320         92     441       926
+                  40        240    1092    4680        242    1093      3962
+                  50        560    2640   12012        424    2641     10012
+                  60        880    6930   32760        882    5713     32761
+
+
+
+References
+ [1] S. Arora and B. Barak. Computational Complexity. A Modern Approach. Cambridge
+     University Press, 2009. doi:10.1017/CBO9780511804090.
+
+ [2] M. Chrobak. Finite automata and unary languages. Theoretical Computer Science 47
+     (1986), 149–158. doi:10.1016/0304-3975(86)90142-8.
+
+ [3] S. A. Cook. The complexity of theorem-proving procedures. In Proceedings of
+     the Third Annual ACM Symposium on Theory of Computing, 1971, 151–158.
+     doi:10.1145/800157.805047.
+
+ [4] W. Czerwiński, M. Dębski, T. Gogasz, G. Hoi, S. Jain, M. Skrzypczak, F. Stephan
+     and C. Tan. Languages given by finite automata over the unary alphabet. Journal of
+     Computer and System Sciences 151 (2025), 103634. doi:10.1016/j.jcss.2025.103634.
+
+ [5] M. Deléglise and J.-L. Nicolas. The Landau function and the Riemann hypothesis.
+     arXiv:1907.07664 (2019).
+
+ [6] A. W. Dudek, L. Grenié and G. Molteni. Primes in explicit short intervals on RH. Interna-
+     tional Journal of Number Theory 12 (2016), 1391–1407. doi:10.1142/S1793042116500858.
+
+ [7] A. Gafni and T. Tao. On the number of exceptional intervals to the prime number theorem
+     in short intervals. Essential Number Theory 5 (2026), 221–241. doi:10.2140/ent.2026.5.221.
+     Theorem numbering follows arXiv:2505.24017v1.
+
+ [8] V. Geffert and G. Pighizzini. Two-way unary automata versus logarithmic space. Infor-
+     mation and Computation 209 (2011), 1016–1025. doi:10.1016/j.ic.2011.03.003.
+
+ [9] E. Landau. Über die Maximalordnung der Permutationen gegebenen Grades. Archiv der
+     Mathematik und Physik, Ser. 3, 5 (1903), 92–103.
+
+[10] H. L. Montgomery and R. C. Vaughan. Multiplicative Number Theory I. Classical Theory.
+     Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.
+     doi:10.1017/CBO9780511618314.
+Determinizing unary automata with bounded ambiguity                                  37
+
+
+[11] A. Okhotin. Unambiguous finite automata over a unary alphabet. Information and
+     Computation 212 (2012), 15–36. doi:10.1016/j.ic.2012.01.003.
+
+[12] F. Petrov. Logarithmic asymptotics of Landau–Okhotin function. Acta Mathematica
+     Hungarica 169 (2023), 272–276. doi:10.1007/s10474-023-01299-6.
+
+[13] L. Schoenfeld. Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II. Mathe-
+     matics of Computation 30 (1976), 337–360. doi:10.1090/S0025-5718-1976-0457374-X.
+
