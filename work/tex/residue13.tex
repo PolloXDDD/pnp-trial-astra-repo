@@ -1,0 +1,230 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{A price for the residues of a return}\label{sec:residue}
+The leading approximation by effective ambiguity $kr$ need not
+survive at the next order. Even if a special class is cheap enough
+to be used, it may consume just one part of a residue class whose
+other parts are expensive to fill. We first solve a finite problem
+that measures this additional cost.
+
+For an integer $a>0$ write $a=a_0 u$ where $\gcd(a_0,r)=1$ and
+all prime divisors of $u$ divide $r$. Define
+\[
+ \chi_r(a)=\prod_{p\mid\gcd(a,r)}p^{\nu_p(r)} .
+\]
+Write $u=\prod_{i=1}^l u_i$ with $u_i=p_i^{\nu_{p_i}(u)}>1$
+for its distinct prime divisors. Put
+\[
+ c_i=p_i^{\nu_{p_i}(r)},\qquad s_i=1/u_i,\qquad
+ \beta_i=s_i/c_i,\qquad
+ \delta_i=\frac{1-s_i}{c_i(1-\beta_i)}
+          =\frac{u_i-1}{c_i u_i-1}.
+\]
+Order the factors by nonincreasing $\delta_i$. With empty products
+equal to one, put
+\begin{align}
+ C_i&=\prod_{j\le i}c_j,\qquad
+ f_i=(1-s_i)\prod_{j<i}s_j,\notag\\
+ D_r(u)&=1-\sum_{i=1}^l\frac{f_i}{C_i}
+       =\frac1u+\sum_{i=1}^l f_i(1-C_i^{-1}).
+ \label{eq:residue-price}
+\end{align}
+Thus $D_r(1)=1$. Here the argument of $D_r$ is the part of a
+denominator supported on the primes of $r$. The state count with a
+return is always written $D_2(n,r,k)$ with three arguments.
+
+\begin{lemma}[A probability measure on residue coordinates]\label{lem:cylinder}
+Mark one residue in each of the sets $\Z/u_i\Z$. Consider probability
+laws on their product with the following property. For every subset
+$J$ of the coordinates and every specification of one value at each
+$i\in J$, the probability of that specification is at least
+$\prod_{i\in J}\beta_i$. The maximum probability of matching
+\emph{all} the marked residues is $D_r(u)$. Moreover,
+\[
+       D_r(u)\ge\max(1/u,1/2).
+\]
+\end{lemma}
+\begin{proof}
+A first mismatch at $i$ specifies matches at each $j<i$ and any of
+$u_i-1$ other values at $i$. This disjoint event has probability
+at least $(u_i-1)\prod_{j\le i}\beta_j=f_i/C_i$. Subtracting all
+these lower bounds from one proves the upper bound on the objective.
+
+Draw a single uniform number $t\in[0,1]$. Conditionally on $t$, draw
+the coordinates independently. At coordinate $i$, force a match if
+$t>\delta_i$. Otherwise match with probability $\beta_i$ and divide
+the remaining mass equally among all other residues. A specification
+of matches alone has probability at least the product of the
+corresponding $\beta_i$. If the prescribed mismatches have nonempty
+index set $F\subseteq J$, their joint requirement and all the
+specified matches have probability at least
+\[
+ \min_{i\in F}\delta_i\,
+ \prod_{i\in F}\frac{1-\beta_i}{u_i-1}
+ \prod_{j\in J\setminus F}\beta_j
+ \ \ge\ \prod_{i\in J}\beta_i .
+\]
+Indeed $\min_{i\in F}\delta_i\ge\prod_{i\in F}\delta_i$ and
+$\delta_i(1-\beta_i)/(u_i-1)=\beta_i$. On a first mismatch at
+$i$ we necessarily have $t\le\delta_i\le\delta_j$ for $j<i$.
+Consequently its probability is exactly $f_i/C_i$, attaining the
+bound. This also proves independence of the answer from the order
+of equal scores. The last assertion follows from
+$\sum f_i=1-1/u$ and $C_i\ge2$.
+\end{proof}
+
+\begin{example}
+Take $r=6$ and $u=6$, with target residues zero. The two scores
+are $1/3$ and $1/4$. Thus
+\[
+ D_6(6)=1-\frac{1/2}{2}-\frac{1/3}{6}=\frac{25}{36}.
+\]
+Taking independent coordinates each with the largest allowed
+probability of a match gives only $(3/4)(7/9)=7/12$. Common
+randomness is essential even for two coordinates.
+\end{example}
+
+For $r\in\N$, define three versions of Definition~\ref{def:types}.
+All three require $\gcd(h,r)=1$ at every entry of every list.
+\begin{itemize}
+\item $\mathcal J_r^-$ requires $\gcd(a,r)=1$ as well and keeps
+the old price $g_a$.
+\item $\mathcal J_r^+$ allows every $a$ and prices a cube at
+$z^3a\chi_r(a)/b+b/(za)$. This accounts for the extra forward states.
+\item $\mathcal J_r$ allows every $a$ and uses the price
+\begin{equation}\label{eq:costR}
+  \widetilde g_{a,r}(z)
+   =\frac{z^3 a\chi_r(a)}{b}+\frac{b D_r(u)}{z a_0}.
+\end{equation}
+\end{itemize}
+Only the $g_a$ in \eqref{eq:gamma} changes. The covering requirement
+for $a\Z$ is equivalent to that for $a_0\Z$. Indeed every multiple
+of $a_0$ agrees with a multiple of $a$ modulo the least common
+multiple of the $h$'s by the Chinese remainder theorem. We have
+\[
+ \mathcal J_r^-\le\mathcal J_r\le\mathcal J_r^+\le\mathcal J.
+\]
+In particular $\mathcal J_1=\mathcal J$. The term
+$D_r(u)-1/u$ in \eqref{eq:residue-price} will be paid by classes
+on which a first mismatch occurs.
+
+\begin{theorem}[The correction at a return cycle]\label{thm:critreturn}
+Use $y=y(n,kr)$ in the convention of Theorem~\ref{thm:summary}.
+\begin{enumerate}
+\item If $kr=o(\kappa_n)$ and the number of distinct prime factors
+of $r$ is bounded, then
+\[
+ \log D_2(n,r,k)=\theta(y)+\tfrac54\sqrt y+o(\sqrt y).
+\]
+\item If $r$ is fixed and $kr/\kappa_n\to\alpha\in(0,\infty)$,
+put $b=(5/3)^{2/3}\alpha^{-5/6}$. Then
+\[
+ \log D_2(n,r,k)=\theta(y)+
+          \big(\tfrac14+\mathcal J_r(b)+o(1)\big)\sqrt y.
+\]
+\item For every fixed $r>1$ we have $\mathcal J_r^+(b)<\mathcal J(b)$
+for all sufficiently small $b>0$. Thus the substitution of $kr$ for
+$k$ in the first-order estimate can fail at the next order even
+when $kr=o(M_n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:finite-return} gives the upper bound in part 1
+since $\log R=O(\sqrt{r\log(2r)})=o(\sqrt y)$ in this range. For
+example $r\le kr=O(\kappa_n)$ and $y\gg n^{1/3}$ suffice.
+
+\paragraph{Realization using copies.}
+In the following preliminary constructions use one return cycle of length $r$ and
+effective ambiguity $k'=kr$. Arrange the forward classes in $r$ families
+of overlap at most $k$, one for each possible return residue. We use
+only forward moduli coprime to $r$. Thus adding the specified residue
+modulo $r$ gives one class for each modulus, and any integer meets the
+classes of just one family. Apply Lemma~\ref{lem:irred} to these combined
+classes. The retained classes can be realized with a shared initial
+state, disjoint forward cycles and the single return cycle, as in
+Theorem~\ref{thm:dense-return}. The forward budget must reserve $r+1$
+states in place of one. This fits within the slack of order $n/\sqrt y$
+in both constructions for each fixed choice of their error parameters.
+
+In part 1 use the construction of Theorem~\ref{thm:forth} with $k'$.
+It already uses $k'$ copies, which can be distributed $k$ per family.
+We spell out the changes to keep all moduli coprime to $r$. If $r$ has
+at most $l$ distinct prime factors then gaps between integers coprime
+to $r$ are bounded in terms of $l$ alone. Inclusion--exclusion counts
+at least $N2^{-l}-2^l$ such integers in any interval of $N$ consecutive
+integers. Also some prime among the first $l+1$ does not divide $r$.
+Use powers of that prime for $b_0,b_*$, at the required scales up
+to bounded factors. Round $B_0/\sqrt{ab}$ to $b_0$ times a nearby
+integer coprime to $r$ in Lemma~\ref{lem:reflect}. This still costs
+$o(B_0)$ there. Take $f$ coprime to $r$ within bounded distance
+above $\varepsilon^{-2}$, and on the final grid restrict the multipliers
+of $b_*$ to be coprime to $r$. The interpolation error bound is unchanged
+up to a constant by the bounded gaps. All item primes exceed
+$P/\sqrt\ell>r$ eventually, using $kr=O(\kappa_n)$ and the leading
+term for $x$. These choices preserve all multiplicities and costs to
+the precision of the proof. Lemma~\ref{lem:psum} concludes part 1.
+
+\paragraph{A preliminary lower estimate in part 2.}
+Use the construction from the lower estimate of Theorem~\ref{thm:crit}
+with $k'$, now for a finite admissible family for $\mathcal J_r^-$.
+The common multiple $B$ can be taken coprime to $r$. For each type
+distribute the pairs consisting of a return residue and a translation
+modulo $B$ evenly, up to a discrepancy of one in each count. In each
+family the ordinary indicator sum at every coordinate is now
+$K_1/r+O(1)<k$, since the slack is a fixed fraction of $k$ and
+$k\to\infty$. The substitutions at the distinguished digits preserve
+these sums. The unused classes over the families give a total of
+$B(k'-K_1)$ available copies. Choose $f$ and the base multiple of $B$
+coprime to $r$ and round to grid multipliers coprime to $r$ as above.
+Every unused class keeps its return residue when refined. Hence the
+same gain is realized with $r$ families. In particular taking the empty
+family of types gives the lower bound $V^+(n,k')-o(\sqrt y)$, by
+Theorem~\ref{thm:square} and Lemma~\ref{lem:psum}.
+
+\paragraph{The return cycle used by an optimum.}
+For fixed $r$ and $k'=O(\kappa_n)$ in part 2, a return machine without
+a cycle of length $r$ cannot be optimal for large $n$ if $r>1$.
+Indeed \eqref{eq:returnproj} then gives the weaker ordinary density
+bound $(r-1)k$ for families with disjoint unmarked supports. To see the
+leading consequence without any loss in the constant, mark all primes
+at most $Y=(nk')^{1/4}\sqrt{\log n}$, including every return prime.
+Each forward modulus has at most three unmarked prime factors with
+multiplicity. Among moduli with at least two such factors choose a
+maximal subfamily with pairwise disjoint unmarked supports. It has
+at most $\sqrt{nk'}/Y$ members by Cauchy--Schwarz as in
+Lemma~\ref{lem:cut}, applied to the unmarked parts. Mark all primes in
+these supports and repeat once. Each step removes at least one unmarked
+factor from every qualifying modulus by maximality. The total marked
+log product is $O((\pi(Y)+\sqrt{nk'}/Y)\log n)=o(y)$.
+The remaining moduli have at most one unmarked prime each. Choose one
+modulus per such prime. Their contribution is at most $V(n,(r-1)k)$
+by \eqref{eq:returnproj}. This gives a ratio at most
+$((r-1)/r)^{1/3}+o(1)$ to $y$, whereas the lower bound has ratio
+tending to one.
+
+\paragraph{Stability in part 2.}
+Consequently we can take $Q=\{r\}$, also for $r=1$. The transformed
+moduli $m'_i$ in \eqref{eq:finite-return} have overlap at most $k'$
+and satisfy the stronger budget
+\begin{equation}\label{eq:extra}
+ \sum_i m'_i\chi_r(m'_i)\le n,
+\end{equation}
+since $p\mid m'_i$ with $p\mid r$ forces the exponent in $m_i$ to
+exceed that in $m'_i$ by exactly $\nu_p(r)$. The least common multiple
+of the $m'_i$ accounts for the log state count up to $O_r(\log n)$
+in the upper estimate. In particular its logarithm is at least
+$V^+(n,k')-o(\sqrt y)$ by the preceding construction. This is all the
+near optimality used in \eqref{eq:stability}.
+
+Apply the upper proof of Theorem~\ref{thm:crit} to the transformed
+classes, using the power prices for $(n,k')$. By \eqref{eq:extra}
+we may add $\lambda\sum_i m'_i(\chi_r(m'_i)-1)$ to the left of
+\eqref{eq:stability}, as this cost was left unspent in
+\eqref{eq:payment}. For fixed $\eta$, each row of $I$ in
+\eqref{eq:typical} with a prime factor of $r$ pays an extra
+$\gg_\eta\ell$, since its large private prime is at least $\eta x$
+and its denominator is comparable to $\sqrt{t/x}$. These rows are
+$o(m)$ in number and have total density $o(k')$. Remove them before
+projecting the shared primes. The estimates \eqref{eq:n-normal},
+\eqref{eq:d-normal} and \eqref{eq:max-loss} are therefore unchanged
+to their stated precision. Every remaining $h$ is coprime to $r$.

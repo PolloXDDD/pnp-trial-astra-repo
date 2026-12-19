@@ -1,0 +1,6 @@
+Exact cylinder checks 41478 on 1172 supported cases, 1 <= r <= 120, 1 <= u <= 96
+Floating point comparison with full residue LP on 407 cases
+Exact projected class inequalities on extended periods 353218
+D_6(6) = 25/36
+Budgets <= 10000, direct envelope tests 1717 , exceptions [2310, 6930]
+All residue checks passed.

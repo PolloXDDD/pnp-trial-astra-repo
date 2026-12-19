@@ -1,0 +1,333 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\section{One deterministic return over the public input}\label{sec:return}
+
+We test how robust the upper bounds are under a second traversal. This
+section changes only access to the public word. The verifier still has
+no way to consult earlier choices. The general relation between two-way
+unary machines and space complexity has been studied, for example, by
+Geffert and Pighizzini~\cite{GP}. We analyze a restricted machine and
+charge the simulator for one-way deterministic states.
+
+The forward pass is a unary nondeterministic automaton. A partial function
+maps its terminal state at the right end to a state of a separate
+deterministic unary return machine. Undefined means rejection. The return
+machine takes exactly one step per letter back to the left and tests a
+final set there. Count both sets of states in a total budget $n$, and
+allow at most $r$ return states, $1\le r<n$. Ambiguity at most $k$
+applies to successful complete runs. Write $D_2(n,r,k)$ for the largest
+minimal complete one-way deterministic state count in this model.
+
+For a nonempty finite set $Q$ of positive integers put
+\[
+ \beta_Q(d)=\frac{1}{\max_{a\in Q}\lcm(a,d)} .
+\]
+Define $C_Q$ by \eqref{eq:ab} and the parametrization in
+Theorem~\ref{thm:leading}, replacing $d_s(u)$ by the smallest minimizer
+of $ud+s\beta_Q(d)$ and replacing $1/d_s(u)$ by $\beta_Q$ of that
+minimizer. Thus the saturation point is $1/\max Q$. Set $C_Q=1$
+from that point on, and $C_Q(0)=0$.
+
+\begin{theorem}[One return]\label{thm:return}
+With $X=\sqrt{n\log n}$ and $M_n=X/\log X$, the following leading
+terms hold.
+\begin{enumerate}
+\item If $kr=o(M_n)$, then
+$\log D_2(n,r,k)\sim (nkr\log^2(nkr)/4)^{1/3}$.
+\item If $r\to\infty$ and $kr/M_n\to\rho\in(0,\infty]$, then
+$\log D_2(n,r,k)\sim C(\rho)X$.
+\item If $r$ is fixed and $k/M_n\to\lambda\in(0,\infty]$, then
+\[
+ \log D_2(n,r,k)\sim X
+     \max_{\substack{Q\ne\varnothing\\\sum_{a\in Q}a\le r}}
+           C_Q(\lambda).
+\]
+\end{enumerate}
+\end{theorem}
+
+\subsection{The upper estimates}
+\begin{proof}[Upper reductions for Theorem~\ref{thm:return}]
+Let $Q$ be the set of distinct cycle lengths of the deterministic
+return. It has sum at most $r$. From word length $n$ on, the outcome
+at a fixed return start depends on the length modulo one $a\in Q$.
+
+Every forward component visited on a successful run of length at least
+$n$ is acyclic or a simple cycle. To apply the branching argument of
+Theorem~\ref{lem:cycle} at a visited state, use paths within its component
+to and from a branching vertex and two closed walks of equal length
+there. Repeat the resulting equal-length blocks a multiple of the
+return period. The terminal forward state and the successful return are
+preserved. The same length adjustment excludes visits to two distinct
+cycles. Thus the relevant forward cycles have lengths $m_i$ of total
+sum at most the forward state budget, and each supplies one successful
+congruence of modulus $\lcm(m_i,a_i)$ with $a_i\in Q$. Choose it from
+a long successful path by recording both residues. All sufficiently
+large lengths in the class have the specified path and return. The
+chosen classes have overlap at most $k$ by arbitrarily large simultaneous
+realizations. The full acceptance sequence from length $n$ on is periodic
+with period dividing $\lcm(\{m_i\}\cup Q)$, by the same argument for
+all reduced paths and all successful return residues.
+
+Splitting moduli into prime powers as in Lemma~\ref{lem:cap} bounds
+this period by the ordinary Landau maximum of budget $n$, whose
+logarithm is $(1+o(1))X$. This last bound also follows from
+Theorem~\ref{thm:leading} for $G(n,h(n))$.
+
+There is a second, finite upper bound. Put $R=\lcm_{a\in Q}a$,
+$s_Q=\sum_{a\in Q}a$. For each chosen combined class write
+\[
+ m'_i=m_i/\gcd(m_i,a_i),\qquad \lcm(m_i,a_i)=a_i m'_i .
+\]
+Collect the classes with a given $a_i=a$ and a given residue $j$ modulo
+$a$. Substituting the length $az+j$ turns these classes into classes
+modulo $m'_i$ of overlap at most $k$. The union of the resulting lists
+over all $a,j$ therefore has overlap at most $ks_Q$ and sum of moduli
+at most $n$. Since each $m_i$ divides $R m'_i$, the deterministic state
+count for this machine is at most
+\begin{equation}\label{eq:finite-return}
+ n+R G(n,ks_Q).
+\end{equation}
+In particular if $kr=O(M_n)$, the extra $\log R=O(\sqrt{r\log(2r)})$
+is $o((nkr\log^2 n)^{1/3})$ by the Landau bound. This proves the upper
+estimates in parts 1 and 2, using the unrestricted Landau bound when
+$kr/M_n\to\infty$.
+
+For part 3 we will use a more precise assertion proved next. In any
+subfamily of forward moduli $m_i=q_i d_i$ in which the prime supports
+of the $q_i$ are disjoint from one another, from all the $d_j$ and
+from $R$, projecting the combined classes gives
+\begin{equation}\label{eq:returnproj}
+ \sum_i\beta_Q(d_i)\le\sum_i\frac1{\lcm(d_i,a_i)}\le k .
+\end{equation}
+This is Lemma~\ref{lem:proj}, since the removed factors $q_i$ are
+private in this subfamily.
+\end{proof}
+\subsection{The correction with a fixed return budget}\label{sec:fixed}
+
+We can keep the divisibility condition to the next order. For any
+fixed $Q$ put $a_*=\max Q$, $R=\lcm_{a\in Q} a$ and
+$K_Q=\min(k,h(n)/a_*)$. Define $V_Q,V_Q^+$ by Definition~\ref{def:lp},
+using $\beta_Q(d)$ and $K_Q$ for the density cost and budget.
+Write $w_{Q,t}(v)=\min_{d\ge1}(vd+t\beta_Q(d))$ over integers.
+Let $a_Q(s),b_Q(s),c_Q(s),\rho_Q(s)$ denote the four quantities of
+\eqref{eq:ab} with these new costs, and set
+\[
+ \Phi_Q(s)=\int_0^1
+   \left(1-2\frac{w_{Q,s}(z^2)}{w_{Q,s}(1)}\right)_+\dd z ,
+ \qquad \Phi_Q(\infty)=\tfrac14 .
+\]
+Write $s_{Q,\lambda}=\rho_Q^{-1}(\lambda)$ in the interior, with value
+infinity at $\lambda=0$ and zero for $\lambda\ge1/a_*$.
+
+\begin{theorem}\label{thm:dense-return}
+Fix $r$. If $k/\kappa_n\to\infty$, then
+\begin{equation}\label{eq:return-expansion}
+ \log D_2(n,r,k)=\max_Q V_Q^+ + o\big(\sqrt{\max_Q V_Q}\big),
+\end{equation}
+where maxima are over nonempty $Q$ of sum at most $r$. If in addition
+$k/M_n\to\lambda\in[0,\infty]$, each term in this maximum satisfies
+\[
+ V_Q^+=V_Q+\big(\Phi_Q(s_{Q,\lambda})+o(1)\big)\sqrt{V_Q}.
+\]
+For $\lambda>0$, $V_Q\sim C_Q(\lambda) X$. This includes part 3 of
+Theorem~\ref{thm:return}.
+\end{theorem}
+
+\begin{proof}
+We record the changes to both the relaxation and its realization, since
+rounding onto the wrong residue classes can change even the leading
+constant.
+
+\paragraph{Prices.}
+We have
+\[
+ \frac1{a_*d}\le\beta_Q(d)\le\frac1d,\qquad
+ \beta_Q(d)=\frac1{c(d)d},\qquad
+ c(d)=\max_{a\in Q} a/\gcd(a,d),
+\]
+and $c(d)$ depends only on $d\bmod R$. Thus
+$w_{t/a_*}(v)\le w_{Q,t}(v)\le w_t(v)$ and every minimizing $d$
+satisfies $d\asymp_Q 1+\sqrt{t/v}$. More precisely, when $t/v\to
+\infty$, the minimum is asymptotic to $2\sqrt{tv/a_*}$, and
+\[
+ d\sim\sqrt{t/(a_*v)},\qquad c(d)=a_*
+\]
+for every minimizer eventually. For the upper comparison choose an
+integer coprime to $R$ within $O_Q(1)$ of the real optimum. Any smaller
+$c(d)$ has a strictly larger minimum by the arithmetic--geometric mean
+inequality, which also forces the ratio of $d$ to the optimum to tend
+to one.
+
+The proof of Lemma~\ref{lem:cut} now gives a cutoff $x$ for each
+relaxation with $s=t/x$, $A=1+\sqrt{s}$ and
+\begin{equation}\label{eq:fixed-scales}
+ x\asymp_Q Z,\qquad n\asymp_Q A x^2/\log x,\qquad
+ K_Q\asymp_Q x/(A\log x).
+\end{equation}
+For detail, the initial upper and lower bounds on value follow by
+the two bounds on $\beta_Q$ and $K_Q\asymp_Q K$. In the finite dual
+$t=o(n^2)$, since for $t\ge c n^2$ comparison to
+$\lceil n/\sqrt q\rceil$ forces every used $d\gg_{Q,c}n/\sqrt q$
+by the lower bound on $\beta_Q$. This would give value $O_{Q,c}(\log n)$.
+The unrestricted minimum is therefore available. The logarithmic
+derivative on each segment is $v d/w_{Q,t}(v)\gg_Q1$, giving the
+same cutoff proof beyond a fixed constant. Costs on $x/2<p<x$
+give \eqref{eq:fixed-scales} as before.
+
+As $t/v$ increases, the minimizing $d$ increases in steps and its
+$\beta_Q(d)$ strictly decreases at each change. There are finitely many
+jumps on compact intervals and jumps at arbitrarily large ratios.
+Dominated convergence gives continuity of $a_Q,b_Q$. For $s_2>s_1$
+choose a jump at ratio $J>s_2$ and consider $s_1/J<u<s_2/J$.
+This proves strict monotonicity of both integrals in the required
+directions. Their orders at infinity are $\sqrt s$ and $1/\sqrt s$.
+Also $b_Q(0)=1/a_*$. This proves the asserted parametrization.
+The proof of \eqref{eq:budgets} applies verbatim with the new integrals
+and $K_Q$, since the uniform large-ratio behavior above gives the limits
+of both normalized costs away from zero. When $t=0$ the used density
+is asymptotic to $M_n/a_*\sim h(n)/a_*$. We obtain
+$s\to s_{Q,\lambda}$ and, for $\lambda>0$, $x\sim C_Q(\lambda)X$.
+Both relaxations are asymptotic to their cutoffs, which are equivalent
+to one another since discarding higher powers costs $O_Q(\sqrt x)$.
+The dual difference proof in Theorem~\ref{thm:square} uses only the
+cutoff, the negligible cost $\lambda' w_{Q,t}(p)=O_Q(x^{-1/4}\log x)$
+for $p\le\sqrt x$ at state price $\lambda'$, and the limiting ratio of
+the costs at $z^2x$ and $x$. The comparisons above give these, with
+limiting ratio $z$ at infinity. This proves the formula for $V_Q^+-V_Q$.
+
+\paragraph{Upper comparison.}
+Use the forward moduli $m_i$ from Theorem~\ref{thm:return}. Their
+least common multiple accounts for the period up to a factor at most
+$R$. If $k\ge h(n)/a_*$, split the forward moduli into prime powers
+as in Lemma~\ref{lem:cap}, using denominator one. Their total density
+is at most $h(n)/a_*$, so $V_Q^+$ already bounds their log product.
+Otherwise $K_Q=k$. In the proof of Proposition~\ref{prop:upper}, all
+return primes are below $T$ for large $n$. Thus \eqref{eq:returnproj}
+gives \eqref{eq:frac} with $1/d_i$ replaced by $\beta_Q(d_i)$.
+Correspondingly the row price is
+$\lambda'(m_i+t\gamma_i\beta_Q(d_i))$.
+For a multiple choose $b=\lceil a_* B/\delta\rceil$ so that
+$\beta_Q(bd_i)\le\gamma_i\beta_Q(d_i)$. The row price is at least
+$\lambda' w_{Q,t}(Q_i/b)$, where $Q_i$ is its active part. The two
+bounds on $w_{Q,t}$ give the dilation inequality
+$w_{Q,t}(cu)\gg_Q\sqrt c\,w_{Q,t}(u)$ for $c\ge1$.
+Increase the fixed $M$ in the definition of $U$ so that $T/b$ is large
+enough to pay all assignments as in that proof. For a nonisolated
+singleton replace $64$ by a sufficiently large constant depending on
+$Q$. Its possible deficit is still at most $\delta\log n$ below this
+threshold. The incidence count is unchanged, and
+\eqref{eq:fixed-scales} gives $A=o(\sqrt x)$. The resulting upper
+bound on the log period is $V_Q^++o(\sqrt x)$.
+
+\paragraph{Realization with congruence restrictions.}
+Use the prime-power optimum and set $J=\lceil x^{1/3}\rceil$.
+Choose $b=1$ if $A/J$ is bounded by $2R$, and otherwise take
+$b\asymp_Q A/J$ coprime to $R$. For every used $d$ round to neighboring
+multiples $b l$ congruent to $d$ modulo $R$. The spacing is $bR$,
+at most $O_Q(d/J)$ when rounding occurs, and $c(d)$ is unchanged.
+Reciprocal interpolation \eqref{eq:harmonic} preserves expected density
+and increases expected state cost by only $O_Q(n/J^2)$. As in
+Proposition~\ref{prop:pack} thin the nonzero mass, reserving $r+1$
+states, and drop at most two fractional groups. Discard the finitely
+many primes dividing $R$, losing $O_Q(\log n)$.
+
+Group separately within each residue modulo $R$ of the rounded $d=b l$,
+using group sizes $c(d)l$. Their reciprocal sum is at most $bK_Q$.
+The proof of Lemma~\ref{lem:group} produces at most $b k+O_Q(\log n)$
+groups across all residues. Within a group reduce each $l$ to its first
+value, which keeps the same $c(d)$ and can only reduce the state cost.
+Discard the smallest excess groups to leave at most $bk$, losing
+$O_Q(J\log^2 x)$ in log value as $A/b=O_Q(J)$. Assign groups to the
+$k$ copies of the classes modulo $b$. Each group uses distinct
+refinements modulo $bc(d)l=\lcm(d,a)$ for an $a\in Q$ attaining
+$c(d)$. Refine each to a single class modulo
+$q\lcm(d,a)=\lcm(qd,a)$, using $\gcd(q,R)=1$.
+
+Delete redundant moduli by Lemma~\ref{lem:irred}. Realize each remaining
+class using a forward cycle of length $qd$ with one designated exit
+position, and a return cycle of length $a$ with its starting point chosen
+to test the other residue. The two residues are compatible by construction.
+All forward cycles share one initial state, and there is one return
+cycle per $a\in Q$, each with a single final state. The overlap is at
+most $k$ and the least period is divisible by the product of the retained
+prime powers before redundant moduli were deleted. This proves the
+lower estimate with error $O_Q(x^{1/3}\log^2 x)$. Finiteness of the set
+of $Q$ completes the proof.
+\end{proof}
+\subsection{Matching constructions}
+\begin{proof}[Lower estimates for parts 1 and 2 of Theorem~\ref{thm:return}]
+For the first two parts use a single return cycle of length $r'$.
+When $r$ is fixed take $r'=r$. On subsequences with $r\to\infty$
+choose a prime $r'\le\min(r,M_n)$ asymptotic to $\min(r,M_n)$,
+which exists by the prime number theorem. These two kinds of
+subsequence suffice. Write $N=n-r'-1$, $K'=kr'$.
+We shall form $K'$ copies of a disjoint family of classes, meaning
+that the families placed in different copies may differ. Assign these
+copies to the $r'$ possible return residues, $k$ copies per residue.
+If the forward denominators are coprime to $r'$, every assigned class
+then has a simultaneous realization with its return residue.
+
+When $K'/M_n$ has a positive limit below one, use the ordinary prime
+optimum for $(N,K')$, retaining primes in
+$[\varepsilon x,(1-\varepsilon)x]$ as in the fixed-$Q$ construction. Here $r'\to\infty$ in
+part 2, so its prime value is coprime to the bounded denominators.
+Group by $d$ in full groups of size $d$ and allocate one copy to each
+group. If $\liminf K'/M_n\ge1$, the same truncation with $d=1$ at
+$X$ suffices. This covers part 2, including $\rho=\infty$ since
+$\liminf K'/M_n\ge1$ then. A possible prime dividing $r'$ may be
+dropped.
+
+Finally let $K'=o(M_n)$. Take an extreme prime optimum for $(N,K')$
+and discard fractional choices. Let $m'$ be the number of retained
+primes. By Lemma~\ref{lem:cut}, $m'\sim x/\log x$,
+$K'=o(m')$, and every used denominator satisfies $d_i\gg m'/K'$.
+Choose $b$ coprime to $r'$ with
+\[
+ \sqrt{m'}\le bK'\le\sqrt{m'}+O(K').
+\]
+This is possible since gaps between positive integers coprime to $r'$
+are bounded on the fixed or prime subsequence. Round $d_i/b$ down
+to the largest integer $l_i$ coprime to $r'$. This changes the ratio
+by a relative $o(1)$ uniformly since $m'/(bK')\to\infty$.
+Thus $\sum_i 1/l_i\le(1+o(1))bK'$. The grouping proof of
+Lemma~\ref{lem:group} now gives $(1+o(1))bK'+O(\log n)$ groups.
+Removing the smallest excess groups costs $o(m')$ primes.
+Use the resulting classes of denominators $b l_i'$ in the $K'$ copies.
+All are coprime to $r'$.
+
+There are at most $1+\sqrt{2m'}$ distinct group sizes, since the
+distinct full sizes sum to at most $m'$ and there is at most one
+partial group. Discard primes dividing any group denominator or $r'$,
+losing $O((1+\sqrt{m'})\log n)=o(x)$ in log product. All remaining
+primes are private and the simultaneous classes can be realized by
+the forward and return cycles described above. The losses are
+$o(x)$ and $N\sim n$, $K'\sim kr$ in this case. This proves part 1.
+\end{proof}
+
+\begin{example}[Two return states]\label{ex:two}
+For $r=2$ a single return cycle of length two dominates all alternatives.
+An even $d$ is dominated by $d-1$, since $2(d-1)\ge d$. Thus after
+normalizing the density budget to $2k$, only odd denominators remain.
+There is a strict loss relative to $C(\rho)$ at every
+$0<\rho=\lim 2k/M_n<1$. Indeed at the unrestricted dual parameter
+$s>0$, some even denominator uniquely minimizes $ud+s/d$ on a
+positive-length subinterval of $(0,1)$, by taking a sufficiently large
+even denominator. Restricting the surplus maximum to odd denominators
+decreases the dual bound by $\Omega_s(X)$ on a closed subinterval
+away from ties and from $1$, where the unrestricted surplus is
+strictly positive.
+
+For $\rho=1/2$ both curves lie on their first arc. In
+\eqref{eq:arcs} the unrestricted coefficient is
+$\kappa_0=\pi^2/3-3$. On the odd grid the jumps have size two and
+occur at $s/(j(j+2))$ for odd $j$. The corresponding coefficient is
+$\sum_{j\ {\rm odd}}2/(j^2(j+2)^2)=\pi^2/8-1$, by telescoping and
+the Basel sum. In either case the constant is
+\[
+ \frac{\rho+\sqrt{\kappa(1+\kappa-\rho^2)}}{1+\kappa}.
+\]
+Substitution gives $0.81328$ for unrestricted denominators and
+$0.79393$ for the return model, rounded to five decimals. The
+implied parameters are below the respective first breakpoints $2$
+and $3$. This difference quantifies an obstruction to simply
+multiplying the allowed ambiguity by the number of return states.
+\end{example}

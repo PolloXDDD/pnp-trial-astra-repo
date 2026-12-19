@@ -1,0 +1,190 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+
+\paragraph{A change of measure for the upper estimate.}
+The preceding stability argument uses ordinary uniform densities.
+For the final price estimate we make a separate choice of measure.
+In the notation of Sections~\ref{sec:sharing} and~\ref{sec:critical}
+localize $p/P$ to $[\rho,R_0]$ with $0<\epsilon<\rho<1<R_0$.
+Among the frequent primes outside $\mathcal B$ in this interval,
+select every prime with exponent at least three and representative
+$m'_i=p^3 a$ for $a$ bounded by the fixed cutoff in the proof of
+Theorem~\ref{thm:crit}. For large $n$, its projected modulus is
+$d_i=pa$. Record the required digit $j_p\bmod p$ and the required
+residue modulo $u$, with $a=a_0u$ as above. This selection is made
+before deciding which primes have a positive cube gain.
+
+Work on the prime-power coordinates of a common period of all $d_i$.
+Write $\omega$ for the coordinates at primes dividing $r$, with
+their uniform product law. For each selected prime $p$, define
+$W_p(\omega)$ to be the density, relative to the uniform law, of
+the maximizing law of Lemma~\ref{lem:cylinder} for its target
+modulo $u$. Use only the digits tested by $u$, lifting uniformly
+on all other digits. We have
+\[
+ 0\le W_p\le u,\qquad \mathbb E W_p=1,\qquad
+ \mathbb E[W_p{\bf1}_{\text{target mod }u}]=D_r(u).
+\]
+For any specification modulo $v$ supported on primes of $r$ in this
+period, the expectation of $W_p$ times its indicator is at least
+$1/(v\chi_r(v))$. Indeed a test of fewer digits is a disjoint union
+of specifications at the full tested precision, and extra digits
+are uniform. At a prime not dividing $u$ the uniform factor is
+at least the required lower bound.
+
+Keep $\omega$ uniform. Conditionally on $\omega$, choose the
+selected prime digits independently with probabilities
+\[
+ \Pr(j_p\mid\omega)=W_p(\omega)/p,\qquad
+ \Pr(j\mid\omega)=\frac{1-W_p(\omega)/p}{p-1}\quad(j\ne j_p).
+\]
+These are nonnegative for large $n$, by the fixed cutoff on $a$.
+All remaining coordinates are independent and uniform. Each selected
+prime occurs in the $d_i$ to exponent at most one, by the definition
+of $\beta_p$ in Section~\ref{sec:sharing}. Its marginal is uniform.
+
+Write $\mu_i$ for the probability of the projected class modulo $d_i$.
+The key fact in the proof of Lemma~\ref{lem:proj} is a pointwise
+overlap bound, so each family of disjoint reduced supports still
+pays at most $k'$ in probability. Taking the same convex combination
+as in \eqref{eq:frac}, we obtain
+\begin{equation}\label{eq:newprice}
+ \sum_i\gamma_i\mu_i\le k',\qquad
+ \sum_i \widehat P_i\le\lambda(n+tk'),\qquad
+ \widehat P_i=\lambda\big(\chi_r(d_i)m'_i+t\gamma_i\mu_i\big).
+\end{equation}
+Here $\chi_r(m'_i)=\chi_r(d_i)$ since all reduced primes exceed $T$.
+
+We check every other charge before using the improvement on the
+selected rows.
+\begin{itemize}
+\item If $d_i$ contains at most one selected prime, then
+$\mu_i\ge1/(d_i\chi_r(d_i))$. For no selected prime this follows
+from uniformity. For the designated digit it follows from the
+cylinder bound just proved. For a different digit and $\chi_r(d_i)=1$
+use its uniform marginal. If $\chi_r(d_i)>1$, its conditional
+probability is at least $1/(2p)$ for all sufficiently large $n$,
+which suffices since $\chi_r(d_i)\ge2$.
+Consequently $\chi_r(d_i)d_i$ can replace $d_i$ as the
+\emph{integer} denominator in every charge of
+Proposition~\ref{prop:upper}, using the reduced powers as in
+Section~\ref{sec:sharing}.
+\item If $d_i$ contains at least two selected primes, then
+$d_i\ge T^2$. For any assigned power $q\ge T$ the state cost
+alone suffices, since uniformly
+\[
+ \frac{q d_i}{q+2\sqrt{tq}}\ge
+       \frac{T^2}{1+2\sqrt{t/T}}\longrightarrow\infty
+\]
+by $T=\epsilon\sqrt x$ and $\sqrt t\sim bx$. There are at most
+eight assignments. Use \eqref{eq:bounds}. Representatives $p^3a$
+with $a$ above the cutoff also pay all their assignments directly
+from their state cost, as in Theorem~\ref{thm:crit}.
+\end{itemize}
+For a selected row the probability is exactly $D_r(u)/(p a_0)$.
+It has no other assignment and $\gamma_i\ge1-\delta$. Its price
+therefore satisfies, for $z=p/P$,
+\[
+ \widehat P_i\ \ge\
+ \frac{\ell}{2}\left(\widetilde g_{a,r}(z)
+          -O_{\rho,R_0,b,r}(\delta)-o(1)\right).
+\]
+This follows from $\lambda\sim \ell/(2b P^3)$ and
+$t\sim b^2P^4$. Subtract this price and \eqref{eq:sigma} from
+$3\log p$ as in Theorem~\ref{thm:crit}. Use the cube designation
+only if $\widetilde g_{a,r}(z)<1$. There is no reuse of a density
+budget here. The uniform estimate selected the ordinary rows, and
+\eqref{eq:newprice} alone bounds the final value.
+
+Now use the digit selection, finite cover lemma and weak limit
+in Theorem~\ref{thm:crit}. In particular \eqref{eq:max-loss}
+uses uniform averages over the fixed, actual residue classes.
+Changes of measure used to bound their price do not alter the
+overlap of those classes. The remaining lists have entries coprime
+to $r$ and their covers are valid for $a_0\Z$ as well as $a\Z$.
+The compactness and tail estimates are unchanged since
+$0\le\Gamma_\tau\le1$ and the new price is continuous in $z$.
+Taking the same successive limits proves the upper bound
+$\limsup(\log D_2-V^+(n,k'))/\sqrt y\le\mathcal J_r(b)$.
+
+\paragraph{Realizing the price.}
+We now allow arbitrary $a$. For each return residue $j$ a class
+$w\equiv d\bmod m'$ is to describe word lengths $N=rw+j$.
+The combined class has modulus $rm'$. Use a forward cycle of length
+$m=\chi_r(m')m'$. Then $\gcd(m,r)=\chi_r(m')$, so $\lcm(m,r)=rm'$.
+Prescribe the forward residue $rd+j\bmod m$ and the return
+residue $j$. This implements precisely the required class, using
+$\chi_r(m')m'$ forward states. Different $j$'s cannot interfere.
+After deleting redundant combined moduli the construction has the
+least period asserted by Lemma~\ref{lem:irred}.
+
+Fix a finite family for $\mathcal J_r$, truncate to an interior
+compact range and create slack $\sigma$ just as in
+Theorem~\ref{thm:crit}. In the discretization use the same ordinary
+primes for nonzero digits. Use a common multiple $B$ of the $h$'s
+and the $a_0$'s, coprime to $r$, and distribute translations over
+the $rB$ pairs as in the preliminary construction. For a cube,
+remove one covering copy over each residue of the translated
+$a_0$-class in digit zero. The removed copies have exactly the
+indicator of one class of denominator $p a_0$. We subdivide this
+class as follows.
+\begin{enumerate}
+\item Test the coordinates modulo $u_i$ in the order of
+Lemma~\ref{lem:cylinder}, choosing one target in each. On a full
+match, use $e=pa$ with item $q=p^2$.
+\item On a first mismatch at $i$, the removed class contributes
+fraction $f_i$ through $u_i-1$ classes of denominator
+$p a_0\prod_{j\le i}u_j$. Each has surcharge factor $C_i$.
+Refine all these classes by a fixed large integer $L$ coprime to
+$r$, using all $L$ subresidues. For each resulting denominator
+$e=L p a_0\prod_{j\le i}u_j$ choose a fresh ordinary prime $q$
+with
+\[
+                     |C_i e\sqrt q/T_0-1|\le\sigma .
+\]
+\end{enumerate}
+The target $(T_0/(C_i e))^2/x$ lies in a compact subinterval
+of $(0,1)$ for all these choices once $L$ is sufficiently large.
+The family and compact range are fixed first. There are only
+$O_\sigma(P/\ell)$ requests, so the reserved supply in the proof
+of \eqref{eq:ufit} suffices. All these primes are coprime to $r$.
+Every other part of the zero digit is filled as before. The
+partition restores the full indicator before the final refinement
+by $q$, preserving the overlap in each return family.
+
+To verify the state cost, use the following identity for a
+denominator $e$ with surcharge $C=\chi_r(e)$:
+\begin{equation}\label{eq:extra-energy}
+ \frac{Cqe}{T_0^2}+\frac1e-\frac{2\sqrt q}{T_0}
+   =\frac1e\left(1-\frac1C+
+       \frac{(1-Ce\sqrt q/T_0)^2}{C}\right).
+\end{equation}
+For a cube, add $p$ to $T_0/2$ times this penalty at the full
+match. The result is
+\[
+ \frac P2\left(\frac{z^3a\chi_r(a)}{B_0}+
+                       \frac{B_0}{za}\right).
+\]
+At the first mismatches the additional $T_0/2$ times penalty is
+\[
+ \frac{T_0}{2pa_0}\sum_i f_i(1-C_i^{-1})+
+                         O(\sigma^2 T_0/p).
+\]
+Together these give exactly $P/2$ times \eqref{eq:costR} with
+$B_0$ in place of $b$, up to the displayed error. The error
+constant is independent of $\sigma$.
+
+Use this substituted price in the definition of the number $N$
+of primes deleted in the proof of Theorem~\ref{thm:crit}.
+The zero digits still have total density $O(k'/P)$, with
+$e\sqrt q/T_0=O(1)$ on the new classes. Thus the bound
+$O_\sigma(k'x^{-3/10}+k'/P)$ on the total absolute linear error
+is unchanged. The remaining penalty in \eqref{eq:extra-energy}
+is $O(\sigma^2 k'/P)+o_\sigma(k'/P)$ after accounting for the
+displayed prices. On the unassigned classes take the same real
+denominators and round to the coprime grid of the preliminary
+construction. All of those classes have surcharge one. The state
+slack of order $\sigma n/P$ absorbs the rounding, the initial
+state and the return cycle. Consequently the value computation
+following \eqref{eq:cubecost} gives
+$\liminf(\log D_2-V^+(n,k'))/\sqrt y\ge\mathcal J_r(b)$.
+Theorem~\ref{thm:square} and Lemma~\ref{lem:psum} prove part 2.

@@ -1,0 +1,135 @@
+% Research archive https://github.com/PolloXDDD/pnp-trial-astra-repo
+\subsection{Exactly when the coprimality restriction costs value}
+For a prime $p\mid r$ put $c_p=p^{\nu_p(r)}$. Let $L_r$ be the
+least integer greater than one coprime to $r$. Equivalently, it is
+the least prime missing from $r$.
+
+\begin{theorem}[A finite arithmetic criterion]\label{thm:coprime}
+For each fixed $r$, we have $\mathcal J_r(b)=\mathcal J_r^-(b)$
+for every $b>0$ if and only if
+\begin{equation}\label{eq:finite-test}
+          L_r\ \le\ \frac{p c_p(p c_p-1)}{p-1}
+                         \qquad\text{for all }p\mid r .
+\end{equation}
+If any inequality fails, then
+$\mathcal J_r(b)-\mathcal J_r^-(b)=d_r b+O_r(b^4)$ as $b\downarrow0$,
+with an explicit $d_r>0$. The least $r$ with a failure is $2310$.
+The earlier two estimates can differ even when
+\eqref{eq:finite-test} holds. For $r=30$ and small $b$,
+$\mathcal J_r^-=\mathcal J_r<\mathcal J_r^+$.
+\end{theorem}
+
+\begin{proof}
+Set $z=\sqrt b\,v$. Use superscripts $-,0,+$ for the three problems,
+where $0$ stands for the exact coefficient. Define
+\begin{equation}\label{eq:env}
+ F_\star(v)=\min_{a=a_0u}
+        \left(v^3a\chi_r(a)+\frac{d_\star(u)}{a_0v}\right),
+ \qquad d_0(u)=D_r(u),\quad d_+(u)=1/u .
+\end{equation}
+For the minus sign use only $u=1$ with $d_-(1)=1$.
+On compact subintervals of $(0,\infty)$ each minimum uses only
+finitely many $a$. The functions are continuous, and on $0<v\le1$
+they are between $2v$ and $O_r(v)$. For the upper estimate choose
+an integer coprime to $r$ within $O_r(1)$ above $v^{-2}$.
+
+\paragraph{A comparison that is valid for every cover.}
+Fix $a_0$ and divide the price by $\sqrt b\,v^3a_0$. Write
+$T=1/(a_0^2v^4)$, $L=L_r$ and $M=u\chi_r(u)$. The normalized
+cost of $a_0u$ is $M+TD_r(u)$. The two alternatives $a_0$ and
+$L a_0$ preserve the original cover and cost
+\[
+                    1+T,\qquad L+T/L.
+\]
+Their lower envelope has a corner at $T=L$. Since
+$1/L\le D_r(u)\le1$, it lies below $M+TD_r(u)$ for every $T$
+precisely when
+\begin{equation}\label{eq:ratio}
+                 M-1\ \ge\ L(1-D_r(u)).
+\end{equation}
+To decide this for every $u>1$ with prime factors in $r$, note that
+\[
+ 1-D_r(u)=\sum_i\delta_i(1-\beta_i)\prod_{j<i}\beta_j
+       \le \max_i\delta_i\,(1-1/M).
+\]
+It follows that
+\[
+ \frac{M-1}{1-D_r(u)}
+ \ge \frac{M}{\max_i\delta_i}
+ \ge \min_i\frac{u_i c_i(u_i c_i-1)}{u_i-1}.
+\]
+For $c\ge2$, $s\mapsto sc(sc-1)/(s-1)$ increases on $s\ge2$,
+as its derivative is $c^2-c(c-1)/(s-1)^2>0$.
+The smallest ratio is therefore achieved at a single prime $u=p$,
+where the bound is exact. This proves sufficiency of
+\eqref{eq:finite-test}. Split measures according to the better of
+the two replacements. No list or image measure need change.
+The case $r=1$ is immediate.
+
+\paragraph{Converting a strict pointwise saving into an integral.}
+The covering constraints could in principle hide a local saving.
+We give an estimate that rules this out. Denote by $J_{\ge1}(b)$
+the supremum in the minus problem restricted to $v\ge1$. It is
+also the restricted supremum in both other problems. Indeed there
+$T\le1$, so any $u>1$ is dominated by $u=1$ even in the plus
+problem. For each $\star\in\{-,0,+\}$ we claim
+\begin{equation}\label{eq:separate-small}
+ \mathcal J_r^\star(b)=J_{\ge1}(b)+\sqrt b
+           -b\int_0^1(F_\star(v)-2v)\dd v+O_r(b^4)
+                      \qquad (b\downarrow0).
+\end{equation}
+Here $\mathcal J_r^0$ means $\mathcal J_r$. For small $b$, throughout
+$0<v<1$ the best possible pointwise gain is bounded above by
+$1-\sqrt b(F_\star(v)-2v)$. This follows from \eqref{eq:gamma}
+and the uniform boundedness of $F_\star$ there. The supply in
+\eqref{eq:supply} gives the corresponding integral upper bound.
+
+For the reverse estimate keep an arbitrary admissible allocation on
+$v\ge1$. Its target points $w=hv$ all satisfy $w\ge1$ in
+\eqref{eq:allocation}. On $\sqrt b\le v<1$ take unit source density
+with $h=1$ and a minimizing $a$ in \eqref{eq:env}. This gives the
+desired gain and uses only $w<1$. On $0<v<\sqrt b$ take the least
+$h\ge\sqrt b/v$ coprime to $r$ and then the least multiple $a$ of
+$h$ that is coprime to $r$ and at least $v^{-2}$. Bounded gaps for
+this fixed $r$ imply
+\[
+ w=hv=O_r(\sqrt b),\qquad 0\le av^2-1=O_r(\sqrt b\,v).
+\]
+A singleton covers since $h\mid a$. The extra pointwise loss is at
+most
+\[
+       \sqrt b\,v\,\frac{(av^2-1)^2}{av^2}
+                       =O_r(b^{3/2}v^3).
+\]
+Integration against $\sqrt b\,\dd v$ on this interval costs
+$O_r(b^4)$. The target constraint holds. Where the last assignment
+can contribute, the total density in \eqref{eq:allocation} is at
+most $w^4\sum_{h\ge1}h^{-2}<1$ for small $b$. Elsewhere below
+one it is at most $w^4$. The restriction $w\ge\sqrt b$ holds
+everywhere. Truncation at $v\ge\eta$ uses only finitely many labels,
+so passing to the supremum and then letting $\eta\downarrow0$
+proves \eqref{eq:separate-small}.
+
+If \eqref{eq:finite-test} fails at $p$, take $a_0=1$, $u=p$ and
+$v=L^{-1/4}$. At $T=L$ the cost is strictly below $1+L$.
+Every coprime $a$ has normalized cost $a+L/a\ge1+L$, since
+$a=1$ or $a\ge L$. Continuity now gives
+\[
+                 d_r=\int_0^1(F_-(v)-F_0(v))\dd v>0 .
+\]
+Equation~\eqref{eq:separate-small} proves necessity and the asserted
+order of the gap.
+
+The smallest possible right side of \eqref{eq:finite-test} is $12$,
+attained for $p=c_p=2$. Thus a failure requires $L\ge13$ and hence
+$2\cdot3\cdot5\cdot7\cdot11\mid r$. The product $2310$ itself
+fails the test. Finally at $r=30$ we have $L=7$. The plus price
+at $a=2$, $T=7$ is $4+7/2<8$, although the exact price is
+$4+7(3/4)>8$. Apply \eqref{eq:separate-small} to the plus and
+minus problems and use sufficiency for the exact one.
+\end{proof}
+
+The finite test concerns the benefit of permitting common return
+factors in the special denominators. There is a different loss
+from restricting the ordinary denominators. Part 3 of
+Theorem~\ref{thm:critreturn} exhibits that loss already for $r=2$.
