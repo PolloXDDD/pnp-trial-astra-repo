@@ -2,7 +2,7 @@
 
 This repository preserves the research workspace for an English mathematical manuscript on upper bounds motivated by P versus NP. The principal results concern restricted verifiers. **The manuscript does not resolve P versus NP.** It is a research draft generated with OpenAI ChatGPT. It has not undergone independent peer review.
 
-[Latest compiled checkpoint](output/versions/duality-v19.pdf) · [Single-file LaTeX source](output/versions/duality-v19.tex) · [All checkpoints](output/versions/)
+[Latest compiled checkpoint](output/versions/prices-v20.pdf) · [Single-file LaTeX source](output/versions/prices-v20.tex) · [All checkpoints](output/versions/)
 
 Each new edition extends the complete manuscript. [Development notes](work/publication/DEVELOPMENT.md) distinguish ordinary proofs, Lean theorems, exact finite checks and open questions.
 
@@ -12,10 +12,11 @@ Each new edition extends the complete manuscript. [Development notes](work/publi
 * The unary part studies the number of states needed by a deterministic machine that must work on words of all lengths. This measures description size. Recognition of a given unary word is already possible in polynomial time.
 * The paper identifies exactly where it uses an external result about the Riemann hypothesis. The finite prime-sum estimates do not need that result.
 * Section 23 establishes an exact packing and price formula for every fixed cover length. [Rational certificates](work/tests/cover_prices.py) check both sides at length three. [The grid constructor](work/tests/price_grid.py) exports rational linear programs with a proved error bound.
+* Section 24 gives a quantitative uniqueness criterion, the first failure of monotonicity and the first disconnected positive set. [Appendix F data](work/tests/price-certificates.json) support exact checks through length ten.
 
 ## Reproduction
 
-A complete source is present alongside each PDF in [output/versions](output/versions/). Run pdfLaTeX three times on one of these `.tex` files in an empty build directory. No external bibliography is required. Starting with version 19, the script [build_paper.py](work/publication/build_paper.py) rebuilds the full article and verifies the published copies with pdfLaTeX and PyMuPDF. For example, run `python3 -B work/publication/build_paper.py --check duality-v19` from the repository root with the same TeX distribution for byte comparisons.
+A complete source is present alongside each PDF in [output/versions](output/versions/). Run pdfLaTeX three times on one of these `.tex` files in an empty build directory. No external bibliography is required. Starting with version 19, the script [build_paper.py](work/publication/build_paper.py) rebuilds the full article and verifies the published copies with pdfLaTeX and PyMuPDF. For example, run `python3 -B work/publication/build_paper.py --check prices-v20` from the repository root with the same TeX distribution for byte comparisons. Run [check_cumulative.py](work/publication/check_cumulative.py) to check the continuity of the manuscript from version 18.
 
 [work/lean](work/lean/) contains the proof development. Use Lean 4.19.0 with its standard library and run `sh replay.sh` from that folder. [work/replay15](work/replay15/) preserves a separate clean build and its [axiom report](work/replay15/proof-log.txt), including the sharp completion criterion on an affine plane. [work/replay1](work/replay1/) contains the previous replay. The replay script selects the proof modules. Other `.lean` files and diagnostic logs are experimental material, including unsuccessful checks.
 

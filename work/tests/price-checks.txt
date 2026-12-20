@@ -1,0 +1,30 @@
+L 4 nodes 8 active intervals 6 peak 1/8 positive slopes 0
+  candidate lists 10 rejected by residues 0 integer comparisons 2
+  exact cost 2969/4608
+L 5 nodes 15 active intervals 11 peak 59/432 positive slopes 0
+  candidate lists 42 rejected by residues 0 integer comparisons 45
+  exact cost 8022827/12441600
+L 6 nodes 19 active intervals 15 peak 1/8 positive slopes 0
+  candidate lists 237 rejected by residues 0 integer comparisons 271
+  exact cost 89865709/139345920
+L 7 nodes 39 active intervals 29 peak 59/432 positive slopes 4
+  candidate lists 1515 rejected by residues 8 integer comparisons 10536
+  exact cost 279291486899679197/433056557455441920
+  monotone price loss at least 79274063/57819399891148800
+L 8 nodes 51 active intervals 38 peak 5/32 positive slopes 7
+  candidate lists 11299 rejected by residues 38 integer comparisons 75584
+  exact cost 282197763956661855839/437561510942932992000
+L 9 nodes 78 active intervals 58 peak 43/216 positive slopes 13
+  candidate lists 100939 rejected by residues 214 integer comparisons 1101216
+  exact cost 4949793563443727786519/7674894439069777920000
+L 10 nodes 99 active intervals 78 peak 167/864 positive slopes 17
+  candidate lists 1084845 rejected by residues 949 integer comparisons 11342379
+  exact cost 212967615938961028100277143777/330216570312010626288844800000
+  internal zero nodes 65880/301 774144/3457
+L 4 primal rows 14 events 15 zero gap at 2969/4608
+L 5 primal rows 47 events 48 zero gap at 8022827/12441600
+L 6 primal rows 104 events 105 zero gap at 89865709/139345920
+L 7 primal rows 454 events 455 zero gap at 279291486899679197/433056557455441920
+L 8 primal rows 902 events 903 zero gap at 282197763956661855839/437561510942932992000
+L 9 primal rows 2742 events 2743 zero gap at 4949793563443727786519/7674894439069777920000
+L 10 primal rows 6133 events 6135 zero gap at 212967615938961028100277143777/330216570312010626288844800000
